@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+use crate::chords::ChordEvent;
 use crate::tempo::TempoMap;
 
 /// Which on-disk container the song was read from.
@@ -45,6 +46,8 @@ pub struct Song {
     pub events: Vec<TimedEvent>,
     /// Lyric lines, sorted by time, each with syllable-level timing.
     pub lyric_lines: Vec<LyricLine>,
+    /// Chord symbols found in MIDI text events, sorted by time.
+    pub chords: Vec<ChordEvent>,
     /// Legacy KMID metadata: 1-based vocal channel, or `None`.
     pub vocal_channel: Option<u8>,
     pub year: Option<i32>,

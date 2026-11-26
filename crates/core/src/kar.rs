@@ -53,6 +53,7 @@ pub fn from_doc(doc: MidiDoc, enc: EncodingChoice) -> Song {
     }
 
     let lyric_lines = extract_lyrics(&doc, enc);
+    let chords = crate::chords::extract(&doc, enc);
 
     let bpm = doc.bpm();
     let ticks_per_quarter = doc.ticks_per_quarter;
@@ -74,6 +75,7 @@ pub fn from_doc(doc: MidiDoc, enc: EncodingChoice) -> Song {
         track_count,
         events: doc.events,
         lyric_lines,
+        chords,
         vocal_channel: None,
         year: None,
         creator: None,

@@ -1,0 +1,24 @@
+[package]
+name = "chord-editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "chord-editor"
+path = "src/main.rs"
+
+[dependencies]
+karaoke_player = { path = "../../core" }
+eframe.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+directories.workspace = true
+rustysynth.workspace = true
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1"

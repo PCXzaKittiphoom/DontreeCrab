@@ -900,13 +900,13 @@ msgid "Ensemble"
 msgstr "วงดนตรีรวมเสียง"
 
 msgid "Brass"
-msgstr "เครื่องทองเหลือง"
+msgstr "แตร"
 
 msgid "Reed"
-msgstr "เครื่องเป่าลิ้น"
+msgstr "เครื่องลิ้น"
 
 msgid "Pipe"
-msgstr "เครื่องเป่าลม"
+msgstr "เครื่องเป่า"
 
 msgid "Synth Lead"
 msgstr "ซินธ์ลีด"
@@ -918,7 +918,7 @@ msgid "Synth Effects"
 msgstr "ซินธ์เอฟเฟกต์"
 
 msgid "Ethnic"
-msgstr "เครื่องดนตรีพื้นเมือง"
+msgstr "พื้นเมือง"
 
 msgid "Percussive"
 msgstr "เครื่องกระทบ"
@@ -928,6 +928,9 @@ msgstr "เสียงเอฟเฟกต์"
 
 msgid "MIDI Controller"
 msgstr "ตัวควบคุม MIDI"
+
+msgid "Chord display"
+msgstr "แสดงคอร์ด"
 
 msgid "Mute"
 msgstr "ปิดเสียง"
@@ -1237,3 +1240,408 @@ msgstr "เลือกโฟลเดอร์ฐานปลายทาง"
 
 msgid "MKC  ·  {} BPM  ·  {} lines"
 msgstr "MKC  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "Play / Pause (F5)"
+msgstr "เล่น / หยุดชั่วคราว (F5)"
+
+msgid "Analyse chords"
+msgstr "วิเคราะห์คอร์ด"
+
+msgid "Save / clear"
+msgstr "บันทึก / ล้าง"
+
+msgid "Open…"
+msgstr "เปิด…"
+
+msgid "Save events as"
+msgstr "บันทึกอีเวนต์เป็น"
+
+msgid "Text Event"
+msgstr "Text Event"
+
+msgid "Marker"
+msgstr "Marker"
+
+msgid "Both"
+msgstr "ทั้งสอง"
+
+msgid "Save As…"
+msgstr "บันทึกเป็น…"
+
+msgid "Clear chords…"
+msgstr "ล้างคอร์ด…"
+
+msgid "Analyse by"
+msgstr "วิเคราะห์ตาม"
+
+msgid "Whole bar"
+msgstr "ทั้งห้อง"
+
+msgid "Half bar"
+msgstr "ครึ่งห้อง"
+
+msgid "Each beat"
+msgstr "แต่ละบีต"
+
+msgid "Include 7th chords"
+msgstr "รวมคอร์ด 7th"
+
+msgid "Channels…"
+msgstr "แชนเนล…"
+
+msgid "Analyse song…"
+msgstr "วิเคราะห์เพลง…"
+
+msgid "Choose SoundFont…"
+msgstr "เลือก SoundFont…"
+
+msgid "Follow player"
+msgstr "ตามโปรแกรมเล่น"
+
+msgid "Save over this file?"
+msgstr "บันทึกทับไฟล์นี้หรือไม่?"
+
+msgid "Clear chords"
+msgstr "ล้างคอร์ด"
+
+msgid "Clear which chord events?"
+msgstr "จะล้างอีเวนต์คอร์ดชนิดใด?"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "ลบเฉพาะสัญลักษณ์คอร์ดจริง เนื้อเพลงและข้อความอื่นจะยังอยู่"
+
+msgid "Automatic chord analysis"
+msgstr "วิเคราะห์คอร์ดอัตโนมัติ"
+
+msgid "one chord per bar"
+msgstr "หนึ่งคอร์ดต่อห้อง"
+
+msgid "two chords per bar"
+msgstr "สองคอร์ดต่อห้อง"
+
+msgid "one chord per beat"
+msgstr "หนึ่งคอร์ดต่อบีต"
+
+msgid "Overwrite the chord grid?"
+msgstr "เขียนทับกริดคอร์ดหรือไม่?"
+
+msgid "Analyse"
+msgstr "วิเคราะห์"
+
+msgid "Channels for chord analysis"
+msgstr "แชนเนลสำหรับวิเคราะห์คอร์ด"
+
+msgid "Channels used to guess chords"
+msgstr "แชนเนลที่ใช้คาดเดาคอร์ด"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "แชนเนล 10 เป็นกลอง จึงไม่ถูกนำมาใช้เสมอ"
+
+msgid "Bars {}-{}"
+msgstr "ห้อง {}-{}"
+
+msgid "Seek - {}"
+msgstr "เลื่อน - {}"
+
+msgid "audio: {}"
+msgstr "เสียง: {}"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "บันทึก {} คอร์ดไปที่ {}"
+
+msgid "Chords cleared"
+msgstr "ล้างคอร์ดแล้ว"
+
+msgid "Automatic chord analysis finished"
+msgstr "วิเคราะห์คอร์ดอัตโนมัติเสร็จแล้ว"
+
+msgid "File opened"
+msgstr "เปิดไฟล์แล้ว"
+
+msgid "SoundFont loaded"
+msgstr "โหลด SoundFont แล้ว"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "ไม่พบ SoundFont กรุณาเลือกใน Settings"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "การวิเคราะห์จะเขียน {} และเขียนทับคอร์ดที่มีอยู่ในกริด"
+
+msgid "Chord Editor"
+msgstr "ตัวแก้ไขคอร์ด"
+
+msgid "\"{}\" is not a chord"
+msgstr "\"{}\" ไม่ใช่คอร์ด"
+
+msgid "Unsaved chord changes"
+msgstr "คอร์ดที่ยังไม่ได้บันทึก"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "กริดคอร์ดมีการแก้ไขที่ยังไม่ได้บันทึก หากเปิดไฟล์อื่น การแก้ไขจะหายไป"
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "กริดคอร์ดมีการแก้ไขที่ยังไม่ได้บันทึก ต้องการปิดโปรแกรมหรือไม่?"
+
+msgid "Discard"
+msgstr "ทิ้งการแก้ไข"
+
+msgid "Overwrites the grid with {}."
+msgstr "เขียนทับกริดด้วย {}"
+
+msgid "Play (F5)"
+msgstr "เล่น (F5)"
+
+msgid "Pause (F5)"
+msgstr "หยุดชั่วคราว (F5)"
+
+msgid "Playback finished"
+msgstr "เล่นจบแล้ว"
+
+msgid "Tuner"
+msgstr "จูนเนอร์"
+
+msgid "Tune the drum sounds"
+msgstr "จูนเสียงกลอง"
+
+msgid "Insert"
+msgstr "อินเสิร์ต"
+
+msgid "Insert bus page"
+msgstr "หน้าจัดกลุ่มบัส (Insert)"
+
+msgid "Back to instruments"
+msgstr "กลับไปหน้าเครื่องดนตรี"
+
+msgid "INST"
+msgstr "อินสท์"
+
+msgid "Master"
+msgstr "มาสเตอร์"
+
+msgid "Double-click to rename"
+msgstr "ดับเบิลคลิกเพื่อเปลี่ยนชื่อ"
+
+msgid "Bus {}"
+msgstr "บัส {}"
+
+msgid "MELO"
+msgstr "เมโล"
+
+msgid "ALL"
+msgstr "ทุกชิ้น"
+
+msgid "Preview"
+msgstr "ฟังตัวอย่าง"
+
+msgid "Tune up"
+msgstr "เพิ่มเสียง"
+
+msgid "Tune down"
+msgstr "ลดเสียง"
+
+msgid "E.Piano"
+msgstr "อี.เปียโน"
+
+msgid "Chro"
+msgstr "เครื่องตี"
+
+msgid "Accord"
+msgstr "แอคคอร์ด"
+
+msgid "Synth"
+msgstr "ซินธ์"
+
+msgid "S.Bass"
+msgstr "ซินธ์เบส"
+
+msgid "A.Guitar"
+msgstr "กีตาร์โปร่ง"
+
+msgid "C.Guitar"
+msgstr "กีตาร์คลีน"
+
+msgid "G.Jazz"
+msgstr "กีตาร์แจ๊ส"
+
+msgid "G.Over"
+msgstr "กีตาร์โอเวอร์"
+
+msgid "G.Dist"
+msgstr "กีตาร์ดิส"
+
+msgid "Violin"
+msgstr "ไวโอลิน"
+
+msgid "Choir"
+msgstr "คอรัสเสียง"
+
+msgid "Trumpet"
+msgstr "ทรัมเป็ต"
+
+msgid "Sax"
+msgstr "แซกโซโฟน"
+
+msgid "Perc"
+msgstr "เพอร์คัสชัน"
+
+msgid "FX"
+msgstr "เอฟเฟกต์"
+
+msgid "H.Tom"
+msgstr "ทอมสูง"
+
+msgid "M.Tom"
+msgstr "ทอมกลาง"
+
+msgid "F.Tom"
+msgstr "ฟลอร์ทอม"
+
+msgid "Cow"
+msgstr "คาวเบล"
+
+msgid "Conga.B"
+msgstr "คองก้าเบส"
+
+msgid "Hand.P"
+msgstr "มือกลอง"
+
+msgid "Misc.P"
+msgstr "เบ็ดเตล็ด"
+
+msgid "Ching"
+msgstr "ฉิ่ง"
+
+msgid "Chap"
+msgstr "แฉ"
+
+msgid "Acoustic Bass Drum"
+msgstr "กระเดื่องอะคูสติก"
+
+msgid "Electric Bass Drum"
+msgstr "กระเดื่องไฟฟ้า"
+
+msgid "Side Stick"
+msgstr "ไซด์สติก"
+
+msgid "Drum sticks"
+msgstr "ไม้กลอง"
+
+msgid "Metronome Bell"
+msgstr "กระดิ่งเมโทรนอม"
+
+msgid "Acoustic Snare"
+msgstr "สแนร์อะคูสติก"
+
+msgid "Electric Snare"
+msgstr "สแนร์ไฟฟ้า"
+
+msgid "High Tom"
+msgstr "ทอมสูง"
+
+msgid "High-Mid Tom"
+msgstr "ทอมกลางสูง"
+
+msgid "Low-Mid Tom"
+msgstr "ทอมกลางต่ำ"
+
+msgid "Low Tom"
+msgstr "ทอมต่ำ"
+
+msgid "High Floor Tom"
+msgstr "ฟลอร์ทอมสูง"
+
+msgid "Low Floor Tom"
+msgstr "ฟลอร์ทอมต่ำ"
+
+msgid "High Bongo"
+msgstr "บองโกสูง"
+
+msgid "Low Bongo"
+msgstr "บองโกต่ำ"
+
+msgid "Mute High Conga"
+msgstr "คองก้าปิดสูง"
+
+msgid "Open High Conga"
+msgstr "คองก้าเปิดสูง"
+
+msgid "Low Conga"
+msgstr "คองก้าต่ำ"
+
+msgid "Send"
+msgstr "ส่ง"
+
+msgid "Open Insert / Send"
+msgstr "เปิดหน้าต่าง Insert / Send"
+
+msgid "Drag to set the send level"
+msgstr "ลากเพื่อปรับระดับส่ง"
+
+msgid "Route this strip to an Insert bus"
+msgstr "เลือกบัสสำหรับช่องนี้"
+
+msgid "Effect send"
+msgstr "ช่องเอฟเฟค"
+
+msgid "Parametric EQ"
+msgstr "อีคิวพาราเมตริก"
+
+msgid "Compressor"
+msgstr "คอมเพรสเซอร์"
+
+msgid "Freq."
+msgstr "ความถี่"
+
+msgid "Gain"
+msgstr "เกน"
+
+msgid "Q"
+msgstr "Q"
+
+msgid "Low"
+msgstr "ต่ำ"
+
+msgid "L-Mid"
+msgstr "กลางต่ำ"
+
+msgid "H-Mid"
+msgstr "กลางสูง"
+
+msgid "High"
+msgstr "สูง"
+
+msgid "Low Cut"
+msgstr "ตัดต่ำ"
+
+msgid "High Cut"
+msgstr "ตัดสูง"
+
+msgid "Threshold"
+msgstr "เธรชโฮลด์"
+
+msgid "Attack"
+msgstr "แอทแทค"
+
+msgid "Ratio"
+msgstr "อัตราส่วน"
+
+msgid "Release"
+msgstr "รีลีส"
+
+msgid "Plugin"
+msgstr "ปลั๊กอิน"
+
+msgid "Low Shelf"
+msgstr "โลว์เชลฟ์"
+
+msgid "High Shelf"
+msgstr "ไฮเชลฟ์"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "ช่องใส่ปลั๊กอิน (VST2 - 32/64 Bit)"
+
+msgid "Bypass all"
+msgstr "บายพาสทั้งหมด"
+
+msgid "Add a VST2 plugin"
+msgstr "เพิ่มปลั๊กอิน VST2"

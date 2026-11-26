@@ -1,6 +1,7 @@
 # Build output
 /target
 /dist
+/third_party/**/target/
 
 # User-supplied audio assets (never commit these)
 /soundfonts

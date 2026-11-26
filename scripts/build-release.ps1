@@ -15,6 +15,9 @@ Set-Location (Join-Path $PSScriptRoot "..")
 if (-not $SkipBuild) {
     Write-Host "building release..."
     cargo build --release -p dontreecrab -p mkc -p mkc-gui
+    Write-Host "building the 32-bit VST2 host..."
+    rustup target add i686-pc-windows-msvc
+    cargo build --release --target i686-pc-windows-msvc -p vst-host32
 }
 
 $version = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"(.+)"').Matches[0].Groups[1].Value
@@ -27,6 +30,7 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 Copy-Item "target\release\DontreeCrab.exe" $dist
 Copy-Item "target\release\mkc.exe" $dist
 Copy-Item "target\release\mkc-converter.exe" $dist
+Copy-Item "target\i686-pc-windows-msvc\release\vst-host32.exe" $dist
 Copy-Item "README.md" $dist
 Copy-Item "LICENSE" $dist
 Copy-Item "THIRD_PARTY_NOTICES.md" $dist

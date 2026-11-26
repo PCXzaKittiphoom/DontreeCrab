@@ -188,6 +188,47 @@ pub enum Command {
         rev_drum: f32,
         cho_drum: f32,
     },
+    /// Linear gain for each strip of the separate audio mixer.
+    SetMixerGains {
+        gains: [f32; crate::audio::MIXER_STRIPS],
+    },
+    /// Pan for each mixer strip and Insert bus (-1 = left, 1 = right).
+    SetMixerPans {
+        strips: [f32; crate::audio::MIXER_STRIPS],
+        buses: [f32; crate::audio::MIXER_BUSES],
+    },
+    /// VST2 insert chain for one strip or Insert bus.
+    #[cfg(windows)]
+    SetStripPlugins {
+        bus: bool,
+        index: usize,
+        plugins: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>>,
+    },
+    /// Strip whose spectrum feeds the EQ graph (bus flag, index).
+    SetSpectrumTarget {
+        target: Option<(bool, usize)>,
+    },
+    /// Insert effects for one mixer strip or Insert bus.
+    SetMixerFx {
+        bus: bool,
+        index: usize,
+        settings: crate::audio::MixerFx,
+    },
+    /// Effect send levels per strip/bus and the return gain of each send.
+    SetMixerSends {
+        strips: [[f32; crate::audio::MIXER_SENDS]; crate::audio::MIXER_STRIPS],
+        buses: [[f32; crate::audio::MIXER_SENDS]; crate::audio::MIXER_BUSES],
+        gains: [f32; crate::audio::MIXER_SENDS],
+    },
+    /// Per-drum-note detune in semitones (-12..+12), indexed by MIDI key.
+    SetDrumTuning {
+        tuning: [f32; 128],
+    },
+    /// Insert bus routing (0 = Master, 1..=8) and effective bus gains.
+    SetMixerBuses {
+        routes: [u8; crate::audio::MIXER_STRIPS],
+        gains: [f32; crate::audio::MIXER_BUSES],
+    },
 }
 
 #[derive(Debug, Clone)]
@@ -299,6 +340,8 @@ pub struct Player {
     channel_pan: [u8; 16],
     /// Live state shown by the MIDI Controller.
     monitor: Option<Arc<MidiMonitor>>,
+    /// Peak meters for the separate audio mixer window.
+    mixer_monitor: Option<Arc<crate::audio::MixerMonitor>>,
     /// External MIDI outputs and the per-channel routing.
     routing: MidiRouting,
     /// Notes that are sounding right now, so a key change can retune them.
@@ -340,6 +383,7 @@ impl Player {
         settings.maximum_polyphony = maximum_polyphony.clamp(8, MAXIMUM_POLYPHONY);
         let mut synth = Synthesizer::new(&sound_font, &settings)?;
         synth.set_master_volume(0.8);
+        Self::apply_mixer_map(&mut synth);
 
         let mut events = Vec::with_capacity(song.events.len());
         for event in &song.events {
@@ -400,6 +444,7 @@ impl Player {
             channel_bank: [0; 16],
             channel_pan: [64; 16],
             monitor: None,
+            mixer_monitor: None,
             routing: MidiRouting::internal(),
             active_notes: Vec::new(),
             beats,
@@ -420,7 +465,8 @@ impl Player {
     ) -> Result<Self> {
         let mut settings = SynthesizerSettings::new(sample_rate as i32);
         settings.maximum_polyphony = maximum_polyphony.clamp(8, MAXIMUM_POLYPHONY);
-        let synth = Synthesizer::new(&sound_font, &settings)?;
+        let mut synth = Synthesizer::new(&sound_font, &settings)?;
+        Self::apply_mixer_map(&mut synth);
 
         Ok(Self {
             synth,
@@ -453,12 +499,59 @@ impl Player {
             channel_bank: [0; 16],
             channel_pan: [64; 16],
             monitor: None,
+            mixer_monitor: None,
             routing: MidiRouting::internal(),
             active_notes: Vec::new(),
             beats: Vec::new(),
             tempo_map: crate::tempo::TempoMap::new(96),
             base_events: Vec::new(),
         })
+    }
+
+    /// Install the program/drum note to mixer strip map used by the audio
+    /// mixer. The mapping lives in `crate::audio::mixer` and is independent
+    /// from the MIDI Settings groups.
+    fn apply_mixer_map(synth: &mut Synthesizer) {
+        use crate::audio::{mixer_drum_group, mixer_group, strip_index};
+        let mut program_strip = [u8::MAX; 128];
+        for program in 0..128usize {
+            program_strip[program] = strip_index(true, mixer_group(program as u8)) as u8;
+        }
+        let mut drum_strip = [u8::MAX; 128];
+        for note in 0..128usize {
+            drum_strip[note] = strip_index(false, mixer_drum_group(note as u8)) as u8;
+        }
+        synth.set_mixer_map(&program_strip, &drum_strip);
+    }
+
+    /// Attach the shared meter used by the separate mixer window.
+    pub fn set_mixer_monitor(&mut self, monitor: Arc<crate::audio::MixerMonitor>) {
+        self.mixer_monitor = Some(monitor);
+    }
+
+    fn publish_mixer_meters(&mut self, left: &[f32], right: &[f32]) {
+        let peaks = self.synth.take_mixer_peaks();
+        let Some(monitor) = &self.mixer_monitor else {
+            return;
+        };
+        let master_left = left
+            .iter()
+            .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        let master_right = right
+            .iter()
+            .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        monitor.accumulate(
+            &peaks.strips[..crate::audio::MIXER_STRIPS],
+            &peaks.strip_left[..crate::audio::MIXER_STRIPS],
+            &peaks.strip_right[..crate::audio::MIXER_STRIPS],
+            &peaks.buses[..crate::audio::MIXER_BUSES],
+            &peaks.bus_left[..crate::audio::MIXER_BUSES],
+            &peaks.bus_right[..crate::audio::MIXER_BUSES],
+            &peaks.sends[..crate::audio::MIXER_SENDS],
+            &peaks.spectrum[..crate::audio::MIXER_SPECTRUM_BANDS],
+            master_left,
+            master_right,
+        );
     }
 
     pub fn sample_rate(&self) -> u32 {
@@ -1385,6 +1478,74 @@ impl Player {
                 mid_db,
                 high_db,
             } => self.set_eq(enabled, low_db, mid_db, high_db),
+            Command::SetMixerGains { gains } => self.synth.set_mixer_gains(&gains),
+            Command::SetMixerPans { strips, buses } => self.synth.set_mixer_pans(&strips, &buses),
+            Command::SetMixerSends {
+                strips,
+                buses,
+                gains,
+            } => self.synth.set_mixer_sends(&strips, &buses, &gains),
+            Command::SetSpectrumTarget { target } => self.synth.set_spectrum_target(target),
+            #[cfg(windows)]
+            Command::SetStripPlugins {
+                bus,
+                index,
+                plugins,
+            } => {
+                if bus {
+                    self.synth.set_bus_plugins(index, plugins);
+                } else {
+                    self.synth.set_strip_plugins(index, plugins);
+                }
+            }
+            Command::SetMixerFx {
+                bus,
+                index,
+                settings,
+            } => {
+                let bands = [
+                    rustysynth::EqBand {
+                        freq: settings.bands[0].freq,
+                        gain_db: settings.bands[0].gain_db,
+                        q: settings.bands[0].q,
+                    },
+                    rustysynth::EqBand {
+                        freq: settings.bands[1].freq,
+                        gain_db: settings.bands[1].gain_db,
+                        q: settings.bands[1].q,
+                    },
+                    rustysynth::EqBand {
+                        freq: settings.bands[2].freq,
+                        gain_db: settings.bands[2].gain_db,
+                        q: settings.bands[2].q,
+                    },
+                    rustysynth::EqBand {
+                        freq: settings.bands[3].freq,
+                        gain_db: settings.bands[3].gain_db,
+                        q: settings.bands[3].q,
+                    },
+                ];
+                let converted = rustysynth::StripFxSettings {
+                    eq_on: settings.eq_on,
+                    bands,
+                    low_cut: settings.low_cut,
+                    low_cut_freq: settings.low_cut_freq,
+                    high_cut: settings.high_cut,
+                    high_cut_freq: settings.high_cut_freq,
+                    comp_on: settings.comp_on,
+                    threshold_db: settings.threshold_db,
+                    attack_ms: settings.attack_ms,
+                    ratio: settings.ratio,
+                    release_ms: settings.release_ms,
+                };
+                if bus {
+                    self.synth.set_bus_fx(index, &converted);
+                } else {
+                    self.synth.set_strip_fx(index, &converted);
+                }
+            }
+            Command::SetDrumTuning { tuning } => self.synth.set_drum_tuning(&tuning),
+            Command::SetMixerBuses { routes, gains } => self.synth.set_mixer_buses(&routes, &gains),
             Command::SetEffectSends {
                 midi_effects,
                 rev_inst,
@@ -1448,6 +1609,7 @@ impl Player {
         if !self.playing {
             self.synth.render(&mut left[..frames], &mut right[..frames]);
             self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+            self.publish_mixer_meters(&left[..frames], &right[..frames]);
             return;
         }
 
@@ -1496,6 +1658,8 @@ impl Player {
             done += len;
             self.position += len as f64 * us_per_frame * self.speed;
         }
+
+        self.publish_mixer_meters(&left[..frames], &right[..frames]);
 
         if self.position >= self.end_us {
             self.active_notes.clear();

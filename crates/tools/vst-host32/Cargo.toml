@@ -1,0 +1,23 @@
+[package]
+name = "vst-host32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "32-bit VST2 plug-in host process for DontreeCrab"
+
+[[bin]]
+name = "vst-host32"
+path = "src/main.rs"
+
+[dependencies]
+rustysynth.workspace = true
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }

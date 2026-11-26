@@ -221,6 +221,7 @@ fn parse_xml(xml: &str, doc: &MidiDoc) -> Result<KmidData> {
 
 fn build(doc: &MidiDoc, data: KmidData) -> Song {
     let lyric_lines = build_lines(data.lines, doc.duration_us);
+    let chords = crate::chords::extract(doc, crate::text::EncodingChoice::Auto);
 
     let mut info = vec!["KMID (embedded @LYRIC)".to_owned()];
     if let Some(creator) = &data.creator {
@@ -250,6 +251,7 @@ fn build(doc: &MidiDoc, data: KmidData) -> Song {
         track_count: doc.track_count,
         events: doc.events.clone(),
         lyric_lines,
+        chords,
         vocal_channel: data.vocal_channel,
         year: data.year,
         creator: data.creator,

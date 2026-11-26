@@ -19,6 +19,8 @@ mod assoc;
 mod fonts;
 mod gui;
 mod icons;
+#[cfg(windows)]
+mod vst_editor;
 
 #[derive(Parser)]
 #[command(

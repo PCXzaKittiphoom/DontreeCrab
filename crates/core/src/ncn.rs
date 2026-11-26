@@ -178,6 +178,7 @@ pub fn build(
     }
 
     let lyric_lines = build_lines(raw_lines, doc.duration_us);
+    let chords = crate::chords::extract(&doc, enc);
 
     let info = vec![
         "NCN (Nick Karaoke) - .mid + .lyr + .cur".to_owned(),
@@ -206,6 +207,7 @@ pub fn build(
         track_count,
         events: doc.events,
         lyric_lines,
+        chords,
         vocal_channel: None,
         year: None,
         creator: None,

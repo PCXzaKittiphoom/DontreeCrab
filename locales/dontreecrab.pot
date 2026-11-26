@@ -865,9 +865,6 @@ msgstr ""
 msgid "Could not save as"
 msgstr ""
 
-msgid "An existing file will be overwritten. Continue?"
-msgstr ""
-
 msgid "The NCN lyric/cursor files are missing"
 msgstr ""
 
@@ -911,9 +908,6 @@ msgid "Choose file"
 msgstr ""
 
 msgid "Include subfolders"
-msgstr ""
-
-msgid "Text encoding"
 msgstr ""
 
 msgid "Automatic"
@@ -1010,4 +1004,424 @@ msgid "Choose output base folder"
 msgstr ""
 
 msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr ""
+
+msgid "Chord Editor"
+msgstr ""
+
+msgid "Play / Pause (F5)"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Analyse chords"
+msgstr ""
+
+msgid "Save / clear"
+msgstr ""
+
+msgid "Open…"
+msgstr ""
+
+msgid "Save events as"
+msgstr ""
+
+msgid "Text Event"
+msgstr ""
+
+msgid "Marker"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "Save As…"
+msgstr ""
+
+msgid "Clear chords…"
+msgstr ""
+
+msgid "Analyse by"
+msgstr ""
+
+msgid "Whole bar"
+msgstr ""
+
+msgid "Half bar"
+msgstr ""
+
+msgid "Each beat"
+msgstr ""
+
+msgid "Include 7th chords"
+msgstr ""
+
+msgid "Channels…"
+msgstr ""
+
+msgid "Analyse song…"
+msgstr ""
+
+msgid "Choose SoundFont…"
+msgstr ""
+
+msgid "Follow player"
+msgstr ""
+
+msgid "Save over this file?"
+msgstr ""
+
+msgid "Clear chords"
+msgstr ""
+
+msgid "Clear which chord events?"
+msgstr ""
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr ""
+
+msgid "Automatic chord analysis"
+msgstr ""
+
+msgid "one chord per bar"
+msgstr ""
+
+msgid "two chords per bar"
+msgstr ""
+
+msgid "one chord per beat"
+msgstr ""
+
+msgid "Overwrite the chord grid?"
+msgstr ""
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr ""
+
+msgid "Analyse"
+msgstr ""
+
+msgid "Channels for chord analysis"
+msgstr ""
+
+msgid "Channels used to guess chords"
+msgstr ""
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr ""
+
+msgid "Bars {}-{}"
+msgstr ""
+
+msgid "Seek - {}"
+msgstr ""
+
+msgid "audio: {}"
+msgstr ""
+
+msgid "\"{}\" is not a chord"
+msgstr ""
+
+msgid "Saved {} chord(s) to {}"
+msgstr ""
+
+msgid "Chords cleared"
+msgstr ""
+
+msgid "Automatic chord analysis finished"
+msgstr ""
+
+msgid "File opened"
+msgstr ""
+
+msgid "SoundFont loaded"
+msgstr ""
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr ""
+
+msgid "Unsaved chord changes"
+msgstr ""
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr ""
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr ""
+
+msgid "Discard"
+msgstr ""
+
+msgid "Overwrites the grid with {}."
+msgstr ""
+
+msgid "Play (F5)"
+msgstr ""
+
+msgid "Pause (F5)"
+msgstr ""
+
+msgid "Playback finished"
+msgstr ""
+
+msgid "Tuner"
+msgstr ""
+
+msgid "Tune the drum sounds"
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert bus page"
+msgstr ""
+
+msgid "Back to instruments"
+msgstr ""
+
+msgid "INST"
+msgstr ""
+
+msgid "Master"
+msgstr ""
+
+msgid "Double-click to rename"
+msgstr ""
+
+msgid "Bus {}"
+msgstr ""
+
+msgid "MELO"
+msgstr ""
+
+msgid "ALL"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Tune up"
+msgstr ""
+
+msgid "Tune down"
+msgstr ""
+
+msgid "E.Piano"
+msgstr ""
+
+msgid "Chro"
+msgstr ""
+
+msgid "Accord"
+msgstr ""
+
+msgid "Synth"
+msgstr ""
+
+msgid "S.Bass"
+msgstr ""
+
+msgid "A.Guitar"
+msgstr ""
+
+msgid "C.Guitar"
+msgstr ""
+
+msgid "G.Jazz"
+msgstr ""
+
+msgid "G.Over"
+msgstr ""
+
+msgid "G.Dist"
+msgstr ""
+
+msgid "Violin"
+msgstr ""
+
+msgid "Choir"
+msgstr ""
+
+msgid "Trumpet"
+msgstr ""
+
+msgid "Sax"
+msgstr ""
+
+msgid "Perc"
+msgstr ""
+
+msgid "FX"
+msgstr ""
+
+msgid "H.Tom"
+msgstr ""
+
+msgid "M.Tom"
+msgstr ""
+
+msgid "F.Tom"
+msgstr ""
+
+msgid "Cow"
+msgstr ""
+
+msgid "Conga.B"
+msgstr ""
+
+msgid "Hand.P"
+msgstr ""
+
+msgid "Misc.P"
+msgstr ""
+
+msgid "Ching"
+msgstr ""
+
+msgid "Chap"
+msgstr ""
+
+msgid "Acoustic Bass Drum"
+msgstr ""
+
+msgid "Electric Bass Drum"
+msgstr ""
+
+msgid "Side Stick"
+msgstr ""
+
+msgid "Drum sticks"
+msgstr ""
+
+msgid "Metronome Bell"
+msgstr ""
+
+msgid "Acoustic Snare"
+msgstr ""
+
+msgid "Electric Snare"
+msgstr ""
+
+msgid "High Tom"
+msgstr ""
+
+msgid "High-Mid Tom"
+msgstr ""
+
+msgid "Low-Mid Tom"
+msgstr ""
+
+msgid "Low Tom"
+msgstr ""
+
+msgid "High Floor Tom"
+msgstr ""
+
+msgid "Low Floor Tom"
+msgstr ""
+
+msgid "High Bongo"
+msgstr ""
+
+msgid "Low Bongo"
+msgstr ""
+
+msgid "Mute High Conga"
+msgstr ""
+
+msgid "Open High Conga"
+msgstr ""
+
+msgid "Low Conga"
+msgstr ""
+
+msgid "Brass"
+msgstr ""
+
+msgid "Ethnic"
+msgstr ""
+
+msgid "Reed"
+msgstr ""
+
+msgid "Pipe"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Open Insert / Send"
+msgstr ""
+
+msgid "Drag to set the send level"
+msgstr ""
+
+msgid "Route this strip to an Insert bus"
+msgstr ""
+
+msgid "Effect send"
+msgstr ""
+
+msgid "Parametric EQ"
+msgstr ""
+
+msgid "Compressor"
+msgstr ""
+
+msgid "Freq."
+msgstr ""
+
+msgid "Gain"
+msgstr ""
+
+msgid "Q"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "L-Mid"
+msgstr ""
+
+msgid "H-Mid"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Low Cut"
+msgstr ""
+
+msgid "High Cut"
+msgstr ""
+
+msgid "Threshold"
+msgstr ""
+
+msgid "Attack"
+msgstr ""
+
+msgid "Ratio"
+msgstr ""
+
+msgid "Release"
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Low Shelf"
+msgstr ""
+
+msgid "High Shelf"
+msgstr ""
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr ""
+
+msgid "Bypass all"
+msgstr ""
+
+msgid "Add a VST2 plugin"
 msgstr ""

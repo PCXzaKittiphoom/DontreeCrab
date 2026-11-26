@@ -16,6 +16,9 @@
 //! layers never need to know which format a song came from.
 
 pub mod audio;
+pub mod chord_detect;
+pub mod chord_write;
+pub mod chords;
 pub mod i18n;
 pub mod kar;
 pub mod kmid;
@@ -35,5 +38,6 @@ pub mod soundfont;
 pub mod tempo;
 pub mod text;
 
+pub use chords::{ChordBox, ChordEvent, ChordSheet};
 pub use loader::{LoadOptions, load};
 pub use model::{EventKind, LyricLine, MetaTextKind, Song, SourceFormat, Syllable, TimedEvent};

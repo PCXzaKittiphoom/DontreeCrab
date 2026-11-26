@@ -122,6 +122,10 @@ pub struct Settings {
     pub controller_open: bool,
     /// Mute the karaoke melody track (MIDI channel 9, index 8).
     pub melo_muted: bool,
+    /// Show the five-box chord display over the lyrics.
+    pub chord_display: bool,
+    /// Top-left of the chord panel as a fraction of the central area.
+    pub chord_panel_pos: Option<[f32; 2]>,
     /// Scale factor for the karaoke lyric font (1.0 = default).
     pub font_scale: f32,
     /// Outline thickness multiplier for the lyrics (1.0 = 100%).
@@ -236,6 +240,18 @@ pub struct Settings {
     pub drum_volume_on: Vec<bool>,
     /// Per-drum-group velocity switches (9 entries).
     pub drum_velocity_on: Vec<bool>,
+    /// Per-drum-note tuning in semitones (128 entries, -12..+12).
+    pub drum_tuning: Vec<f32>,
+    /// Names of the eight Insert bus groups.
+    pub mixer_bus_names: Vec<String>,
+    /// Insert routing for each mixer strip (0 = Master, 1..=8 = bus).
+    pub mixer_routes: Vec<u8>,
+    /// Volume fader value for each Insert bus (0..200, 100 = unity).
+    pub mixer_bus_volume: Vec<f32>,
+    /// Names of the four effect sends.
+    pub mixer_send_names: Vec<String>,
+    /// Volume fader value for each effect send (0..200, 100 = unity).
+    pub mixer_send_volume: Vec<f32>,
     /// Force every bass program to `lock_bass_program`.
     pub lock_bass: bool,
     /// General MIDI program (1-based, 34 = Electric Bass finger).
@@ -268,6 +284,8 @@ impl Default for Settings {
             show_playlist: true,
             controller_open: false,
             melo_muted: false,
+            chord_display: false,
+            chord_panel_pos: None,
             font_scale: 1.0,
             lyric_edge_size: 1.0,
             lyric_distance: 1.0,
@@ -329,6 +347,18 @@ impl Default for Settings {
             drum_velocity_max: vec![127; 9],
             drum_volume_on: vec![false; 9],
             drum_velocity_on: vec![false; 9],
+            drum_tuning: vec![0.0; 128],
+            mixer_bus_names: crate::audio::MIXER_DEFAULT_BUS_NAMES
+                .iter()
+                .map(|name| (*name).to_owned())
+                .collect(),
+            mixer_routes: vec![0; crate::audio::MIXER_STRIPS],
+            mixer_bus_volume: vec![100.0; crate::audio::MIXER_BUSES],
+            mixer_send_names: crate::audio::MIXER_DEFAULT_SEND_NAMES
+                .iter()
+                .map(|name| (*name).to_owned())
+                .collect(),
+            mixer_send_volume: vec![100.0; crate::audio::MIXER_SENDS],
             lock_bass: false,
             lock_bass_program: 34,
             lock_drum_kit: false,
@@ -481,6 +511,15 @@ impl Settings {
         }
         self.lyric_depth = self.lyric_depth.clamp(0.0, 50.0);
 
+        if let Some(position) = self.chord_panel_pos {
+            if position[0].is_finite() && position[1].is_finite() {
+                self.chord_panel_pos =
+                    Some([position[0].clamp(0.0, 1.0), position[1].clamp(0.0, 1.0)]);
+            } else {
+                self.chord_panel_pos = None;
+            }
+        }
+
         if self
             .lyric_font
             .as_ref()
@@ -536,6 +575,58 @@ impl Settings {
             self.sf2_buffer_ms = self.sf2_buffer_ms.clamp(10, 100);
         }
         self.max_polyphony = self.max_polyphony.clamp(8, 256);
+
+        self.drum_tuning.resize(128, 0.0);
+        for value in &mut self.drum_tuning {
+            if !value.is_finite() {
+                *value = 0.0;
+            }
+            *value = value.clamp(-12.0, 12.0);
+        }
+
+        self.mixer_bus_names
+            .resize(crate::audio::MIXER_BUSES, String::new());
+        for (index, name) in self.mixer_bus_names.iter_mut().enumerate() {
+            *name = name.trim().to_owned();
+            if name.is_empty() {
+                *name = crate::audio::MIXER_DEFAULT_BUS_NAMES[index].to_owned();
+            }
+            if name.chars().count() > 24 {
+                *name = name.chars().take(24).collect();
+            }
+        }
+        self.mixer_routes.resize(crate::audio::MIXER_STRIPS, 0);
+        for route in &mut self.mixer_routes {
+            *route = (*route).min(crate::audio::MIXER_BUSES as u8);
+        }
+        self.mixer_bus_volume
+            .resize(crate::audio::MIXER_BUSES, 100.0);
+        for value in &mut self.mixer_bus_volume {
+            if !value.is_finite() {
+                *value = 100.0;
+            }
+            *value = value.clamp(0.0, 200.0);
+        }
+
+        self.mixer_send_names
+            .resize(crate::audio::MIXER_SENDS, String::new());
+        for (index, name) in self.mixer_send_names.iter_mut().enumerate() {
+            *name = name.trim().to_owned();
+            if name.is_empty() {
+                *name = crate::audio::MIXER_DEFAULT_SEND_NAMES[index].to_owned();
+            }
+            if name.chars().count() > 24 {
+                *name = name.chars().take(24).collect();
+            }
+        }
+        self.mixer_send_volume
+            .resize(crate::audio::MIXER_SENDS, 100.0);
+        for value in &mut self.mixer_send_volume {
+            if !value.is_finite() {
+                *value = 100.0;
+            }
+            *value = value.clamp(0.0, 200.0);
+        }
 
         self.soundfont = self
             .soundfont
@@ -635,6 +726,68 @@ mod tests {
         );
         assert_eq!(MidiReset::Roland.sysex(), MidiReset::Gs.sysex());
         assert_eq!(MidiReset::SoundFont.sysex(), None);
+    }
+
+    #[test]
+    fn drum_tuning_round_trips_and_clamps() {
+        let mut settings = Settings::default();
+        settings.drum_tuning[38] = 2.0;
+        settings.drum_tuning[40] = -3.0;
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.drum_tuning[38], 2.0);
+        assert_eq!(back.drum_tuning[40], -3.0);
+
+        settings.drum_tuning = vec![99.0, -99.0, f32::NAN];
+        settings.sanitise();
+        assert_eq!(settings.drum_tuning.len(), 128);
+        assert_eq!(settings.drum_tuning[0], 12.0);
+        assert_eq!(settings.drum_tuning[1], -12.0);
+        assert_eq!(settings.drum_tuning[2], 0.0);
+        assert_eq!(settings.drum_tuning[127], 0.0);
+    }
+
+    #[test]
+    fn mixer_buses_round_trip_and_clamp() {
+        let mut settings = Settings::default();
+        settings.mixer_bus_names[0] = "Drums".to_owned();
+        settings.mixer_routes[7] = 3;
+        settings.mixer_bus_volume[2] = 50.0;
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.mixer_bus_names[0], "Drums");
+        assert_eq!(back.mixer_routes[7], 3);
+        assert_eq!(back.mixer_bus_volume[2], 50.0);
+
+        settings.mixer_bus_names = vec!["  ".to_owned(), "Long name".to_owned()];
+        settings.mixer_routes = vec![99, 1];
+        settings.mixer_bus_volume = vec![f32::NAN, 999.0];
+        settings.sanitise();
+        assert_eq!(settings.mixer_bus_names.len(), 8);
+        assert_eq!(settings.mixer_bus_names[0], "Bus 1");
+        assert_eq!(settings.mixer_routes.len(), crate::audio::MIXER_STRIPS);
+        assert_eq!(settings.mixer_routes[0], 8);
+        assert_eq!(settings.mixer_bus_volume[0], 100.0);
+        assert_eq!(settings.mixer_bus_volume[1], 200.0);
+    }
+
+    #[test]
+    fn mixer_sends_round_trip_and_clamp() {
+        let mut settings = Settings::default();
+        settings.mixer_send_names[1] = "Reverb".to_owned();
+        settings.mixer_send_volume[3] = 75.0;
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.mixer_send_names[1], "Reverb");
+        assert_eq!(back.mixer_send_volume[3], 75.0);
+
+        settings.mixer_send_names = vec!["  ".to_owned()];
+        settings.mixer_send_volume = vec![f32::NAN];
+        settings.sanitise();
+        assert_eq!(settings.mixer_send_names.len(), crate::audio::MIXER_SENDS);
+        assert_eq!(settings.mixer_send_names[0], "Send A");
+        assert_eq!(settings.mixer_send_volume.len(), crate::audio::MIXER_SENDS);
+        assert_eq!(settings.mixer_send_volume[0], 100.0);
     }
 
     #[test]
@@ -768,6 +921,21 @@ mod tests {
         settings.background_style = BackgroundStyle::Default;
         settings.sanitise();
         assert_eq!(settings.background_style, BackgroundStyle::Image);
+    }
+
+    #[test]
+    fn chord_panel_position_is_clamped() {
+        let mut settings = Settings::default();
+        assert!(!settings.chord_display);
+        assert!(settings.chord_panel_pos.is_none());
+
+        settings.chord_panel_pos = Some([2.0, -3.0]);
+        settings.sanitise();
+        assert_eq!(settings.chord_panel_pos, Some([1.0, 0.0]));
+
+        settings.chord_panel_pos = Some([f32::NAN, 0.5]);
+        settings.sanitise();
+        assert_eq!(settings.chord_panel_pos, None);
     }
 
     #[test]

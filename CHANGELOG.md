@@ -1,5 +1,39 @@
 # Changelog
 
+## Unreleased
+
+Adds the mixer with insert buses, sends, per-strip effects and VST2 plug-in
+hosting.
+
+### Mixer
+
+- Separate always-on-top mixer window with 16 channel strips, eight insert
+  buses, four send returns and a fixed master strip. Faders run 0-200 with 100
+  as unity; middle-clicking a fader selects it for the mouse wheel.
+- Channel strips have mute/solo, pan, stereo meters and editable names; an
+  Insert menu routes each channel to a bus.
+- A per-strip Insert/Send panel (routing, send A-D levels, pan, meter, fader,
+  artwork) and a separate drum tuner window that follows the mixer.
+- Sends are post-fader/post-pan and feed the send returns, whose faders, mutes
+  and solos affect the mix.
+
+### Insert effects
+
+- Four-band parametric EQ (low/high bands become shelves at the lowest Q) with
+  adjustable low/high cut, a stereo-linked compressor and a 62-band spectrum
+  on the strip that is open in the panel.
+- Effects run per channel strip and per insert bus, before the plug-in slots.
+
+### VST2 plug-ins
+
+- Eight insert slots per strip and bus with bypass-all, per-slot settings,
+  removal and adding a DLL from disk.
+- 64-bit plug-ins load in-process; 32-bit plug-ins run in a bundled
+  `vst-host32.exe` helper so both bitnesses can be mixed in one chain.
+- Plug-in editors open in their own window (host window for 64-bit, helper
+  window for 32-bit); plug-in chains are rebuilt on the audio thread without
+  blocking it.
+
 ## 0.1.3
 
 Adds the MKC format end to end, multilingual lyrics with bundled font packs,

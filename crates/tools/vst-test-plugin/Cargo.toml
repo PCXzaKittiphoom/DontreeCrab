@@ -1,0 +1,18 @@
+[package]
+name = "vst-test-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Tiny VST2 plug-in used to test the DontreeCrab plug-in hosts"
+
+[lib]
+name = "vst_test_plugin"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }

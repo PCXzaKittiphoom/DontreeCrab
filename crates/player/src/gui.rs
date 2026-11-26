@@ -10,6 +10,7 @@ use egui::{Align, Color32, FontFamily, FontId, Layout, Pos2, Rect, RichText};
 use karaoke_player::audio::{
     self, AudioHandle, Command, MidiMonitor, MidiMonitorSnapshot, MidiOptions, Player,
 };
+use karaoke_player::chords::{ChordBox, ChordSheet};
 use karaoke_player::i18n::{self, tr, tr_args};
 use karaoke_player::library::{self, Library, LyricHit, ScanOutcome, SongRecord};
 use karaoke_player::meter::MeterMap;
@@ -51,9 +52,11 @@ enum AboutPopup {
 }
 
 /// Windows that follow the main window when it is minimized.
-fn child_viewports() -> [egui::ViewportId; 13] {
+fn child_viewports() -> [egui::ViewportId; 15] {
     [
         egui::ViewportId::from_hash_of("settings_window"),
+        egui::ViewportId::from_hash_of("mixer_window"),
+        egui::ViewportId::from_hash_of("tuner_window"),
         egui::ViewportId::from_hash_of("split_midi_window"),
         egui::ViewportId::from_hash_of("midi_editor_window"),
         egui::ViewportId::from_hash_of("midi_editor_popup_window"),
@@ -2184,6 +2187,8 @@ enum MenuAction {
     TogglePlaylist,
     /// Open the song database window.
     SongData,
+    /// Show or hide the audio mixer.
+    Mixer,
     /// Switch the MIDI output (empty = the built-in SoundFont).
     SetMidiOut(String),
     /// Switch the lyric background between image and colour.
@@ -2192,6 +2197,8 @@ enum MenuAction {
     SplitVoice,
     /// Show or hide the in-window MIDI Controller.
     MidiController,
+    /// Show or hide the five-box chord display.
+    ToggleChords,
     /// Open the MIDI Editor for the playing song.
     MidiEditor,
     /// Hide or show the transport bar.
@@ -2471,6 +2478,755 @@ impl SongFileIcons {
     }
 }
 
+fn instrument_mixer_icon(number: u8) -> &'static [u8] {
+    match number {
+        1 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/1.png"
+        )),
+        2 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/2.png"
+        )),
+        3 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/3.png"
+        )),
+        4 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/4.png"
+        )),
+        5 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/5.png"
+        )),
+        6 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/6.png"
+        )),
+        7 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/7.png"
+        )),
+        8 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/8.png"
+        )),
+        9 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/9.png"
+        )),
+        10 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/10.png"
+        )),
+        11 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/11.png"
+        )),
+        12 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/12.png"
+        )),
+        13 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/13.png"
+        )),
+        14 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/14.png"
+        )),
+        15 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/15.png"
+        )),
+        16 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/16.png"
+        )),
+        17 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/17.png"
+        )),
+        18 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/18.png"
+        )),
+        19 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/19.png"
+        )),
+        20 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/20.png"
+        )),
+        21 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/21.png"
+        )),
+        22 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/22.png"
+        )),
+        23 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/23.png"
+        )),
+        24 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/24.png"
+        )),
+        25 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/25.png"
+        )),
+        _ => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/instruments/1.png"
+        )),
+    }
+}
+
+fn drum_mixer_icon(number: u8) -> &'static [u8] {
+    match number {
+        1 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/1.png"
+        )),
+        2 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/2.png"
+        )),
+        3 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/3.png"
+        )),
+        4 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/4.png"
+        )),
+        5 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/5.png"
+        )),
+        6 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/6.png"
+        )),
+        7 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/7.png"
+        )),
+        8 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/8.png"
+        )),
+        9 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/9.png"
+        )),
+        10 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/10.png"
+        )),
+        11 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/11.png"
+        )),
+        12 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/12.png"
+        )),
+        13 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/13.png"
+        )),
+        14 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/14.png"
+        )),
+        15 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/15.png"
+        )),
+        _ => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/drums/1.png"
+        )),
+    }
+}
+
+fn bus_mixer_icon(number: u8) -> &'static [u8] {
+    match number {
+        1 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_1.png"
+        )),
+        2 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_2.png"
+        )),
+        3 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_3.png"
+        )),
+        4 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_4.png"
+        )),
+        5 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_5.png"
+        )),
+        6 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_6.png"
+        )),
+        7 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_7.png"
+        )),
+        _ => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/bus_8.png"
+        )),
+    }
+}
+
+fn send_mixer_icon(number: u8) -> &'static [u8] {
+    match number {
+        1 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/send_1.png"
+        )),
+        2 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/send_2.png"
+        )),
+        3 => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/send_3.png"
+        )),
+        _ => include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/mixer/send_4.png"
+        )),
+    }
+}
+
+/// One VST2 insert slot shown on the Plugin page.
+#[derive(Clone, Debug)]
+struct PluginSlot {
+    path: std::path::PathBuf,
+    name: String,
+    plugin: Option<std::sync::Arc<dyn rustysynth::InsertPlugin>>,
+}
+
+/// Number of VST2 insert slots per strip.
+const PLUGIN_SLOTS: usize = 8;
+
+/// Editable insert-effect state shown in the effect panel.
+#[derive(Clone, Copy)]
+struct StripFxUi {
+    eq_on: bool,
+    /// Low shelf, low-mid peak, high-mid peak, high shelf: freq, gain dB, Q.
+    bands: [[f32; 3]; 4],
+    /// Band selected by the Freq / Gain / Q knobs.
+    band: usize,
+    low_cut: bool,
+    low_cut_freq: f32,
+    high_cut: bool,
+    high_cut_freq: f32,
+    comp_on: bool,
+    threshold: f32,
+    attack: f32,
+    ratio: f32,
+    release: f32,
+}
+
+impl Default for StripFxUi {
+    fn default() -> Self {
+        Self {
+            eq_on: false,
+            bands: [
+                [120.0, 0.0, 0.71],
+                [500.0, 0.0, 1.0],
+                [2500.0, 0.0, 1.0],
+                [8000.0, 0.0, 0.71],
+            ],
+            band: 0,
+            low_cut: false,
+            low_cut_freq: 80.0,
+            high_cut: false,
+            high_cut_freq: 12000.0,
+            comp_on: false,
+            threshold: -20.0,
+            attack: 5.0,
+            ratio: 4.0,
+            release: 200.0,
+        }
+    }
+}
+
+impl StripFxUi {
+    fn to_audio(&self) -> karaoke_player::audio::MixerFx {
+        karaoke_player::audio::MixerFx {
+            eq_on: self.eq_on,
+            bands: [
+                karaoke_player::audio::MixerEqBand {
+                    freq: self.bands[0][0],
+                    gain_db: self.bands[0][1],
+                    q: self.bands[0][2],
+                },
+                karaoke_player::audio::MixerEqBand {
+                    freq: self.bands[1][0],
+                    gain_db: self.bands[1][1],
+                    q: self.bands[1][2],
+                },
+                karaoke_player::audio::MixerEqBand {
+                    freq: self.bands[2][0],
+                    gain_db: self.bands[2][1],
+                    q: self.bands[2][2],
+                },
+                karaoke_player::audio::MixerEqBand {
+                    freq: self.bands[3][0],
+                    gain_db: self.bands[3][1],
+                    q: self.bands[3][2],
+                },
+            ],
+            low_cut: self.low_cut,
+            low_cut_freq: self.low_cut_freq,
+            high_cut: self.high_cut,
+            high_cut_freq: self.high_cut_freq,
+            comp_on: self.comp_on,
+            threshold_db: self.threshold,
+            attack_ms: self.attack,
+            ratio: self.ratio,
+            release_ms: self.release,
+        }
+    }
+
+    fn to_synth(&self) -> rustysynth::StripFxSettings {
+        let bands = [
+            rustysynth::EqBand {
+                freq: self.bands[0][0],
+                gain_db: self.bands[0][1],
+                q: self.bands[0][2],
+            },
+            rustysynth::EqBand {
+                freq: self.bands[1][0],
+                gain_db: self.bands[1][1],
+                q: self.bands[1][2],
+            },
+            rustysynth::EqBand {
+                freq: self.bands[2][0],
+                gain_db: self.bands[2][1],
+                q: self.bands[2][2],
+            },
+            rustysynth::EqBand {
+                freq: self.bands[3][0],
+                gain_db: self.bands[3][1],
+                q: self.bands[3][2],
+            },
+        ];
+        rustysynth::StripFxSettings {
+            eq_on: self.eq_on,
+            bands,
+            low_cut: self.low_cut,
+            low_cut_freq: self.low_cut_freq,
+            high_cut: self.high_cut,
+            high_cut_freq: self.high_cut_freq,
+            comp_on: self.comp_on,
+            threshold_db: self.threshold,
+            attack_ms: self.attack,
+            ratio: self.ratio,
+            release_ms: self.release,
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum MixerPage {
+    Channels,
+    Buses,
+}
+
+struct MixerUi {
+    open: bool,
+    page: MixerPage,
+    volumes: [f32; karaoke_player::audio::MIXER_STRIPS],
+    mutes: u64,
+    solo: Option<usize>,
+    solo_drums: bool,
+    master: f32,
+    melody_on: bool,
+    focus: bool,
+    meter: [f32; karaoke_player::audio::MIXER_STRIPS],
+    hold: [f32; karaoke_player::audio::MIXER_STRIPS],
+    bus_names: [String; karaoke_player::audio::MIXER_BUSES],
+    routes: [u8; karaoke_player::audio::MIXER_STRIPS],
+    bus_volumes: [f32; karaoke_player::audio::MIXER_BUSES],
+    bus_mutes: u8,
+    bus_solo: Option<usize>,
+    bus_meter: [f32; karaoke_player::audio::MIXER_BUSES],
+    bus_hold: [f32; karaoke_player::audio::MIXER_BUSES],
+    /// Stereo peaks for the effect panel meters.
+    meter_left: [f32; karaoke_player::audio::MIXER_STRIPS],
+    meter_right: [f32; karaoke_player::audio::MIXER_STRIPS],
+    bus_meter_left: [f32; karaoke_player::audio::MIXER_BUSES],
+    bus_meter_right: [f32; karaoke_player::audio::MIXER_BUSES],
+    /// Pan for each channel strip and Insert bus (-1 = left, 1 = right).
+    pans: [f32; karaoke_player::audio::MIXER_STRIPS],
+    bus_pans: [f32; karaoke_player::audio::MIXER_BUSES],
+    /// Effect send strips (A-D) on the Insert page.
+    send_names: [String; karaoke_player::audio::MIXER_SENDS],
+    send_volumes: [f32; karaoke_player::audio::MIXER_SENDS],
+    send_mutes: u8,
+    send_solo: Option<usize>,
+    send_meter: [f32; karaoke_player::audio::MIXER_SENDS],
+    sends_dirty: bool,
+    rename_send: Option<usize>,
+    routes_dirty: bool,
+    buses_dirty: bool,
+    names_dirty: bool,
+    channel_scroll: f32,
+    bus_scroll: f32,
+    rename_bus: Option<usize>,
+    rename_buffer: String,
+    rename_focus: bool,
+    /// Channel whose icon was right-clicked (strip index and menu position).
+    insert_root: Option<(usize, egui::Pos2)>,
+    /// Channel whose Insert bus dropdown is open, and where to show it.
+    insert_strip: Option<usize>,
+    insert_pos: Option<egui::Pos2>,
+    /// The Insert menu was opened this frame; do not treat the opening click
+    /// as a click outside the menu.
+    insert_just_opened: bool,
+    master_l: f32,
+    master_r: f32,
+    hold_l: f32,
+    hold_r: f32,
+    meter_at: f64,
+    lock_bass: bool,
+    lock_bass_program: u32,
+    lock_drum_kit: bool,
+    lock_drum_program: u32,
+    lock_kick: bool,
+    lock_kick_note: u32,
+    lock_snare: bool,
+    lock_snare_note: u32,
+    locks_dirty: bool,
+    melody_toggle: bool,
+    /// The Mixer's Tuner button was pressed; the main loop opens/closes it.
+    tuner_toggle: bool,
+    /// Whether the separate Tuner window is currently open.
+    tuner_open: bool,
+    scroll_x: f32,
+    /// Fader picked with the middle mouse button; the mouse wheel adjusts it
+    /// even when the pointer is not directly over that slider. `MIXER_STRIPS`
+    /// is Master and `MIXER_STRIPS + 1 + bus` is an Insert bus fader.
+    selected: Option<usize>,
+    /// Strip whose Insert/Send panel is open: channels first, then buses
+    /// (`MIXER_STRIPS + bus`).
+    detail_strip: Option<usize>,
+    /// Send levels A-D for every channel and bus strip. UI only for now.
+    sends: [[f32; karaoke_player::audio::MIXER_SENDS];
+        karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+    detail_focus: bool,
+    detail_positioned: bool,
+    detail_last_pos: Option<egui::Pos2>,
+    /// The Insert routing dropdown inside the detail panel is open.
+    detail_route_open: bool,
+    /// Spectrum of the strip shown in the effect panel.
+    spectrum: [f32; karaoke_player::audio::MIXER_SPECTRUM_BANDS],
+    /// VST2 insert slots for every channel strip and bus.
+    plugins: [[Option<PluginSlot>; PLUGIN_SLOTS];
+        karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+    plugin_bypass: [bool; karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+    /// The effect panel shows the Plugin page instead of EQ/COMP.
+    plugin_page: bool,
+    /// Strip/bus whose plugin chain changed and must be sent to audio.
+    plugin_dirty: Option<usize>,
+    /// Last plug-in load error and when it stops being shown.
+    plugin_error: Option<(String, std::time::Instant)>,
+    /// Insert effects for every channel strip and bus.
+    fx: [StripFxUi; karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+    /// Strip/bus whose FX settings changed and must be sent to audio.
+    fx_dirty: Option<usize>,
+    /// The first open places the window above the mixer button; later opens
+    /// keep whatever position the user dragged it to.
+    positioned: bool,
+    /// Last screen position reported by the mixer viewport.
+    last_pos: Option<egui::Pos2>,
+    scrollbar_rect: egui::Rect,
+    textures: Vec<egui::TextureHandle>,
+}
+
+impl Default for MixerUi {
+    fn default() -> Self {
+        Self {
+            open: false,
+            page: MixerPage::Channels,
+            // 100 is the centre of the 0..200 fader and unity gain.
+            volumes: [100.0; karaoke_player::audio::MIXER_STRIPS],
+            mutes: 0,
+            solo: None,
+            solo_drums: false,
+            master: 100.0,
+            melody_on: true,
+            focus: false,
+            meter: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            hold: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            bus_names: std::array::from_fn(|index| {
+                karaoke_player::audio::MIXER_DEFAULT_BUS_NAMES[index].to_owned()
+            }),
+            routes: [0; karaoke_player::audio::MIXER_STRIPS],
+            bus_volumes: [100.0; karaoke_player::audio::MIXER_BUSES],
+            bus_mutes: 0,
+            bus_solo: None,
+            bus_meter: [0.0; karaoke_player::audio::MIXER_BUSES],
+            bus_hold: [0.0; karaoke_player::audio::MIXER_BUSES],
+            meter_left: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            meter_right: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            bus_meter_left: [0.0; karaoke_player::audio::MIXER_BUSES],
+            bus_meter_right: [0.0; karaoke_player::audio::MIXER_BUSES],
+            pans: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            bus_pans: [0.0; karaoke_player::audio::MIXER_BUSES],
+            send_names: std::array::from_fn(|index| {
+                karaoke_player::audio::MIXER_DEFAULT_SEND_NAMES[index].to_owned()
+            }),
+            send_volumes: [100.0; karaoke_player::audio::MIXER_SENDS],
+            send_mutes: 0,
+            send_solo: None,
+            send_meter: [0.0; karaoke_player::audio::MIXER_SENDS],
+            sends_dirty: false,
+            rename_send: None,
+            routes_dirty: false,
+            buses_dirty: false,
+            names_dirty: false,
+            channel_scroll: 0.0,
+            bus_scroll: 0.0,
+            rename_bus: None,
+            rename_buffer: String::new(),
+            rename_focus: false,
+            insert_root: None,
+            insert_strip: None,
+            insert_pos: None,
+            insert_just_opened: false,
+            detail_strip: None,
+            sends: [[0.0; karaoke_player::audio::MIXER_SENDS];
+                karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+            detail_focus: false,
+            detail_positioned: false,
+            detail_last_pos: None,
+            detail_route_open: false,
+            spectrum: [0.0; karaoke_player::audio::MIXER_SPECTRUM_BANDS],
+            plugins: std::array::from_fn(|_| std::array::from_fn(|_| None)),
+            plugin_bypass: [false;
+                karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+            plugin_page: false,
+            plugin_dirty: None,
+            plugin_error: None,
+            fx: [StripFxUi::default();
+                karaoke_player::audio::MIXER_STRIPS + karaoke_player::audio::MIXER_BUSES],
+            fx_dirty: None,
+            master_l: 0.0,
+            master_r: 0.0,
+            hold_l: 0.0,
+            hold_r: 0.0,
+            meter_at: 0.0,
+            lock_bass: false,
+            lock_bass_program: 34,
+            lock_drum_kit: false,
+            lock_drum_program: 1,
+            lock_kick: false,
+            lock_kick_note: 35,
+            lock_snare: false,
+            lock_snare_note: 38,
+            locks_dirty: false,
+            melody_toggle: false,
+            tuner_toggle: false,
+            tuner_open: false,
+            scroll_x: 0.0,
+            selected: None,
+            positioned: false,
+            last_pos: None,
+            scrollbar_rect: egui::Rect::NOTHING,
+            textures: Vec::new(),
+        }
+    }
+}
+
+impl MixerUi {
+    fn new(settings: &Settings) -> Self {
+        let mut ui = Self::default();
+        for (index, name) in settings
+            .mixer_bus_names
+            .iter()
+            .take(karaoke_player::audio::MIXER_BUSES)
+            .enumerate()
+        {
+            if !name.trim().is_empty() {
+                ui.bus_names[index] = name.clone();
+            }
+        }
+        for (index, route) in settings
+            .mixer_routes
+            .iter()
+            .take(karaoke_player::audio::MIXER_STRIPS)
+            .enumerate()
+        {
+            ui.routes[index] = (*route).min(karaoke_player::audio::MIXER_BUSES as u8);
+        }
+        for (index, value) in settings
+            .mixer_bus_volume
+            .iter()
+            .take(karaoke_player::audio::MIXER_BUSES)
+            .enumerate()
+        {
+            ui.bus_volumes[index] = value.clamp(0.0, 200.0);
+        }
+        for (index, name) in settings
+            .mixer_send_names
+            .iter()
+            .take(karaoke_player::audio::MIXER_SENDS)
+            .enumerate()
+        {
+            if !name.trim().is_empty() {
+                ui.send_names[index] = name.clone();
+            }
+        }
+        for (index, value) in settings
+            .mixer_send_volume
+            .iter()
+            .take(karaoke_player::audio::MIXER_SENDS)
+            .enumerate()
+        {
+            ui.send_volumes[index] = value.clamp(0.0, 200.0);
+        }
+        ui
+    }
+
+    fn ensure_textures(&mut self, ctx: &egui::Context) {
+        if self.textures.len() == 50 + karaoke_player::audio::MIXER_SENDS {
+            return;
+        }
+        self.textures.clear();
+        let mut add = |name: String, bytes: &[u8]| {
+            let image = load_background_bytes(bytes).unwrap_or_else(|_| egui::ColorImage {
+                size: [1, 1],
+                source_size: egui::vec2(1.0, 1.0),
+                pixels: vec![Color32::TRANSPARENT],
+            });
+            let texture = ctx.load_texture(name, image, egui::TextureOptions::LINEAR);
+            self.textures.push(texture);
+        };
+        for index in 0..karaoke_player::audio::MIXER_GROUPS {
+            add(
+                format!("mixer_inst_{index}"),
+                instrument_mixer_icon(karaoke_player::audio::MIXER_GROUP_IMAGES[index]),
+            );
+        }
+        for index in 0..karaoke_player::audio::MIXER_DRUM_GROUPS {
+            add(
+                format!("mixer_drum_{index}"),
+                drum_mixer_icon(karaoke_player::audio::MIXER_DRUM_IMAGES[index]),
+            );
+        }
+        add(
+            "mixer_master".to_owned(),
+            include_bytes!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../assets/mixer/masterch.png"
+            )),
+        );
+        add("mixer_lock_kick".to_owned(), drum_mixer_icon(1));
+        add("mixer_lock_snare".to_owned(), drum_mixer_icon(2));
+        add(
+            "mixer_lock_kit".to_owned(),
+            include_bytes!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../assets/mixer/drum.png"
+            )),
+        );
+        add("mixer_lock_bass".to_owned(), instrument_mixer_icon(9));
+        for index in 0..karaoke_player::audio::MIXER_BUSES {
+            add(
+                format!("mixer_bus_{index}"),
+                bus_mixer_icon(index as u8 + 1),
+            );
+        }
+        for index in 0..karaoke_player::audio::MIXER_SENDS {
+            add(
+                format!("mixer_send_{index}"),
+                send_mixer_icon(index as u8 + 1),
+            );
+        }
+    }
+
+    /// Open the Insert/Send panel for a channel or bus strip.
+    fn open_detail(&mut self, strip: usize) {
+        self.detail_strip = Some(strip);
+        self.detail_focus = true;
+        self.detail_route_open = false;
+        // Re-apply the remembered position when the window is shown again.
+        self.detail_positioned = false;
+    }
+}
+
+/// State shared with the separate drum Tuner window.
+struct TunerUi {
+    open: bool,
+    focus: bool,
+    positioned: bool,
+    last_pos: Option<egui::Pos2>,
+    /// Per-note tuning in semitones, indexed by MIDI note.
+    tunings: [f32; 128],
+    dirty: bool,
+    /// Note requested by clicking an icon; consumed by the main loop.
+    preview: Option<u8>,
+    textures: Vec<egui::TextureHandle>,
+}
+
+impl Default for TunerUi {
+    fn default() -> Self {
+        Self {
+            open: false,
+            focus: false,
+            positioned: false,
+            last_pos: None,
+            tunings: [0.0; 128],
+            dirty: false,
+            preview: None,
+            textures: Vec::new(),
+        }
+    }
+}
+
+impl TunerUi {
+    fn ensure_textures(&mut self, ctx: &egui::Context) {
+        if self.textures.len() == karaoke_player::audio::DRUM_TUNER_NOTES.len() {
+            return;
+        }
+        self.textures.clear();
+        for note in karaoke_player::audio::DRUM_TUNER_NOTES {
+            let image = load_background_bytes(drum_mixer_icon(note.image)).unwrap_or_else(|_| {
+                egui::ColorImage {
+                    size: [1, 1],
+                    source_size: egui::Vec2::new(1.0, 1.0),
+                    pixels: vec![Color32::TRANSPARENT],
+                }
+            });
+            let texture = ctx.load_texture(
+                format!("tuner_note_{}", note.note),
+                image,
+                egui::TextureOptions::LINEAR,
+            );
+            self.textures.push(texture);
+        }
+    }
+}
+
 pub struct KaraokeApp {
     song: Option<Song>,
     path: Option<PathBuf>,
@@ -2556,6 +3312,8 @@ pub struct KaraokeApp {
     background_menu_rect: Rect,
     /// Artwork for the file-type badge in the song search popup.
     song_file_icons: Option<SongFileIcons>,
+    /// Bar/beat layout of the current song's chord text events.
+    chord_sheet: Option<ChordSheet>,
     /// The search overlay is a temporary 5-second popup.
     lyric_overlay_visible: bool,
     lyric_overlay_until: f64,
@@ -2598,6 +3356,29 @@ pub struct KaraokeApp {
     library_window: Arc<Mutex<LibraryWindow>>,
     /// Settings pages shared with the settings window's viewport.
     settings_pages: Arc<Mutex<SettingsPages>>,
+    /// Audio mixer window shared with its own viewport.
+    mixer: Arc<Mutex<MixerUi>>,
+    /// Peak meters published by the SoundFont audio thread.
+    mixer_monitor: Arc<karaoke_player::audio::MixerMonitor>,
+    /// Last mixer gains sent to the audio thread.
+    mixer_gains: [f32; karaoke_player::audio::MIXER_STRIPS],
+    /// Last strip/bus pans sent to the audio thread.
+    mixer_pans: [f32; karaoke_player::audio::MIXER_STRIPS],
+    mixer_bus_pans: [f32; karaoke_player::audio::MIXER_BUSES],
+    /// Strip whose spectrum the audio thread is analysing.
+    spectrum_target: Option<usize>,
+    /// Last effect send levels and return gains sent to the audio thread.
+    mixer_strip_sends:
+        [[f32; karaoke_player::audio::MIXER_SENDS]; karaoke_player::audio::MIXER_STRIPS],
+    mixer_bus_sends:
+        [[f32; karaoke_player::audio::MIXER_SENDS]; karaoke_player::audio::MIXER_BUSES],
+    mixer_send_gains: [f32; karaoke_player::audio::MIXER_SENDS],
+    /// Last master volume applied from the mixer.
+    mixer_master: f32,
+    /// Separate drum tuning window shared with its own viewport.
+    tuner: Arc<Mutex<TunerUi>>,
+    /// Note currently previewed by the Tuner, with the time it should stop.
+    tuner_preview_note: Option<(u8, f64)>,
     /// "Add a song" window shared with its own viewport.
     import_window: Arc<Mutex<ImportWindow>>,
     /// Bumped when the import list changes.
@@ -2757,6 +3538,20 @@ impl Default for KaraokeApp {
             midi_editor_window: Arc::new(Mutex::new(MidiEditorWindow::default())),
             library_window: Arc::new(Mutex::new(LibraryWindow::default())),
             settings_pages: Arc::new(Mutex::new(SettingsPages::default())),
+            mixer: Arc::new(Mutex::new(MixerUi::default())),
+            mixer_monitor: Arc::new(karaoke_player::audio::MixerMonitor::new()),
+            mixer_gains: [1.0; karaoke_player::audio::MIXER_STRIPS],
+            mixer_pans: [0.0; karaoke_player::audio::MIXER_STRIPS],
+            mixer_bus_pans: [0.0; karaoke_player::audio::MIXER_BUSES],
+            mixer_strip_sends: [[0.0; karaoke_player::audio::MIXER_SENDS];
+                karaoke_player::audio::MIXER_STRIPS],
+            mixer_bus_sends: [[0.0; karaoke_player::audio::MIXER_SENDS];
+                karaoke_player::audio::MIXER_BUSES],
+            mixer_send_gains: [1.0; karaoke_player::audio::MIXER_SENDS],
+            spectrum_target: None,
+            mixer_master: 100.0,
+            tuner: Arc::new(Mutex::new(TunerUi::default())),
+            tuner_preview_note: None,
             import_window: Arc::new(Mutex::new(ImportWindow::default())),
             import_gen: 0,
             library_songs_gen: 0,
@@ -2792,6 +3587,7 @@ impl Default for KaraokeApp {
             tools_menu_rect: Rect::NOTHING,
             background_menu_rect: Rect::NOTHING,
             song_file_icons: None,
+            chord_sheet: None,
             lyric_overlay_visible: false,
             lyric_overlay_until: 0.0,
             lyric_overlay_remembered: false,
@@ -2913,6 +3709,7 @@ impl KaraokeApp {
 
         let mut app = Self::default();
         app.settings = Settings::load();
+        *app.mixer.lock().unwrap() = MixerUi::new(&app.settings);
         app.controller_open = app.settings.controller_open;
         i18n::init();
         i18n::set_language(&app.settings.language);
@@ -3242,6 +4039,7 @@ impl KaraokeApp {
         self.transpose = 0;
         self.bpm = song.bpm.clamp(20.0, 200.0);
         self.meter = MeterMap::new(song.ticks_per_quarter, song.time_signatures.clone());
+        self.chord_sheet = Some(ChordSheet::new(&song));
         self.prepare_controller_for_song(&song);
         // Like the reference player, stop on the bar line after the last
         // musical event instead of playing an arbitrary silence tail.
@@ -3602,20 +4400,143 @@ impl KaraokeApp {
 
         let monitor = Arc::new(MidiMonitor::default());
         let monitor_for_player = Arc::clone(&monitor);
+        let mixer_monitor_for_player = Arc::clone(&self.mixer_monitor);
         let volume = self.volume;
         let transpose = self.transpose;
         let mutes = self.controller_mute_mask();
         let options = self.midi_options();
         let buffer_ms = self.settings.sf2_buffer_ms;
         let polyphony = self.settings.max_polyphony as usize;
+        let (
+            mixer_gains,
+            mixer_routes,
+            mixer_bus_gains,
+            mixer_pans,
+            mixer_bus_pans,
+            send_strips,
+            send_buses,
+            send_gains,
+            fx_list,
+            spectrum_target,
+            plugin_chains,
+        ) = {
+            let s = self.mixer.lock().unwrap();
+            (
+                mixer_gain_array(
+                    &s.volumes,
+                    s.mutes,
+                    s.solo,
+                    s.solo_drums,
+                    &s.routes,
+                    s.bus_solo,
+                ),
+                s.routes,
+                bus_gain_array(&s.bus_volumes, s.bus_mutes),
+                s.pans,
+                s.bus_pans,
+                std::array::from_fn(|index| {
+                    s.sends[index].map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                std::array::from_fn(|index| {
+                    s.sends[karaoke_player::audio::MIXER_STRIPS + index]
+                        .map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                send_gain_array(&s.send_volumes, s.send_mutes, s.send_solo),
+                s.fx.iter()
+                    .enumerate()
+                    .filter(|(_, fx)| fx.eq_on || fx.comp_on)
+                    .map(|(index, fx)| (index, fx.to_audio()))
+                    .collect::<Vec<_>>(),
+                s.detail_strip.map(|target| {
+                    let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                    (
+                        bus,
+                        if bus {
+                            target - karaoke_player::audio::MIXER_STRIPS
+                        } else {
+                            target
+                        },
+                    )
+                }),
+                s.plugins
+                    .iter()
+                    .enumerate()
+                    .filter(|(target, _)| !s.plugin_bypass[*target])
+                    .filter_map(|(target, slots)| {
+                        let chain: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>> = slots
+                            .iter()
+                            .flatten()
+                            .filter_map(|slot| slot.plugin.clone())
+                            .collect();
+                        if chain.is_empty() {
+                            None
+                        } else {
+                            let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                            Some((
+                                bus,
+                                if bus {
+                                    target - karaoke_player::audio::MIXER_STRIPS
+                                } else {
+                                    target
+                                },
+                                chain,
+                            ))
+                        }
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        };
+        let drum_tuning = self.drum_tuning_array();
 
         let handle = audio::start(
             move |rate| {
                 let mut player = Player::new_preview(font.clone(), rate, transpose, polyphony)?;
                 player.set_monitor(Arc::clone(&monitor_for_player));
+                player.set_mixer_monitor(Arc::clone(&mixer_monitor_for_player));
                 player.set_volume(volume);
                 player.set_channel_mutes(mutes);
                 player.set_midi_options(options);
+                player.apply(Command::SetMixerGains { gains: mixer_gains });
+                player.apply(Command::SetMixerBuses {
+                    routes: mixer_routes,
+                    gains: mixer_bus_gains,
+                });
+                player.apply(Command::SetMixerPans {
+                    strips: mixer_pans,
+                    buses: mixer_bus_pans,
+                });
+                player.apply(Command::SetMixerSends {
+                    strips: send_strips,
+                    buses: send_buses,
+                    gains: send_gains,
+                });
+                player.apply(Command::SetSpectrumTarget {
+                    target: spectrum_target,
+                });
+                for (bus, index, plugins) in plugin_chains.iter() {
+                    player.apply(Command::SetStripPlugins {
+                        bus: *bus,
+                        index: *index,
+                        plugins: plugins.clone(),
+                    });
+                }
+                for (target, settings) in fx_list.iter() {
+                    let target = *target;
+                    let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                    let index = if bus {
+                        target - karaoke_player::audio::MIXER_STRIPS
+                    } else {
+                        target
+                    };
+                    player.apply(Command::SetMixerFx {
+                        bus,
+                        index,
+                        settings: *settings,
+                    });
+                }
+                player.apply(Command::SetDrumTuning {
+                    tuning: drum_tuning,
+                });
                 Ok(player)
             },
             Arc::new(AtomicU64::new(0)),
@@ -3623,6 +4544,12 @@ impl KaraokeApp {
         );
 
         if let Ok(handle) = handle {
+            self.mixer_gains = mixer_gains;
+            self.mixer_pans = mixer_pans;
+            self.mixer_bus_pans = mixer_bus_pans;
+            self.mixer_strip_sends = send_strips;
+            self.mixer_bus_sends = send_buses;
+            self.mixer_send_gains = send_gains;
             self.preview = Some(Preview {
                 commands: handle.commands.clone(),
                 _handle: handle,
@@ -3646,6 +4573,86 @@ impl KaraokeApp {
         let controller_mutes = self.controller_mute_mask();
         let buffer_ms = self.settings.sf2_buffer_ms;
         let max_polyphony = self.settings.max_polyphony as usize;
+        let (
+            mixer_gains,
+            mixer_routes,
+            mixer_bus_gains,
+            mixer_pans,
+            mixer_bus_pans,
+            send_strips,
+            send_buses,
+            send_gains,
+            fx_list,
+            spectrum_target,
+            plugin_chains,
+        ) = {
+            let s = self.mixer.lock().unwrap();
+            (
+                mixer_gain_array(
+                    &s.volumes,
+                    s.mutes,
+                    s.solo,
+                    s.solo_drums,
+                    &s.routes,
+                    s.bus_solo,
+                ),
+                s.routes,
+                bus_gain_array(&s.bus_volumes, s.bus_mutes),
+                s.pans,
+                s.bus_pans,
+                std::array::from_fn(|index| {
+                    s.sends[index].map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                std::array::from_fn(|index| {
+                    s.sends[karaoke_player::audio::MIXER_STRIPS + index]
+                        .map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                send_gain_array(&s.send_volumes, s.send_mutes, s.send_solo),
+                s.fx.iter()
+                    .enumerate()
+                    .filter(|(_, fx)| fx.eq_on || fx.comp_on)
+                    .map(|(index, fx)| (index, fx.to_audio()))
+                    .collect::<Vec<_>>(),
+                s.detail_strip.map(|target| {
+                    let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                    (
+                        bus,
+                        if bus {
+                            target - karaoke_player::audio::MIXER_STRIPS
+                        } else {
+                            target
+                        },
+                    )
+                }),
+                s.plugins
+                    .iter()
+                    .enumerate()
+                    .filter(|(target, _)| !s.plugin_bypass[*target])
+                    .filter_map(|(target, slots)| {
+                        let chain: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>> = slots
+                            .iter()
+                            .flatten()
+                            .filter_map(|slot| slot.plugin.clone())
+                            .collect();
+                        if chain.is_empty() {
+                            None
+                        } else {
+                            let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                            Some((
+                                bus,
+                                if bus {
+                                    target - karaoke_player::audio::MIXER_STRIPS
+                                } else {
+                                    target
+                                },
+                                chain,
+                            ))
+                        }
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        };
+        let drum_tuning = self.drum_tuning_array();
         let eq_enabled = self.settings.eq_enabled;
         let eq_low = self.settings.eq_low_db;
         let eq_mid = self.settings.eq_mid_db;
@@ -3690,11 +4697,13 @@ impl KaraokeApp {
 
         let monitor = Arc::new(MidiMonitor::default());
         let monitor_for_player = Arc::clone(&monitor);
+        let mixer_monitor_for_player = Arc::clone(&self.mixer_monitor);
         let handle = audio::start(
             move |rate| {
                 let mut player =
                     Player::new_with_polyphony(song, font.clone(), rate, transpose, max_polyphony)?;
                 player.set_monitor(Arc::clone(&monitor_for_player));
+                player.set_mixer_monitor(Arc::clone(&mixer_monitor_for_player));
                 player.set_midi_options(options);
                 player.set_channel_mutes(controller_mutes);
                 // The first attempt uses the routing opened above; a retry
@@ -3714,12 +4723,59 @@ impl KaraokeApp {
                 player.set_speed(speed);
                 player.set_eq(eq_enabled, eq_low, eq_mid, eq_high);
                 player.set_effect_sends(midi_effects, rev_inst, cho_inst, rev_drum, cho_drum);
+                player.apply(Command::SetMixerGains { gains: mixer_gains });
+                player.apply(Command::SetMixerBuses {
+                    routes: mixer_routes,
+                    gains: mixer_bus_gains,
+                });
+                player.apply(Command::SetMixerPans {
+                    strips: mixer_pans,
+                    buses: mixer_bus_pans,
+                });
+                player.apply(Command::SetMixerSends {
+                    strips: send_strips,
+                    buses: send_buses,
+                    gains: send_gains,
+                });
+                player.apply(Command::SetSpectrumTarget {
+                    target: spectrum_target,
+                });
+                for (bus, index, plugins) in plugin_chains.iter() {
+                    player.apply(Command::SetStripPlugins {
+                        bus: *bus,
+                        index: *index,
+                        plugins: plugins.clone(),
+                    });
+                }
+                for (target, settings) in fx_list.iter() {
+                    let target = *target;
+                    let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                    let index = if bus {
+                        target - karaoke_player::audio::MIXER_STRIPS
+                    } else {
+                        target
+                    };
+                    player.apply(Command::SetMixerFx {
+                        bus,
+                        index,
+                        settings: *settings,
+                    });
+                }
+                player.apply(Command::SetDrumTuning {
+                    tuning: drum_tuning,
+                });
                 Ok(player)
             },
             position.clone(),
             buffer_ms,
         )?;
 
+        self.mixer_gains = mixer_gains;
+        self.mixer_pans = mixer_pans;
+        self.mixer_bus_pans = mixer_bus_pans;
+        self.mixer_strip_sends = send_strips;
+        self.mixer_bus_sends = send_buses;
+        self.mixer_send_gains = send_gains;
         if buffer_ms > 0 && handle.buffer_frames.is_none() {
             self.error = Some(tr_args(
                 "SoundFont buffer of {} ms is not supported; using the driver default",
@@ -4341,6 +5397,7 @@ impl KaraokeApp {
         }
         self.playback = None;
         self.song = None;
+        self.chord_sheet = None;
         self.path = None;
         self.playlist_index = usize::MAX;
         self.playlist_selection = None;
@@ -4391,7 +5448,7 @@ impl KaraokeApp {
         if self.playback.is_none() {
             self.ensure_preview();
         }
-        ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        ctx.request_repaint_after(std::time::Duration::from_millis(16));
         let now = ctx.input(|i| i.time);
         let dt = (now - self.controller_last_time).clamp(0.0, 0.1);
         self.controller_last_time = now;
@@ -4458,6 +5515,7 @@ impl KaraokeApp {
         let mut transpose_action = None;
         let mut lock_action = None;
         let mut melo_action = false;
+        let mut mixer_action = false;
 
         egui::Area::new(egui::Id::unique("midi_controller_panel"))
             .order(egui::Order::Foreground)
@@ -4887,8 +5945,24 @@ impl KaraokeApp {
                             Pos2::new(bar_rect.left() + 554.0, bar_rect.top()),
                             egui::vec2(58.0, 26.0),
                         );
-                        paint_controller_placeholder_button(ui, mute_rect, &tr("Mixer"))
-                            .on_hover_text(tr("Coming soon"));
+                        let mixer_on = self.mixer.lock().unwrap().open;
+                        let mixer_clicked = ui
+                            .put(
+                                mute_rect,
+                                egui::Button::new(
+                                    RichText::new(tr("Mixer")).size(10.5).color(Color32::WHITE),
+                                )
+                                .min_size(mute_rect.size())
+                                .fill(if mixer_on {
+                                    Color32::from_rgb(0, 125, 210)
+                                } else {
+                                    Color32::from_gray(40)
+                                }),
+                            )
+                            .clicked();
+                        if mixer_clicked {
+                            mixer_action = true;
+                        }
                         let melo_rect = Rect::from_min_size(
                             Pos2::new(bar_rect.left() + 622.0, bar_rect.top()),
                             egui::vec2(58.0, 26.0),
@@ -5392,6 +6466,9 @@ impl KaraokeApp {
         }
         if melo_action {
             self.toggle_controller_mute(MELODY_CHANNEL as usize);
+        }
+        if mixer_action {
+            self.toggle_mixer(ctx);
         }
     }
 
@@ -5905,6 +6982,79 @@ impl KaraokeApp {
         self.load_lyric_query(&query);
     }
 
+    /// Keep the chord panel fully inside the lyric area.
+    fn clamp_panel_pos(pos: Pos2, size: egui::Vec2, area: Rect) -> Pos2 {
+        Pos2::new(
+            pos.x
+                .clamp(area.left(), (area.right() - size.x).max(area.left())),
+            pos.y
+                .clamp(area.top(), (area.bottom() - size.y).max(area.top())),
+        )
+    }
+
+    fn draw_chord_boxes(
+        painter: &egui::Painter,
+        min: Pos2,
+        size: egui::Vec2,
+        gap: f32,
+        boxes: &[ChordBox; 5],
+        current_bar: u32,
+        scale: f32,
+    ) {
+        let box_width = (size.x - gap * 4.0) / 5.0;
+        let outer = Rect::from_min_size(min, size);
+        painter.rect_filled(
+            outer,
+            egui::CornerRadius::same((3.0 * scale) as u8),
+            Color32::from_rgba_unmultiplied(28, 28, 28, 160),
+        );
+        for (index, item) in boxes.iter().enumerate() {
+            let left = min.x + index as f32 * (box_width + gap);
+            let rect = Rect::from_min_size(Pos2::new(left, min.y), egui::vec2(box_width, size.y));
+            let active = item.bar == current_bar;
+            let fill = if active {
+                Color32::from_rgba_unmultiplied(190, 190, 190, 190)
+            } else {
+                Color32::from_rgba_unmultiplied(72, 72, 72, 165)
+            };
+            let radius = egui::CornerRadius::same((2.0 * scale) as u8);
+            painter.rect_filled(rect, radius, fill);
+            // A slightly thicker border around every box, with a stronger one
+            // for the bar that is playing.
+            let stroke = if active {
+                egui::Stroke::new(2.0 * scale, Color32::from_rgb(0, 110, 0))
+            } else {
+                egui::Stroke::new(
+                    1.5 * scale,
+                    Color32::from_rgba_unmultiplied(200, 200, 200, 110),
+                )
+            };
+            painter.rect_stroke(rect, radius, stroke, egui::StrokeKind::Inside);
+            let (color, edge) = if active {
+                (Color32::from_rgb(180, 255, 70), Color32::from_rgb(0, 90, 0))
+            } else {
+                (
+                    Color32::from_rgb(236, 236, 236),
+                    Color32::from_rgba_unmultiplied(0, 0, 0, 150),
+                )
+            };
+            let max_width = (box_width - 12.0 * scale).max(1.0);
+            let mut font_size = (size.y * 0.42).max(12.0);
+            let mut galley =
+                painter.layout_no_wrap(item.label.clone(), FontId::proportional(font_size), color);
+            if galley.size().x > max_width {
+                font_size = (font_size * max_width / galley.size().x * 0.96).max(9.0);
+                galley = painter.layout_no_wrap(
+                    item.label.clone(),
+                    FontId::proportional(font_size),
+                    color,
+                );
+            }
+            let pos = rect.center() - galley.size() * 0.5;
+            draw_outlined_galley(painter, pos, galley, color, edge, 1.6 * scale);
+        }
+    }
+
     /// Geometry of the song search popup background.
     ///
     /// The bar covers the info header and the white band fills everything below it
@@ -5914,6 +7064,134 @@ impl KaraokeApp {
         let bar = Rect::from_min_size(rect.min, egui::vec2(rect.width(), bar_height));
         let lower = Rect::from_min_max(Pos2::new(rect.left(), bar.bottom()), rect.max);
         (bar, lower)
+    }
+
+    /// The VOL/KEY/BPM/FONT/UI readout, drawn above the chord display.
+    fn indicator_overlay(&mut self, ctx: &egui::Context) {
+        let Some(indicator) = &self.indicator else {
+            return;
+        };
+        let now = ctx.input(|i| i.time);
+        if now > indicator.until {
+            return;
+        }
+        let text = if indicator.bpm {
+            bpm_readout(self.bpm_adjust(), self.current_bpm())
+        } else {
+            indicator.text.clone()
+        };
+        let rect = if self.lyric_area.is_positive() {
+            self.lyric_area
+        } else {
+            self.central_rect
+        };
+        if rect.width() <= 1.0 || rect.height() <= 1.0 {
+            return;
+        }
+        let scale = window_fit_scale(ctx);
+        let mut top_offset = if self.settings.show_playlist
+            && !matches!(self.settings.text_visibility, TextVisibility::Upper)
+        {
+            8.0
+        } else {
+            18.0
+        };
+        if self.lyric_overlay_visible
+            && self.lyric_overlay_rect.is_positive()
+            && self.lyric_overlay_rect.top() <= rect.top() + 40.0 * scale
+        {
+            let below = self.lyric_overlay_rect.bottom() - rect.top() + 10.0 * scale;
+            top_offset = (below / scale).max(top_offset);
+        }
+        top_offset = top_offset.min((rect.height() - 80.0 * scale) / scale);
+        let painter = ctx.layer_painter(egui::LayerId::new(
+            egui::Order::Foreground,
+            egui::Id::unique("indicator_overlay"),
+        ));
+        draw_indicator(&painter, rect, top_offset, scale, &text);
+    }
+
+    /// Five-box chord display that can be dragged anywhere in the window.
+    fn chord_panel(&mut self, ctx: &egui::Context) {
+        if !self.settings.chord_display {
+            return;
+        }
+        let central = self.central_rect;
+        if central.width() <= 1.0 || central.height() <= 1.0 {
+            return;
+        }
+        // Without a loaded song the panel is a preview of five empty bars.
+        let (boxes, current_bar) = match &self.chord_sheet {
+            Some(sheet) => {
+                let current = sheet.bar_at_us(self.position_us());
+                (sheet.window(current, self.transpose), current)
+            }
+            None => (
+                std::array::from_fn(|index| ChordBox {
+                    bar: index as u32 + 1,
+                    label: "-".to_owned(),
+                }),
+                0,
+            ),
+        };
+
+        let scale = window_fit_scale(ctx);
+        let width = (central.width() * 0.86).clamp(360.0 * scale, central.width() - 8.0);
+        let gap = (2.0 * scale).max(1.0);
+        let box_width = (width - gap * 4.0) / 5.0;
+        let height = (box_width * 0.28).clamp(38.0 * scale, 96.0 * scale);
+        let size = egui::vec2(width, height);
+
+        let default_pos = Pos2::new(
+            central.center().x - width * 0.5,
+            central.top() + 12.0 * scale,
+        );
+        let mut pos = match self.settings.chord_panel_pos {
+            Some([x, y]) => Pos2::new(
+                central.left() + x * (central.width() - width).max(0.0),
+                central.top() + y * (central.height() - height).max(0.0),
+            ),
+            None => default_pos,
+        };
+        pos = Self::clamp_panel_pos(pos, size, central);
+
+        let mut moved: Option<Pos2> = None;
+        let mut dragged = false;
+        let mut released = false;
+        egui::Area::new(egui::Id::unique("chord_display"))
+            .order(egui::Order::Middle)
+            .movable(false)
+            .fixed_pos(pos)
+            .show(ctx, |ui| {
+                let (rect, response) = ui.allocate_exact_size(size, egui::Sense::click_and_drag());
+                let draw_min = if response.dragged() {
+                    dragged = true;
+                    let next =
+                        Self::clamp_panel_pos(rect.min + response.drag_delta(), size, central);
+                    moved = Some(next);
+                    ui.ctx().request_repaint();
+                    next
+                } else {
+                    rect.min
+                };
+                if response.drag_stopped() {
+                    released = true;
+                }
+                let painter = ui.painter().with_clip_rect(central);
+                Self::draw_chord_boxes(&painter, draw_min, size, gap, &boxes, current_bar, scale);
+            });
+
+        if let Some(next) = moved {
+            self.settings.chord_panel_pos = Some([
+                ((next.x - central.left()) / (central.width() - width).max(1.0)).clamp(0.0, 1.0),
+                ((next.y - central.top()) / (central.height() - height).max(1.0)).clamp(0.0, 1.0),
+            ]);
+            // Debounced write: the pointer moves every frame while dragging.
+            self.settings_save_at = Some(ctx.input(|i| i.time) + 0.4);
+        }
+        if dragged && released {
+            self.save_settings();
+        }
     }
 
     fn lyric_search_overlay(&mut self, ctx: &egui::Context) {
@@ -6483,6 +7761,8 @@ impl KaraokeApp {
         p.settings.kmid_folder = self.settings.kmid_folder.clone();
         p.settings.kar_folder = self.settings.kar_folder.clone();
         p.settings.mkc_folder = self.settings.mkc_folder.clone();
+        p.settings.chord_display = self.settings.chord_display;
+        p.settings.chord_panel_pos = self.settings.chord_panel_pos;
     }
 
     /// Keep the settings window alive while it is open.
@@ -6657,6 +7937,8 @@ impl KaraokeApp {
             merged.kmid_folder = self.settings.kmid_folder.clone();
             merged.kar_folder = self.settings.kar_folder.clone();
             merged.mkc_folder = self.settings.mkc_folder.clone();
+            merged.chord_display = self.settings.chord_display;
+            merged.chord_panel_pos = self.settings.chord_panel_pos;
             self.settings = merged;
             if language_changed {
                 i18n::set_language(&self.settings.language);
@@ -9497,8 +10779,12 @@ impl KaraokeApp {
             || self.split_open
             || self.exit_confirm_open.load(Ordering::Relaxed)
             || self.song_restore_confirm.load(Ordering::Relaxed);
-        // Ctrl+wheel is egui's zoom gesture, so leave that alone.
+        // Ctrl+wheel is egui's zoom gesture, so leave that alone. Only the
+        // focused karaoke window owns the wheel; the Mixer window handles its
+        // own wheel input for the selected fader.
+        let root_focused = ctx.input(|i| i.viewport().focused.unwrap_or(true));
         if scroll.abs() > 0.01
+            && root_focused
             && !over_playlist
             && !over_lyric_search
             && !over_controller_detail
@@ -9911,40 +11197,6 @@ impl KaraokeApp {
                     paint_cover(&painter, rect, texture);
                 }
 
-                // The readouts (VOL/KEY/BPM/FONT/UI) work without a song, so
-                // they are drawn before the "no song" return below.
-                if let Some(indicator) = &self.indicator {
-                    let now = ui.ctx().input(|i| i.time);
-                    if now <= indicator.until {
-                        let text = if indicator.bpm {
-                            bpm_readout(self.bpm_adjust(), self.current_bpm())
-                        } else {
-                            indicator.text.clone()
-                        };
-                        let scale = window_fit_scale(ui.ctx());
-                        let mut top_offset = if self.settings.show_playlist
-                            && !matches!(self.settings.text_visibility, TextVisibility::Upper)
-                        {
-                            8.0
-                        } else {
-                            18.0
-                        };
-                        // The search popup covers the top of the lyrics: put the
-                        // readout below it instead of drawing over its text.
-                        if self.lyric_overlay_visible
-                            && self.lyric_overlay_rect.is_positive()
-                            && self.lyric_overlay_rect.top() <= rect.top() + 40.0 * scale
-                        {
-                            let below =
-                                self.lyric_overlay_rect.bottom() - rect.top() + 10.0 * scale;
-                            top_offset = (below / scale).max(top_offset);
-                        }
-                        // Never let it fall out of the lyrics area.
-                        top_offset = top_offset.min((rect.height() - 80.0 * scale) / scale);
-                        draw_indicator(&painter, rect, top_offset, scale, &text);
-                    }
-                }
-
                 let Some(song) = &self.song else {
                     return;
                 };
@@ -10129,6 +11381,7 @@ impl KaraokeApp {
             MenuAction::Remove(index) => self.remove_playlist_entry(index),
             MenuAction::Settings => self.open_settings(),
             MenuAction::SongData => self.open_library(),
+            MenuAction::Mixer => self.toggle_mixer(ctx),
             MenuAction::SetMidiOut(port) => self.apply_midi_out(port),
             MenuAction::SetBackground(style) => {
                 if self.settings.background_style != style {
@@ -10137,6 +11390,10 @@ impl KaraokeApp {
                 }
             }
             MenuAction::SplitVoice => self.open_split_window(),
+            MenuAction::ToggleChords => {
+                self.settings.chord_display = !self.settings.chord_display;
+                self.save_settings();
+            }
             MenuAction::MidiController => {
                 if self.controller_open {
                     self.stop_controller_note();
@@ -10238,7 +11495,7 @@ impl KaraokeApp {
         let (width, height) = match kind {
             MenuKind::Row(_) => (188.0, 192.0),
             MenuKind::Background => (188.0, 272.0),
-            MenuKind::Central => (188.0, 328.0),
+            MenuKind::Central => (188.0, 356.0),
         };
         let pos = Pos2::new(
             pos.x.min(screen.right() - width).max(screen.left()),
@@ -10287,6 +11544,15 @@ impl KaraokeApp {
                                 }
                                 if menu_item(ui, Icon::Database, &tr("Song Data")) {
                                     action = Some(MenuAction::SongData);
+                                }
+                                let mixer_open = self.mixer.lock().unwrap().open;
+                                let mixer_label = if mixer_open {
+                                    format!("\u{2022} {}", tr("Mixer"))
+                                } else {
+                                    tr("Mixer")
+                                };
+                                if menu_item(ui, Icon::AudioLines, &mixer_label) {
+                                    action = Some(MenuAction::Mixer);
                                 }
                                 let background_row = menu_item_response(
                                     ui,
@@ -10537,6 +11803,7 @@ impl KaraokeApp {
                         Pos2::new(x, row.top() - 6.0),
                         alpha,
                         self.controller_open,
+                        self.settings.chord_display,
                     );
                     sub_action = act;
                     self.tools_menu_rect = rect;
@@ -12267,6 +13534,3681 @@ impl SettingsPages {
     }
 }
 
+fn mixer_viewport() -> egui::ViewportId {
+    egui::ViewportId::from_hash_of("mixer_window")
+}
+
+fn tuner_viewport() -> egui::ViewportId {
+    egui::ViewportId::from_hash_of("tuner_window")
+}
+
+fn insert_viewport() -> egui::ViewportId {
+    egui::ViewportId::from_hash_of("insert_window")
+}
+
+impl KaraokeApp {
+    fn open_mixer(&mut self) {
+        let mut s = self.mixer.lock().unwrap();
+        s.open = true;
+        s.focus = true;
+        s.positioned = false;
+        s.page = MixerPage::Channels;
+        s.scroll_x = s.channel_scroll;
+        s.selected = None;
+        s.rename_bus = None;
+        s.rename_send = None;
+        s.insert_root = None;
+        s.insert_strip = None;
+        s.lock_bass = self.settings.lock_bass;
+        s.lock_bass_program = self.settings.lock_bass_program;
+        s.lock_drum_kit = self.settings.lock_drum_kit;
+        s.lock_drum_program = self.settings.lock_drum_program;
+        s.lock_kick = self.settings.lock_kick;
+        s.lock_kick_note = self.settings.lock_kick_note;
+        s.lock_snare = self.settings.lock_snare;
+        s.lock_snare_note = self.settings.lock_snare_note;
+        s.master = self.volume * 100.0;
+        s.melody_on = !self.settings.melo_muted;
+        self.mixer_master = s.master;
+    }
+
+    /// Show the mixer, or hide it when the controller button is pressed again.
+    fn toggle_mixer(&mut self, ctx: &egui::Context) {
+        let opening = {
+            let mut s = self.mixer.lock().unwrap();
+            if s.open {
+                s.open = false;
+                false
+            } else {
+                true
+            }
+        };
+        if opening {
+            self.open_mixer();
+            ctx.send_viewport_cmd_to(mixer_viewport(), egui::ViewportCommand::Visible(true));
+            ctx.send_viewport_cmd_to(
+                mixer_viewport(),
+                egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop),
+            );
+        } else {
+            self.close_insert_panel(ctx);
+            ctx.send_viewport_cmd_to(mixer_viewport(), egui::ViewportCommand::Visible(false));
+            ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+            ctx.request_repaint();
+        }
+    }
+
+    fn sync_mixer(&mut self, ctx: &egui::Context) {
+        let mut locks = None;
+        let mut melody = false;
+        let external_master = (self.volume * 100.0).clamp(0.0, 100.0);
+        let (
+            open,
+            master,
+            gains,
+            tuner_toggle,
+            routes,
+            bus_gains,
+            bus_names,
+            bus_volumes,
+            send_names,
+            send_volumes,
+            pans,
+            bus_pans,
+            send_strips,
+            send_buses,
+            send_gains,
+            fx_update,
+            spectrum_target,
+            plugin_update,
+            routes_dirty,
+            buses_dirty,
+            names_dirty,
+            sends_dirty,
+        ) = {
+            let mut s = self.mixer.lock().unwrap();
+            if !s.open {
+                return;
+            }
+            let tuner_toggle = std::mem::take(&mut s.tuner_toggle);
+            let routes_dirty = std::mem::take(&mut s.routes_dirty);
+            let buses_dirty = std::mem::take(&mut s.buses_dirty);
+            let names_dirty = std::mem::take(&mut s.names_dirty);
+            let sends_dirty = std::mem::take(&mut s.sends_dirty);
+            let plugin_dirty = std::mem::take(&mut s.plugin_dirty);
+            let fx_dirty = std::mem::take(&mut s.fx_dirty);
+            // The main window's wheel/slider may have moved while the mixer
+            // was open. Only mirror it when the mixer fader itself was not
+            // the source of the change.
+            if (s.master - self.mixer_master).abs() <= 0.5
+                && (external_master - s.master).abs() > 0.5
+            {
+                s.master = external_master;
+            }
+            if s.locks_dirty {
+                s.locks_dirty = false;
+                locks = Some((
+                    s.lock_bass,
+                    s.lock_bass_program,
+                    s.lock_drum_kit,
+                    s.lock_drum_program,
+                    s.lock_kick,
+                    s.lock_kick_note,
+                    s.lock_snare,
+                    s.lock_snare_note,
+                ));
+            }
+            if s.melody_toggle {
+                s.melody_toggle = false;
+                melody = true;
+            }
+            (
+                s.open,
+                s.master,
+                mixer_gain_array(
+                    &s.volumes,
+                    s.mutes,
+                    s.solo,
+                    s.solo_drums,
+                    &s.routes,
+                    s.bus_solo,
+                ),
+                tuner_toggle,
+                s.routes,
+                bus_gain_array(&s.bus_volumes, s.bus_mutes),
+                s.bus_names.clone(),
+                s.bus_volumes,
+                s.send_names.clone(),
+                s.send_volumes,
+                s.pans,
+                s.bus_pans,
+                std::array::from_fn(|index| {
+                    s.sends[index].map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                std::array::from_fn(|index| {
+                    s.sends[karaoke_player::audio::MIXER_STRIPS + index]
+                        .map(|value| (value / 100.0).clamp(0.0, 1.0))
+                }),
+                send_gain_array(&s.send_volumes, s.send_mutes, s.send_solo),
+                fx_dirty.map(|target| (target, s.fx[target].to_audio())),
+                s.detail_strip,
+                plugin_dirty.map(|target| {
+                    let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                    let index = if bus {
+                        target - karaoke_player::audio::MIXER_STRIPS
+                    } else {
+                        target
+                    };
+                    let chain: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>> =
+                        if s.plugin_bypass[target] {
+                            Vec::new()
+                        } else {
+                            s.plugins[target]
+                                .iter()
+                                .flatten()
+                                .filter_map(|slot| slot.plugin.clone())
+                                .collect()
+                        };
+                    (bus, index, chain)
+                }),
+                routes_dirty,
+                buses_dirty,
+                names_dirty,
+                sends_dirty,
+            )
+        };
+        if !open {
+            return;
+        }
+        if tuner_toggle {
+            self.toggle_tuner(ctx);
+        }
+        if let Some((bass, bass_program, kit, kit_program, kick, kick_note, snare, snare_note)) =
+            locks
+        {
+            self.settings.lock_bass = bass;
+            self.settings.lock_bass_program = bass_program;
+            self.settings.lock_drum_kit = kit;
+            self.settings.lock_drum_program = kit_program;
+            self.settings.lock_kick = kick;
+            self.settings.lock_kick_note = kick_note;
+            self.settings.lock_snare = snare;
+            self.settings.lock_snare_note = snare_note;
+            let options = self.midi_options();
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMidiOptions(options));
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMidiOptions(options));
+            }
+            self.save_settings();
+        }
+        if melody {
+            self.settings.melo_muted = !self.settings.melo_muted;
+            self.apply_controller_mutes();
+            self.save_settings();
+            self.mixer.lock().unwrap().melody_on = !self.settings.melo_muted;
+        }
+        if (master - self.mixer_master).abs() > 0.5 {
+            self.mixer_master = master;
+            self.volume = (master / 100.0).clamp(0.0, 1.0);
+            self.settings.volume = self.volume;
+            self.settings_save_at = Some(ctx.input(|i| i.time) + 0.5);
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetVolume(self.volume));
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetVolume(self.volume));
+            }
+        }
+        if names_dirty || routes_dirty || buses_dirty || sends_dirty {
+            self.settings.mixer_bus_names = bus_names.to_vec();
+            self.settings.mixer_routes = routes.to_vec();
+            self.settings.mixer_bus_volume = bus_volumes.to_vec();
+            self.settings.mixer_send_names = send_names.to_vec();
+            self.settings.mixer_send_volume = send_volumes.to_vec();
+            self.settings_save_at = Some(ctx.input(|i| i.time) + 0.6);
+        }
+        if routes_dirty || buses_dirty {
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMixerBuses {
+                    routes,
+                    gains: bus_gains,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMixerBuses {
+                    routes,
+                    gains: bus_gains,
+                });
+            }
+        }
+        if gains != self.mixer_gains {
+            self.mixer_gains = gains;
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMixerGains { gains });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMixerGains { gains });
+            }
+        }
+        if pans != self.mixer_pans || bus_pans != self.mixer_bus_pans {
+            self.mixer_pans = pans;
+            self.mixer_bus_pans = bus_pans;
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMixerPans {
+                    strips: pans,
+                    buses: bus_pans,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMixerPans {
+                    strips: pans,
+                    buses: bus_pans,
+                });
+            }
+        }
+        if let Some((target, settings)) = fx_update {
+            let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+            let index = if bus {
+                target - karaoke_player::audio::MIXER_STRIPS
+            } else {
+                target
+            };
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMixerFx {
+                    bus,
+                    index,
+                    settings,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMixerFx {
+                    bus,
+                    index,
+                    settings,
+                });
+            }
+        }
+        if let Some((bus, index, plugins)) = plugin_update {
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetStripPlugins {
+                    bus,
+                    index,
+                    plugins,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetStripPlugins {
+                    bus,
+                    index,
+                    plugins,
+                });
+            }
+        }
+        if spectrum_target != self.spectrum_target {
+            self.spectrum_target = spectrum_target;
+            let target = spectrum_target.map(|target| {
+                let bus = target >= karaoke_player::audio::MIXER_STRIPS;
+                (
+                    bus,
+                    if bus {
+                        target - karaoke_player::audio::MIXER_STRIPS
+                    } else {
+                        target
+                    },
+                )
+            });
+            if let Some(playback) = &self.playback {
+                let _ = playback
+                    .commands
+                    .send(Command::SetSpectrumTarget { target });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetSpectrumTarget { target });
+            }
+        }
+        if send_strips != self.mixer_strip_sends
+            || send_buses != self.mixer_bus_sends
+            || send_gains != self.mixer_send_gains
+        {
+            self.mixer_strip_sends = send_strips;
+            self.mixer_bus_sends = send_buses;
+            self.mixer_send_gains = send_gains;
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMixerSends {
+                    strips: send_strips,
+                    buses: send_buses,
+                    gains: send_gains,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::SetMixerSends {
+                    strips: send_strips,
+                    buses: send_buses,
+                    gains: send_gains,
+                });
+            }
+        }
+        ctx.request_repaint_of(mixer_viewport());
+    }
+
+    fn draw_mixer_window(&mut self, ctx: &egui::Context) {
+        let state = Arc::clone(&self.mixer);
+        let monitor = Arc::clone(&self.mixer_monitor);
+        if !state.lock().unwrap().open {
+            return;
+        }
+        // The first open starts near the bottom of the karaoke window so the
+        // controller's Mixer button stays clickable above it.
+        let initial_position = {
+            let mut s = state.lock().unwrap();
+            if s.positioned {
+                None
+            } else {
+                s.positioned = true;
+                s.last_pos.or_else(|| {
+                    ctx.input(|i| i.viewport().outer_rect).map(|rect| {
+                        egui::pos2(
+                            rect.left() + 8.0,
+                            (rect.bottom() - 350.0).max(rect.top() + 8.0),
+                        )
+                    })
+                })
+            }
+        };
+        let mut builder = egui::ViewportBuilder::default()
+            .with_title(tr("Mixer"))
+            .with_inner_size([1000.0, 320.0])
+            .with_min_inner_size([800.0, 320.0])
+            .with_max_inner_size([4096.0, 320.0])
+            .with_resizable(true)
+            .with_maximize_button(false)
+            .with_maximized(false)
+            .with_always_on_top();
+        if let Some(position) = initial_position {
+            builder = builder.with_position(position);
+        }
+        ctx.show_viewport_immediate(mixer_viewport(), builder, move |ctx, _| {
+            let mut s = state.lock().unwrap();
+            if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
+                s.last_pos = Some(rect.min);
+            }
+            // The mixer is a fixed-size tool window; ignore maximize requests
+            // from the title bar as well as hiding its maximize button.
+            if ctx.input(|i| i.viewport().maximized.unwrap_or(false)) {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(false));
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(1000.0, 320.0)));
+            }
+            if ctx.input(|i| i.viewport().close_requested()) {
+                s.open = false;
+                return;
+            }
+            if s.focus {
+                s.focus = false;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
+            s.ensure_textures(ctx);
+            // Mouse wheel: adjust the fader picked with the middle mouse
+            // button. Leave the wheel alone over the strip scrollbar so the
+            // channels can still be scrolled.
+            let wheel = ctx.input(|i| i.smooth_scroll_delta.y);
+            if wheel.abs() > 0.01
+                && let Some(pos) = ctx.input(|i| i.pointer.hover_pos())
+            {
+                let over_bar = s.scrollbar_rect.expand(3.0).contains(pos);
+                let bus_page = s.page == MixerPage::Buses;
+                if let Some(index) = s.selected
+                    && !over_bar
+                {
+                    let bus_first = karaoke_player::audio::MIXER_STRIPS + 1;
+                    if bus_page
+                        && index >= bus_first
+                        && index < bus_first + karaoke_player::audio::MIXER_BUSES
+                    {
+                        let bus = index - bus_first;
+                        s.bus_volumes[bus] =
+                            (s.bus_volumes[bus] + wheel * 0.2).clamp(0.0, 200.0);
+                        s.buses_dirty = true;
+                    } else if bus_page
+                        && index
+                            >= bus_first
+                                + karaoke_player::audio::MIXER_BUSES
+                        && index
+                            < bus_first
+                                + karaoke_player::audio::MIXER_BUSES
+                                + karaoke_player::audio::MIXER_SENDS
+                    {
+                        let send = index
+                            - bus_first
+                            - karaoke_player::audio::MIXER_BUSES;
+                        s.send_volumes[send] =
+                            (s.send_volumes[send] + wheel * 0.2).clamp(0.0, 200.0);
+                        s.sends_dirty = true;
+                    } else if index == karaoke_player::audio::MIXER_STRIPS {
+                        s.master = (s.master + wheel * 0.1).clamp(0.0, 100.0);
+                    } else if !bus_page && index < karaoke_player::audio::MIXER_STRIPS {
+                        // The channel faders run 0..200 so the wheel matches
+                        // the wider +12 dB range.
+                        s.volumes[index] = (s.volumes[index] + wheel * 0.2).clamp(0.0, 200.0);
+                    }
+                } else {
+                    // No fader picked (or the wheel is over the scrollbar):
+                    // scroll the channel strip manually so the forced offset
+                    // does not swallow the wheel animation.
+                    s.scroll_x = (s.scroll_x - wheel * 1.5).max(0.0);
+                }
+                ctx.input_mut(|i| i.smooth_scroll_delta = egui::Vec2::ZERO);
+            }
+            let meters = monitor.take();
+            let now = ctx.input(|i| i.time);
+            let dt = (now - s.meter_at).clamp(0.0, 0.25) as f32;
+            s.meter_at = now;
+            for index in 0..karaoke_player::audio::MIXER_STRIPS {
+                s.meter_left[index] = meter_norm(meters.strip_left[index]);
+                s.meter_right[index] = meter_norm(meters.strip_right[index]);
+                let target = meter_norm(meters.strips[index]);
+                if target >= s.meter[index] {
+                    s.meter[index] = target;
+                    s.hold[index] = 0.30;
+                } else if s.hold[index] > 0.0 {
+                    s.hold[index] = (s.hold[index] - dt).max(0.0);
+                } else {
+                    s.meter[index] = (s.meter[index] - dt * 0.8).max(0.0);
+                }
+            }
+            for send in 0..karaoke_player::audio::MIXER_SENDS {
+                s.send_meter[send] = meter_norm(meters.sends[send]);
+            }
+            for (index, value) in meters.spectrum.iter().enumerate() {
+                s.spectrum[index] = (s.spectrum[index] * 0.97).max(*value);
+            }
+            for bus in 0..karaoke_player::audio::MIXER_BUSES {
+                s.bus_meter_left[bus] = meter_norm(meters.bus_left[bus]);
+                s.bus_meter_right[bus] = meter_norm(meters.bus_right[bus]);
+                (s.bus_meter[bus], s.bus_hold[bus]) =
+                    meter_next(s.bus_meter[bus], s.bus_hold[bus], meters.buses[bus], dt);
+            }
+            (s.master_l, s.hold_l) = meter_next(s.master_l, s.hold_l, meters.master_left, dt);
+            (s.master_r, s.hold_r) = meter_next(s.master_r, s.hold_r, meters.master_right, dt);
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(Color32::BLACK)
+                        .inner_margin(egui::Margin::same(8)),
+                )
+                .show(ctx, |ui| {
+                    ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+                    ui.spacing_mut().scroll.bar_width = 5.0;
+                    ui.spacing_mut().scroll.bar_inner_margin = 1.0;
+                    ui.visuals_mut().widgets.inactive.bg_fill = Color32::from_gray(95);
+                    ui.visuals_mut().widgets.hovered.bg_fill = Color32::from_gray(130);
+                    ui.visuals_mut().widgets.active.bg_fill = Color32::from_gray(160);
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 9.0;
+                        for (default_label, is_tuner) in
+                            [(tr("Tuner"), true), (tr("Insert"), false)]
+                        {
+                            let bus_page = s.page == MixerPage::Buses;
+                            let label = if is_tuner {
+                                default_label
+                            } else if bus_page {
+                                tr("INST")
+                            } else {
+                                default_label
+                            };
+                            let active = if is_tuner { s.tuner_open } else { bus_page };
+                            let response = ui.add_sized(
+                                [72.0, 30.0],
+                                egui::Button::new(
+                                    RichText::new(label).size(13.5).color(Color32::WHITE),
+                                )
+                                .fill(if active {
+                                    Color32::from_rgb(0, 125, 210)
+                                } else {
+                                    Color32::from_gray(105)
+                                })
+                                .corner_radius(egui::CornerRadius::same(8)),
+                            );
+                            if is_tuner {
+                                if response.clicked() {
+                                    s.tuner_toggle = true;
+                                }
+                                response.on_hover_text(tr("Tune the drum sounds"));
+                            } else {
+                                if response.clicked() {
+                                    if s.page == MixerPage::Buses {
+                                        s.page = MixerPage::Channels;
+                                        s.bus_scroll = s.scroll_x;
+                                        s.scroll_x = s.channel_scroll;
+                                    } else {
+                                        s.page = MixerPage::Buses;
+                                        s.channel_scroll = s.scroll_x;
+                                        s.scroll_x = s.bus_scroll;
+                                    }
+                                    s.selected = None;
+                                    s.rename_bus = None;
+                                    s.rename_send = None;
+                                    s.insert_root = None;
+                                    s.insert_strip = None;
+                                }
+                                response.on_hover_text(if s.page == MixerPage::Buses {
+                                    tr("Back to instruments")
+                                } else {
+                                    tr("Insert bus page")
+                                });
+                            }
+                        }
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.spacing_mut().item_spacing.x = 12.0;
+                            mixer_lock(ui, &mut s, 3);
+                            mixer_lock(ui, &mut s, 2);
+                            mixer_lock(ui, &mut s, 1);
+                            mixer_lock(ui, &mut s, 0);
+                        });
+                    });
+                    // Breathing room under Tuner/Insert and the lock cards.
+                    ui.add_space(8.0);
+                    let line_y = ui.cursor().top();
+                    ui.painter().hline(
+                        ui.ctx().content_rect().x_range(),
+                        line_y,
+                        egui::Stroke::new(1.0, Color32::from_gray(51)),
+                    );
+                    let strip_height = (ui.available_height() - 38.0).max(200.0);
+                    let strip_row = ui.horizontal_top(|ui| {
+                        ui.spacing_mut().item_spacing.x = 6.0;
+                        let master_width = 100.0;
+                        let width = (ui.available_width() - master_width - 6.0).max(200.0);
+                        let scroll_info = if s.page == MixerPage::Channels {
+                            let scrolled = ui
+                                .allocate_ui_with_layout(
+                                    egui::vec2(width, strip_height),
+                                    egui::Layout::left_to_right(egui::Align::Min),
+                                    |ui| {
+                                        egui::ScrollArea::horizontal()
+                                            .id_salt("mixer_strips")
+                                            .auto_shrink([false, false])
+                                            .scroll_bar_visibility(
+                                                egui::scroll_area::ScrollBarVisibility::AlwaysHidden,
+                                            )
+                                            .horizontal_scroll_offset(s.scroll_x)
+                                            .show(ui, |ui| {
+                                                ui.spacing_mut().item_spacing.x = 0.0;
+                                                ui.horizontal_top(|ui| {
+                                                    for index in
+                                                        0..karaoke_player::audio::MIXER_STRIPS
+                                                    {
+                                                        mixer_strip(
+                                                            ui,
+                                                            &mut s,
+                                                            index,
+                                                            strip_height,
+                                                        );
+                                                    }
+                                                });
+                                            })
+                                    },
+                                )
+                                .inner;
+                            Some((
+                                scrolled.inner_rect,
+                                scrolled.content_size,
+                                scrolled.state.clamped_offset().x,
+                            ))
+                        } else {
+                            // Bus groups followed by the four effect sends,
+                            // scrollable so narrow windows can still reach them.
+                            let scrolled = ui
+                                .allocate_ui_with_layout(
+                                    egui::vec2(width, strip_height),
+                                    egui::Layout::left_to_right(egui::Align::Min),
+                                    |ui| {
+                                        egui::ScrollArea::horizontal()
+                                            .id_salt("mixer_bus_strips")
+                                            .auto_shrink([false, false])
+                                            .scroll_bar_visibility(
+                                                egui::scroll_area::ScrollBarVisibility::AlwaysHidden,
+                                            )
+                                            .horizontal_scroll_offset(s.scroll_x)
+                                            .show(ui, |ui| {
+                                                ui.spacing_mut().item_spacing.x = 0.0;
+                                                ui.horizontal_top(|ui| {
+                                                    for bus in
+                                                        0..karaoke_player::audio::MIXER_BUSES
+                                                    {
+                                                        mixer_bus_strip(
+                                                            ui,
+                                                            &mut s,
+                                                            bus,
+                                                            strip_height,
+                                                        );
+                                                    }
+                                                    for send in
+                                                        0..karaoke_player::audio::MIXER_SENDS
+                                                    {
+                                                        mixer_send_strip(
+                                                            ui,
+                                                            &mut s,
+                                                            send,
+                                                            strip_height,
+                                                        );
+                                                    }
+                                                });
+                                            })
+                                    },
+                                )
+                                .inner;
+                            Some((
+                                scrolled.inner_rect,
+                                scrolled.content_size,
+                                scrolled.state.clamped_offset().x,
+                            ))
+                        };
+                        mixer_master(ui, &mut s, master_width, strip_height);
+                        if let Some((inner_rect, content_size, offset)) = scroll_info {
+                            let track_width = inner_rect.width();
+                            let content_width = content_size.x;
+                            if content_width > track_width + 1.0 {
+                                let thumb_width =
+                                    (track_width * track_width / content_width).max(48.0);
+                                let travel = (track_width - thumb_width).max(1.0);
+                                let max_offset = (content_width - track_width).max(1.0);
+                                let offset = offset.clamp(0.0, max_offset);
+                                let t = (offset / max_offset).clamp(0.0, 1.0);
+                                let bar_rect = egui::Rect::from_min_size(
+                                    egui::Pos2::new(
+                                        inner_rect.left() + t * travel,
+                                        inner_rect.bottom() - 15.0,
+                                    ),
+                                    egui::vec2(thumb_width, 7.0),
+                                );
+                                let bar_response = ui.interact(
+                                    bar_rect.expand(3.0),
+                                    ui.scope_id().with("mixer_hscroll"),
+                                    egui::Sense::click_and_drag(),
+                                );
+                                let bar_color = if bar_response.dragged() {
+                                    Color32::from_gray(190)
+                                } else if bar_response.hovered() {
+                                    Color32::from_gray(160)
+                                } else {
+                                    Color32::from_gray(115)
+                                };
+                                ui.painter().rect_filled(bar_rect, 3.5, bar_color);
+                                s.scrollbar_rect = bar_rect;
+                                if bar_response.dragged() {
+                                    let dx = ui.input(|i| i.pointer.delta().x);
+                                    s.scroll_x = (offset + dx * max_offset / travel)
+                                        .clamp(0.0, max_offset);
+                                } else {
+                                    s.scroll_x = offset;
+                                }
+                            } else {
+                                s.scroll_x = 0.0;
+                                s.scrollbar_rect = egui::Rect::NOTHING;
+                            }
+                        } else {
+                            s.scroll_x = 0.0;
+                            s.scrollbar_rect = egui::Rect::NOTHING;
+                        }
+                    });
+                    let divider_y = strip_row.response.rect.top() + strip_height;
+                    ui.painter().hline(
+                        ui.ctx().content_rect().x_range(),
+                        divider_y,
+                        egui::Stroke::new(1.0, Color32::from_gray(51)),
+                    );
+                    ui.add_space(9.0);
+                    let button_top = ui.cursor().top();
+                    let button_right = ui.max_rect().right() - 2.0;
+                    let melo_rect = egui::Rect::from_min_size(
+                        egui::Pos2::new(button_right - 80.0, button_top),
+                        egui::vec2(80.0, 26.0),
+                    );
+                    let drum_rect = egui::Rect::from_min_size(
+                        egui::Pos2::new(button_right - 80.0 - 9.0 - 78.0, button_top),
+                        egui::vec2(78.0, 26.0),
+                    );
+                    let melo_response = ui.interact(
+                        melo_rect,
+                        ui.scope_id().with("mixer_melo"),
+                        egui::Sense::click(),
+                    );
+                    ui.painter().rect_filled(
+                        melo_rect,
+                        6.0,
+                        if s.melody_on {
+                            Color32::from_rgb(0, 125, 210)
+                        } else {
+                            Color32::from_gray(100)
+                        },
+                    );
+                    ui.painter().text(
+                        melo_rect.center(),
+                        egui::Align2::CENTER_CENTER,
+                        tr("MELO"),
+                        egui::FontId::proportional(14.0),
+                        Color32::WHITE,
+                    );
+                    if melo_response.clicked() {
+                        s.melody_toggle = true;
+                    }
+                    let drum_response = ui.interact(
+                        drum_rect,
+                        ui.scope_id().with("mixer_drum"),
+                        egui::Sense::click(),
+                    );
+                    ui.painter().rect_filled(
+                        drum_rect,
+                        6.0,
+                        if s.solo_drums {
+                            Color32::from_rgb(0, 125, 210)
+                        } else {
+                            Color32::from_gray(100)
+                        },
+                    );
+                    ui.painter().text(
+                        drum_rect.center(),
+                        egui::Align2::CENTER_CENTER,
+                        if s.solo_drums {
+                            tr("ALL")
+                        } else {
+                            tr("Drum")
+                        },
+                        egui::FontId::proportional(14.0),
+                        Color32::WHITE,
+                    );
+                    if drum_response.clicked() {
+                        s.solo_drums = !s.solo_drums;
+                        if s.solo_drums {
+                            s.bus_solo = None;
+                            s.send_solo = None;
+                        }
+                    }
+                });
+            // Right-click menu on a channel icon: a small "Insert" entry that
+            // opens the bus names as a second dropdown. Both menus use the same
+            // dark rows and bullet marker as the controller's context menus.
+            let screen = ctx.content_rect();
+            const MENU_WIDTH: f32 = 190.0;
+            let mut root_rect = egui::Rect::NOTHING;
+            let mut list_rect = egui::Rect::NOTHING;
+            if let Some((index, pos)) = s.insert_root {
+                const ROOT_HEIGHT: f32 = 34.0;
+                let pos = egui::pos2(
+                    pos.x.clamp(
+                        screen.left(),
+                        (screen.right() - MENU_WIDTH).max(screen.left()),
+                    ),
+                    pos.y.clamp(
+                        screen.top(),
+                        (screen.bottom() - ROOT_HEIGHT).max(screen.top()),
+                    ),
+                );
+                let mut open_list = false;
+                let area = egui::Area::new(egui::Id::unique("mixer_insert_root"))
+                    .order(egui::Order::Foreground)
+                    .fixed_pos(pos)
+                    .constrain(false)
+                    .show(ctx, |ui| {
+                        egui::Frame::NONE
+                            .fill(Color32::from_gray(8))
+                            .stroke(egui::Stroke::new(1.0, Color32::from_gray(70)))
+                            .corner_radius(egui::CornerRadius::same(6))
+                            .inner_margin(egui::Margin::symmetric(6, 6))
+                            .show(ui, |ui| {
+                                ui.spacing_mut().item_spacing = egui::vec2(0.0, 2.0);
+                                let label = format!("{}  \u{203a}", tr("Insert"));
+                                if menu_item(ui, Icon::AudioLines, &label) {
+                                    open_list = true;
+                                }
+                            });
+                    });
+                root_rect = area.response.rect;
+                if open_list {
+                    let list_height = (karaoke_player::audio::MIXER_BUSES as f32 + 1.0) * 20.0
+                        + karaoke_player::audio::MIXER_BUSES as f32 * 2.0
+                        + 14.0;
+                    let right = root_rect.right() + 2.0;
+                    let x = if right + MENU_WIDTH <= screen.right() {
+                        right
+                    } else {
+                        root_rect.left() - MENU_WIDTH - 2.0
+                    };
+                    s.insert_strip = Some(index);
+                    s.insert_pos = Some(egui::pos2(
+                        x.clamp(
+                            screen.left(),
+                            (screen.right() - MENU_WIDTH).max(screen.left()),
+                        ),
+                        (root_rect.top() + 4.0).clamp(
+                            screen.top(),
+                            (screen.bottom() - list_height).max(screen.top()),
+                        ),
+                    ));
+                    // Keep the first menu visible next to the bus dropdown, like
+                    // a normal submenu.
+                    s.insert_just_opened = true;
+                }
+            }
+            if let (Some(index), Some(pos)) = (s.insert_strip, s.insert_pos) {
+                let area = egui::Area::new(egui::Id::unique("mixer_insert_list"))
+                    .order(egui::Order::Foreground)
+                    .fixed_pos(pos)
+                    .constrain(false)
+                    .show(ctx, |ui| {
+                        egui::Frame::NONE
+                            .fill(Color32::from_gray(8))
+                            .stroke(egui::Stroke::new(1.0, Color32::from_gray(70)))
+                            .corner_radius(egui::CornerRadius::same(6))
+                            .inner_margin(egui::Margin::symmetric(6, 6))
+                            .show(ui, |ui| {
+                                ui.spacing_mut().item_spacing = egui::vec2(0.0, 2.0);
+                                let mut label = tr("Master");
+                                if s.routes[index] == 0 {
+                                    label = format!("\u{2022} {label}");
+                                }
+                                if menu_item(ui, Icon::AudioLines, &label) {
+                                    s.routes[index] = 0;
+                                    s.routes_dirty = true;
+                                    s.insert_root = None;
+                                    s.insert_strip = None;
+                                }
+                                for bus in 0..karaoke_player::audio::MIXER_BUSES {
+                                    let route = bus as u8 + 1;
+                                    let mut label = bus_display_name(&s, bus);
+                                    if label.chars().count() > 18 {
+                                        label = format!(
+                                            "{}…",
+                                            label.chars().take(17).collect::<String>()
+                                        );
+                                    }
+                                    if s.routes[index] == route {
+                                        label = format!("\u{2022} {label}");
+                                    }
+                                    if menu_item(ui, Icon::AudioLines, &label) {
+                                        s.routes[index] = route;
+                                        s.routes_dirty = true;
+                                        s.insert_root = None;
+                                        s.insert_strip = None;
+                                    }
+                                }
+                            });
+                    });
+                list_rect = area.response.rect;
+            }
+            // Close the menus on a click outside them or on Escape. The click
+            // that opened a menu is ignored so it cannot close it immediately.
+            if s.insert_root.is_some() || s.insert_strip.is_some() {
+                let pointer = ctx.input(|i| i.pointer.interact_pos());
+                let inside = pointer
+                    .is_some_and(|p| root_rect.contains(p) || list_rect.contains(p));
+                let clicked = ctx.input(|i| i.pointer.any_click());
+                if !s.insert_just_opened
+                    && ((clicked && !inside)
+                        || ctx.input(|i| i.key_pressed(egui::Key::Escape)))
+                {
+                    s.insert_root = None;
+                    s.insert_strip = None;
+                }
+            }
+            s.insert_just_opened = false;
+            ctx.request_repaint_after(std::time::Duration::from_millis(16));
+        });
+    }
+
+    fn drum_tuning_array(&self) -> [f32; 128] {
+        let mut tuning = [0.0; 128];
+        for (slot, value) in tuning.iter_mut().zip(self.settings.drum_tuning.iter()) {
+            *slot = value.clamp(-12.0, 12.0);
+        }
+        tuning
+    }
+
+    fn open_tuner(&mut self, ctx: &egui::Context) {
+        let tunings = self.drum_tuning_array();
+        {
+            let mut s = self.tuner.lock().unwrap();
+            if s.open {
+                return;
+            }
+            s.open = true;
+            s.focus = true;
+            s.positioned = false;
+            s.tunings = tunings;
+            s.dirty = false;
+            s.preview = None;
+        }
+        ctx.send_viewport_cmd_to(tuner_viewport(), egui::ViewportCommand::Visible(true));
+        ctx.send_viewport_cmd_to(
+            tuner_viewport(),
+            egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop),
+        );
+        ctx.request_repaint();
+    }
+
+    fn close_tuner(&mut self, ctx: &egui::Context) {
+        let was_open = {
+            let mut s = self.tuner.lock().unwrap();
+            let was_open = s.open;
+            s.open = false;
+            was_open
+        };
+        if !was_open {
+            return;
+        }
+        self.stop_tuner_preview();
+        ctx.send_viewport_cmd_to(tuner_viewport(), egui::ViewportCommand::Visible(false));
+        ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+        if self.playback.is_none() && !self.controller_open {
+            self.preview = None;
+            self.preview_attempted = false;
+        }
+        ctx.request_repaint();
+    }
+
+    fn toggle_tuner(&mut self, ctx: &egui::Context) {
+        let open = self.tuner.lock().unwrap().open;
+        if open {
+            self.close_tuner(ctx);
+        } else {
+            self.open_tuner(ctx);
+        }
+    }
+
+    fn stop_tuner_preview(&mut self) {
+        if let Some((note, _)) = self.tuner_preview_note.take() {
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::NoteOff {
+                    channel: 9,
+                    key: note,
+                });
+            } else if let Some(preview) = &self.preview {
+                let _ = preview.commands.send(Command::NoteOff {
+                    channel: 9,
+                    key: note,
+                });
+            }
+        }
+    }
+
+    fn play_tuner_note(&mut self, ctx: &egui::Context, note: u8) {
+        self.stop_tuner_preview();
+        let commands = self
+            .playback
+            .as_ref()
+            .map(|playback| playback.commands.clone())
+            .or_else(|| {
+                self.preview
+                    .as_ref()
+                    .map(|preview| preview.commands.clone())
+            });
+        let Some(commands) = commands else {
+            return;
+        };
+        let _ = commands.send(Command::NoteOn {
+            channel: 9,
+            key: note,
+            velocity: 100,
+        });
+        let now = ctx.input(|i| i.time);
+        self.tuner_preview_note = Some((note, now + 0.35));
+    }
+
+    fn send_drum_tuning(&self, tuning: [f32; 128]) {
+        if let Some(playback) = &self.playback {
+            let _ = playback.commands.send(Command::SetDrumTuning { tuning });
+        } else if let Some(preview) = &self.preview {
+            let _ = preview.commands.send(Command::SetDrumTuning { tuning });
+        }
+    }
+
+    fn sync_tuner(&mut self, ctx: &egui::Context) {
+        let (open, tunings, preview) = {
+            let mut s = self.tuner.lock().unwrap();
+            let open = s.open;
+            let dirty = std::mem::take(&mut s.dirty);
+            let tunings = if dirty { Some(s.tunings) } else { None };
+            let preview = s.preview.take();
+            (open, tunings, preview)
+        };
+
+        let mixer_open = self.mixer.lock().unwrap().open;
+        if open && !mixer_open {
+            self.close_tuner(ctx);
+        }
+        let open = open && mixer_open;
+        self.mixer.lock().unwrap().tuner_open = open;
+
+        if let Some(tunings) = tunings {
+            let mut values = tunings.to_vec();
+            values.resize(128, 0.0);
+            for value in &mut values {
+                *value = value.clamp(-12.0, 12.0);
+            }
+            self.settings.drum_tuning = values;
+            self.settings_save_at = Some(ctx.input(|i| i.time) + 0.6);
+            self.send_drum_tuning(tunings);
+        }
+
+        if open {
+            if self.playback.is_none() {
+                self.ensure_preview();
+            }
+            if let Some(note) = preview {
+                self.play_tuner_note(ctx, note);
+            }
+            let now = ctx.input(|i| i.time);
+            if let Some((note, until)) = self.tuner_preview_note
+                && now >= until
+            {
+                self.tuner_preview_note = None;
+                if let Some(playback) = &self.playback {
+                    let _ = playback.commands.send(Command::NoteOff {
+                        channel: 9,
+                        key: note,
+                    });
+                } else if let Some(preview) = &self.preview {
+                    let _ = preview.commands.send(Command::NoteOff {
+                        channel: 9,
+                        key: note,
+                    });
+                }
+            }
+        } else if self.playback.is_none() && !self.controller_open {
+            self.preview = None;
+            self.preview_attempted = false;
+        }
+    }
+
+    fn draw_tuner_window(&mut self, ctx: &egui::Context) {
+        let state = Arc::clone(&self.tuner);
+        if !state.lock().unwrap().open {
+            return;
+        }
+        let initial_position = {
+            let mut s = state.lock().unwrap();
+            if s.positioned {
+                None
+            } else {
+                s.positioned = true;
+                s.last_pos.or_else(|| {
+                    let mixer = self.mixer.lock().unwrap();
+                    let pos = mixer.last_pos.unwrap_or(egui::pos2(200.0, 200.0));
+                    let monitor = ctx
+                        .input(|i| i.viewport().monitor_size)
+                        .unwrap_or(egui::vec2(1920.0, 1080.0));
+                    let right = pos.x + 1016.0 + 8.0;
+                    let x = if right + 300.0 <= monitor.x {
+                        right
+                    } else if pos.x >= 308.0 {
+                        pos.x - 308.0
+                    } else {
+                        // Keep the Mixer's Tuner button visible when the
+                        // window has to overlap the mixer.
+                        pos.x + 100.0
+                    };
+                    Some(egui::pos2(x, (pos.y + 8.0).max(0.0)))
+                })
+            }
+        };
+        let mut builder = egui::ViewportBuilder::default()
+            .with_title(tr("Tuner"))
+            .with_inner_size([300.0, 390.0])
+            .with_min_inner_size([300.0, 390.0])
+            .with_max_inner_size([300.0, 390.0])
+            .with_resizable(false)
+            .with_maximize_button(false)
+            .with_always_on_top();
+        if let Some(position) = initial_position {
+            builder = builder.with_position(position);
+        }
+        ctx.show_viewport_immediate(tuner_viewport(), builder, move |ctx, _| {
+            let mut s = state.lock().unwrap();
+            if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
+                s.last_pos = Some(rect.min);
+            }
+            if ctx.input(|i| i.viewport().close_requested()) {
+                s.open = false;
+                return;
+            }
+            if s.focus {
+                s.focus = false;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
+            s.ensure_textures(ctx);
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(Color32::BLACK)
+                        .inner_margin(egui::Margin::same(6)),
+                )
+                .show(ctx, |ui| {
+                    ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+                    ui.spacing_mut().scroll.bar_width = 5.0;
+                    ui.spacing_mut().scroll.bar_inner_margin = 1.0;
+                    ui.visuals_mut().widgets.inactive.bg_fill = Color32::from_gray(95);
+                    ui.visuals_mut().widgets.hovered.bg_fill = Color32::from_gray(130);
+                    ui.visuals_mut().widgets.active.bg_fill = Color32::from_gray(160);
+                    egui::ScrollArea::vertical()
+                        .id_salt("tuner_list")
+                        .auto_shrink([false, false])
+                        .scroll_bar_visibility(
+                            egui::scroll_area::ScrollBarVisibility::AlwaysVisible,
+                        )
+                        .show(ui, |ui| {
+                            ui.spacing_mut().item_spacing.y = 0.0;
+                            for (index, note) in
+                                karaoke_player::audio::DRUM_TUNER_NOTES.iter().enumerate()
+                            {
+                                tuner_row(ui, &mut s, index, note);
+                            }
+                        });
+                });
+            ctx.request_repaint_after(std::time::Duration::from_millis(16));
+        });
+    }
+
+    /// Floating Insert/Send panel for one channel or bus strip.
+    fn draw_insert_panel(&mut self, ctx: &egui::Context) {
+        let state = Arc::clone(&self.mixer);
+        let (mixer_open, strip) = {
+            let s = state.lock().unwrap();
+            (s.open, s.detail_strip)
+        };
+        if !mixer_open {
+            self.close_insert_panel(ctx);
+            return;
+        }
+        if strip.is_none() {
+            return;
+        }
+        let initial_position = {
+            let mut s = state.lock().unwrap();
+            if s.detail_positioned {
+                None
+            } else {
+                s.detail_positioned = true;
+                s.detail_last_pos.or_else(|| {
+                    let pos = s.last_pos.unwrap_or(egui::pos2(200.0, 200.0));
+                    let monitor = ctx
+                        .input(|i| i.viewport().monitor_size)
+                        .unwrap_or(egui::vec2(1920.0, 1080.0));
+                    let right = pos.x + 1008.0;
+                    let x = if right + 640.0 <= monitor.x {
+                        right
+                    } else {
+                        (pos.x + 1000.0 - 640.0).max(0.0)
+                    };
+                    Some(egui::pos2(x, (pos.y + 8.0).max(0.0)))
+                })
+            }
+        };
+        let mut builder = egui::ViewportBuilder::default()
+            .with_title(tr("Insert"))
+            .with_inner_size([640.0, 430.0])
+            .with_min_inner_size([640.0, 430.0])
+            .with_max_inner_size([640.0, 430.0])
+            .with_resizable(false)
+            .with_maximize_button(false)
+            .with_always_on_top();
+        if let Some(position) = initial_position {
+            builder = builder.with_position(position);
+        }
+        // Show it again after the X button hid the viewport.
+        ctx.send_viewport_cmd_to(insert_viewport(), egui::ViewportCommand::Visible(true));
+        ctx.show_viewport_immediate(insert_viewport(), builder, move |ctx, _| {
+            let mut s = state.lock().unwrap();
+            if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
+                s.detail_last_pos = Some(rect.min);
+            }
+            if ctx.input(|i| i.viewport().close_requested()) {
+                s.detail_strip = None;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                return;
+            }
+            if s.detail_focus {
+                s.detail_focus = false;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
+            let Some(strip) = s.detail_strip else {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                return;
+            };
+            s.ensure_textures(ctx);
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(Color32::BLACK)
+                        .inner_margin(egui::Margin::same(8)),
+                )
+                .show(ctx, |ui| {
+                    ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+                    ui.visuals_mut().widgets.inactive.bg_fill = Color32::from_gray(95);
+                    ui.visuals_mut().widgets.hovered.bg_fill = Color32::from_gray(130);
+                    ui.visuals_mut().widgets.active.bg_fill = Color32::from_gray(160);
+                    let available = ui.available_size();
+                    let (rect, _) = ui.allocate_exact_size(available, egui::Sense::hover());
+                    let left_rect =
+                        egui::Rect::from_min_size(rect.min, egui::vec2(184.0, rect.height()));
+                    let mut left = ui.new_child(
+                        egui::UiBuilder::new()
+                            .max_rect(left_rect)
+                            .layout(egui::Layout::top_down(egui::Align::Min)),
+                    );
+                    insert_panel_contents(&mut left, &mut s, strip);
+                    let divider_x = left_rect.right() + 8.0;
+                    ui.painter().vline(
+                        divider_x,
+                        rect.y_range(),
+                        egui::Stroke::new(1.0, Color32::from_gray(58)),
+                    );
+                    let right_rect = egui::Rect::from_min_max(
+                        egui::pos2(divider_x + 10.0, rect.top()),
+                        rect.max,
+                    );
+                    insert_fx_panel(ui, &mut s, strip, right_rect);
+                });
+            ctx.request_repaint_after(std::time::Duration::from_millis(16));
+        });
+    }
+
+    fn close_insert_panel(&mut self, ctx: &egui::Context) {
+        let was_open = {
+            let mut s = self.mixer.lock().unwrap();
+            let was_open = s.detail_strip.is_some();
+            s.detail_strip = None;
+            was_open
+        };
+        if was_open {
+            ctx.send_viewport_cmd_to(insert_viewport(), egui::ViewportCommand::Visible(false));
+            ctx.request_repaint();
+        }
+    }
+}
+
+/// Linear gain for every mixer strip, combining fader, mute, solo and the
+/// drum-only Solo mode. Shared by the live mixer window and new audio streams
+/// so a new song keeps the levels the user set.
+fn fader_gain(value: f32) -> f32 {
+    // 100 is the centre/unity value, 200 is +12 dB, 0 is mute.
+    let value = value.clamp(0.0, 200.0);
+    if value <= 0.0 {
+        0.0
+    } else {
+        10.0f32.powf((value / 200.0 * 24.0 - 12.0) / 20.0)
+    }
+}
+
+fn mixer_gain_array(
+    volumes: &[f32; karaoke_player::audio::MIXER_STRIPS],
+    mutes: u64,
+    solo: Option<usize>,
+    solo_drums: bool,
+    routes: &[u8; karaoke_player::audio::MIXER_STRIPS],
+    bus_solo: Option<usize>,
+) -> [f32; karaoke_player::audio::MIXER_STRIPS] {
+    let mut gains = [1.0f32; karaoke_player::audio::MIXER_STRIPS];
+    for (index, gain) in gains.iter_mut().enumerate() {
+        let muted = mutes & (1u64 << index) != 0;
+        let solo_blocked = solo.is_some_and(|selected| selected != index);
+        let drum_blocked = solo_drums && index < karaoke_player::audio::MIXER_GROUPS;
+        let bus_blocked = bus_solo.is_some_and(|bus| routes[index] != bus.saturating_add(1) as u8);
+        *gain = if muted || solo_blocked || drum_blocked || bus_blocked {
+            0.0
+        } else {
+            fader_gain(volumes[index])
+        };
+    }
+    gains
+}
+
+fn send_gain_array(
+    volumes: &[f32; karaoke_player::audio::MIXER_SENDS],
+    mutes: u8,
+    solo: Option<usize>,
+) -> [f32; karaoke_player::audio::MIXER_SENDS] {
+    let mut gains = [1.0f32; karaoke_player::audio::MIXER_SENDS];
+    for (index, gain) in gains.iter_mut().enumerate() {
+        let muted = mutes & (1u8 << index) != 0;
+        let blocked = solo.is_some_and(|selected| selected != index);
+        *gain = if muted || blocked {
+            0.0
+        } else {
+            fader_gain(volumes[index])
+        };
+    }
+    gains
+}
+
+fn bus_gain_array(
+    volumes: &[f32; karaoke_player::audio::MIXER_BUSES],
+    mutes: u8,
+) -> [f32; karaoke_player::audio::MIXER_BUSES] {
+    let mut gains = [1.0f32; karaoke_player::audio::MIXER_BUSES];
+    for (index, gain) in gains.iter_mut().enumerate() {
+        *gain = if mutes & (1u8 << index) != 0 {
+            0.0
+        } else {
+            fader_gain(volumes[index])
+        };
+    }
+    gains
+}
+
+fn tuner_triangle(painter: &egui::Painter, center: egui::Pos2, up: bool, color: Color32) {
+    let w = 4.0;
+    let h = 3.5;
+    let points = if up {
+        vec![
+            egui::pos2(center.x - w, center.y + h),
+            egui::pos2(center.x + w, center.y + h),
+            egui::pos2(center.x, center.y - h),
+        ]
+    } else {
+        vec![
+            egui::pos2(center.x - w, center.y - h),
+            egui::pos2(center.x + w, center.y - h),
+            egui::pos2(center.x, center.y + h),
+        ]
+    };
+    painter.add(egui::Shape::convex_polygon(
+        points,
+        color,
+        egui::Stroke::NONE,
+    ));
+}
+
+fn tuner_row(
+    ui: &mut egui::Ui,
+    s: &mut TunerUi,
+    index: usize,
+    note: &karaoke_player::audio::DrumTunerNote,
+) {
+    // Leave a small gap before the vertical scrollbar.
+    let width = (ui.available_width() - 4.0).max(120.0);
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(width, 52.0), egui::Sense::hover());
+    let painter = ui.painter().clone();
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left(), rect.top() + 2.0),
+        egui::vec2(48.0, 48.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    if let Some(texture) = s.textures.get(index) {
+        painter.image(
+            texture.id(),
+            icon_rect.shrink(4.0),
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    }
+    let icon_response = ui.interact(
+        icon_rect,
+        ui.scope_id().with(("tuner_icon", note.note)),
+        egui::Sense::click(),
+    );
+    if icon_response.clicked() {
+        s.preview = Some(note.note);
+    }
+    icon_response
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tr("Preview"));
+
+    painter.text(
+        egui::Pos2::new(rect.left() + 60.0, rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        format!("{} {}", note.note, tr(note.name)),
+        egui::FontId::proportional(12.5),
+        Color32::WHITE,
+    );
+
+    let value_width = 46.0;
+    let arrow_width = 20.0;
+    // Slightly larger gap before the scrollbar; moves the whole spin control left.
+    let spin_gap = 8.0;
+    let value_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(
+            rect.right() - spin_gap - arrow_width - value_width,
+            rect.center().y - 12.0,
+        ),
+        egui::vec2(value_width, 24.0),
+    );
+    painter.rect_filled(value_rect, 5.0, Color32::from_gray(100));
+    let value = s.tunings[note.note as usize].round() as i32;
+    let label = if value > 0 {
+        format!("+{value}")
+    } else {
+        format!("{value}")
+    };
+    painter.text(
+        value_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        label,
+        egui::FontId::proportional(13.0),
+        Color32::WHITE,
+    );
+
+    let arrows_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.right() - spin_gap - arrow_width, value_rect.top()),
+        egui::vec2(arrow_width, 24.0),
+    );
+    let up_rect = egui::Rect::from_min_size(arrows_rect.min, egui::vec2(arrow_width, 12.0));
+    let down_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(arrows_rect.left(), arrows_rect.center().y),
+        egui::vec2(arrow_width, 12.0),
+    );
+    let up = ui.interact(
+        up_rect,
+        ui.scope_id().with(("tuner_up", note.note)),
+        egui::Sense::click(),
+    );
+    let down = ui.interact(
+        down_rect,
+        ui.scope_id().with(("tuner_down", note.note)),
+        egui::Sense::click(),
+    );
+    painter.rect_filled(
+        arrows_rect,
+        5.0,
+        if up.hovered() || down.hovered() {
+            Color32::from_gray(80)
+        } else {
+            Color32::from_gray(55)
+        },
+    );
+    let arrow_color = if up.hovered() || down.hovered() {
+        Color32::from_gray(195)
+    } else {
+        Color32::from_gray(150)
+    };
+    tuner_triangle(&painter, up_rect.center(), true, arrow_color);
+    tuner_triangle(&painter, down_rect.center(), false, arrow_color);
+
+    let mut delta = 0.0;
+    if up.clicked() {
+        delta = 1.0;
+    }
+    if down.clicked() {
+        delta = -1.0;
+    }
+    if delta != 0.0 {
+        let value = (s.tunings[note.note as usize] + delta).clamp(-12.0, 12.0);
+        s.tunings[note.note as usize] = value;
+        s.dirty = true;
+    }
+    up.on_hover_text(tr("Tune up"));
+    down.on_hover_text(tr("Tune down"));
+}
+
+/// Shorten a name so it fits a fixed-width menu row or label.
+fn short_bus_name(name: &str, max: usize) -> String {
+    if name.chars().count() > max {
+        format!(
+            "{}\u{2026}",
+            name.chars().take(max.saturating_sub(1)).collect::<String>()
+        )
+    } else {
+        name.to_owned()
+    }
+}
+
+fn fx_value_text(value: f32, unit: &str) -> String {
+    match unit {
+        "Hz" => {
+            if value >= 1000.0 {
+                format!("{:.1} kHz", value / 1000.0)
+            } else {
+                format!("{:.0} Hz", value)
+            }
+        }
+        "dB" => format!("{value:.2} dB"),
+        "ms" => format!("{value:.0} ms"),
+        "Q" => format!("{value:.2}"),
+        "low_shelf" => tr("Low Shelf"),
+        "high_shelf" => tr("High Shelf"),
+        "ratio" => format!("{value:.1}:1"),
+        _ => format!("{value:.2}"),
+    }
+}
+
+fn fx_toggle(
+    ui: &mut egui::Ui,
+    rect: egui::Rect,
+    on: &mut bool,
+    id: impl std::hash::Hash + std::fmt::Debug,
+) -> bool {
+    let response = ui.interact(rect, ui.scope_id().with(id), egui::Sense::click());
+    let fill = if *on {
+        Color32::from_rgb(0, 140, 220)
+    } else {
+        Color32::from_gray(90)
+    };
+    ui.painter().rect_filled(rect, 4.0, fill);
+    ui.painter().text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        if *on { "ON" } else { "OFF" },
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    if response.clicked() {
+        *on = !*on;
+        true
+    } else {
+        false
+    }
+}
+
+fn fx_chip(
+    ui: &mut egui::Ui,
+    rect: egui::Rect,
+    active: bool,
+    label: String,
+    id: impl std::hash::Hash + std::fmt::Debug,
+) -> bool {
+    let response = ui.interact(rect, ui.scope_id().with(id), egui::Sense::click());
+    let fill = if active {
+        Color32::from_rgb(0, 120, 200)
+    } else {
+        Color32::from_gray(38)
+    };
+    let painter = ui.painter();
+    painter.rect_filled(rect, 3.0, fill);
+    painter.rect_stroke(
+        rect,
+        3.0,
+        egui::Stroke::new(1.0, Color32::from_gray(80)),
+        egui::StrokeKind::Inside,
+    );
+    painter.text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        label,
+        egui::FontId::proportional(10.5),
+        if active {
+            Color32::WHITE
+        } else {
+            Color32::from_gray(200)
+        },
+    );
+    response.clicked()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn fx_knob(
+    ui: &mut egui::Ui,
+    center: egui::Pos2,
+    id: impl std::hash::Hash + std::fmt::Debug,
+    label: String,
+    value: &mut f32,
+    min: f32,
+    max: f32,
+    default: f32,
+    log: bool,
+    unit: &str,
+) -> bool {
+    let rect = egui::Rect::from_center_size(center, egui::vec2(26.0, 26.0));
+    let response = ui.interact(
+        rect.expand(4.0),
+        ui.scope_id().with(id),
+        egui::Sense::click_and_drag(),
+    );
+    let mut changed = false;
+    if response.double_clicked() {
+        *value = default;
+        changed = true;
+    } else if response.dragged() {
+        let dy = ui.input(|i| i.pointer.delta().y);
+        if dy.abs() > 0.0 {
+            if log {
+                let ln_min = min.ln();
+                let ln_max = max.ln();
+                let t = ((*value).max(min).ln() - ln_min) / (ln_max - ln_min);
+                let t = (t - dy * 0.005).clamp(0.0, 1.0);
+                *value = (ln_min + (ln_max - ln_min) * t).exp().clamp(min, max);
+            } else {
+                *value = (*value - dy * (max - min) * 0.005).clamp(min, max);
+            }
+            changed = true;
+        }
+    }
+    let t = if log {
+        ((*value).max(min).ln() - min.ln()) / (max.ln() - min.ln())
+    } else {
+        (*value - min) / (max - min)
+    }
+    .clamp(0.0, 1.0);
+    let painter = ui.painter();
+    let radius = 12.0;
+    painter.circle_filled(center, radius, Color32::from_gray(30));
+    painter.circle_stroke(
+        center,
+        radius,
+        egui::Stroke::new(1.0, Color32::from_gray(105)),
+    );
+    let start = -225.0_f32.to_radians();
+    let sweep = 270.0_f32.to_radians();
+    let steps = 20;
+    let mut previous = None;
+    for step in 0..=steps {
+        let angle = start + sweep * (step as f32 / steps as f32);
+        let point = center + egui::vec2(angle.cos(), angle.sin()) * (radius - 2.0);
+        if let Some(previous) = previous {
+            painter.line_segment(
+                [previous, point],
+                egui::Stroke::new(2.0, Color32::from_gray(70)),
+            );
+        }
+        previous = Some(point);
+    }
+    let angle = start + sweep * t;
+    let point = center + egui::vec2(angle.cos(), angle.sin()) * (radius - 2.0);
+    painter.line_segment(
+        [center, point],
+        egui::Stroke::new(2.0, Color32::from_rgb(0, 180, 230)),
+    );
+    painter.text(
+        egui::pos2(center.x + 19.0, center.y - 7.0),
+        egui::Align2::LEFT_CENTER,
+        label,
+        egui::FontId::proportional(10.0),
+        Color32::from_gray(165),
+    );
+    painter.text(
+        egui::pos2(center.x + 19.0, center.y + 6.0),
+        egui::Align2::LEFT_CENTER,
+        fx_value_text(*value, unit),
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    changed
+}
+
+fn fx_eq_graph(
+    painter: &egui::Painter,
+    rect: egui::Rect,
+    fx: &StripFxUi,
+    spectrum: &[f32; karaoke_player::audio::MIXER_SPECTRUM_BANDS],
+) {
+    painter.rect_filled(rect, 0.0, Color32::from_gray(4));
+    painter.rect_stroke(
+        rect,
+        0.0,
+        egui::Stroke::new(1.0, Color32::from_gray(70)),
+        egui::StrokeKind::Inside,
+    );
+    let mid = rect.center().y;
+    let half = rect.height() * 0.45;
+    for db in [-24.0_f32, -12.0, 0.0, 12.0, 24.0] {
+        let y = mid - db / 24.0 * half;
+        painter.hline(
+            rect.x_range(),
+            y,
+            egui::Stroke::new(1.0, Color32::from_gray(if db == 0.0 { 58 } else { 32 })),
+        );
+    }
+    for freq in [
+        50.0_f32, 100.0, 200.0, 500.0, 1000.0, 2000.0, 5000.0, 10000.0, 20000.0,
+    ] {
+        let t = (freq.log10() - 20.0_f32.log10()) / (20000.0_f32.log10() - 20.0_f32.log10());
+        painter.vline(
+            rect.left() + rect.width() * t,
+            rect.y_range(),
+            egui::Stroke::new(1.0, Color32::from_gray(30)),
+        );
+    }
+    // Live spectrum behind the EQ curve.
+    let bands = spectrum.len() as f32;
+    let bar_width = (rect.width() / bands - 1.0).max(1.0);
+    for (index, level) in spectrum.iter().enumerate() {
+        let height = (level.clamp(0.0, 1.0) as f32 * rect.height() * 0.92).max(0.0);
+        if height < 1.0 {
+            continue;
+        }
+        let x = rect.left() + rect.width() * (index as f32 + 0.5) / bands;
+        let bar = egui::Rect::from_min_max(
+            egui::pos2(x - bar_width * 0.5, rect.bottom() - height),
+            egui::pos2(x + bar_width * 0.5, rect.bottom() - 1.0),
+        );
+        painter.rect_filled(bar, 0.0, Color32::from_rgba_unmultiplied(0, 150, 200, 80));
+    }
+
+    let settings = fx.to_synth();
+    let mut points = Vec::with_capacity(121);
+    for index in 0..=120 {
+        let t = index as f32 / 120.0;
+        let freq = 20.0 * 1000.0_f32.powf(t);
+        let db = rustysynth::eq_response_db(&settings, freq, 44_100.0);
+        let y = mid - (db.clamp(-24.0, 24.0) / 24.0) * half;
+        points.push(egui::pos2(rect.left() + rect.width() * t, y));
+    }
+    painter.add(egui::Shape::line(
+        points,
+        egui::Stroke::new(1.5, Color32::from_rgb(0, 190, 235)),
+    ));
+}
+
+fn fx_comp_graph(
+    painter: &egui::Painter,
+    rect: egui::Rect,
+    threshold: f32,
+    ratio: f32,
+    input_level: f32,
+) {
+    painter.rect_filled(rect, 0.0, Color32::from_gray(4));
+    painter.rect_stroke(
+        rect,
+        0.0,
+        egui::Stroke::new(1.0, Color32::from_gray(70)),
+        egui::StrokeKind::Inside,
+    );
+    for step in 0..=4 {
+        let t = step as f32 / 4.0;
+        painter.hline(
+            rect.x_range(),
+            rect.top() + rect.height() * t,
+            egui::Stroke::new(1.0, Color32::from_gray(30)),
+        );
+        painter.vline(
+            rect.left() + rect.width() * t,
+            rect.y_range(),
+            egui::Stroke::new(1.0, Color32::from_gray(30)),
+        );
+    }
+    let map_y = |db: f32| rect.bottom() - ((db + 60.0) / 60.0).clamp(0.0, 1.0) * rect.height();
+    painter.line_segment(
+        [
+            egui::pos2(rect.left(), map_y(-60.0)),
+            egui::pos2(rect.right(), map_y(0.0)),
+        ],
+        egui::Stroke::new(1.0, Color32::from_gray(70)),
+    );
+    let ratio = ratio.max(1.0);
+    let mut points = Vec::with_capacity(61);
+    for step in 0..=60 {
+        let input = -60.0 + step as f32;
+        let output = if input <= threshold {
+            input
+        } else {
+            threshold + (input - threshold) / ratio
+        };
+        let x = rect.left() + (input + 60.0) / 60.0 * rect.width();
+        points.push(egui::pos2(x, map_y(output)));
+    }
+    painter.add(egui::Shape::line(
+        points,
+        egui::Stroke::new(1.5, Color32::from_rgb(0, 190, 235)),
+    ));
+
+    // Current input level: a vertical line moving from quiet (left) to loud
+    // (right), with a dot on the transfer curve.
+    let level = input_level.clamp(0.0, 1.0);
+    let x = rect.left() + level * rect.width();
+    painter.vline(x, rect.y_range(), egui::Stroke::new(1.5, Color32::WHITE));
+    let input_db = -60.0 + level * 60.0;
+    let output_db = if input_db <= threshold {
+        input_db
+    } else {
+        threshold + (input_db - threshold) / ratio.max(1.0)
+    };
+    painter.circle_filled(egui::pos2(x, map_y(output_db)), 2.5, Color32::WHITE);
+}
+
+fn fx_tabs(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: egui::Rect) {
+    let eq_tab = egui::Rect::from_min_size(
+        egui::pos2(rect.left(), rect.top() + 382.0),
+        egui::vec2(110.0, 24.0),
+    );
+    if fx_chip(
+        ui,
+        eq_tab,
+        !s.plugin_page,
+        tr("EQ / COMP"),
+        ("fx_tab", strip),
+    ) {
+        s.plugin_page = false;
+    }
+    let plugin_tab = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 118.0, rect.top() + 382.0),
+        egui::vec2(110.0, 24.0),
+    );
+    if fx_chip(
+        ui,
+        plugin_tab,
+        s.plugin_page,
+        tr("Plugin"),
+        ("fx_tab_plugin", strip),
+    ) {
+        s.plugin_page = true;
+    }
+}
+
+fn plugin_button(
+    ui: &mut egui::Ui,
+    rect: egui::Rect,
+    color: Color32,
+    label: &str,
+    id: impl std::hash::Hash + std::fmt::Debug,
+) -> bool {
+    let response = ui.interact(rect, ui.scope_id().with(id), egui::Sense::click());
+    let fill = if response.hovered() {
+        color.linear_multiply(1.25)
+    } else {
+        color
+    };
+    ui.painter().rect_filled(rect, 4.0, fill);
+    ui.painter().text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        label,
+        egui::FontId::proportional(14.0),
+        Color32::WHITE,
+    );
+    response.clicked()
+}
+
+fn insert_plugin_page(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: egui::Rect) {
+    let painter = ui.painter().clone();
+    painter.text(
+        egui::pos2(rect.left(), rect.top() + 10.0),
+        egui::Align2::LEFT_CENTER,
+        tr("Plugin slot (VST2 - 32/64 Bit)"),
+        egui::FontId::proportional(13.0),
+        Color32::WHITE,
+    );
+    let bypass = egui::Rect::from_min_size(
+        egui::pos2(rect.right() - 100.0, rect.top() + 1.0),
+        egui::vec2(100.0, 20.0),
+    );
+    if fx_chip(
+        ui,
+        bypass,
+        s.plugin_bypass[strip],
+        tr("Bypass all"),
+        ("plugin_bypass", strip),
+    ) {
+        s.plugin_bypass[strip] = !s.plugin_bypass[strip];
+        s.plugin_dirty = Some(strip);
+    }
+
+    if let Some((message, until)) = &s.plugin_error {
+        if std::time::Instant::now() >= *until {
+            s.plugin_error = None;
+        } else {
+            let until = *until;
+            let message = message.clone();
+            let error_rect = egui::Rect::from_min_size(
+                egui::pos2(rect.left(), rect.top() + 336.0),
+                egui::vec2(rect.width(), 18.0),
+            );
+            painter.text(
+                egui::pos2(error_rect.left(), error_rect.center().y),
+                egui::Align2::LEFT_CENTER,
+                short_bus_name(&message, 68),
+                egui::FontId::proportional(11.0),
+                Color32::from_rgb(255, 120, 120),
+            );
+            ui.interact(
+                error_rect,
+                ui.scope_id().with("plugin_error"),
+                egui::Sense::hover(),
+            )
+            .on_hover_text(message);
+            ui.ctx().request_repaint_after(
+                until
+                    .saturating_duration_since(std::time::Instant::now())
+                    .min(std::time::Duration::from_millis(200)),
+            );
+        }
+    }
+
+    for slot in 0..PLUGIN_SLOTS {
+        let y = rect.top() + 34.0 + slot as f32 * 38.0;
+        let name_rect =
+            egui::Rect::from_min_size(egui::pos2(rect.left(), y), egui::vec2(300.0, 26.0));
+        painter.rect_filled(name_rect, 4.0, Color32::from_gray(22));
+        painter.rect_stroke(
+            name_rect,
+            4.0,
+            egui::Stroke::new(1.0, Color32::from_gray(60)),
+            egui::StrokeKind::Inside,
+        );
+        if let Some(plugin) = &s.plugins[strip][slot] {
+            painter.text(
+                egui::pos2(name_rect.left() + 8.0, name_rect.center().y),
+                egui::Align2::LEFT_CENTER,
+                short_bus_name(&plugin.name, 34),
+                egui::FontId::proportional(12.0),
+                Color32::WHITE,
+            );
+            ui.interact(
+                name_rect,
+                ui.scope_id().with(("plugin_name", strip, slot)),
+                egui::Sense::hover(),
+            )
+            .on_hover_text(plugin.path.display().to_string());
+        } else {
+            painter.text(
+                egui::pos2(name_rect.left() + 8.0, name_rect.center().y),
+                egui::Align2::LEFT_CENTER,
+                "-",
+                egui::FontId::proportional(12.0),
+                Color32::from_gray(90),
+            );
+        }
+
+        let settings =
+            egui::Rect::from_min_size(egui::pos2(rect.left() + 306.0, y), egui::vec2(46.0, 26.0));
+        let settings_clicked = fx_chip(
+            ui,
+            settings,
+            s.plugins[strip][slot].is_some(),
+            tr("Settings"),
+            ("plugin_settings", strip, slot),
+        );
+        if settings_clicked {
+            if let Some(slot_data) = s.plugins[strip][slot].as_ref() {
+                if let Some(plugin) = slot_data.plugin.clone() {
+                    if plugin.external_editor() {
+                        // 32-bit plug-ins live in their own process and open
+                        // the editor there.
+                        plugin.open_editor(0);
+                    } else {
+                        crate::vst_editor::open(plugin, slot_data.name.clone());
+                    }
+                }
+            }
+        }
+
+        let remove =
+            egui::Rect::from_min_size(egui::pos2(rect.left() + 356.0, y), egui::vec2(30.0, 26.0));
+        if plugin_button(
+            ui,
+            remove,
+            Color32::from_rgb(205, 40, 40),
+            "X",
+            ("plugin_remove", strip, slot),
+        ) {
+            s.plugins[strip][slot] = None;
+            s.plugin_dirty = Some(strip);
+        }
+
+        let add =
+            egui::Rect::from_min_size(egui::pos2(rect.left() + 390.0, y), egui::vec2(30.0, 26.0));
+        let clicked = plugin_button(
+            ui,
+            add,
+            Color32::from_rgb(30, 160, 70),
+            "+",
+            ("plugin_add", strip, slot),
+        );
+        if clicked {
+            if let Some(path) = rfd::FileDialog::new()
+                .set_title(tr("Add a VST2 plugin"))
+                .add_filter("VST2 plugin", &["dll"])
+                .pick_file()
+            {
+                let name = path
+                    .file_name()
+                    .map(|name| name.to_string_lossy().into_owned())
+                    .unwrap_or_else(|| path.display().to_string());
+                let loaded: Result<std::sync::Arc<dyn rustysynth::InsertPlugin>, String> = (|| {
+                    let machine = rustysynth::dll_machine(&path)?;
+                    match machine {
+                        rustysynth::MACHINE_X64 => {
+                            let plugin: std::sync::Arc<dyn rustysynth::InsertPlugin> =
+                                rustysynth::VstPlugin::load(&path, 44_100.0, 512)?;
+                            Ok(plugin)
+                        }
+                        rustysynth::MACHINE_X86 => {
+                            let plugin: std::sync::Arc<dyn rustysynth::InsertPlugin> =
+                                karaoke_player::audio::BridgedPlugin::load(&path, 44_100.0, 512)?;
+                            Ok(plugin)
+                        }
+                        other => Err(format!(
+                            "{name} has an unsupported architecture (0x{other:04x})."
+                        )),
+                    }
+                })(
+                );
+                match loaded {
+                    Ok(plugin) => {
+                        s.plugins[strip][slot] = Some(PluginSlot {
+                            path,
+                            name,
+                            plugin: Some(plugin),
+                        });
+                        s.plugin_dirty = Some(strip);
+                        s.plugin_error = None;
+                    }
+                    Err(error) => {
+                        s.plugin_error = Some((
+                            error,
+                            std::time::Instant::now() + std::time::Duration::from_secs(8),
+                        ));
+                    }
+                }
+            }
+        }
+    }
+
+    fx_tabs(ui, s, strip, rect);
+}
+
+fn insert_fx_panel(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: egui::Rect) {
+    if s.plugin_page {
+        insert_plugin_page(ui, s, strip, rect);
+        return;
+    }
+    let mut fx = s.fx[strip];
+    let mut changed = false;
+    let painter = ui.painter().clone();
+
+    // Parametric EQ header.
+    let on_rect = egui::Rect::from_min_size(rect.min, egui::vec2(40.0, 20.0));
+    if fx_toggle(ui, on_rect, &mut fx.eq_on, ("fx_eq_on", strip)) {
+        changed = true;
+    }
+    painter.text(
+        egui::pos2(rect.left() + 50.0, on_rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        tr("Parametric EQ"),
+        egui::FontId::proportional(13.0),
+        Color32::WHITE,
+    );
+
+    let graph_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left(), rect.top() + 30.0),
+        egui::vec2(270.0, 140.0),
+    );
+    fx_eq_graph(&painter, graph_rect, &fx, &s.spectrum);
+
+    let band = fx.band.min(5);
+    let defaults = [120.0_f32, 500.0, 2500.0, 8000.0];
+    let knob_x = rect.left() + 304.0;
+    if band >= 4 {
+        // Low Cut / High Cut only expose a frequency knob.
+        if band == 4 {
+            if fx_knob(
+                ui,
+                egui::pos2(knob_x, rect.top() + 44.0),
+                ("fx_low_cut_freq", strip),
+                tr("Freq."),
+                &mut fx.low_cut_freq,
+                20.0,
+                20000.0,
+                80.0,
+                true,
+                "Hz",
+            ) {
+                changed = true;
+            }
+        } else if fx_knob(
+            ui,
+            egui::pos2(knob_x, rect.top() + 44.0),
+            ("fx_high_cut_freq", strip),
+            tr("Freq."),
+            &mut fx.high_cut_freq,
+            20.0,
+            20000.0,
+            12000.0,
+            true,
+            "Hz",
+        ) {
+            changed = true;
+        }
+    } else {
+        let mut freq = fx.bands[band][0];
+        let mut gain = fx.bands[band][1];
+        let mut q = fx.bands[band][2];
+        if fx_knob(
+            ui,
+            egui::pos2(knob_x, rect.top() + 44.0),
+            ("fx_freq", strip),
+            tr("Freq."),
+            &mut freq,
+            20.0,
+            20000.0,
+            defaults[band],
+            true,
+            "Hz",
+        ) {
+            changed = true;
+        }
+        if fx_knob(
+            ui,
+            egui::pos2(knob_x, rect.top() + 98.0),
+            ("fx_gain", strip),
+            tr("Gain"),
+            &mut gain,
+            -18.0,
+            18.0,
+            0.0,
+            false,
+            "dB",
+        ) {
+            changed = true;
+        }
+        let q_unit = if (band == 0 || band == 3) && q <= rustysynth::SHELF_Q {
+            if band == 0 { "low_shelf" } else { "high_shelf" }
+        } else {
+            "Q"
+        };
+        if fx_knob(
+            ui,
+            egui::pos2(knob_x, rect.top() + 152.0),
+            ("fx_q", strip),
+            tr("Q"),
+            &mut q,
+            0.2,
+            10.0,
+            if band == 0 || band == 3 { 0.71 } else { 1.0 },
+            true,
+            q_unit,
+        ) {
+            changed = true;
+        }
+        fx.bands[band] = [freq, gain, q];
+    }
+
+    // Band selectors and the two cuts (chip selects, toggle switches on/off).
+    let band_names = ["Low", "L-Mid", "H-Mid", "High"];
+    for (index, name) in band_names.iter().enumerate() {
+        let button = egui::Rect::from_min_size(
+            egui::pos2(rect.left() + index as f32 * 54.0, rect.top() + 182.0),
+            egui::vec2(50.0, 20.0),
+        );
+        if fx_chip(
+            ui,
+            button,
+            band == index,
+            tr(name),
+            ("fx_band", strip, index),
+        ) {
+            fx.band = index;
+            changed = true;
+        }
+    }
+    let low_cut = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 228.0, rect.top() + 182.0),
+        egui::vec2(56.0, 20.0),
+    );
+    if fx_chip(ui, low_cut, band == 4, tr("Low Cut"), ("fx_low_cut", strip)) {
+        fx.band = 4;
+        changed = true;
+    }
+    let low_toggle = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 288.0, rect.top() + 182.0),
+        egui::vec2(30.0, 20.0),
+    );
+    if fx_toggle(ui, low_toggle, &mut fx.low_cut, ("fx_low_cut_on", strip)) {
+        changed = true;
+    }
+    let high_cut = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 330.0, rect.top() + 182.0),
+        egui::vec2(56.0, 20.0),
+    );
+    if fx_chip(
+        ui,
+        high_cut,
+        band == 5,
+        tr("High Cut"),
+        ("fx_high_cut", strip),
+    ) {
+        fx.band = 5;
+        changed = true;
+    }
+    let high_toggle = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 390.0, rect.top() + 182.0),
+        egui::vec2(30.0, 20.0),
+    );
+    if fx_toggle(ui, high_toggle, &mut fx.high_cut, ("fx_high_cut_on", strip)) {
+        changed = true;
+    }
+
+    painter.hline(
+        rect.x_range(),
+        rect.top() + 210.0,
+        egui::Stroke::new(1.0, Color32::from_gray(55)),
+    );
+
+    // Compressor.
+    let comp_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left(), rect.top() + 220.0),
+        egui::vec2(40.0, 20.0),
+    );
+    if fx_toggle(ui, comp_rect, &mut fx.comp_on, ("fx_comp_on", strip)) {
+        changed = true;
+    }
+    painter.text(
+        egui::pos2(rect.left() + 50.0, comp_rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        tr("Compressor"),
+        egui::FontId::proportional(13.0),
+        Color32::WHITE,
+    );
+
+    if fx_knob(
+        ui,
+        egui::pos2(rect.left() + 30.0, rect.top() + 280.0),
+        ("fx_threshold", strip),
+        tr("Threshold"),
+        &mut fx.threshold,
+        -60.0,
+        0.0,
+        -20.0,
+        false,
+        "dB",
+    ) {
+        changed = true;
+    }
+    if fx_knob(
+        ui,
+        egui::pos2(rect.left() + 150.0, rect.top() + 280.0),
+        ("fx_attack", strip),
+        tr("Attack"),
+        &mut fx.attack,
+        1.0,
+        200.0,
+        5.0,
+        true,
+        "ms",
+    ) {
+        changed = true;
+    }
+    if fx_knob(
+        ui,
+        egui::pos2(rect.left() + 30.0, rect.top() + 336.0),
+        ("fx_ratio", strip),
+        tr("Ratio"),
+        &mut fx.ratio,
+        1.0,
+        20.0,
+        4.0,
+        false,
+        "ratio",
+    ) {
+        changed = true;
+    }
+    if fx_knob(
+        ui,
+        egui::pos2(rect.left() + 150.0, rect.top() + 336.0),
+        ("fx_release", strip),
+        tr("Release"),
+        &mut fx.release,
+        20.0,
+        2000.0,
+        200.0,
+        true,
+        "ms",
+    ) {
+        changed = true;
+    }
+
+    let comp_graph_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 270.0, rect.top() + 252.0),
+        egui::vec2(150.0, 124.0),
+    );
+    let input_level = if strip >= karaoke_player::audio::MIXER_STRIPS {
+        s.bus_meter[strip - karaoke_player::audio::MIXER_STRIPS]
+    } else {
+        s.meter[strip]
+    };
+    fx_comp_graph(
+        &painter,
+        comp_graph_rect,
+        fx.threshold,
+        fx.ratio,
+        input_level,
+    );
+
+    fx_tabs(ui, s, strip, rect);
+
+    if changed {
+        s.fx[strip] = fx;
+        s.fx_dirty = Some(strip);
+    }
+}
+
+fn insert_panel_contents(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize) {
+    let is_bus = strip >= karaoke_player::audio::MIXER_STRIPS;
+    let width = ui.available_width().max(170.0);
+
+    if !is_bus {
+        ui.label(
+            RichText::new(tr("Insert"))
+                .size(11.5)
+                .color(Color32::from_gray(170)),
+        );
+        ui.add_space(4.0);
+        insert_route_button(ui, s, strip, width);
+        ui.add_space(10.0);
+    }
+
+    ui.label(
+        RichText::new(tr("Send"))
+            .size(11.5)
+            .color(Color32::from_gray(170)),
+    );
+    ui.add_space(6.0);
+    for row in 0..2 {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            ui.add_space(18.0);
+            insert_send_tile(ui, s, strip, row * 2);
+            ui.add_space(24.0);
+            insert_send_tile(ui, s, strip, row * 2 + 1);
+        });
+        ui.add_space(6.0);
+    }
+
+    ui.add_space(4.0);
+    insert_separator(ui);
+    ui.add_space(8.0);
+    let (mps_rect, _) = ui.allocate_exact_size(egui::vec2(width, 24.0), egui::Sense::hover());
+    insert_mps_pan(ui, s, strip, mps_rect);
+    ui.add_space(8.0);
+    insert_separator(ui);
+    ui.add_space(8.0);
+    let (bottom_rect, _) = ui.allocate_exact_size(egui::vec2(width, 118.0), egui::Sense::hover());
+    insert_panel_strip(ui, s, strip, bottom_rect);
+}
+
+fn insert_separator(ui: &mut egui::Ui) {
+    let y = ui.cursor().top();
+    ui.painter().hline(
+        ui.max_rect().x_range(),
+        y,
+        egui::Stroke::new(1.0, Color32::from_gray(58)),
+    );
+}
+
+/// Wide "Master / Bus" button with the same dropdown list as the strip menu.
+fn insert_route_button(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, width: f32) {
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(width, 26.0), egui::Sense::click());
+    let painter = ui.painter().clone();
+    painter.rect_filled(
+        rect,
+        6.0,
+        if response.hovered() {
+            Color32::from_gray(78)
+        } else {
+            Color32::from_gray(62)
+        },
+    );
+    icons::paint(
+        &painter,
+        egui::pos2(rect.left() + 14.0, rect.center().y),
+        Icon::AudioLines,
+        14.0,
+        Color32::from_gray(200),
+    );
+    let name = if s.routes[strip] == 0 {
+        tr("Master")
+    } else {
+        short_bus_name(&bus_display_name(s, s.routes[strip] as usize - 1), 18)
+    };
+    painter.text(
+        egui::pos2(rect.left() + 28.0, rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        name,
+        egui::FontId::proportional(12.5),
+        Color32::WHITE,
+    );
+    if response.clicked() {
+        s.detail_route_open = !s.detail_route_open;
+    }
+    response.on_hover_text(tr("Route this strip to an Insert bus"));
+
+    if s.detail_route_open {
+        let area = egui::Area::new(egui::Id::unique("insert_route_menu"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(egui::pos2(rect.left(), rect.bottom() + 2.0))
+            .constrain(false)
+            .show(ui.ctx(), |ui| {
+                egui::Frame::NONE
+                    .fill(Color32::from_gray(8))
+                    .stroke(egui::Stroke::new(1.0, Color32::from_gray(70)))
+                    .corner_radius(egui::CornerRadius::same(6))
+                    .inner_margin(egui::Margin::symmetric(6, 6))
+                    .show(ui, |ui| {
+                        ui.spacing_mut().item_spacing = egui::vec2(0.0, 2.0);
+                        let mut label = tr("Master");
+                        if s.routes[strip] == 0 {
+                            label = format!("\u{2022} {label}");
+                        }
+                        if menu_item(ui, Icon::AudioLines, &label) {
+                            s.routes[strip] = 0;
+                            s.routes_dirty = true;
+                            s.detail_route_open = false;
+                        }
+                        for bus in 0..karaoke_player::audio::MIXER_BUSES {
+                            let route = bus as u8 + 1;
+                            let mut label = short_bus_name(&bus_display_name(s, bus), 16);
+                            if s.routes[strip] == route {
+                                label = format!("\u{2022} {label}");
+                            }
+                            if menu_item(ui, Icon::AudioLines, &label) {
+                                s.routes[strip] = route;
+                                s.routes_dirty = true;
+                                s.detail_route_open = false;
+                            }
+                        }
+                    });
+            });
+        let menu_rect = area.response.rect;
+        let pointer = ui.ctx().input(|i| i.pointer.interact_pos());
+        let clicked = ui.ctx().input(|i| i.pointer.any_click());
+        let inside = pointer.is_some_and(|p| rect.contains(p) || menu_rect.contains(p));
+        if clicked && !inside {
+            s.detail_route_open = false;
+        }
+    }
+}
+
+/// One effect send: the A-D tile plus the horizontal level bar underneath.
+fn insert_send_tile(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, index: usize) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(62.0, 72.0), egui::Sense::hover());
+    let painter = ui.painter().clone();
+    let icon_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 2.0, rect.top()),
+        egui::vec2(58.0, 58.0),
+    );
+    if let Some(texture) = s.textures.get(50 + index).cloned() {
+        painter.image(
+            texture.id(),
+            icon_rect,
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    }
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(1.0, Color32::from_gray(70)),
+        egui::StrokeKind::Inside,
+    );
+    let bar_rect = egui::Rect::from_min_size(
+        egui::pos2(icon_rect.left(), icon_rect.bottom() + 4.0),
+        egui::vec2(icon_rect.width(), 4.0),
+    );
+    let response = ui.interact(
+        bar_rect.expand2(egui::vec2(2.0, 6.0)),
+        ui.scope_id().with(("mixer_send", strip, index)),
+        egui::Sense::click_and_drag(),
+    );
+    if (response.clicked() || response.dragged_by(egui::PointerButton::Primary))
+        && let Some(pos) = response.interact_pointer_pos()
+    {
+        s.sends[strip][index] =
+            ((pos.x - bar_rect.left()) / bar_rect.width()).clamp(0.0, 1.0) * 100.0;
+    }
+    painter.rect_filled(bar_rect, 2.0, Color32::from_gray(55));
+    let fill = bar_rect.width() * (s.sends[strip][index] / 100.0).clamp(0.0, 1.0);
+    if fill > 0.5 {
+        painter.rect_filled(
+            egui::Rect::from_min_size(bar_rect.min, egui::vec2(fill, bar_rect.height())),
+            2.0,
+            Color32::from_rgb(226, 212, 96),
+        );
+    }
+    if response.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+    response.on_hover_text(tr("Drag to set the send level"));
+}
+
+/// Mute, solo and the left/right pan slider.
+fn insert_mps_pan(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: egui::Rect) {
+    let bus = strip.checked_sub(karaoke_player::audio::MIXER_STRIPS);
+    let muted = if let Some(bus) = bus {
+        s.bus_mutes & (1u8 << bus) != 0
+    } else {
+        s.mutes & (1u64 << strip) != 0
+    };
+    let soloed = if let Some(bus) = bus {
+        s.bus_solo == Some(bus)
+    } else {
+        s.solo == Some(strip)
+    };
+    let painter = ui.painter().clone();
+
+    let m_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 2.0, rect.center().y - 10.0),
+        egui::vec2(20.0, 20.0),
+    );
+    let s_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 26.0, rect.center().y - 10.0),
+        egui::vec2(20.0, 20.0),
+    );
+    let m_response = ui.interact(
+        m_rect,
+        ui.scope_id().with(("insert_m", strip)),
+        egui::Sense::click(),
+    );
+    let s_response = ui.interact(
+        s_rect,
+        ui.scope_id().with(("insert_s", strip)),
+        egui::Sense::click(),
+    );
+    painter.rect_filled(
+        m_rect,
+        2.0,
+        if muted {
+            Color32::from_rgb(237, 28, 36)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        m_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "M",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    painter.rect_filled(
+        s_rect,
+        2.0,
+        if soloed {
+            Color32::from_rgb(40, 200, 100)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        s_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "S",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    if m_response.clicked() {
+        if let Some(bus) = bus {
+            s.bus_mutes ^= 1u8 << bus;
+            s.buses_dirty = true;
+        } else {
+            s.mutes ^= 1u64 << strip;
+        }
+    }
+    if s_response.clicked() {
+        if let Some(bus) = bus {
+            if s.bus_solo == Some(bus) {
+                s.bus_solo = None;
+            } else {
+                s.bus_solo = Some(bus);
+                s.solo = None;
+                s.solo_drums = false;
+                s.send_solo = None;
+            }
+        } else if s.solo == Some(strip) {
+            s.solo = None;
+        } else {
+            s.solo = Some(strip);
+            s.bus_solo = None;
+            s.send_solo = None;
+        }
+    }
+    m_response.on_hover_text(if muted { tr("Unmute") } else { tr("Mute") });
+    s_response.on_hover_text(if soloed { tr("Unsolo") } else { tr("Solo") });
+
+    // Pan slider with L/R labels, to the right of M/S.
+    let label_font = egui::FontId::proportional(8.5);
+    painter.text(
+        egui::pos2(rect.left() + 54.0, rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        "L",
+        label_font.clone(),
+        Color32::from_gray(150),
+    );
+    painter.text(
+        egui::pos2(rect.right() - 2.0, rect.center().y),
+        egui::Align2::RIGHT_CENTER,
+        "R",
+        label_font,
+        Color32::from_gray(150),
+    );
+    let track = egui::Rect::from_min_max(
+        egui::pos2(rect.left() + 63.0, rect.center().y - 1.5),
+        egui::pos2(rect.right() - 12.0, rect.center().y + 1.5),
+    );
+    let pan = if let Some(bus) = bus {
+        s.bus_pans[bus]
+    } else {
+        s.pans[strip]
+    };
+    painter.rect_filled(track, 1.5, Color32::from_gray(85));
+    painter.vline(
+        track.center().x,
+        track.top() - 3.0..=track.bottom() + 3.0,
+        egui::Stroke::new(1.0, Color32::from_gray(135)),
+    );
+    let knob_x = track.left() + track.width() * ((pan + 1.0) * 0.5).clamp(0.0, 1.0);
+    painter.rect_filled(
+        egui::Rect::from_center_size(egui::pos2(knob_x, track.center().y), egui::vec2(10.0, 6.0)),
+        3.0,
+        Color32::WHITE,
+    );
+    let pan_response = ui.interact(
+        track.expand2(egui::vec2(2.0, 8.0)),
+        ui.scope_id().with(("insert_pan", strip)),
+        egui::Sense::click_and_drag(),
+    );
+    if pan_response.double_clicked() {
+        if let Some(bus) = bus {
+            s.bus_pans[bus] = 0.0;
+        } else {
+            s.pans[strip] = 0.0;
+        }
+    } else if (pan_response.clicked() || pan_response.dragged_by(egui::PointerButton::Primary))
+        && let Some(pos) = pan_response.interact_pointer_pos()
+    {
+        let value = ((pos.x - track.left()) / track.width() * 2.0 - 1.0).clamp(-1.0, 1.0);
+        if let Some(bus) = bus {
+            s.bus_pans[bus] = value;
+        } else {
+            s.pans[strip] = value;
+        }
+    }
+    pan_response.on_hover_text(tr("Pan"));
+}
+
+/// Stereo meter, volume fader, artwork and name at the bottom of the panel.
+fn insert_panel_strip(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: egui::Rect) {
+    let bus = strip.checked_sub(karaoke_player::audio::MIXER_STRIPS);
+    let painter = ui.painter().clone();
+
+    let meter_l = egui::Rect::from_min_size(rect.min, egui::vec2(12.0, 96.0));
+    let meter_r = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + 15.0, rect.top()),
+        egui::vec2(12.0, 96.0),
+    );
+    let (level_l, level_r) = if let Some(bus) = bus {
+        (s.bus_meter_left[bus], s.bus_meter_right[bus])
+    } else {
+        (s.meter_left[strip], s.meter_right[strip])
+    };
+    paint_mixer_meter(&painter, meter_l, level_l);
+    paint_mixer_meter(&painter, meter_r, level_r);
+
+    let fader_rect = egui::Rect::from_min_max(
+        egui::pos2(rect.left() + 52.0, rect.top()),
+        egui::pos2(rect.left() + 70.0, rect.top() + 96.0),
+    );
+    let fader_response = ui.interact(
+        fader_rect,
+        ui.scope_id().with(("insert_f", strip)),
+        egui::Sense::click_and_drag(),
+    );
+    let mut volume = if let Some(bus) = bus {
+        s.bus_volumes[bus]
+    } else {
+        s.volumes[strip]
+    };
+    let previous = volume;
+    paint_mixer_fader(
+        &painter,
+        fader_rect,
+        &mut volume,
+        &fader_response,
+        200.0,
+        false,
+    );
+    if volume != previous {
+        if let Some(bus) = bus {
+            s.bus_volumes[bus] = volume;
+            s.buses_dirty = true;
+        } else {
+            s.volumes[strip] = volume;
+        }
+    }
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::pos2(rect.right() - 96.0, rect.top()),
+        egui::vec2(96.0, 96.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    let texture_index = if let Some(bus) = bus {
+        karaoke_player::audio::MIXER_STRIPS + 5 + bus
+    } else {
+        strip
+    };
+    if let Some(texture) = s.textures.get(texture_index).cloned() {
+        painter.image(
+            texture.id(),
+            icon_rect.shrink(5.0),
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    }
+    let name = if let Some(bus) = bus {
+        bus_display_name(s, bus)
+    } else if strip < karaoke_player::audio::MIXER_GROUPS {
+        tr(karaoke_player::audio::MIXER_GROUP_NAMES[strip])
+    } else {
+        tr(karaoke_player::audio::MIXER_DRUM_NAMES[strip - karaoke_player::audio::MIXER_GROUPS])
+    };
+    painter.text(
+        egui::pos2(icon_rect.center().x, icon_rect.bottom() + 4.0),
+        egui::Align2::CENTER_TOP,
+        short_bus_name(&name, 16),
+        egui::FontId::proportional(11.5),
+        Color32::WHITE,
+    );
+}
+
+fn mixer_lock(ui: &mut egui::Ui, s: &mut MixerUi, kind: usize) {
+    let (on, number, texture_index) = match kind {
+        0 => (s.lock_kick, s.lock_kick_note, 38usize),
+        1 => (s.lock_snare, s.lock_snare_note, 39),
+        2 => (s.lock_drum_kit, s.lock_drum_program, 40),
+        _ => (s.lock_bass, s.lock_bass_program, 41),
+    };
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(97.0, 30.0), egui::Sense::click());
+    let painter = ui.painter();
+    let texture = s.textures[texture_index].clone();
+    painter.image(
+        texture.id(),
+        egui::Rect::from_min_size(
+            egui::Pos2::new(rect.left() + 10.0, rect.top()),
+            egui::vec2(30.0, 30.0),
+        ),
+        egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+        Color32::WHITE,
+    );
+    let box_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 51.0, rect.center().y - 12.0),
+        egui::vec2(46.0, 24.0),
+    );
+    painter.rect_filled(
+        box_rect,
+        6.0,
+        if on {
+            Color32::from_rgb(237, 28, 36)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        box_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        format!("{number}"),
+        egui::FontId::proportional(15.0),
+        Color32::WHITE,
+    );
+    if response.clicked() {
+        match kind {
+            0 => s.lock_kick = !s.lock_kick,
+            1 => s.lock_snare = !s.lock_snare,
+            2 => s.lock_drum_kit = !s.lock_drum_kit,
+            _ => s.lock_bass = !s.lock_bass,
+        }
+        s.locks_dirty = true;
+    }
+    response.context_menu(|ui| match kind {
+        0 => {
+            for &(note, name) in KICK_NOTES.iter() {
+                if ui
+                    .selectable_label(s.lock_kick_note == note, name)
+                    .clicked()
+                {
+                    s.lock_kick_note = note;
+                    s.locks_dirty = true;
+                    ui.close();
+                }
+            }
+        }
+        1 => {
+            for &(note, name) in SNARE_NOTES.iter() {
+                if ui
+                    .selectable_label(s.lock_snare_note == note, name)
+                    .clicked()
+                {
+                    s.lock_snare_note = note;
+                    s.locks_dirty = true;
+                    ui.close();
+                }
+            }
+        }
+        2 => {
+            for &(program, name) in DRUM_KITS.iter() {
+                if ui
+                    .selectable_label(s.lock_drum_program == program, name)
+                    .clicked()
+                {
+                    s.lock_drum_program = program;
+                    s.locks_dirty = true;
+                    ui.close();
+                }
+            }
+        }
+        _ => {
+            for &(program, name) in BASS_PROGRAMS.iter() {
+                if ui
+                    .selectable_label(s.lock_bass_program == program, name)
+                    .clicked()
+                {
+                    s.lock_bass_program = program;
+                    s.locks_dirty = true;
+                    ui.close();
+                }
+            }
+        }
+    });
+}
+
+/// Convert a linear peak to a 0..1 display level on a -60..0 dB scale.
+fn meter_norm(level: f32) -> f32 {
+    if level <= 0.000_02 {
+        0.0
+    } else {
+        ((20.0 * level.log10() + 60.0) / 60.0).clamp(0.0, 1.0)
+    }
+}
+
+/// Advance one peak meter: instant attack, a short hold, then a slow fall.
+fn meter_next(level: f32, hold: f32, target: f32, dt: f32) -> (f32, f32) {
+    let target = meter_norm(target);
+    if target >= level {
+        (target, 0.30)
+    } else if hold > 0.0 {
+        (level, (hold - dt).max(0.0))
+    } else {
+        ((level - dt * 0.8).max(0.0), 0.0)
+    }
+}
+
+fn paint_mixer_meter(painter: &egui::Painter, rect: egui::Rect, level: f32) {
+    const SEGMENTS: usize = 12;
+    const RED_SEGMENTS: usize = 4;
+    let gap = 3.0;
+    let height = ((rect.height() - gap * (SEGMENTS as f32 - 1.0)) / SEGMENTS as f32).max(1.0);
+    let lit = (level.clamp(0.0, 1.0) * SEGMENTS as f32).round() as usize;
+    for index in 0..SEGMENTS {
+        let top = rect.bottom() - (index as f32 + 1.0) * height - index as f32 * gap;
+        let segment = egui::Rect::from_min_size(
+            egui::Pos2::new(rect.left(), top),
+            egui::vec2(rect.width(), height),
+        );
+        let (lit_color, off_color) = if index >= SEGMENTS - RED_SEGMENTS {
+            (Color32::from_rgb(210, 36, 28), Color32::from_rgb(74, 0, 0))
+        } else {
+            (Color32::from_rgb(0, 155, 175), Color32::from_rgb(0, 64, 74))
+        };
+        painter.rect_filled(
+            segment,
+            1.0,
+            if index < lit { lit_color } else { off_color },
+        );
+    }
+}
+
+fn paint_mixer_fader(
+    painter: &egui::Painter,
+    rect: egui::Rect,
+    value: &mut f32,
+    response: &egui::Response,
+    max: f32,
+    selected: bool,
+) {
+    let rail = egui::Rect::from_center_size(rect.center(), egui::vec2(3.0, rect.height()));
+    painter.rect_filled(rail, 1.5, Color32::from_gray(100));
+    if (response.clicked() || response.dragged_by(egui::PointerButton::Primary))
+        && let Some(pos) = response.interact_pointer_pos()
+    {
+        let t = ((rect.bottom() - pos.y) / rect.height()).clamp(0.0, 1.0);
+        *value = t * max;
+    }
+    let t = (*value / max).clamp(0.0, 1.0);
+    let y = rect.bottom() - rect.height() * t;
+    painter.rect_filled(
+        egui::Rect::from_center_size(egui::Pos2::new(rect.center().x, y), egui::vec2(18.0, 8.0)),
+        4.0,
+        if selected {
+            Color32::from_rgb(0, 125, 210)
+        } else {
+            Color32::WHITE
+        },
+    );
+}
+
+fn mixer_strip(ui: &mut egui::Ui, s: &mut MixerUi, index: usize, height: f32) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(73.0, height), egui::Sense::hover());
+    let painter = ui.painter().clone();
+    let muted = s.mutes & (1u64 << index) != 0;
+    let soloed = s.solo == Some(index);
+    let blocked = s.solo.is_some_and(|selected| selected != index)
+        || (s.solo_drums && index < karaoke_player::audio::MIXER_GROUPS)
+        || s.bus_solo
+            .is_some_and(|bus| s.routes[index] != bus as u8 + 1);
+    let background = if muted {
+        Color32::from_rgb(55, 18, 18)
+    } else if soloed {
+        Color32::from_rgb(16, 50, 24)
+    } else if blocked {
+        Color32::from_rgb(38, 16, 16)
+    } else {
+        Color32::BLACK
+    };
+    painter.rect_filled(rect, 0.0, background);
+
+    let m_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 14.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let s_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 35.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let m_response = ui.interact(
+        m_rect,
+        ui.scope_id().with(("mixer_m", index)),
+        egui::Sense::click(),
+    );
+    let s_response = ui.interact(
+        s_rect,
+        ui.scope_id().with(("mixer_s", index)),
+        egui::Sense::click(),
+    );
+    painter.rect_filled(
+        m_rect,
+        2.0,
+        if muted {
+            Color32::from_rgb(237, 28, 36)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        m_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "M",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    painter.rect_filled(
+        s_rect,
+        2.0,
+        if soloed {
+            Color32::from_rgb(40, 200, 100)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        s_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "S",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    if m_response.clicked() {
+        s.mutes ^= 1u64 << index;
+    }
+    if s_response.clicked() {
+        let next = if soloed { None } else { Some(index) };
+        s.solo = next;
+        if next.is_some() {
+            s.bus_solo = None;
+            s.send_solo = None;
+        }
+    }
+
+    let icon_top = rect.bottom() - 90.0;
+    let meter_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 15.0, rect.top() + 60.0),
+        egui::Pos2::new(rect.left() + 27.0, icon_top - 10.0),
+    );
+    paint_mixer_meter(&painter, meter_rect, s.meter[index]);
+
+    let fader_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 34.0, rect.top() + 20.0),
+        egui::Pos2::new(rect.left() + 58.0, icon_top - 10.0),
+    );
+    let response = ui.interact(
+        fader_rect,
+        ui.scope_id().with(("mixer_f", index)),
+        egui::Sense::click_and_drag(),
+    );
+    let selected = s.selected == Some(index);
+    paint_mixer_fader(
+        &painter,
+        fader_rect,
+        &mut s.volumes[index],
+        &response,
+        200.0,
+        selected,
+    );
+    if response.clicked_by(egui::PointerButton::Middle) {
+        // Middle click picks this fader for the mouse wheel without changing
+        // its value; a second middle click releases it so the wheel scrolls
+        // the channel strip again.
+        s.selected = if selected { None } else { Some(index) };
+    }
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 10.0, icon_top),
+        egui::vec2(52.0, 50.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    let texture = s.textures[index].clone();
+    painter.image(
+        texture.id(),
+        icon_rect.shrink(4.0),
+        egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+        Color32::WHITE,
+    );
+    let icon_response = ui.interact(
+        icon_rect,
+        ui.scope_id().with(("mixer_route", index)),
+        egui::Sense::click(),
+    );
+    if icon_response.secondary_clicked()
+        && let Some(pos) = ui.ctx().input(|i| i.pointer.interact_pos())
+    {
+        s.insert_root = Some((index, pos));
+        s.insert_strip = None;
+        s.insert_pos = None;
+    }
+    if icon_response.clicked() {
+        s.open_detail(index);
+    }
+    icon_response.on_hover_text(tr("Open Insert / Send"));
+    let name = if index < karaoke_player::audio::MIXER_GROUPS {
+        karaoke_player::audio::MIXER_GROUP_NAMES[index]
+    } else {
+        karaoke_player::audio::MIXER_DRUM_NAMES[index - karaoke_player::audio::MIXER_GROUPS]
+    };
+    painter.text(
+        egui::Pos2::new(rect.center().x, icon_rect.bottom() + 3.0),
+        egui::Align2::CENTER_TOP,
+        tr(name),
+        egui::FontId::proportional(11.5),
+        Color32::WHITE,
+    );
+}
+
+fn mixer_bus_strip(ui: &mut egui::Ui, s: &mut MixerUi, bus: usize, height: f32) {
+    let muted = s.bus_mutes & (1u8 << bus) != 0;
+    let soloed = s.bus_solo == Some(bus);
+    let blocked = s.bus_solo.is_some_and(|selected| selected != bus);
+    let background = if muted {
+        Color32::from_rgb(55, 18, 18)
+    } else if soloed {
+        Color32::from_rgb(16, 50, 24)
+    } else if blocked {
+        Color32::from_rgb(38, 16, 16)
+    } else {
+        Color32::BLACK
+    };
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(73.0, height), egui::Sense::hover());
+    let painter = ui.painter().clone();
+    painter.rect_filled(rect, 0.0, background);
+
+    let m_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 14.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let s_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 35.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let m_response = ui.interact(
+        m_rect,
+        ui.scope_id().with(("mixer_bus_m", bus)),
+        egui::Sense::click(),
+    );
+    let s_response = ui.interact(
+        s_rect,
+        ui.scope_id().with(("mixer_bus_s", bus)),
+        egui::Sense::click(),
+    );
+    painter.rect_filled(
+        m_rect,
+        2.0,
+        if muted {
+            Color32::from_rgb(237, 28, 36)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        m_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "M",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    painter.rect_filled(
+        s_rect,
+        2.0,
+        if soloed {
+            Color32::from_rgb(40, 200, 100)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        s_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "S",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    if m_response.clicked() {
+        s.bus_mutes ^= 1u8 << bus;
+        s.buses_dirty = true;
+    }
+    if s_response.clicked() {
+        if s.bus_solo == Some(bus) {
+            s.bus_solo = None;
+        } else {
+            s.bus_solo = Some(bus);
+            s.solo = None;
+            s.solo_drums = false;
+            s.send_solo = None;
+        }
+    }
+    m_response.on_hover_text(if muted { tr("Unmute") } else { tr("Mute") });
+    s_response.on_hover_text(if soloed { tr("Unsolo") } else { tr("Solo") });
+
+    let icon_top = rect.bottom() - 90.0;
+    let meter_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 15.0, rect.top() + 60.0),
+        egui::Pos2::new(rect.left() + 27.0, icon_top - 10.0),
+    );
+    paint_mixer_meter(&painter, meter_rect, s.bus_meter[bus]);
+
+    let fader_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 34.0, rect.top() + 20.0),
+        egui::Pos2::new(rect.left() + 58.0, icon_top - 10.0),
+    );
+    let response = ui.interact(
+        fader_rect,
+        ui.scope_id().with(("mixer_bus_f", bus)),
+        egui::Sense::click_and_drag(),
+    );
+    let selected = s.selected == Some(karaoke_player::audio::MIXER_STRIPS + 1 + bus);
+    let previous = s.bus_volumes[bus];
+    paint_mixer_fader(
+        &painter,
+        fader_rect,
+        &mut s.bus_volumes[bus],
+        &response,
+        200.0,
+        selected,
+    );
+    if s.bus_volumes[bus] != previous {
+        s.buses_dirty = true;
+    }
+    if response.clicked_by(egui::PointerButton::Middle) {
+        // Middle click only picks the fader for the wheel; the value stays put.
+        s.selected = if selected {
+            None
+        } else {
+            Some(karaoke_player::audio::MIXER_STRIPS + 1 + bus)
+        };
+    }
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 10.0, icon_top),
+        egui::vec2(52.0, 50.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    if let Some(texture) = s
+        .textures
+        .get(karaoke_player::audio::MIXER_STRIPS + 5 + bus)
+        .cloned()
+    {
+        painter.image(
+            texture.id(),
+            icon_rect.shrink(4.0),
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    }
+    let icon_response = ui.interact(
+        icon_rect,
+        ui.scope_id().with(("mixer_bus_open", bus)),
+        egui::Sense::click(),
+    );
+    if icon_response.clicked() {
+        s.open_detail(karaoke_player::audio::MIXER_STRIPS + bus);
+    }
+    icon_response.on_hover_text(tr("Open Insert / Send"));
+
+    let label_rect = egui::Rect::from_center_size(
+        egui::Pos2::new(rect.center().x, icon_rect.bottom() + 9.0),
+        egui::vec2(66.0, 16.0),
+    );
+    if s.rename_bus == Some(bus) {
+        painter.rect_filled(label_rect, 2.0, Color32::from_gray(32));
+        let mut buffer = s.rename_buffer.clone();
+        // A dedicated child UI keeps the inline editor out of the strip row
+        // layout, so showing it cannot move the other bus strips.
+        let mut child = ui.new_child(
+            egui::UiBuilder::new()
+                .id_salt(("mixer_bus_rename", bus))
+                .max_rect(label_rect)
+                .layout(egui::Layout::top_down(egui::Align::Min)),
+        );
+        child.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+        let response = child.add_sized(
+            label_rect.size(),
+            egui::TextEdit::singleline(&mut buffer)
+                .font(egui::FontId::proportional(10.5))
+                .margin(egui::vec2(2.0, 1.0))
+                .frame(egui::Frame::NONE)
+                .text_color(Color32::WHITE),
+        );
+        s.rename_buffer = buffer;
+        if s.rename_focus {
+            response.request_focus();
+            // Select the whole name so typing replaces it; the text stays
+            // visible instead of looking like the name was deleted.
+            if let Some(mut state) = egui::text_edit::TextEditState::load(ui.ctx(), response.id) {
+                let end = egui::text::CCursor::new(s.rename_buffer.chars().count());
+                state
+                    .cursor
+                    .set_char_range(Some(egui::text::CCursorRange::two(
+                        egui::text::CCursor::new(0),
+                        end,
+                    )));
+                state.store(ui.ctx(), response.id);
+            }
+            s.rename_focus = false;
+        }
+        let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        if response.lost_focus() || escape {
+            if !escape {
+                let name = bus_name_after_edit(bus, &s.rename_buffer);
+                if s.bus_names[bus] != name {
+                    s.bus_names[bus] = name;
+                    s.names_dirty = true;
+                }
+            }
+            s.rename_bus = None;
+        }
+    } else {
+        let name = bus_display_name(s, bus);
+        let display = if name.chars().count() > 10 {
+            format!("{}…", name.chars().take(9).collect::<String>())
+        } else {
+            name.clone()
+        };
+        painter.text(
+            egui::Pos2::new(rect.center().x, icon_rect.bottom() + 3.0),
+            egui::Align2::CENTER_TOP,
+            display,
+            egui::FontId::proportional(11.5),
+            Color32::WHITE,
+        );
+        let label_response = ui.interact(
+            label_rect,
+            ui.scope_id().with(("mixer_bus_name", bus)),
+            egui::Sense::click(),
+        );
+        if label_response.double_clicked() {
+            s.rename_bus = Some(bus);
+            s.rename_send = None;
+            s.rename_buffer = s.bus_names[bus].clone();
+            s.rename_focus = true;
+        }
+        label_response.on_hover_text(format!("{}\n{}", name, tr("Double-click to rename")));
+    }
+}
+
+/// Default bus labels follow the UI language until the user renames them.
+fn bus_display_name(s: &MixerUi, bus: usize) -> String {
+    let name = &s.bus_names[bus];
+    if name.as_str() == karaoke_player::audio::MIXER_DEFAULT_BUS_NAMES[bus] {
+        tr_args("Bus {}", &[&(bus + 1)])
+    } else {
+        name.clone()
+    }
+}
+
+/// Trim a renamed bus and fall back to the default label when cleared.
+fn bus_name_after_edit(bus: usize, text: &str) -> String {
+    let name: String = text.trim().chars().take(24).collect();
+    if name.is_empty() {
+        karaoke_player::audio::MIXER_DEFAULT_BUS_NAMES[bus].to_owned()
+    } else {
+        name
+    }
+}
+
+/// Default send labels follow the UI language until the user renames them.
+fn send_display_name(s: &MixerUi, send: usize) -> String {
+    let name = &s.send_names[send];
+    if name.as_str() == karaoke_player::audio::MIXER_DEFAULT_SEND_NAMES[send] {
+        let letter = (b'A' + send as u8) as char;
+        format!("{} {letter}", tr("Send"))
+    } else {
+        name.clone()
+    }
+}
+
+/// Trim a renamed send and fall back to the default label when cleared.
+fn send_name_after_edit(send: usize, text: &str) -> String {
+    let name: String = text.trim().chars().take(24).collect();
+    if name.is_empty() {
+        karaoke_player::audio::MIXER_DEFAULT_SEND_NAMES[send].to_owned()
+    } else {
+        name
+    }
+}
+
+fn mixer_send_strip(ui: &mut egui::Ui, s: &mut MixerUi, send: usize, height: f32) {
+    let muted = s.send_mutes & (1u8 << send) != 0;
+    let soloed = s.send_solo == Some(send);
+    let blocked = s.send_solo.is_some_and(|selected| selected != send);
+    let background = if muted {
+        Color32::from_rgb(55, 18, 18)
+    } else if soloed {
+        Color32::from_rgb(16, 50, 24)
+    } else if blocked {
+        Color32::from_rgb(38, 16, 16)
+    } else {
+        Color32::BLACK
+    };
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(73.0, height), egui::Sense::hover());
+    let painter = ui.painter().clone();
+    painter.rect_filled(rect, 0.0, background);
+
+    let m_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 14.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let s_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 12.0, rect.top() + 35.0),
+        egui::vec2(19.0, 17.0),
+    );
+    let m_response = ui.interact(
+        m_rect,
+        ui.scope_id().with(("mixer_send_m", send)),
+        egui::Sense::click(),
+    );
+    let s_response = ui.interact(
+        s_rect,
+        ui.scope_id().with(("mixer_send_s", send)),
+        egui::Sense::click(),
+    );
+    painter.rect_filled(
+        m_rect,
+        2.0,
+        if muted {
+            Color32::from_rgb(237, 28, 36)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        m_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "M",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    painter.rect_filled(
+        s_rect,
+        2.0,
+        if soloed {
+            Color32::from_rgb(40, 200, 100)
+        } else {
+            Color32::from_gray(100)
+        },
+    );
+    painter.text(
+        s_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "S",
+        egui::FontId::proportional(11.0),
+        Color32::WHITE,
+    );
+    if m_response.clicked() {
+        s.send_mutes ^= 1u8 << send;
+    }
+    if s_response.clicked() {
+        if s.send_solo == Some(send) {
+            s.send_solo = None;
+        } else {
+            s.send_solo = Some(send);
+            s.solo = None;
+            s.solo_drums = false;
+            s.bus_solo = None;
+        }
+    }
+    m_response.on_hover_text(if muted { tr("Unmute") } else { tr("Mute") });
+    s_response.on_hover_text(if soloed { tr("Unsolo") } else { tr("Solo") });
+
+    let icon_top = rect.bottom() - 90.0;
+    let meter_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 15.0, rect.top() + 60.0),
+        egui::Pos2::new(rect.left() + 27.0, icon_top - 10.0),
+    );
+    paint_mixer_meter(&painter, meter_rect, s.send_meter[send]);
+
+    let fader_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 34.0, rect.top() + 20.0),
+        egui::Pos2::new(rect.left() + 58.0, icon_top - 10.0),
+    );
+    let response = ui.interact(
+        fader_rect,
+        ui.scope_id().with(("mixer_send_f", send)),
+        egui::Sense::click_and_drag(),
+    );
+    let selection =
+        karaoke_player::audio::MIXER_STRIPS + 1 + karaoke_player::audio::MIXER_BUSES + send;
+    let selected = s.selected == Some(selection);
+    let previous = s.send_volumes[send];
+    paint_mixer_fader(
+        &painter,
+        fader_rect,
+        &mut s.send_volumes[send],
+        &response,
+        200.0,
+        selected,
+    );
+    if s.send_volumes[send] != previous {
+        s.sends_dirty = true;
+    }
+    if response.clicked_by(egui::PointerButton::Middle) {
+        // Middle click picks the fader for the wheel without moving it.
+        s.selected = if selected { None } else { Some(selection) };
+    }
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 10.0, icon_top),
+        egui::vec2(52.0, 50.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    if let Some(texture) = s.textures.get(50 + send).cloned() {
+        painter.image(
+            texture.id(),
+            icon_rect.shrink(4.0),
+            egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    }
+    let icon_response = ui.interact(
+        icon_rect,
+        ui.scope_id().with(("mixer_send_icon", send)),
+        egui::Sense::click(),
+    );
+    icon_response.on_hover_text(tr("Effect send"));
+
+    let label_rect = egui::Rect::from_center_size(
+        egui::Pos2::new(rect.center().x, icon_rect.bottom() + 9.0),
+        egui::vec2(66.0, 16.0),
+    );
+    if s.rename_send == Some(send) {
+        painter.rect_filled(label_rect, 2.0, Color32::from_gray(32));
+        let mut buffer = s.rename_buffer.clone();
+        let mut child = ui.new_child(
+            egui::UiBuilder::new()
+                .id_salt(("mixer_send_rename", send))
+                .max_rect(label_rect)
+                .layout(egui::Layout::top_down(egui::Align::Min)),
+        );
+        child.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+        let response = child.add_sized(
+            label_rect.size(),
+            egui::TextEdit::singleline(&mut buffer)
+                .font(egui::FontId::proportional(10.5))
+                .margin(egui::vec2(2.0, 1.0))
+                .frame(egui::Frame::NONE)
+                .text_color(Color32::WHITE),
+        );
+        s.rename_buffer = buffer;
+        if s.rename_focus {
+            response.request_focus();
+            if let Some(mut state) = egui::text_edit::TextEditState::load(ui.ctx(), response.id) {
+                let end = egui::text::CCursor::new(s.rename_buffer.chars().count());
+                state
+                    .cursor
+                    .set_char_range(Some(egui::text::CCursorRange::two(
+                        egui::text::CCursor::new(0),
+                        end,
+                    )));
+                state.store(ui.ctx(), response.id);
+            }
+            s.rename_focus = false;
+        }
+        let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        if response.lost_focus() || escape {
+            if !escape {
+                let name = send_name_after_edit(send, &s.rename_buffer);
+                if s.send_names[send] != name {
+                    s.send_names[send] = name;
+                    s.sends_dirty = true;
+                }
+            }
+            s.rename_send = None;
+        }
+    } else {
+        let name = send_display_name(s, send);
+        let display = if name.chars().count() > 10 {
+            format!("{}\u{2026}", name.chars().take(9).collect::<String>())
+        } else {
+            name.clone()
+        };
+        painter.text(
+            egui::Pos2::new(rect.center().x, icon_rect.bottom() + 3.0),
+            egui::Align2::CENTER_TOP,
+            display,
+            egui::FontId::proportional(11.5),
+            Color32::WHITE,
+        );
+        let label_response = ui.interact(
+            label_rect,
+            ui.scope_id().with(("mixer_send_name", send)),
+            egui::Sense::click(),
+        );
+        if label_response.double_clicked() {
+            s.rename_send = Some(send);
+            s.rename_bus = None;
+            s.rename_buffer = s.send_names[send].clone();
+            s.rename_focus = true;
+        }
+        label_response.on_hover_text(format!("{}\n{}", name, tr("Double-click to rename")));
+    }
+}
+
+fn mixer_master(ui: &mut egui::Ui, s: &mut MixerUi, width: f32, height: f32) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
+    let painter = ui.painter().clone();
+    painter.vline(
+        rect.left(),
+        rect.y_range(),
+        egui::Stroke::new(1.0, Color32::from_gray(70)),
+    );
+    let icon_top = rect.bottom() - 90.0;
+    let meter_top = rect.top() + 20.0;
+    for (offset, level) in [(25.0, s.master_l), (44.0, s.master_r)] {
+        let meter_rect = egui::Rect::from_min_max(
+            egui::Pos2::new(rect.left() + offset, meter_top),
+            egui::Pos2::new(rect.left() + offset + 14.0, icon_top - 10.0),
+        );
+        paint_mixer_meter(&painter, meter_rect, level);
+    }
+    let fader_rect = egui::Rect::from_min_max(
+        egui::Pos2::new(rect.left() + 68.0, meter_top),
+        egui::Pos2::new(rect.left() + 92.0, icon_top - 10.0),
+    );
+    let response = ui.interact(
+        fader_rect,
+        ui.scope_id().with("mixer_master_fader"),
+        egui::Sense::click_and_drag(),
+    );
+    let selected = s.selected == Some(karaoke_player::audio::MIXER_STRIPS);
+    paint_mixer_fader(
+        &painter,
+        fader_rect,
+        &mut s.master,
+        &response,
+        100.0,
+        selected,
+    );
+    if response.clicked_by(egui::PointerButton::Middle) {
+        // Middle click picks the Master fader for the wheel without moving it.
+        s.selected = if selected {
+            None
+        } else {
+            Some(karaoke_player::audio::MIXER_STRIPS)
+        };
+    }
+
+    let icon_rect = egui::Rect::from_min_size(
+        egui::Pos2::new(rect.left() + 29.0, icon_top),
+        egui::vec2(52.0, 50.0),
+    );
+    painter.rect_filled(icon_rect, 1.0, Color32::BLACK);
+    painter.rect_stroke(
+        icon_rect,
+        1.0,
+        egui::Stroke::new(2.0, Color32::from_gray(100)),
+        egui::StrokeKind::Inside,
+    );
+    let texture = s.textures[37].clone();
+    painter.image(
+        texture.id(),
+        icon_rect.shrink(4.0),
+        egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0)),
+        Color32::WHITE,
+    );
+    painter.text(
+        egui::Pos2::new(rect.left() + 55.0, icon_rect.bottom() + 3.0),
+        egui::Align2::CENTER_TOP,
+        tr("Master"),
+        egui::FontId::proportional(11.5),
+        Color32::WHITE,
+    );
+}
+
 impl eframe::App for KaraokeApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
@@ -12472,6 +17414,8 @@ impl eframe::App for KaraokeApp {
             self.playlist_panel(ui);
         }
         self.central(ui);
+        self.chord_panel(&ctx);
+        self.indicator_overlay(&ctx);
         if self.lyric_overlay_visible {
             self.lyric_search_overlay(&ctx);
         }
@@ -12480,6 +17424,11 @@ impl eframe::App for KaraokeApp {
 
         self.draw_settings_window(&ctx);
         self.poll_settings_window(&ctx);
+        self.draw_mixer_window(&ctx);
+        self.sync_mixer(&ctx);
+        self.draw_insert_panel(&ctx);
+        self.draw_tuner_window(&ctx);
+        self.sync_tuner(&ctx);
         if self.song_restore_confirm.load(Ordering::Relaxed) {
             self.draw_song_restore_confirm(&ctx);
         }
@@ -15403,9 +20352,10 @@ fn tools_submenu(
     pos: Pos2,
     alpha: f32,
     controller_open: bool,
+    chord_display: bool,
 ) -> (Option<MenuAction>, Rect) {
     const WIDTH: f32 = 188.0;
-    const HEIGHT: f32 = 38.0;
+    const HEIGHT: f32 = 64.0;
     let screen = ctx.content_rect();
     let pos = Pos2::new(
         pos.x.min(screen.right() - WIDTH).max(screen.left()),
@@ -15435,6 +20385,14 @@ fn tools_submenu(
                     };
                     if menu_item(ui, Icon::AudioLines, &label) {
                         action = Some(MenuAction::MidiController);
+                    }
+                    let label = if chord_display {
+                        format!("\u{2022} {}", tr("Chord display"))
+                    } else {
+                        tr("Chord display")
+                    };
+                    if menu_item(ui, Icon::Music, &label) {
+                        action = Some(MenuAction::ToggleChords);
                     }
                 });
         });
@@ -16583,6 +21541,75 @@ fn install_style(ctx: &egui::Context) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mixer_gains_use_strip_volume_and_follow_solo() {
+        let mut volumes = [100.0; karaoke_player::audio::MIXER_STRIPS];
+        let mut routes = [0u8; karaoke_player::audio::MIXER_STRIPS];
+        let gains = mixer_gain_array(&volumes, 0, None, false, &routes, None);
+        // 100 is the centre of the 0..200 fader and must be unity.
+        assert!((gains[0] - 1.0).abs() < 1e-6);
+
+        volumes[7] = 50.0;
+        let minus_six_db = 10.0f32.powf(-6.0 / 20.0);
+        let gains = mixer_gain_array(&volumes, 0, None, false, &routes, None);
+        assert!((gains[7] - minus_six_db).abs() < 1e-4);
+
+        // A solo silences every other strip but keeps the selected one.
+        let gains = mixer_gain_array(&volumes, 0, Some(7), false, &routes, None);
+        assert!((gains[7] - minus_six_db).abs() < 1e-4);
+        assert_eq!(gains[0], 0.0);
+        assert_eq!(gains[8], 0.0);
+
+        // Drum Solo only blocks the instrument strips.
+        let gains = mixer_gain_array(&volumes, 0, None, true, &routes, None);
+        assert_eq!(gains[0], 0.0);
+        let drum = karaoke_player::audio::MIXER_GROUPS;
+        assert!((gains[drum] - 1.0).abs() < 1e-6);
+
+        // The top of the fader gives +12 dB of headroom for quiet instruments.
+        volumes[7] = 200.0;
+        let gains = mixer_gain_array(&volumes, 0, None, false, &routes, None);
+        assert!((gains[7] - 10.0f32.powf(12.0 / 20.0)).abs() < 1e-4);
+
+        // A bus solo blocks the Master-direct strips and other buses.
+        routes[7] = 2;
+        let gains = mixer_gain_array(&volumes, 0, None, false, &routes, Some(1));
+        assert!((gains[7] - 10.0f32.powf(12.0 / 20.0)).abs() < 1e-4);
+        assert_eq!(gains[0], 0.0);
+
+        // Mute still wins over the fader value.
+        let gains = mixer_gain_array(&volumes, 1 << 7, None, false, &routes, None);
+        assert_eq!(gains[7], 0.0);
+    }
+
+    #[test]
+    fn cleared_bus_name_falls_back_to_the_default() {
+        assert_eq!(
+            bus_name_after_edit(2, "   "),
+            karaoke_player::audio::MIXER_DEFAULT_BUS_NAMES[2]
+        );
+        assert_eq!(bus_name_after_edit(4, "  Drums  "), "Drums");
+        assert_eq!(bus_name_after_edit(0, &"x".repeat(40)).chars().count(), 24);
+    }
+
+    #[test]
+    fn mixer_meter_holds_quiet_peaks_before_falling() {
+        // A quiet note is lifted by the dB scale and stays visible.
+        let (level, hold) = meter_next(0.0, 0.0, 0.01, 0.016);
+        assert!((level - 1.0 / 3.0).abs() < 0.02);
+        assert_eq!(hold, 0.30);
+
+        // Nothing new: the level is held, not dropped to zero.
+        let (held, hold_left) = meter_next(level, hold, 0.0, 0.10);
+        assert!((held - level).abs() < 1e-6);
+        assert!((hold_left - 0.20).abs() < 1e-6);
+
+        // After the hold, it falls gradually instead of blinking off.
+        let (fallen, _) = meter_next(held, 0.0, 0.0, 0.10);
+        assert!(fallen < held);
+        assert!(fallen > held - 0.2);
+    }
 
     #[test]
     fn cursor_rows_match_the_selected_mode() {

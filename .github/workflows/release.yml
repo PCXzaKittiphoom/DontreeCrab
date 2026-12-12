@@ -18,7 +18,29 @@ jobs:
       - name: Build and package
         shell: pwsh
         run: ./scripts/build-release.ps1
-      - name: Upload release
+      - name: Find release notes
+        id: notes
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $file = "docs/release-notes-$version.md"
+          if (Test-Path $file) {
+            "file=$file" >> $env:GITHUB_OUTPUT
+          } else {
+            "file=" >> $env:GITHUB_OUTPUT
+          }
+      - name: Upload release (notes file)
+        if: steps.notes.outputs.file != ''
+        uses: softprops/action-gh-release@v3
+        with:
+          name: DontreeCrab ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'rc') }}
+          body_path: ${{ steps.notes.outputs.file }}
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256
+      - name: Upload release (generated notes)
+        if: steps.notes.outputs.file == ''
         uses: softprops/action-gh-release@v3
         with:
           name: DontreeCrab ${{ github.ref_name }}

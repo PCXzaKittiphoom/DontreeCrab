@@ -6,6 +6,9 @@ Major release: the mixer with insert buses, sends and per-strip effects,
 VST2/VST3 plug-in hosting, new song formats, the automatic updater and a
 bundled SoundFont.
 
+See [docs/release-notes-0.2.0.md](docs/release-notes-0.2.0.md) for the
+full notes.
+
 ### Mixer
 
 - Separate always-on-top mixer window with 16 channel strips, eight insert

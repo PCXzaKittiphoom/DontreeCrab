@@ -10,7 +10,7 @@ any ZIP tool. There is no XOR layer and no DRM.
 - MIME type: `application/mkc+zip`
 - Current version: `1`
 - Reference implementation: `karaoke_player::mkc`
-- GUI: separate `mkc-converter` binary (`crates/tools/mkc-gui`)
+- GUI: **MKC / CBK** page in `DontreeCrabTools` (`crates/tools/converter`)
 
 ## 0. Source and output folders
 
@@ -69,7 +69,7 @@ ZIP32 limits apply in v1: each entry must be smaller than 4 GiB.
   "ticks_per_quarter": 480,
   "track_count": 8,
   "vocal_channel": 9,
-  "created_by": "DontreeCrab MKC 0.1.3",
+  "created_by": "DontreeCrab MKC 0.2.0",
   "sections": {
     "midi": "song.mid",
     "lyrics": "lyrics.json",

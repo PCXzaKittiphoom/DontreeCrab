@@ -77,6 +77,9 @@ pub fn from_doc(doc: MidiDoc, enc: EncodingChoice) -> Song {
         lyric_lines,
         chords,
         vocal_channel: None,
+        vocal_right: false,
+        media_stereo: false,
+        vocal_auto: false,
         year: None,
         creator: None,
     }

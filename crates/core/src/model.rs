@@ -12,9 +12,17 @@ pub enum SourceFormat {
     Kmid,
     /// MKC: a ZIP-based MIDI Karaoke Container.
     Mkc,
+    /// CBK: a CarbonKaraoke Bundle with an embedded NCN trio.
+    Cbk,
+    /// MKG: a MIDI Karaoke PCM package with a full-mix Ogg Vorbis track.
+    Mkg,
+    /// GTMID: fixed guitar programs replaced by 1–3 live Ogg guitar tracks.
+    Gtmid,
     /// An ordinary MIDI file that could not be identified as a karaoke
     /// format (no lyrics, KAR marker, NCN companions or `LyrHdr` payload).
     Midi,
+    /// An MP3 whose ID3 `TEXT` frame carries the KMID lyric payload.
+    Mp3,
 }
 
 /// A time-signature change (MIDI meta event 0x58).
@@ -50,6 +58,17 @@ pub struct Song {
     pub chords: Vec<ChordEvent>,
     /// Legacy KMID metadata: 1-based vocal channel, or `None`.
     pub vocal_channel: Option<u8>,
+    /// MP3 stereo layout: true when the vocal is on the right channel.
+    #[serde(default)]
+    pub vocal_right: bool,
+    /// True for an ordinary stereo MP3: both channels are played as-is
+    /// instead of the dual-mono karaoke left/right split.
+    #[serde(default)]
+    pub media_stereo: bool,
+    /// True when the file did not say which side carries the vocal, so the
+    /// player may detect the layout from the decoded audio.
+    #[serde(default)]
+    pub vocal_auto: bool,
     pub year: Option<i32>,
     pub creator: Option<String>,
 }

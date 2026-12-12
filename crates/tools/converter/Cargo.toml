@@ -1,0 +1,26 @@
+[package]
+name = "dontreecrab-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "DontreeCrab Tools - MKC/CBK/MKG converters"
+
+[[bin]]
+name = "DontreeCrabTools"
+path = "src/main.rs"
+
+[dependencies]
+karaoke_player = { path = "../../core" }
+mkc-gui = { path = "../mkc-gui" }
+mkg-pack = { path = "../mkg-pack" }
+anyhow.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image = { workspace = true, features = ["ico"] }
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1"

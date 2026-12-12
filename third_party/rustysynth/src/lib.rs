@@ -26,12 +26,16 @@ mod zone_info;
 
 mod bi_quad_filter;
 mod channel;
+mod delay;
 mod envelope_stage;
+#[cfg(windows)]
+pub mod fxp;
 mod lfo;
 mod modulation_envelope;
 mod oscillator;
 mod region_ex;
 mod region_pair;
+mod send_fx;
 mod strip_fx;
 mod synthesizer;
 mod synthesizer_settings;
@@ -62,11 +66,12 @@ pub use self::midifile_sequencer::MidiFileSequencer;
 pub use self::preset::Preset;
 pub use self::preset_region::PresetRegion;
 pub use self::sample_header::SampleHeader;
+pub use self::send_fx::SendFxSettings;
 pub use self::soundfont::SoundFont;
 pub use self::soundfont_info::SoundFontInfo;
 pub use self::soundfont_version::SoundFontVersion;
 pub use self::strip_fx::{eq_response_db, EqBand, StripFxSettings, SHELF_Q};
-pub use self::synthesizer::Synthesizer;
+pub use self::synthesizer::{Synthesizer, MIXER_METRONOME_STRIP};
 pub use self::synthesizer_settings::SynthesizerSettings;
 #[cfg(windows)]
 pub use self::vst::{dll_machine, InsertPlugin, VstPlugin, MACHINE_X64, MACHINE_X86};

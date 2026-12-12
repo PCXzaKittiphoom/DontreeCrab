@@ -10,7 +10,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result, bail};
 use midly::num::u28;
-use midly::{MetaMessage, Smf, TrackEvent, TrackEventKind};
+use midly::{MetaMessage, MidiMessage, Smf, TrackEvent, TrackEventKind, num::u7};
 
 use crate::chords::is_chord_symbol;
 use crate::text::{EncodingChoice, decode};
@@ -68,9 +68,48 @@ pub fn write_chords(
     kind: ChordEventKind,
     overwrite: bool,
 ) -> Result<()> {
+    write_chords_with_transposes(source, target, chords, kind, overwrite, &[])
+}
+
+/// Like [`write_chords`], but also shifts every MIDI note by `note_transpose`
+/// semitones (drums on channel 10 stay put, and notes that would leave the
+/// 0..127 range keep their pitch). The chord symbols in `chords` must already
+/// be transposed by the caller.
+pub fn write_chords_transposed(
+    source: &Path,
+    target: &Path,
+    chords: &[ChordToWrite],
+    kind: ChordEventKind,
+    overwrite: bool,
+    note_transpose: i32,
+) -> Result<()> {
+    if note_transpose == 0 {
+        return write_chords(source, target, chords, kind, overwrite);
+    }
+    write_chords_with_transposes(
+        source,
+        target,
+        chords,
+        kind,
+        overwrite,
+        &[(0, u64::MAX, note_transpose)],
+    )
+}
+
+/// Like [`write_chords`], but shifts the notes inside each `(start_tick,
+/// end_tick, semitones)` range. Overlapping ranges add up, so a whole-song
+/// transpose and a selection transpose can be saved together.
+pub fn write_chords_with_transposes(
+    source: &Path,
+    target: &Path,
+    chords: &[ChordToWrite],
+    kind: ChordEventKind,
+    overwrite: bool,
+    transposes: &[(u64, u64, i32)],
+) -> Result<()> {
     guard_target(source, target, overwrite)?;
     let bytes = std::fs::read(source).with_context(|| format!("reading {}", source.display()))?;
-    let rewritten = write_bytes(&bytes, Some(chords), kind)?;
+    let rewritten = write_bytes(&bytes, Some(chords), kind, transposes)?;
     crate::midi_write::write_atomic(target, &rewritten)
 }
 
@@ -83,7 +122,7 @@ pub fn clear_chords(
 ) -> Result<()> {
     guard_target(source, target, overwrite)?;
     let bytes = std::fs::read(source).with_context(|| format!("reading {}", source.display()))?;
-    let rewritten = write_bytes(&bytes, None, kind)?;
+    let rewritten = write_bytes(&bytes, None, kind, &[])?;
     crate::midi_write::write_atomic(target, &rewritten)
 }
 
@@ -94,10 +133,30 @@ fn guard_target(source: &Path, target: &Path, overwrite: bool) -> Result<()> {
     Ok(())
 }
 
+/// Shifts one note message, or returns `None` when the pitch would leave the
+/// MIDI range or the message is not a note.
+fn transposed_message(message: MidiMessage, semitones: i32) -> Option<MidiMessage> {
+    let shift = |key: u7| -> Option<u7> {
+        let value = key.as_int() as i32 + semitones;
+        (0..=127).contains(&value).then(|| u7::new(value as u8))
+    };
+    match message {
+        MidiMessage::NoteOff { key, vel } => {
+            shift(key).map(|key| MidiMessage::NoteOff { key, vel })
+        }
+        MidiMessage::NoteOn { key, vel } => shift(key).map(|key| MidiMessage::NoteOn { key, vel }),
+        MidiMessage::Aftertouch { key, vel } => {
+            shift(key).map(|key| MidiMessage::Aftertouch { key, vel })
+        }
+        _ => None,
+    }
+}
+
 fn write_bytes(
     bytes: &[u8],
     chords: Option<&[ChordToWrite]>,
     kind: ChordEventKind,
+    transposes: &[(u64, u64, i32)],
 ) -> Result<Vec<u8>> {
     let repaired = crate::midi::repair_altered_header(bytes);
     let bytes = repaired.as_deref().unwrap_or(bytes);
@@ -117,6 +176,7 @@ fn write_bytes(
     }
 
     let mut absolute: Vec<Vec<(u64, TrackEvent<'_>)>> = Vec::with_capacity(tracks.len() + 1);
+    let mut split_any_track = false;
     for track in tracks {
         // Our own chord track is rebuilt from scratch on every save, so it is
         // replaced instead of accumulating another copy.
@@ -131,10 +191,34 @@ fn write_bytes(
             if remove {
                 continue;
             }
+            // Key changes move the notes too; drums (channel 10) keep their
+            // mapping. Only notes inside a requested range move.
+            let shift: i32 = transposes
+                .iter()
+                .filter(|(start, end, _)| tick >= *start && tick < *end)
+                .map(|(_, _, semitones)| *semitones)
+                .sum();
+            let event = if shift != 0 {
+                match event.kind {
+                    TrackEventKind::Midi { channel, message } if channel.as_int() != 9 => {
+                        match transposed_message(message, shift) {
+                            Some(message) => TrackEvent {
+                                delta: event.delta,
+                                kind: TrackEventKind::Midi { channel, message },
+                            },
+                            None => event,
+                        }
+                    }
+                    _ => event,
+                }
+            } else {
+                event
+            };
             events.push((tick, event));
         }
         events.sort_by_key(|(tick, _)| *tick);
-        absolute.push(events);
+        let split = split_track_by_channel(events, &mut absolute);
+        split_any_track |= split;
     }
 
     if let Some(chords) = chords
@@ -184,6 +268,9 @@ fn write_bytes(
             header.format = midly::Format::Parallel;
         }
     }
+    if split_any_track {
+        header.format = midly::Format::Parallel;
+    }
 
     if absolute.is_empty() {
         bail!("the MIDI file has no tracks left");
@@ -210,6 +297,65 @@ fn write_bytes(
         .write_std(&mut out)
         .context("writing the chord-edited MIDI file")?;
     Ok(out)
+}
+
+/// Split a track that carries several MIDI channels into one track per
+/// channel, plus a conductor track for its non-channel events.
+///
+/// Karaoke files are often Format 0: every instrument, drum and lyric event
+/// lives in one track. Saving such a file with the chord editor must keep the
+/// instruments separate in a DAW instead of leaving one merged note track.
+fn split_track_by_channel<'a>(
+    events: Vec<(u64, TrackEvent<'a>)>,
+    absolute: &mut Vec<Vec<(u64, TrackEvent<'a>)>>,
+) -> bool {
+    let mut channel_used = [false; 16];
+    let mut channel_count = 0usize;
+    let mut end_tick = 0u64;
+    for (tick, event) in &events {
+        end_tick = end_tick.max(*tick);
+        if let TrackEventKind::Midi { channel, .. } = event.kind {
+            let channel = channel.as_int() as usize;
+            if !channel_used[channel] {
+                channel_used[channel] = true;
+                channel_count += 1;
+            }
+        }
+    }
+    if channel_count <= 1 {
+        absolute.push(events);
+        return false;
+    }
+
+    let mut common = Vec::new();
+    let mut per_channel: [Vec<(u64, TrackEvent<'a>)>; 16] = std::array::from_fn(|_| Vec::new());
+    for (tick, event) in events {
+        match event.kind {
+            TrackEventKind::Midi { channel, .. } => {
+                per_channel[channel.as_int() as usize].push((tick, event));
+            }
+            TrackEventKind::Meta(MetaMessage::EndOfTrack) => {}
+            _ => common.push((tick, event)),
+        }
+    }
+
+    let end_of_track = || TrackEvent {
+        delta: u28::new(0),
+        kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+    };
+    if !common.is_empty() {
+        common.push((end_tick, end_of_track()));
+        absolute.push(common);
+    }
+    for channel in 0..16 {
+        if per_channel[channel].is_empty() {
+            continue;
+        }
+        let mut track = std::mem::take(&mut per_channel[channel]);
+        track.push((end_tick, end_of_track()));
+        absolute.push(track);
+    }
+    true
 }
 
 /// Is this the dedicated chord track written by the editor?
@@ -402,6 +548,25 @@ mod tests {
         out
     }
 
+    /// `(channel, key)` of every note-on/note-off in the file.
+    fn note_keys(bytes: &[u8]) -> Vec<(u8, u8)> {
+        let smf = Smf::parse(bytes).unwrap();
+        let mut out = Vec::new();
+        for track in &smf.tracks {
+            for event in track {
+                if let TrackEventKind::Midi { channel, message } = event.kind {
+                    match message {
+                        MidiMessage::NoteOn { key, .. } | MidiMessage::NoteOff { key, .. } => {
+                            out.push((channel.as_int(), key.as_int()));
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
+        out
+    }
+
     fn note_count(bytes: &[u8]) -> usize {
         let smf = Smf::parse(bytes).unwrap();
         smf.tracks
@@ -513,6 +678,92 @@ mod tests {
     }
 
     #[test]
+    fn merged_channels_are_split_into_separate_tracks() {
+        let dir = temp_dir("split-channels");
+        let source = dir.join("source.mid");
+        let header = Header::new(Format::SingleTrack, Timing::Metrical(96.into()));
+        let mut events = Vec::new();
+        events.push(TrackEvent {
+            delta: u28::new(0),
+            kind: TrackEventKind::Meta(MetaMessage::Tempo(500_000.into())),
+        });
+        events.push(TrackEvent {
+            delta: u28::new(0),
+            kind: TrackEventKind::Meta(MetaMessage::Text(b"C")),
+        });
+        for (channel, key) in [(0u8, 60u8), (1, 40), (9, 36)] {
+            events.push(TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Midi {
+                    channel: channel.into(),
+                    message: MidiMessage::NoteOn {
+                        key: key.into(),
+                        vel: 100.into(),
+                    },
+                },
+            });
+            events.push(TrackEvent {
+                delta: u28::new(96),
+                kind: TrackEventKind::Midi {
+                    channel: channel.into(),
+                    message: MidiMessage::NoteOff {
+                        key: key.into(),
+                        vel: 0.into(),
+                    },
+                },
+            });
+        }
+        events.push(TrackEvent {
+            delta: u28::new(0),
+            kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+        });
+        let smf = Smf {
+            header,
+            tracks: vec![events],
+        };
+        let mut bytes = Vec::new();
+        smf.write_std(&mut bytes).unwrap();
+        std::fs::write(&source, bytes).unwrap();
+
+        write_chords(
+            &source,
+            &source,
+            &[ChordToWrite {
+                tick: 0,
+                text: "C".to_owned(),
+            }],
+            ChordEventKind::Text,
+            true,
+        )
+        .unwrap();
+
+        let bytes = std::fs::read(&source).unwrap();
+        let smf = Smf::parse(&bytes).unwrap();
+        assert_eq!(smf.header.format, Format::Parallel);
+        let mut note_channels = Vec::new();
+        for track in &smf.tracks {
+            let mut channels = std::collections::BTreeSet::new();
+            for event in track {
+                if let TrackEventKind::Midi { channel, .. } = event.kind {
+                    channels.insert(channel.as_int());
+                }
+            }
+            if !channels.is_empty() {
+                assert_eq!(
+                    channels.len(),
+                    1,
+                    "a track kept several channels: {channels:?}"
+                );
+                note_channels.extend(channels);
+            }
+        }
+        note_channels.sort_unstable();
+        note_channels.dedup();
+        assert_eq!(note_channels, vec![0, 1, 9]);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
     fn single_track_files_become_format_one() {
         let dir = temp_dir("fmt0");
         let source = dir.join("source.mid");
@@ -601,5 +852,103 @@ mod tests {
         // Overwriting the source itself is always allowed.
         assert!(write_chords(&source, &source, &[], ChordEventKind::Text, false).is_ok());
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn transposing_notes_moves_pitched_channels_only() {
+        let dir = temp_dir("transpose");
+        let source = dir.join("in.mid");
+        let target = dir.join("out.mid");
+        // Add a drum note to the fixture: channel 10 must keep its mapping.
+        let fixture = build_file();
+        let mut smf = Smf::parse(&fixture).unwrap();
+        smf.tracks[1].insert(
+            3,
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Midi {
+                    channel: 9.into(),
+                    message: MidiMessage::NoteOn {
+                        key: 36.into(),
+                        vel: 100.into(),
+                    },
+                },
+            },
+        );
+        smf.tracks[1].insert(
+            4,
+            TrackEvent {
+                delta: u28::new(96),
+                kind: TrackEventKind::Midi {
+                    channel: 9.into(),
+                    message: MidiMessage::NoteOff {
+                        key: 36.into(),
+                        vel: 0.into(),
+                    },
+                },
+            },
+        );
+        let mut bytes = Vec::new();
+        smf.write_std(&mut bytes).unwrap();
+        std::fs::write(&source, bytes).unwrap();
+
+        chord_write_test_transpose(&source, &target);
+
+        let out = std::fs::read(&target).unwrap();
+        let keys = note_keys(&out);
+        assert!(
+            keys.contains(&(0, 62)),
+            "the melody note did not move: {keys:?}"
+        );
+        assert!(
+            !keys.contains(&(0, 60)),
+            "the old melody note is still there"
+        );
+        assert!(
+            keys.contains(&(9, 36)),
+            "the drum note must not be transposed: {keys:?}"
+        );
+    }
+
+    #[test]
+    fn transposing_a_range_moves_only_notes_inside_it() {
+        let dir = temp_dir("transpose-range");
+        let source = dir.join("in.mid");
+        let target = dir.join("out.mid");
+        let fixture = build_file();
+        std::fs::write(&source, &fixture).unwrap();
+
+        // The fixture's melody starts at tick 0 and ends at tick 96.
+        super::write_chords_with_transposes(
+            &source,
+            &target,
+            &[],
+            ChordEventKind::Text,
+            true,
+            &[(0, 48, 2)],
+        )
+        .unwrap();
+        let keys = note_keys(&std::fs::read(&target).unwrap());
+        assert!(
+            keys.contains(&(0, 62)),
+            "the note inside the range did not move"
+        );
+
+        // A range that starts after the note leaves it alone.
+        super::write_chords_with_transposes(
+            &source,
+            &target,
+            &[],
+            ChordEventKind::Text,
+            true,
+            &[(48, 192, 2)],
+        )
+        .unwrap();
+        let keys = note_keys(&std::fs::read(&target).unwrap());
+        assert!(keys.contains(&(0, 60)), "the note outside the range moved");
+    }
+
+    fn chord_write_test_transpose(source: &Path, target: &Path) {
+        super::write_chords_transposed(source, target, &[], ChordEventKind::Text, true, 2).unwrap();
     }
 }

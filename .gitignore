@@ -4,8 +4,12 @@
 /third_party/**/target/
 
 # User-supplied audio assets (never commit these)
-/soundfonts
+/soundeffect
+/soundfonts/*
+!/soundfonts/microgm.sf2
 *.sf2
+!microgm.sf2
+!silent.sf2
 *.wav
 
 # Test screenshots and local captures

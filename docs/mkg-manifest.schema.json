@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PCXzaKittiphoom/DontreeCrab/docs/mkg-manifest.schema.json",
+  "title": "MKG manifest",
+  "description": "manifest.json of an MKG (Midi Karaoke OGG) v1 package",
+  "type": "object",
+  "required": ["format", "version", "sections", "audio"],
+  "additionalProperties": true,
+  "properties": {
+    "format": {
+      "const": "MKG"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "code": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "key": {
+      "type": ["string", "null"]
+    },
+    "language": {
+      "type": ["string", "null"]
+    },
+    "tempo": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ticks_per_quarter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "track_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vocal_channel": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 16
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "required": ["midi", "audio", "lyrics", "lyrics_text"],
+      "additionalProperties": true,
+      "properties": {
+        "midi": { "type": "string", "minLength": 1 },
+        "audio": { "type": "string", "minLength": 1 },
+        "lyrics": { "type": "string", "minLength": 1 },
+        "lyrics_text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["codec", "sample_rate", "channels", "tempo_locked"],
+      "additionalProperties": true,
+      "properties": {
+        "codec": {
+          "const": "vorbis"
+        },
+        "sample_rate": {
+          "const": 44100
+        },
+        "channels": {
+          "const": 2
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offset_ms": {
+          "type": "integer",
+          "default": 0
+        },
+        "tempo_locked": {
+          "const": true
+        },
+        "drum_channel": {
+          "const": 10,
+          "default": 10
+        },
+        "replaced_channels": {
+          "type": "array",
+          "description": "1-based MIDI channels replaced by the audio. Omitted means every channel except the drum channel.",
+          "uniqueItems": true,
+          "maxItems": 15,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "not": { "const": 10 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -171,7 +171,39 @@ pub fn drum_group(note: u8) -> Option<usize> {
 /// channel on the synth even when the default is a device.
 pub const INTERNAL_PORT: &str = "rustysynth";
 
-/// Where one channel is sent.
+/// Number of General MIDI programs (and drum notes) addressable individually.
+pub const PROGRAM_SLOTS: usize = 128;
+
+/// Prefix used in settings for a VSTi slot (`vsti:1` .. `vsti:16`).
+pub const VSTI_PORT_PREFIX: &str = "vsti:";
+
+/// Where one channel/group is played.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MidiRoute {
+    /// The built-in SoundFont synthesizer.
+    Internal,
+    /// One of the open external MIDI outputs.
+    Output(usize),
+    /// One of the 16 VSTi instrument slots (0-based).
+    Vsti(usize),
+}
+
+/// Slot named by `vsti:N` (1-based in settings), or `None` for other names.
+pub fn vsti_slot_from_name(name: &str) -> Option<usize> {
+    let lower = name.trim().to_ascii_lowercase();
+    let rest = lower.strip_prefix(VSTI_PORT_PREFIX)?;
+    let slot = rest.parse::<usize>().ok()?;
+    (1..=crate::audio::MIXER_VSTI)
+        .contains(&slot)
+        .then(|| slot - 1)
+}
+
+/// Settings value for a VSTi slot (`vsti:1` .. `vsti:16`).
+pub fn vsti_port_name(slot: usize) -> String {
+    format!("{VSTI_PORT_PREFIX}{}", slot + 1)
+}
+
+/// Where one channel is sent before the default is applied.
 #[derive(Clone, Copy, Debug)]
 enum ChannelRoute {
     /// Follow the default output.
@@ -180,6 +212,36 @@ enum ChannelRoute {
     Internal,
     /// One of the open outputs.
     Output(usize),
+    /// One of the VSTi instrument slots.
+    Vsti(usize),
+}
+
+impl ChannelRoute {
+    fn resolve(self, default: MidiRoute) -> MidiRoute {
+        match self {
+            Self::Default => default,
+            Self::Internal => MidiRoute::Internal,
+            Self::Output(index) => MidiRoute::Output(index),
+            Self::Vsti(slot) => MidiRoute::Vsti(slot),
+        }
+    }
+}
+
+fn parse_route(
+    outputs: &mut Vec<MidiOut>,
+    name: &str,
+) -> std::result::Result<Option<ChannelRoute>, String> {
+    let name = name.trim();
+    if name.is_empty() {
+        return Ok(None);
+    }
+    if name.eq_ignore_ascii_case(INTERNAL_PORT) {
+        return Ok(Some(ChannelRoute::Internal));
+    }
+    if let Some(slot) = vsti_slot_from_name(name) {
+        return Ok(Some(ChannelRoute::Vsti(slot)));
+    }
+    Ok(Some(ChannelRoute::Output(index_or_open(outputs, name)?)))
 }
 
 /// One or more open outputs plus the routing that selects them per channel.
@@ -188,14 +250,18 @@ enum ChannelRoute {
 /// override it, and an empty name means the built-in synthesizer.
 pub struct MidiRouting {
     outputs: Vec<MidiOut>,
-    /// Index of the default output (`None` = the built-in synthesizer).
-    default: Option<usize>,
+    /// The default output when a channel has no override.
+    default: MidiRoute,
     /// Per-channel choice.
     channels: [ChannelRoute; 16],
     /// Per-group choice (`None` = follow the channel).
-    groups: [Option<usize>; GROUPS],
+    groups: [Option<MidiRoute>; GROUPS],
     /// Per-drum-group choice (`None` = follow the drum channel).
-    drums: [Option<usize>; DRUM_GROUPS],
+    drums: [Option<MidiRoute>; DRUM_GROUPS],
+    /// Per-program choice (`None` = follow the instrument group).
+    programs: [Option<MidiRoute>; PROGRAM_SLOTS],
+    /// Per-drum-note choice (`None` = follow the drum group).
+    drum_notes: [Option<MidiRoute>; PROGRAM_SLOTS],
 }
 
 impl fmt::Debug for MidiRouting {
@@ -207,6 +273,8 @@ impl fmt::Debug for MidiRouting {
             .field("channels", &self.channels)
             .field("groups", &self.groups)
             .field("drums", &self.drums)
+            .field("programs", &self.programs)
+            .field("drum_notes", &self.drum_notes)
             .finish()
     }
 }
@@ -216,85 +284,86 @@ impl MidiRouting {
     pub fn internal() -> Self {
         Self {
             outputs: Vec::new(),
-            default: None,
+            default: MidiRoute::Internal,
             channels: [ChannelRoute::Default; 16],
             groups: [None; GROUPS],
             drums: [None; DRUM_GROUPS],
+            programs: [None; PROGRAM_SLOTS],
+            drum_notes: [None; PROGRAM_SLOTS],
         }
     }
 
     /// Open every distinct port named by `default` and `channels`.
     ///
-    /// An empty name means the built-in synthesizer. A port that cannot be
-    /// opened fails the whole routing so the caller can report it.
+    /// An empty name means the built-in synthesizer. `programs` overrides one
+    /// GM program (0-127) and `drum_notes` one GM drum note; an empty entry
+    /// follows the instrument/drum group. A port that cannot be opened fails
+    /// the whole routing so the caller can report it.
     pub fn open(
         default: &str,
         channels: &[String; 16],
         groups: &[String; GROUPS],
         drums: &[String; DRUM_GROUPS],
+        programs: &[String],
+        drum_notes: &[String],
     ) -> std::result::Result<Self, String> {
         let mut outputs = Vec::new();
-        let mut default_index = None;
-        let default = default.trim();
-        if !default.is_empty() {
-            default_index = Some(index_or_open(&mut outputs, default)?);
-        }
+        let default = match parse_route(&mut outputs, default)? {
+            Some(route) => route.resolve(MidiRoute::Internal),
+            None => MidiRoute::Internal,
+        };
         let mut channel_routes = [ChannelRoute::Default; 16];
         for (channel, name) in channels.iter().enumerate() {
-            let name = name.trim();
-            if name.is_empty() {
-                continue;
+            if let Some(route) = parse_route(&mut outputs, name)? {
+                channel_routes[channel] = route;
             }
-            channel_routes[channel] = if name.eq_ignore_ascii_case(INTERNAL_PORT) {
-                ChannelRoute::Internal
-            } else {
-                ChannelRoute::Output(index_or_open(&mut outputs, name)?)
-            };
         }
         let mut group_routes = [None; GROUPS];
         for (group, name) in groups.iter().enumerate() {
-            let name = name.trim();
-            if name.is_empty() {
-                continue;
+            if let Some(route) = parse_route(&mut outputs, name)? {
+                group_routes[group] = Some(route.resolve(default));
             }
-            group_routes[group] = if name.eq_ignore_ascii_case(INTERNAL_PORT) {
-                // Pinned to the synth: keep the group off every output.
-                Some(usize::MAX)
-            } else {
-                Some(index_or_open(&mut outputs, name)?)
-            };
         }
         let mut drum_routes = [None; DRUM_GROUPS];
         for (group, name) in drums.iter().enumerate() {
-            let name = name.trim();
-            if name.is_empty() {
-                continue;
+            if let Some(route) = parse_route(&mut outputs, name)? {
+                drum_routes[group] = Some(route.resolve(default));
             }
-            drum_routes[group] = if name.eq_ignore_ascii_case(INTERNAL_PORT) {
-                Some(usize::MAX)
-            } else {
-                Some(index_or_open(&mut outputs, name)?)
-            };
+        }
+        let mut program_routes = [None; PROGRAM_SLOTS];
+        for (program, name) in programs.iter().enumerate().take(PROGRAM_SLOTS) {
+            if let Some(route) = parse_route(&mut outputs, name)? {
+                program_routes[program] = Some(route.resolve(default));
+            }
+        }
+        let mut note_routes = [None; PROGRAM_SLOTS];
+        for (note, name) in drum_notes.iter().enumerate().take(PROGRAM_SLOTS) {
+            if let Some(route) = parse_route(&mut outputs, name)? {
+                note_routes[note] = Some(route.resolve(default));
+            }
         }
         Ok(Self {
             outputs,
-            default: default_index,
+            default,
             channels: channel_routes,
             groups: group_routes,
             drums: drum_routes,
+            programs: program_routes,
+            drum_notes: note_routes,
         })
     }
 
     /// Route for one melodic channel playing `program`.
     ///
-    /// An instrument group wins over the channel table; the channel table wins
-    /// over the default output.
-    pub fn route_for(&self, channel: usize, program: u8) -> Option<usize> {
+    /// A program override wins over the instrument group; the group wins over
+    /// the channel table, which wins over the default output.
+    pub fn route_for(&self, channel: usize, program: u8) -> MidiRoute {
         if channel != 9 {
-            match self.groups.get(program_group(program)).copied().flatten() {
-                Some(index) if index == usize::MAX => return None,
-                Some(index) => return Some(index),
-                None => {}
+            if let Some(route) = self.programs.get(usize::from(program)).copied().flatten() {
+                return route;
+            }
+            if let Some(route) = self.groups.get(program_group(program)).copied().flatten() {
+                return route;
             }
         }
         self.route(channel)
@@ -302,46 +371,61 @@ impl MidiRouting {
 
     /// Route for one drum note on channel 10.
     ///
-    /// A drum group wins over the channel table; unlisted notes keep following
-    /// the channel's own output.
-    pub fn route_for_drum(&self, note: u8) -> Option<usize> {
+    /// A note override wins over the drum group; the group wins over the
+    /// channel table, and unlisted notes keep following the channel's output.
+    pub fn route_for_drum(&self, note: u8) -> MidiRoute {
+        if let Some(route) = self.drum_notes.get(usize::from(note)).copied().flatten() {
+            return route;
+        }
         if let Some(group) = drum_group(note)
-            && let Some(index) = self.drums.get(group).copied().flatten()
+            && let Some(route) = self.drums.get(group).copied().flatten()
         {
-            return if index == usize::MAX {
-                None
-            } else {
-                Some(index)
-            };
+            return route;
         }
         self.route(9)
     }
 
-    /// True when no output port is open at all.
+    /// True when nothing is routed to an external MIDI port.
     pub fn is_internal(&self) -> bool {
-        self.outputs.is_empty()
+        self.outputs.is_empty() && self.default == MidiRoute::Internal
     }
 
-    /// Index of the default output.
+    /// Index of the default external output, when the default is a port.
     pub fn default_index(&self) -> Option<usize> {
-        self.default
+        match self.default {
+            MidiRoute::Output(index) => Some(index),
+            _ => None,
+        }
     }
 
-    /// Output index that plays `channel` (`None` = the built-in synth).
-    pub fn route(&self, channel: usize) -> Option<usize> {
+    /// Route for one metronome click note.
+    ///
+    /// The "Metronome" row of the Split MIDI drum page owns the click track,
+    /// whatever note the click uses; without a choice there the click follows
+    /// the drum channel like a normal drum note.
+    pub fn route_for_metronome(&self, note: u8) -> MidiRoute {
+        // General MIDI groups 75/76 (the default click notes) as "Metronome".
+        const METRONOME_GROUP: usize = 8;
+        match self.drums.get(METRONOME_GROUP).copied().flatten() {
+            Some(route) => route,
+            None => self.route_for_drum(note),
+        }
+    }
+
+    /// Route that plays `channel`.
+    pub fn route(&self, channel: usize) -> MidiRoute {
         match self.channels.get(channel) {
-            Some(ChannelRoute::Output(index)) => Some(*index),
-            Some(ChannelRoute::Internal) => None,
-            Some(ChannelRoute::Default) | None => self.default,
+            Some(route) => route.resolve(self.default),
+            None => self.default,
         }
     }
 
     /// Send one message to the output selected by `route`.
-    pub fn send(&mut self, route: Option<usize>, message: &[u8]) {
-        if let Some(index) = route {
-            if let Some(out) = self.outputs.get_mut(index) {
-                out.send(message);
-            }
+    pub fn send(&mut self, route: MidiRoute, message: &[u8]) {
+        if let MidiRoute::Output(index) = route
+            && let Some(out) = self.outputs.get_mut(index)
+        {
+            out.send(message);
         }
     }
 
@@ -353,11 +437,11 @@ impl MidiRouting {
     }
 
     /// Stop the notes sounding on one channel of one output.
-    pub fn channel_off(&mut self, route: Option<usize>, channel: u8) {
-        if let Some(index) = route {
-            if let Some(out) = self.outputs.get_mut(index) {
-                out.channel_off(channel);
-            }
+    pub fn channel_off(&mut self, route: MidiRoute, channel: u8) {
+        if let MidiRoute::Output(index) = route
+            && let Some(out) = self.outputs.get_mut(index)
+        {
+            out.channel_off(channel);
         }
     }
 
@@ -415,11 +499,30 @@ mod tests {
     fn routing() -> MidiRouting {
         MidiRouting {
             outputs: Vec::new(),
-            default: None,
+            default: MidiRoute::Internal,
             channels: [ChannelRoute::Output(0); 16],
             groups: [None; GROUPS],
             drums: [None; DRUM_GROUPS],
+            programs: [None; PROGRAM_SLOTS],
+            drum_notes: [None; PROGRAM_SLOTS],
         }
+    }
+
+    #[test]
+    fn the_metronome_follows_the_split_midi_row() {
+        let mut routing = routing();
+        // Without its own port a click follows the drum channel.
+        assert_eq!(routing.route_for_metronome(75), routing.route_for_drum(75));
+        assert_eq!(routing.route_for_metronome(75), MidiRoute::Output(0));
+
+        // The Metronome row owns the click whatever note it uses.
+        routing.drums[8] = Some(MidiRoute::Output(2));
+        assert_eq!(routing.route_for_metronome(75), MidiRoute::Output(2));
+        assert_eq!(routing.route_for_metronome(76), MidiRoute::Output(2));
+        assert_eq!(routing.route_for_metronome(60), MidiRoute::Output(2));
+
+        routing.drums[8] = Some(MidiRoute::Internal);
+        assert_eq!(routing.route_for_metronome(75), MidiRoute::Internal);
     }
 
     #[test]
@@ -459,50 +562,123 @@ mod tests {
     #[test]
     fn a_drum_group_wins_over_the_drum_channel() {
         let mut routing = routing();
-        routing.drums[0] = Some(1);
-        assert_eq!(routing.route_for_drum(35), Some(1));
-        assert_eq!(routing.route_for_drum(36), Some(1));
+        routing.drums[0] = Some(MidiRoute::Output(1));
+        assert_eq!(routing.route_for_drum(35), MidiRoute::Output(1));
+        assert_eq!(routing.route_for_drum(36), MidiRoute::Output(1));
         // A snare still follows the channel.
-        assert_eq!(routing.route_for_drum(38), Some(0));
+        assert_eq!(routing.route_for_drum(38), MidiRoute::Output(0));
     }
 
     #[test]
     fn a_drum_group_can_force_the_built_in_synth() {
         let mut routing = routing();
-        routing.drums[3] = Some(usize::MAX);
-        assert_eq!(routing.route_for_drum(42), None);
+        routing.drums[3] = Some(MidiRoute::Internal);
+        assert_eq!(routing.route_for_drum(42), MidiRoute::Internal);
     }
 
     #[test]
     fn unlisted_drum_notes_follow_the_channel() {
         let mut routing = routing();
-        routing.drums[0] = Some(1);
-        routing.default = Some(2);
+        routing.drums[0] = Some(MidiRoute::Output(1));
+        routing.default = MidiRoute::Output(2);
         routing.channels[9] = ChannelRoute::Default;
-        assert_eq!(routing.route_for_drum(88), Some(2));
-        assert_eq!(routing.route_for_drum(35), Some(1));
+        assert_eq!(routing.route_for_drum(88), MidiRoute::Output(2));
+        assert_eq!(routing.route_for_drum(35), MidiRoute::Output(1));
     }
 
     #[test]
     fn a_group_wins_over_the_channel() {
         let mut routing = routing();
-        routing.groups[0] = Some(1);
-        assert_eq!(routing.route_for(0, 0), Some(1));
+        routing.groups[0] = Some(MidiRoute::Output(1));
+        assert_eq!(routing.route_for(0, 0), MidiRoute::Output(1));
         // Programs outside that group still follow the channel.
-        assert_eq!(routing.route_for(0, 8), Some(0));
+        assert_eq!(routing.route_for(0, 8), MidiRoute::Output(0));
     }
 
     #[test]
     fn a_group_can_force_the_built_in_synth() {
         let mut routing = routing();
-        routing.groups[0] = Some(usize::MAX);
-        assert_eq!(routing.route_for(0, 0), None);
+        routing.groups[0] = Some(MidiRoute::Internal);
+        assert_eq!(routing.route_for(0, 0), MidiRoute::Internal);
     }
 
     #[test]
     fn the_drum_channel_ignores_the_groups() {
         let mut routing = routing();
-        routing.groups[0] = Some(1);
-        assert_eq!(routing.route_for(9, 0), Some(0));
+        routing.groups[0] = Some(MidiRoute::Output(1));
+        assert_eq!(routing.route_for(9, 0), MidiRoute::Output(0));
+    }
+
+    #[test]
+    fn vsti_names_parse_and_stay_inside_the_sixteen_slots() {
+        assert_eq!(vsti_slot_from_name("vsti:1"), Some(0));
+        assert_eq!(vsti_slot_from_name(" VSTI:16 "), Some(15));
+        assert_eq!(vsti_slot_from_name("vsti:0"), None);
+        assert_eq!(vsti_slot_from_name("vsti:17"), None);
+        assert_eq!(vsti_slot_from_name("vsti:no"), None);
+        assert_eq!(vsti_port_name(0), "vsti:1");
+        assert_eq!(vsti_port_name(15), "vsti:16");
+    }
+
+    #[test]
+    fn a_vsti_route_wins_over_the_default_and_can_be_pinned_per_group() {
+        let mut routing = routing();
+        routing.channels[0] = ChannelRoute::Vsti(3);
+        routing.default = MidiRoute::Output(0);
+        assert_eq!(routing.route_for(0, 0), MidiRoute::Vsti(3));
+        routing.groups[0] = Some(MidiRoute::Vsti(7));
+        assert_eq!(routing.route_for(0, 0), MidiRoute::Vsti(7));
+        // The default applies to channels without an override.
+        routing.channels[1] = ChannelRoute::Default;
+        assert_eq!(routing.route(1), MidiRoute::Output(0));
+    }
+
+    #[test]
+    fn a_program_override_wins_over_the_group_and_empty_follows_it() {
+        let mut routing = routing();
+        routing.channels[0] = ChannelRoute::Vsti(1);
+        let group = program_group(60);
+        routing.groups[group] = Some(MidiRoute::Vsti(2));
+        assert_eq!(routing.route_for(0, 60), MidiRoute::Vsti(2));
+        routing.programs[60] = Some(MidiRoute::Vsti(5));
+        assert_eq!(routing.route_for(0, 60), MidiRoute::Vsti(5));
+        routing.programs[60] = None;
+        assert_eq!(routing.route_for(0, 60), MidiRoute::Vsti(2));
+    }
+
+    #[test]
+    fn a_drum_note_override_wins_over_the_drum_group() {
+        let mut routing = routing();
+        let group = drum_group(36).unwrap();
+        routing.drums[group] = Some(MidiRoute::Vsti(2));
+        assert_eq!(routing.route_for_drum(36), MidiRoute::Vsti(2));
+        routing.drum_notes[36] = Some(MidiRoute::Vsti(4));
+        assert_eq!(routing.route_for_drum(36), MidiRoute::Vsti(4));
+        // Another note in the same group still follows the group.
+        assert_eq!(routing.route_for_drum(35), MidiRoute::Vsti(2));
+        routing.drum_notes[36] = None;
+        assert_eq!(routing.route_for_drum(36), MidiRoute::Vsti(2));
+    }
+
+    #[test]
+    fn per_item_routes_parse_from_settings_and_fall_back() {
+        let mut programs = vec![String::new(); PROGRAM_SLOTS];
+        programs[60] = "vsti:3".to_owned();
+        let mut notes = vec![String::new(); PROGRAM_SLOTS];
+        notes[38] = INTERNAL_PORT.to_owned();
+        let routing = MidiRouting::open(
+            "",
+            &Default::default(),
+            &Default::default(),
+            &Default::default(),
+            &programs,
+            &notes,
+        )
+        .unwrap();
+        assert_eq!(routing.route_for(0, 60), MidiRoute::Vsti(2));
+        assert_eq!(routing.route_for(0, 61), MidiRoute::Internal);
+        assert_eq!(routing.route_for_drum(38), MidiRoute::Internal);
+        // The snare group still follows the channel.
+        assert_eq!(routing.route_for_drum(40), MidiRoute::Internal);
     }
 }

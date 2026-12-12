@@ -44,6 +44,9 @@ msgstr "ทั่วไป"
 msgid "Text"
 msgstr "ข้อความ"
 
+msgid "Bundled SoundFont"
+msgstr "ซาวด์ฟอนต์ที่มาพร้อมโปรแกรม"
+
 msgid "SoundFont"
 msgstr "ซาวด์ฟอนต์"
 
@@ -62,29 +65,17 @@ msgstr "ไม่มีซาวด์ฟอนต์"
 msgid "No SoundFont loaded"
 msgstr "ยังไม่ได้โหลดซาวด์ฟอนต์"
 
-msgid "SoundFont buffer of {} ms is not supported; using the driver default"
-msgstr "ไม่รองรับบัฟเฟอร์ซาวด์ฟอนต์ {} ms จะใช้ค่าเริ่มต้นของไดรเวอร์"
-
 msgid "Browse for a SoundFont"
 msgstr "เลือกไฟล์ซาวด์ฟอนต์"
 
-msgid "Equalizer"
-msgstr "อีควอไลเซอร์"
-
 msgid "MIDI Effects"
 msgstr "เอฟเฟกต์ MIDI"
-
-msgid "SoundFont Buffer"
-msgstr "บัฟเฟอร์ SF2"
 
 msgid "Polyphony"
 msgstr "จำนวนเสียง"
 
 msgid "voices"
 msgstr "เสียง"
-
-msgid "0 = auto, 10–100 ms manual"
-msgstr "0 = อัตโนมัติ, กำหนดเอง 10–100 ms"
 
 msgid "Close"
 msgstr "ปิด"
@@ -398,8 +389,8 @@ msgstr "สัญญาอนุญาต"
 msgid "Created"
 msgstr "เครดิต"
 
-msgid "Bundled fonts: Sarabun/E1234 OFL-1.1, Lucide ISC. See THIRD_PARTY_NOTICES.md."
-msgstr "ฟอนต์ที่รวมมา: Sarabun/E1234 OFL-1.1, Lucide ISC ดู THIRD_PARTY_NOTICES.md"
+msgid "Bundled fonts: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), and the egui default fonts. See THIRD_PARTY_NOTICES.md."
+msgstr "ฟอนต์ที่รวมมา: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1) และฟอนต์เริ่มต้นของ egui ดู THIRD_PARTY_NOTICES.md"
 
 msgid "Built with"
 msgstr "สร้างด้วย"
@@ -455,9 +446,6 @@ msgstr "แตกข้อมูล KMID"
 msgid "KMID XML parsing"
 msgstr "อ่าน XML ของ KMID"
 
-msgid "Text encoding"
-msgstr "ถอดรหัสข้อความ"
-
 msgid "Command-line interface"
 msgstr "อินเทอร์เฟซบรรทัดคำสั่ง"
 
@@ -505,6 +493,18 @@ msgstr "ตัวโหลดซาวด์ฟอนต์หยุดทำง
 
 msgid "Important notice"
 msgstr "ข้อควรทราบ"
+
+msgid "Things to know"
+msgstr "ข้อควรทราบ"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab Tools ไฟล์ประเภท MKG (Midi Karaoke OGG) และ GTMID (Guitar MIDI) ใช้งานได้กับผลงานที่คุณสร้างขึ้นเอง หรือมีสิทธิ์ใช้งานโดยชอบธรรมเท่านั้น\n\nเราไม่สนับสนุนและไม่ยอมรับการนำไฟล์เสียงหรือสิ่งบันทึกของโปรแกรมนี้ ไปใช้ผิดวัตถุประสงค์ในลักษณะใด ๆ ในการคัดลอกหรือนำเข้าไฟล์เสียงหรือเสียงบันทึกจากโปรแกรมอื่นๆ โดยไม่ได้รับอนุญาต\nเช่น XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) และ SOG (Sonic Karaoke) รวมถึงโปรแกรมใด ๆ ที่นำมาใช้เผยแพร่หรือจัดทำโดยไม่ได้รับอนุญาตจากเจ้าของลิขสิทธิ์\n\nผู้ที่ใช้งานในลักษณะดังกล่าว หรือดัดแปลงเพื่อวัตถุประสงค์เหล่านี้ต้องรับผิดชอบการกระทำของตนเองแต่เพียงผู้เดียว ผู้พัฒนาและผู้มีส่วนร่วมจะไม่รับผิดชอบใด ๆ ทั้งสิ้น"
+
+msgid "Don't show this again"
+msgstr "ไม่ต้องแสดงอีก"
+
+msgid "I understand"
+msgstr "รับทราบ"
 
 msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
 msgstr "DontreeCrab เป็นเพียงโปรแกรมเล่น MIDI สำหรับใช้งานกับไฟล์ MIDI ที่คุณสร้างขึ้นเอง หรือมีสิทธิ์ใช้งานโดยชอบธรรมเท่านั้น\n\nเราไม่สนับสนุนและไม่ยอมรับการนำโค้ดของโปรแกรมนี้ไปใช้ผิดวัตถุประสงค์ในลักษณะใด ๆ โดยเฉพาะการอ่าน แปลง เล่น คัดลอก หรือรองรับฟอร์แมตคาราโอเกะเชิงพาณิชย์ที่มีระบบป้องกัน หรือมีข้อจำกัดทางกฎหมาย เช่น EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) และ SMK & SMKL & SMD (Sonic Karaoke) รวมถึงโปรแกรมใด ๆ ที่ใช้ถอดรหัสหรือหลบเลี่ยงระบบป้องกัน ของไฟล์ เพื่อเล่น แปลง คัดลอก หรือเผยแพร่คลังเพลงโดยไม่ได้รับอนุญาตจากเจ้าของลิขสิทธิ์\n\nIssue และ pull request ที่ขอให้รองรับการใช้งานดังกล่าวจะถูกปฏิเสธทันที ผู้ที่นำโค้ดไปใช้ หรือดัดแปลงเพื่อวัตถุประสงค์เหล่านี้ต้องรับผิดชอบการกระทำของตนเองแต่เพียงผู้เดียว ผู้พัฒนาและผู้มีส่วนร่วมจะไม่รับผิดชอบใด ๆ ทั้งสิ้น\n\nซอฟต์แวร์นี้ให้ไว้ “ตามสภาพ” (as is) โดยไม่มีการรับประกันใด ๆ ตามที่ระบุในสัญญาอนุญาต MIT ข้อความนี้ไม่ใช่คำแนะนำทางกฎหมาย โปรดตรวจสอบกฎหมายในประเทศของคุณ"
@@ -803,9 +803,6 @@ msgstr "ปรับค่าเริ่มต้น"
 msgid "Reset the song data folders to their defaults?"
 msgstr "ปรับค่าเริ่มต้นโฟลเดอร์ข้อมูลเพลงหรือไม่?"
 
-msgid "The selected NCN, KMID, KAR and MKC folders will be cleared."
-msgstr "โฟลเดอร์ NCN, KMID, KAR และ MKC ที่เลือกไว้จะถูกล้างออก"
-
 msgid "Reset"
 msgstr "คืนค่า"
 
@@ -992,6 +989,30 @@ msgstr "แพนเสียง"
 msgid "Reverb"
 msgstr "รีเวิร์บ"
 
+msgid "Room size"
+msgstr "ขนาดห้อง"
+
+msgid "Reverb time"
+msgstr "เวลารีเวิร์บ"
+
+msgid "Pre-delay"
+msgstr "พรีดีเลย์"
+
+msgid "Mix"
+msgstr "มิกซ์"
+
+msgid "Damp"
+msgstr "ดรอปอ็อฟ"
+
+msgid "Feedback"
+msgstr "ฟีดแบ็ค"
+
+msgid "Time"
+msgstr "ไทม์"
+
+msgid "Delay"
+msgstr "ดีเลย์"
+
 msgid "Chorus"
 msgstr "คอรัส"
 
@@ -1093,9 +1114,6 @@ msgstr "บันทึกเป็น {} แล้ว"
 
 msgid "Could not save as"
 msgstr "บันทึกเป็นไม่สำเร็จ"
-
-msgid "An existing file will be overwritten. Continue?"
-msgstr "ไฟล์นี้มีอยู่แล้ว ต้องการเขียนทับหรือไม่?"
 
 msgid "The NCN lyric/cursor files are missing"
 msgstr "ไม่พบไฟล์เนื้อเพลง/เคอร์เซอร์ของ NCN"
@@ -1512,7 +1530,7 @@ msgid "Ching"
 msgstr "ฉิ่ง"
 
 msgid "Chap"
-msgstr "แฉ"
+msgstr "ฉาบ"
 
 msgid "Acoustic Bass Drum"
 msgstr "กระเดื่องอะคูสติก"
@@ -1643,5 +1661,1168 @@ msgstr "ช่องใส่ปลั๊กอิน (VST2 - 32/64 Bit)"
 msgid "Bypass all"
 msgstr "บายพาสทั้งหมด"
 
+msgid "Scroll to move up or down"
+msgstr "เลื่อนสกอร์เมาส์เพื่อย้ายขึ้นหรือลง"
+
 msgid "Add a VST2 plugin"
 msgstr "เพิ่มปลั๊กอิน VST2"
+
+msgid "Integrated (LUFS)"
+msgstr "ค่าเฉลี่ยรวม (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "ระยะสั้น (LUFS)"
+
+msgid "Master effects"
+msgstr "เอฟเฟคมาสเตอร์"
+
+msgid "Solo is not available on the master"
+msgstr "โซโล่ไม่มีผลกับช่องมาสเตอร์"
+
+msgid "RustySynth SoundFont"
+msgstr "ซินธ์ SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "MP3 Audio"
+msgstr "MP3 (เสียง)"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "คอร์ด [{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "แถบด้านล่าง [{}]"
+
+msgid "Latency"
+msgstr "?????????"
+
+msgid "samples"
+msgstr "???????"
+
+msgid "Add VST3"
+msgstr "เพิ่ม VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "เพิ่มปลั๊กอิน VST3"
+
+msgid "Plugin slot (VST2 / VST3)"
+msgstr "ช่องปลั๊กอิน (VST2 / VST3)"
+
+msgid "Sidechain: Off"
+msgstr "Sidechain: ปิด"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "UNDO"
+msgstr "ย้อนกลับ"
+
+msgid "CLR"
+msgstr "ล้าง"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "เพิ่มปลั๊กอิน VST2 หรือ VST3"
+
+msgid "UI scale"
+msgstr "สเกลหน้าจอ"
+
+msgid "Missing"
+msgstr "ไฟล์หาย"
+
+msgid "Locate file…"
+msgstr "เลือกไฟล์แทน…"
+
+msgid "Locate the missing file"
+msgstr "เลือกไฟล์ที่หายไป"
+
+msgid "Point this entry at the file's new location"
+msgstr "ชี้รายการนี้ไปยังตำแหน่งใหม่ของไฟล์"
+
+msgid "File relinked"
+msgstr "เชื่อมไฟล์ใหม่แล้ว"
+
+msgid "MP3 lyric delay"
+msgstr "เลื่อนเนื้อเพลง MP3"
+
+msgid "Plugin Browser"
+msgstr "เบราว์เซอร์ปลั๊กอิน"
+
+msgid "Name or vendor"
+msgstr "ชื่อหรือผู้ผลิต"
+
+msgid "All formats"
+msgstr "ทุกรูปแบบ"
+
+msgid "Scan"
+msgstr "สแกน"
+
+msgid "Add folder..."
+msgstr "เพิ่มโฟลเดอร์..."
+
+msgid "Load from file..."
+msgstr "โหลดจากไฟล์..."
+
+msgid "Scanning..."
+msgstr "กำลังสแกน..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "ยังไม่มีปลั๊กอิน กดสแกน"
+
+msgid "{} plug-ins"
+msgstr "{} ปลั๊กอิน"
+
+msgid "Add a plug-in folder"
+msgstr "เพิ่มโฟลเดอร์ปลั๊กอิน"
+
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "ยังไม่รองรับ VSTi เครื่องดนตรี (ใช้ได้เฉพาะเอฟเฟกต์)"
+
+msgid "Open editor"
+msgstr "เปิดหน้าต่างปลั๊กอิน"
+
+msgid "Save preset..."
+msgstr "บันทึกพรีเซ็ต..."
+
+msgid "Load preset..."
+msgstr "โหลดพรีเซ็ต..."
+
+msgid "Save preset"
+msgstr "บันทึกพรีเซ็ต"
+
+msgid "Load preset"
+msgstr "โหลดพรีเซ็ต"
+
+msgid "Right-click for presets"
+msgstr "คลิกขวาเพื่อจัดการพรีเซ็ต"
+
+msgid "Undo"
+msgstr "ยกเลิก"
+
+msgid "Redo"
+msgstr "ทำซ้ำ"
+
+msgid "Apply"
+msgstr "นำไปใช้"
+
+msgid "Chord editor"
+msgstr "แก้ไขคอร์ด"
+
+msgid "Open the chord editor for this song"
+msgstr "เปิดโปรแกรมแก้ไขคอร์ดสำหรับเพลงนี้"
+
+msgid "Open a song before starting the chord editor"
+msgstr "เปิดเพลงก่อนเริ่มแก้ไขคอร์ด"
+
+msgid "Could not start the chord editor"
+msgstr "เริ่มโปรแกรมแก้ไขคอร์ดไม่ได้"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "ไม่พบ chord-editor.exe (สร้างไฟล์หรือตั้ง DONTREECRAB_CHORD_EDITOR)"
+
+msgid "Transpose chords and notes"
+msgstr "เลื่อนคีย์คอร์ดและโน้ต"
+
+msgid "Transpose chords and notes…"
+msgstr "เลื่อนคีย์คอร์ดและโน้ต..."
+
+msgid "Semitones"
+msgstr "ฮาล์โทน"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "เลื่อนเสียง {} ฮาล์โทน"
+
+msgid "Selected range only"
+msgstr "เฉพาะช่วงที่เลือก"
+
+msgid "Selection (shift-click)"
+msgstr "ช่วงที่เลือก (Shift+คลิก)"
+
+msgid "Select whole song"
+msgstr "เลือกทั้งเพลง"
+
+msgid "Copy selection"
+msgstr "คัดลอกช่วงที่เลือก"
+
+msgid "Paste at selection"
+msgstr "วางที่ช่วงที่เลือก"
+
+msgid "Fill selection…"
+msgstr "เติมคอร์ดในช่วงที่เลือก..."
+
+msgid "Fill selection"
+msgstr "เติมคอร์ดในช่วงที่เลือก"
+
+msgid "Clear selection"
+msgstr "ล้างช่วงที่เลือก"
+
+msgid "Chord"
+msgstr "คอร์ด"
+
+msgid "Filled the selection"
+msgstr "เติมคอร์ดในช่วงที่เลือกแล้ว"
+
+msgid "Pasted chords"
+msgstr "วางคอร์ดแล้ว"
+
+msgid "Copied {} chord(s)"
+msgstr "คัดลอก {} คอร์ด"
+
+msgid "Cleared {} cell(s)"
+msgstr "ล้าง {} ช่อง"
+
+msgid "Recently played"
+msgstr "เล่นล่าสุด"
+
+msgid "Song settings…"
+msgstr "ตั้งค่าเพลง…"
+
+msgid "Song settings"
+msgstr "ตั้งค่าเพลง"
+
+msgid "Audio layout"
+msgstr "รูปแบบเสียง"
+
+msgid "From file"
+msgstr "ตามไฟล์"
+
+msgid "Stereo"
+msgstr "สเตอริโอ"
+
+msgid "Dual mono"
+msgstr "ดูอัลโมโน"
+
+msgid "Vocal side"
+msgstr "ด้านเสียงร้อง"
+
+msgid "Left"
+msgstr "ซ้าย"
+
+msgid "Right"
+msgstr "ขวา"
+
+msgid "Lyric delay"
+msgstr "หน่วงเวลาเนื้อร้อง"
+
+msgid "Offset"
+msgstr "ชดเชย"
+
+msgid "Estimate from audio"
+msgstr "ประมาณจากเสียง"
+
+msgid "Estimated delay"
+msgstr "ค่าหน่วงที่ประมาณได้"
+
+msgid "Clear override"
+msgstr "ล้างค่าที่ตั้งไว้"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "ไม่พบจุดเริ่มเสียงร้องแบบดูอัลโมโน กรุณาตั้งค่าหน่วงเอง"
+
+msgid "This file has no lyric timing."
+msgstr "ไฟล์นี้ไม่มีเวลาของเนื้อร้อง"
+
+msgid "First-time setup"
+msgstr "ตั้งค่าเริ่มต้น"
+
+msgid "Welcome to DontreeCrab"
+msgstr "ยินดีต้อนรับสู่ DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "เลือก SoundFont และโฟลเดอร์ที่เก็บเพลงคาราโอเกะของคุณ สามารถเปลี่ยนได้ภายหลังในหน้าตั้งค่า"
+
+msgid "Choose a SoundFont"
+msgstr "เลือก SoundFont"
+
+msgid "Song folders"
+msgstr "โฟลเดอร์เพลง"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "ปล่อยแถวไหนว่างไว้เพื่อใช้โฟลเดอร์เริ่มต้นข้างโปรแกรม"
+
+msgid "Not set"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+msgid "Choose…"
+msgstr "เลือก…"
+
+msgid "Interface"
+msgstr "หน้าจอ"
+
+msgid "Skip for now"
+msgstr "ข้ามไปก่อน"
+
+msgid "Start using DontreeCrab"
+msgstr "เริ่มใช้งาน DontreeCrab"
+
+msgid "Retry"
+msgstr "ลองอีกครั้ง"
+
+msgid "Continue with MP3"
+msgstr "เล่น MP3 ต่อ"
+
+msgid "Skip"
+msgstr "ข้าม"
+
+msgid "Checking the song library…"
+msgstr "กำลังตรวจสอบคลังเพลง…"
+
+msgid "Restoring mixer plug-ins…"
+msgstr "กำลังโหลดปลั๊กอินมิกเซอร์…"
+
+msgid "SoundFont loading is taking too long"
+msgstr "การโหลด SoundFont ใช้เวลานานเกินไป"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "เลือก SoundFont หรือเล่นต่อโดยไม่มี SoundFont"
+
+msgid "SoundFont loading timed out"
+msgstr "โหลด SoundFont หมดเวลา"
+
+msgid "Startup"
+msgstr "การเปิดโปรแกรม"
+
+msgid "Show splash on startup"
+msgstr "แสดง Splash ตอนเปิดโปรแกรม"
+
+msgid "Song editing"
+msgstr "ปรับแต่งเพลง"
+
+msgid "Selection"
+msgstr "การเลือก"
+
+msgid "Mixer settings"
+msgstr "ตั้งค่ามิกเซอร์"
+
+msgid "Import mixer settings…"
+msgstr "นำเข้าค่ามิกเซอร์…"
+
+msgid "Save mixer settings…"
+msgstr "บันทึกค่ามิกเซอร์…"
+
+msgid "Clear all mixer settings"
+msgstr "ล้างค่ามิกเซอร์ทั้งหมด"
+
+msgid "Clear all mixer settings?"
+msgstr "ล้างค่ามิกเซอร์ทั้งหมดหรือไม่?"
+
+msgid "Clear everything"
+msgstr "ล้างทั้งหมด"
+
+msgid "Import mixer settings"
+msgstr "นำเข้าค่ามิกเซอร์"
+
+msgid "Save mixer settings"
+msgstr "บันทึกค่ามิกเซอร์"
+
+msgid "Mixer settings file"
+msgstr "ไฟล์ค่ามิกเซอร์"
+
+msgid "Mixer settings imported"
+msgstr "นำเข้าค่ามิกเซอร์แล้ว"
+
+msgid "Mixer settings saved"
+msgstr "บันทึกค่ามิกเซอร์แล้ว"
+
+msgid "All mixer settings were cleared"
+msgstr "ล้างค่ามิกเซอร์ทั้งหมดแล้ว"
+
+msgid "Could not import mixer settings"
+msgstr "นำเข้าค่ามิกเซอร์ไม่สำเร็จ"
+
+msgid "Could not save mixer settings"
+msgstr "บันทึกค่ามิกเซอร์ไม่สำเร็จ"
+
+msgid "Instrument & drum strips"
+msgstr "ช่องเครื่องดนตรีและกลองชุด"
+
+msgid "Show all strips"
+msgstr "แสดงทุกช่อง"
+
+msgid "Only strips used in this song"
+msgstr "เฉพาะช่องที่ใช้ในเพลงนี้"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "คลิกเพื่อเรียกคืน, Shift+คลิกเพื่อบันทึก snapshot มิกเซอร์นี้"
+
+msgid "Restore the last mixer move"
+msgstr "ย้อนกลับการขยับมิกเซอร์ล่าสุด"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "ปิด / อ่าน automation / เขียน automation สำหรับเพลงนี้"
+
+msgid "Clear automation for this song"
+msgstr "ล้าง automation ของเพลงนี้"
+
+msgid "AUTO: OFF"
+msgstr "AUTO: ปิด"
+
+msgid "AUTO: READ"
+msgstr "AUTO: อ่าน"
+
+msgid "AUTO: WRITE"
+msgstr "AUTO: เขียน"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "ไฟล์ CBK"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "โฟลเดอร์ NCN, KMID, KAR, MKC, CBK และ MKG ที่เลือกจะถูกล้าง"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "โหมดเล่นสด"
+
+msgid "MIDI mode"
+msgstr "โหมด MIDI"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "MKG Pack"
+msgstr "แพ็ก MKG"
+
+msgid "Midi Karaoke OGG"
+msgstr "Midi Karaoke OGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: ไฟล์ MIDI หนึ่งไฟล์พร้อมแทร็ก Ogg Vorbis แบบฟูลมิกซ์หนึ่งแทร็ก ช่อง 10 (กลอง) ใช้เสียงจาก MIDI เสมอ"
+
+msgid "Choose source…"
+msgstr "เลือกไฟล์ต้นฉบับ…"
+
+msgid "No source"
+msgstr "ยังไม่ได้เลือกต้นฉบับ"
+
+msgid "Choose Ogg audio…"
+msgstr "เลือกไฟล์เสียง Ogg…"
+
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+msgid "No audio"
+msgstr "ยังไม่ได้เลือกไฟล์เสียง"
+
+msgid "Choose output…"
+msgstr "เลือกไฟล์ปลายทาง…"
+
+msgid "No output"
+msgstr "ยังไม่ได้เลือกไฟล์ปลายทาง"
+
+msgid "Replaced MIDI channels"
+msgstr "ช่อง MIDI ที่แทนที่ด้วยเสียง"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "ช่องที่ติ๊กจะถูกปิดในโหมด Live และใช้เสียงจาก Ogg แทน ช่อง 10 ใช้ MIDI เสมอ"
+
+msgid "Channel 10"
+msgstr "ช่อง 10"
+
+msgid "Drums (always MIDI)"
+msgstr "กลอง (ใช้ MIDI เสมอ)"
+
+msgid "Channel {}"
+msgstr "ช่อง {}"
+
+msgid "Pack .mkg"
+msgstr "แพ็ก .mkg"
+
+msgid "Validate output"
+msgstr "ตรวจสอบไฟล์ปลายทาง"
+
+msgid "Output is valid"
+msgstr "ไฟล์ปลายทางถูกต้อง"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "เลือกไฟล์ MIDI/MKC/CBK ต้นฉบับ"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "เลือกไฟล์ Ogg Vorbis"
+
+msgid "Choose an output file"
+msgstr "เลือกไฟล์ปลายทาง"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "เขียน {} แล้ว ({} ไบต์, {} บรรทัดเนื้อเพลง)"
+
+msgid "Song files"
+msgstr "ไฟล์เพลง"
+
+msgid "Source"
+msgstr "ต้นฉบับ"
+
+msgid "Audio"
+msgstr "เสียง"
+
+msgid "Output"
+msgstr "ปลายทาง"
+
+msgid "Channels 1–8"
+msgstr "ช่อง 1–8"
+
+msgid "Channels 9–16"
+msgstr "ช่อง 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "ค่าเริ่มต้นจะไม่เลือกช่องใดเลย ให้ติ๊กช่องที่ต้องการให้เสียงแทนที่"
+
+msgid "Clear all"
+msgstr "ล้างทั้งหมด"
+
+msgid "{} channels selected"
+msgstr "เลือก {} ช่อง"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "SFX"
+
+msgid "No sound effect loaded"
+msgstr "ยังไม่ได้โหลดเสียงเอฟเฟค"
+
+msgid "No sound effect loaded in this slot"
+msgstr "ช่องนี้ยังไม่มีไฟล์เสียงเอฟเฟค"
+
+msgid "No audio output available for sound effects"
+msgstr "ไม่มีเอาต์พุตเสียงสำหรับเอฟเฟค"
+
+msgid "Stop sound effect"
+msgstr "หยุดเสียงเอฟเฟค"
+
+msgid "Working…"
+msgstr "กำลังทำงาน…"
+
+msgid "Rebuilding audio"
+msgstr "กำลังสร้างระบบเสียงใหม่"
+
+msgid "The database check stopped unexpectedly"
+msgstr "การตรวจสอบฐานข้อมูลหยุดลงอย่างไม่คาดคิด"
+
+msgid "Scanning plug-ins"
+msgstr "กำลังสแกนปลั๊กอิน"
+
+msgid "Scan cancelled"
+msgstr "ยกเลิกการสแกนแล้ว"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "การสแกนปลั๊กอินหยุดลงอย่างไม่คาดคิด"
+
+msgid "Loading plug-in: {}"
+msgstr "กำลังโหลดปลั๊กอิน: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "กำลังเริ่มปลั๊กอิน กรุณารอสักครู่..."
+
+msgid "Please wait, the application is still working."
+msgstr "กรุณารอสักครู่ โปรแกรมยังทำงานอยู่"
+
+msgid "Cancelling…"
+msgstr "กำลังยกเลิก…"
+
+msgid "Auto Balance"
+msgstr "ปรับสมดุลเสียงอัตโนมัติ"
+
+
+msgid "32-bit Floating-Point"
+msgstr "ประมวลผล 32-bit Floating-Point"
+
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "ปรับระดับเสียงเครื่องดนตรีและกลองทุกชิ้นให้ใกล้เคียงกัน เพื่อไม่ให้เสียงแตกหรือพีค"
+
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "มิกเซอร์ประมวลผลแบบ 32-bit float; ปิดเพื่อลดคุณภาพเอาต์พุตเป็น 16-bit"
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ช่อง · {} kbps · {} วินาที"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "แนะนำ: Ogg Vorbis 44100 Hz สเตอริโอ 64 kbps"
+
+msgid "Audio Device"
+msgstr "อุปกรณ์เสียง"
+
+msgid "Control Panel"
+msgstr "แผงควบคุม"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "แผงควบคุมใช้ได้เฉพาะอุปกรณ์ ASIO ซึ่งเวอร์ชันนี้ใช้ WASAPI โหมด shared"
+
+msgid "Sample rate (Hz)"
+msgstr "อัตราสุ่มเสียง (Hz)"
+
+msgid "Driver"
+msgstr "ไดรเวอร์"
+
+msgid "Driver = use the device default"
+msgstr "ไดรเวอร์ = ใช้ค่าเริ่มต้นของอุปกรณ์"
+
+msgid "Buffer length"
+msgstr "ความยาวบัฟเฟอร์"
+
+msgid "35 ms - Performance"
+msgstr "35 ms - ประสิทธิภาพ"
+
+msgid "80 ms - Balanced"
+msgstr "80 ms - สมดุล"
+
+msgid "150 ms - Stable"
+msgstr "150 ms - สม่ำเสมอ"
+
+msgid "SoundFont error"
+msgstr "ข้อผิดพลาด SoundFont"
+
+msgid "driver default"
+msgstr "ค่าเริ่มต้นของไดรเวอร์"
+
+msgid "default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "No audio stream is open yet."
+msgstr "ยังไม่ได้เปิดสตรีมเสียง"
+
+msgid "Release audio device in background"
+msgstr "คืนอุปกรณ์เสียงเมื่ออยู่เบื้องหลัง"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "เมื่อไม่มีเพลงเล่นและหน้าต่างอยู่เบื้องหลัง ระบบจะคืนอุปกรณ์หลัง 30 วินาที"
+
+msgid "saved device was not found, using the default"
+msgstr "ไม่พบอุปกรณ์ที่บันทึกไว้ ใช้ค่าเริ่มต้นแทน"
+
+msgid "Audio device released while idle in the background."
+msgstr "คืนอุปกรณ์เสียงแล้วขณะไม่ได้ใช้งานอยู่เบื้องหลัง"
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "บัฟเฟอร์เสียง {} เฟรมไม่รองรับ ใช้ค่าเริ่มต้นของไดรเวอร์"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "open at"
+msgstr "เปิดที่"
+
+msgid "blocks of"
+msgstr "บล็อกละ"
+
+msgid "the driver default buffer"
+msgstr "บัฟเฟอร์ค่าเริ่มต้นของไดรเวอร์"
+
+msgid "Added to playlist: {}"
+msgstr "เพิ่มเข้าคิวแล้ว: {}"
+
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+msgid "Choose a plug-in"
+msgstr "เลือกปลั๊กอิน"
+
+msgid "Search this module"
+msgstr "ค้นหาในโมดูลนี้"
+
+msgid "No matching plug-ins"
+msgstr "ไม่พบปลั๊กอินที่ตรงกัน"
+
+msgid "This module has no effect plug-ins."
+msgstr "โมดูลนี้ไม่มีปลั๊กอินเอฟเฟกต์"
+
+msgid "not found"
+msgstr "ไม่พบ"
+
+msgid "The plug-in was not found."
+msgstr "ไม่พบปลั๊กอินนี้"
+
+msgid "Right-click to locate it"
+msgstr "คลิกขวาเพื่อระบุตำแหน่ง"
+
+msgid "Locate plug-in..."
+msgstr "ระบุตำแหน่งปลั๊กอิน..."
+
+msgid "Locate plug-in"
+msgstr "ระบุตำแหน่งปลั๊กอิน"
+
+msgid "Finding plug-in: {}"
+msgstr "กำลังค้นหาปลั๊กอิน: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "ไม่พบปลั๊กอิน {} ตัว"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "ปลั๊กอิน {} ตัวถูกย้ายไปยังที่ใหม่"
+
+msgid "Plug-in relocated: {}"
+msgstr "ย้ายตำแหน่งปลั๊กอินแล้ว: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "ไม่พบปลั๊กอิน: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "กำลังตรวจสอบปลั๊กอินที่เลือก..."
+
+msgid "Hide Virtual Piano"
+msgstr "ซ่อน Virtual Piano"
+
+msgid "Show Virtual Piano"
+msgstr "แสดง Virtual Piano"
+
+
+msgid "VSTi instrument page"
+msgstr "หน้า VSTi"
+
+msgid "VSTi instruments…"
+msgstr "เครื่องดนตรี VSTi…"
+
+msgid "VSTi slots"
+msgstr "ช่อง VSTi"
+
+msgid "Open instrument / load VSTi"
+msgstr "เปิดเครื่องดนตรี / โหลด VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "คลิกเพื่อเปิด Insert / Send"
+
+msgid "This module has no instrument plug-ins."
+msgstr "โมดูลนี้ไม่มีปลั๊กอินเครื่องดนตรี"
+
+msgid "Load"
+msgstr "โหลด"
+
+msgid "Replace"
+msgstr "แทนที่"
+
+msgid "Edit"
+msgstr "แก้ไข"
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "เลือก MIDI channel, group หรือ drum group ไปยัง VSTi ใน Split MIDI เพื่อให้มีเสียง"
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "แสดงไฟล์ VST2 (อาจเป็นเอฟเฟค)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 ไม่สามารถบอกได้ว่าเป็นเครื่องดนตรีหรือเอฟเฟคโดยไม่โหลดไฟล์"
+
+msgid "Open Insert / Send (double-click for VSTi editor)"
+msgstr "เปิด Insert / Send (ดับเบิลคลิกเพื่อเปิดหน้าต่าง VSTi)"
+msgid "VSTi Browser"
+msgstr "เบราว์เซอร์ VSTi"
+msgid "VSTi Instruments"
+msgstr "เครื่องดนตรี VSTi"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "โหลด แทนที่ แก้ไข หรือลบช่องเครื่องดนตรี VSTi ทั้ง 16 ช่อง"
+
+msgid "Open Split MIDI"
+msgstr "เปิดแยกเสียง MIDI"
+msgid "Open VSTi editor"
+msgstr "เปิดหน้าต่าง VSTi"
+msgid "Open VSTi / Insert Send menu"
+msgstr "เปิดเมนู VSTi / Insert Send"
+msgid "Follow group"
+msgstr "ตามกลุ่ม"
+msgid "Luk Thung"
+msgstr "ลูกทุ่ง"
+
+msgid "Luk Krung"
+msgstr "ลูกกรุง"
+
+msgid "Puea Cheewit"
+msgstr "เพื่อชีวิต"
+
+msgid "60's"
+msgstr "60's"
+
+msgid "International"
+msgstr "สากล"
+
+msgid "Rock"
+msgstr "Rock"
+
+msgid "Remix"
+msgstr "Remix"
+
+msgid "Lam Sing"
+msgstr "ลำซิ่ง"
+
+msgid "Jazz"
+msgstr "Jazz"
+
+msgid "Thai Music"
+msgstr "ดนตรีไทย"
+
+msgid "Multi SoundFont"
+msgstr "Multi SoundFont"
+msgid "SoundFonts"
+msgstr "ชุดซาวด์ฟ้อน"
+
+msgid "Multi SoundFont settings…"
+msgstr "ตั้งค่า Multi SoundFont…"
+
+msgid "Change main SoundFont"
+msgstr "เปลี่ยนซาวด์ฟ้อนหลัก"
+
+msgid "Add SoundFonts"
+msgstr "เพิ่มชุดซาวด์ฟ้อน"
+
+msgid "Main"
+msgstr "ตัวหลัก"
+
+msgid "Missing file"
+msgstr "ไม่พบไฟล์"
+
+msgid "Preset"
+msgstr "พรีเซ็ต"
+
+msgid "Group"
+msgstr "กลุ่ม"
+
+msgid "Instrument groups"
+msgstr "กลุ่มเครื่องดนตรี"
+
+msgid "Drum groups"
+msgstr "กลุ่มกลอง"
+
+msgid "Edit preset"
+msgstr "แก้ไขพรีเซ็ต"
+
+msgid "Playing"
+msgstr "กำลังเล่น"
+
+msgid "Details"
+msgstr "รายละเอียด"
+
+msgid "Audio Output"
+msgstr "แยกเสียงขาออก"
+
+msgid "Stereo Front"
+msgstr "สเตอริโอ (FL+FR)"
+
+msgid "Mono Front Left"
+msgstr "โมโน ซ้าย (FL)"
+
+msgid "Mono Front Right"
+msgstr "โมโน ขวา (FR)"
+
+msgid "{} output channels"
+msgstr "{} ช่องสัญญาณออก"
+
+msgid "No free LINE outputs on this device"
+msgstr "อุปกรณ์นี้ไม่มีช่องออก LINE ว่าง"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "การแยกเสียงออกต้องใช้ {} ช่อง แต่เครื่องให้ได้เพียง {} ช่อง"
+
+msgid "Master uses Line 1+2"
+msgstr "มาสเตอร์ใช้ LINE 1+2"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "ไม่สามารถเปิดอุปกรณ์เสียงออกบางตัวได้: {}"
+
+msgid "Dual screen"
+msgstr "ระบบ 2 หน้าจอ"
+
+msgid "Single screen"
+msgstr "ระบบหน้าจอเดียว"
+
+msgid "Window"
+msgstr "หน้าต่าง"
+
+msgid "Swap screens"
+msgstr "สลับจอภาพ"
+
+msgid "Lyrics display"
+msgstr "การแสดงเนื้อร้อง"
+
+msgid "Chords display"
+msgstr "การแสดงคอร์ด"
+
+msgid "Main screen"
+msgstr "จอหลัก"
+
+msgid "Secondary screen"
+msgstr "จอรอง"
+
+msgid "Both screens"
+msgstr "ทั้ง 2 หน้าจอ"
+
+msgid "Playlist on screen 2"
+msgstr "แสดง Playlist จอที่ 2"
+
+msgid "Search popup on screen 2"
+msgstr "แสดง Popup ค้นหาเพลง"
+
+msgid "Karaoke Display"
+msgstr "จอแสดงผลคาราโอเกะ"
+
+msgid "No second monitor found."
+msgstr "ไม่พบจอที่ 2"
+
+msgid "Playlist is empty"
+msgstr "Playlist ว่าง"
+
+msgid "No results"
+msgstr "ไม่พบผลลัพธ์"
+
+msgid "Search on the main window"
+msgstr "ค้นหาที่หน้าต่างหลัก"
+
+msgid "Click again to hide"
+msgstr "คลิกอีกครั้งเพื่อซ่อน"
+
+msgid "TOP BAR [{}]"
+msgstr "แถบด้านบน [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "เมโทรนอม [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG (ทีละไฟล์)"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab Tools"
+
+msgid "MKC / CBK Converter"
+msgstr "ตัวแปลง MKC / CBK"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "แปลงคาราโอเกะเป็น MKC หรือ CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "แปลงเป็นชุด: MKC ใช้ ZIP/Deflate; CBK รองรับต้นทาง NCN และ CBK"
+
+msgid "Output format"
+msgstr "รูปแบบไฟล์ออก"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "ไฟล์จะถูกสร้างในโฟลเดอร์ CBK"
+
+msgid "Overwrite existing .cbk files"
+msgstr "เขียนทับไฟล์ .cbk ที่มีอยู่"
+
+msgid "Convert to CBK"
+msgstr "แปลงเป็น CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: การแปลงเป็น CBK รองรับต้นทาง NCN และ CBK เท่านั้น"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "แปลงแล้ว {} เพลง, ล้มเหลว {} เพลง, ข้าม {} เพลง"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1  ·  MIDI + LYR + CUR ในไฟล์เดียว"
+
+msgid "NCN trio in one file"
+msgstr "NCN สามไฟล์รวมเป็นไฟล์เดียว"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "แปลงเป็นชุด: MKC ใช้ ZIP/Deflate; CBK รวม MIDI เนื้อร้อง และ cursor ไว้ในไฟล์เดียว"
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: ไฟล์ MP3 แปลงเป็น CBK ไม่ได้ (ไม่มี MIDI)"
+
+msgid "Pack messages"
+msgstr "ข้อความแพ็ก"
+
+msgid "Source: {}"
+msgstr "ต้นทาง: {}"
+
+msgid "Audio: {}"
+msgstr "เสียง: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID (ทีละไฟล์)"
+
+msgid "Guitar live OGG"
+msgstr "กีตาร์สด OGG"
+
+msgid "Guitar MIDI"
+msgstr "Guitar MIDI"
+
+msgid "Audio {}"
+msgstr "เสียง {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "MIDI 1 ไฟล์ + กีตาร์ OGG 1–3 แทร็ก; โปรแกรม 25–32 ถูกแทนที่อัตโนมัติ"
+
+msgid "Choose Ogg…"
+msgstr "เลือก Ogg…"
+
+msgid "No guitar audio"
+msgstr "ยังไม่ได้เลือกกีตาร์ OGG"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "โปรแกรมกีตาร์ GM ที่ถูกแทนที่ (ตายตัว)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "ไม่ต้องเลือก MIDI Channel; ระบบกรองโน้ตตาม Program Change"
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "เลือกไฟล์กีตาร์ OGG อย่างน้อย 1 ไฟล์"
+
+msgid "Add OGG file…"
+msgstr "เพิ่มไฟล์เสียง Ogg…"
+
+msgid "Change OGG file…"
+msgstr "เปลี่ยนไฟล์เสียง Ogg…"
+
+msgid "Defaults"
+msgstr "ค่าเริ่มต้น"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "เขียนแล้ว {} ({} ไบต์, {} แทร็กเสียง, {} บรรทัดเนื้อร้อง)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "OK: {} ({} ไบต์, {} แทร็กเสียง, โปรแกรมกีตาร์ 25–32)"
+
+msgid "Pack .gtmid"
+msgstr "แพ็ก .gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID (กีตาร์สด OGG)"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "เสียง {}: {}"
+
+msgid "Audio decoding"
+msgstr "ถอดรหัสเสียง"
+
+msgid "Time stretching"
+msgstr "ปรับความยาวเสียง"
+
+msgid "SF3 Ogg decoding"
+msgstr "ถอดรหัส Ogg ของ SF3"
+
+msgid "Audio ring buffers"
+msgstr "บัฟเฟอร์เสียงแบบริง"
+
+msgid "CBK compression"
+msgstr "บีบอัด CBK"
+
+msgid "Search text normalization"
+msgstr "ปรับข้อความสำหรับค้นหา"
+
+msgid "Text segmentation"
+msgstr "แยกส่วนข้อความ"
+
+msgid "Plug-in state"
+msgstr "สถานะปลั๊กอิน"
+
+msgid "VST3 hosting"
+msgstr "โฮสต์ VST3"
+
+msgid "VST3 bindings"
+msgstr "ตัวเชื่อม VST3"
+
+msgid "Dynamic library loading"
+msgstr "โหลดไลบรารีแบบไดนามิก"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "ฟอนต์สำรองเนื้อร้อง/UI"
+
+msgid "Update check stopped unexpectedly"
+msgstr "การตรวจสอบอัปเดตหยุดทำงานกะทันหัน"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "ไม่พบไฟล์ DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "ไม่พบโฟลเดอร์ของโปรแกรม"
+
+msgid "The update package is missing"
+msgstr "ไม่พบไฟล์แพ็กเกจอัปเดต"
+
+msgid "Version {} is available"
+msgstr "มีเวอร์ชัน {} ให้อัปเดต"
+
+msgid "View"
+msgstr "มุมมอง"
+
+msgid "View update"
+msgstr "ดูการอัปเดต"
+
+msgid "Later"
+msgstr "ไว้ก่อน"
+
+msgid "Program update"
+msgstr "อัปเดตโปรแกรม"
+
+msgid "Current version:"
+msgstr "เวอร์ชันปัจจุบัน:"
+
+msgid "Checking for updates…"
+msgstr "กำลังตรวจสอบอัปเดต…"
+
+msgid "You have the latest version"
+msgstr "คุณใช้เวอร์ชันล่าสุดแล้ว"
+
+msgid "Downloading update…"
+msgstr "กำลังดาวน์โหลดอัปเดต…"
+
+msgid "Version {} is ready to install"
+msgstr "เวอร์ชัน {} พร้อมติดตั้ง"
+
+msgid "Check GitHub for a newer build"
+msgstr "ตรวจสอบเวอร์ชันใหม่บน GitHub"
+
+msgid "Download and install"
+msgstr "ดาวน์โหลดและติดตั้ง"
+
+msgid "Restart and install"
+msgstr "รีสตาร์ทและติดตั้ง"
+
+msgid "Check for updates"
+msgstr "ตรวจสอบอัปเดต"
+
+msgid "Update download"
+msgstr "ดาวน์โหลดอัปเดต"
+
+msgid "Update extraction"
+msgstr "แตกไฟล์อัปเดต"
+
+msgid "Update checksum"
+msgstr "ตรวจสอบ checksum อัปเดต"
+
+msgid "Version comparison"
+msgstr "เปรียบเทียบเวอร์ชัน"

@@ -7,3 +7,1190 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Latency"
+msgstr "Latency"
+
+msgid "samples"
+msgstr "samples"
+
+msgid "Plugin slot (VST2 / VST3)"
+msgstr "Plugin slot (VST2 / VST3)"
+
+msgid "Add VST3"
+msgstr "Add VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "Add a VST3 plugin"
+
+msgid "Sidechain: Off"
+msgstr "Sidechain: Off"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "Route this bus to the Master or another bus"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "Click to recall, Shift+click to store this mixer snapshot"
+
+msgid "Restore the last mixer move"
+msgstr "Restore the last mixer move"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "Off / read automation / write automation for this song"
+
+msgid "Clear automation for this song"
+msgstr "Clear automation for this song"
+
+msgid "UNDO"
+msgstr "UNDO"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "Add a VST2 or VST3 plugin"
+
+msgid "UI scale"
+msgstr "UI scale"
+
+msgid "Missing"
+msgstr "Missing"
+
+msgid "Locate file…"
+msgstr "Locate file…"
+
+msgid "Locate the missing file"
+msgstr "Locate the missing file"
+
+msgid "Point this entry at the file's new location"
+msgstr "Point this entry at the file's new location"
+
+msgid "File relinked"
+msgstr "File relinked"
+
+msgid "MP3 lyric delay"
+msgstr "MP3 lyric delay"
+
+msgid "Plugin Browser"
+msgstr "Plugin Browser"
+
+msgid "Name or vendor"
+msgstr "Name or vendor"
+
+msgid "All formats"
+msgstr "All formats"
+
+msgid "Scan"
+msgstr "Scan"
+
+msgid "Add folder..."
+msgstr "Add folder..."
+
+msgid "Load from file..."
+msgstr "Load from file..."
+
+msgid "Scanning..."
+msgstr "Scanning..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "No plug-ins yet. Press Scan."
+
+msgid "{} plug-ins"
+msgstr "{} plug-ins"
+
+msgid "Add a plug-in folder"
+msgstr "Add a plug-in folder"
+
+msgid "Folders"
+msgstr "Folders"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "VSTi instruments are not supported (effects only)."
+
+msgid "Open editor"
+msgstr "Open editor"
+
+msgid "Save preset..."
+msgstr "Save preset..."
+
+msgid "Load preset..."
+msgstr "Load preset..."
+
+msgid "Save preset"
+msgstr "Save preset"
+
+msgid "Load preset"
+msgstr "Load preset"
+
+msgid "Right-click for presets"
+msgstr "Right-click for presets"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Redo"
+msgstr "Redo"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Chord editor"
+msgstr "Chord editor"
+
+msgid "Open the chord editor for this song"
+msgstr "Open the chord editor for this song"
+
+msgid "Open a song before starting the chord editor"
+msgstr "Open a song before starting the chord editor"
+
+msgid "Could not start the chord editor"
+msgstr "Could not start the chord editor"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+
+msgid "Transpose chords and notes"
+msgstr "Transpose chords and notes"
+
+msgid "Transpose chords and notes…"
+msgstr "Transpose chords and notes…"
+
+msgid "Semitones"
+msgstr "Semitones"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "Transposed by {} semitone(s)"
+
+msgid "Selected range only"
+msgstr "Selected range only"
+
+msgid "Selection (shift-click)"
+msgstr "Selection (shift-click)"
+
+msgid "Select whole song"
+msgstr "Select whole song"
+
+msgid "Copy selection"
+msgstr "Copy selection"
+
+msgid "Paste at selection"
+msgstr "Paste at selection"
+
+msgid "Fill selection…"
+msgstr "Fill selection…"
+
+msgid "Fill selection"
+msgstr "Fill selection"
+
+msgid "Clear selection"
+msgstr "Clear selection"
+
+msgid "Chord"
+msgstr "Chord"
+
+msgid "Filled the selection"
+msgstr "Filled the selection"
+
+msgid "Pasted chords"
+msgstr "Pasted chords"
+
+msgid "Copied {} chord(s)"
+msgstr "Copied {} chord(s)"
+
+msgid "Cleared {} cell(s)"
+msgstr "Cleared {} cell(s)"
+
+msgid "Recently played"
+msgstr "Recently played"
+
+msgid "Song settings…"
+msgstr "Song settings…"
+
+msgid "Song settings"
+msgstr "Song settings"
+
+msgid "Audio layout"
+msgstr "Audio layout"
+
+msgid "From file"
+msgstr "From file"
+
+msgid "Stereo"
+msgstr "Stereo"
+
+msgid "Dual mono"
+msgstr "Dual mono"
+
+msgid "Vocal side"
+msgstr "Vocal side"
+
+msgid "Left"
+msgstr "Left"
+
+msgid "Right"
+msgstr "Right"
+
+msgid "Lyric delay"
+msgstr "Lyric delay"
+
+msgid "Offset"
+msgstr "Offset"
+
+msgid "Estimate from audio"
+msgstr "Estimate from audio"
+
+msgid "Estimated delay"
+msgstr "Estimated delay"
+
+msgid "Clear override"
+msgstr "Clear override"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "No dual-mono vocal onset found; set the delay by hand."
+
+msgid "This file has no lyric timing."
+msgstr "This file has no lyric timing."
+
+msgid "First-time setup"
+msgstr "First-time setup"
+
+msgid "Welcome to DontreeCrab"
+msgstr "Welcome to DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+
+msgid "Not selected"
+msgstr "Not selected"
+
+msgid "Choose SoundFont…"
+msgstr "Choose SoundFont…"
+
+msgid "Choose a SoundFont"
+msgstr "Choose a SoundFont"
+
+msgid "Song folders"
+msgstr "Song folders"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "Leave a row alone to use the default folder next to the program."
+
+msgid "Not set"
+msgstr "Not set"
+
+msgid "Choose…"
+msgstr "Choose…"
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Skip for now"
+msgstr "Skip for now"
+
+msgid "Start using DontreeCrab"
+msgstr "Start using DontreeCrab"
+
+msgid "Retry"
+msgstr "Retry"
+
+msgid "Continue with MP3"
+msgstr "Continue with MP3"
+
+msgid "Skip"
+msgstr "Skip"
+
+msgid "Checking the song library…"
+msgstr "Checking the song library…"
+
+msgid "Restoring mixer plug-ins…"
+msgstr "Restoring mixer plug-ins…"
+
+msgid "SoundFont loading is taking too long"
+msgstr "SoundFont loading is taking too long"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "Choose a SoundFont or continue without one"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont loading timed out"
+
+msgid "Startup"
+msgstr "Startup"
+
+msgid "Show splash on startup"
+msgstr "Show splash on startup"
+
+msgid "Song editing"
+msgstr "Song editing"
+
+msgid "Selection"
+msgstr "Selection"
+
+msgid "Mixer settings"
+msgstr "Mixer settings"
+
+msgid "Import mixer settings…"
+msgstr "Import mixer settings…"
+
+msgid "Save mixer settings…"
+msgstr "Save mixer settings…"
+
+msgid "Clear all mixer settings"
+msgstr "Clear all mixer settings"
+
+msgid "Clear all mixer settings?"
+msgstr "Clear all mixer settings?"
+
+msgid "Clear everything"
+msgstr "Clear everything"
+
+msgid "Import mixer settings"
+msgstr "Import mixer settings"
+
+msgid "Save mixer settings"
+msgstr "Save mixer settings"
+
+msgid "Mixer settings file"
+msgstr "Mixer settings file"
+
+msgid "Mixer settings imported"
+msgstr "Mixer settings imported"
+
+msgid "Mixer settings saved"
+msgstr "Mixer settings saved"
+
+msgid "All mixer settings were cleared"
+msgstr "All mixer settings were cleared"
+
+msgid "Could not import mixer settings"
+msgstr "Could not import mixer settings"
+
+msgid "Could not save mixer settings"
+msgstr "Could not save mixer settings"
+
+msgid "Instrument & drum strips"
+msgstr "Instrument & drum strips"
+
+msgid "Show all strips"
+msgstr "Show all strips"
+
+msgid "Only strips used in this song"
+msgstr "Only strips used in this song"
+
+msgid "AUTO: OFF"
+msgstr "AUTO: OFF"
+
+msgid "AUTO: READ"
+msgstr "AUTO: READ"
+
+msgid "AUTO: WRITE"
+msgstr "AUTO: WRITE"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "CBK Bundle"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK  ·  {} BPM  ·  {} lines"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "Live mode"
+
+msgid "MIDI mode"
+msgstr "MIDI mode"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG  ·  {} BPM  ·  {} lines"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID  ·  {} BPM  ·  {} lines"
+
+msgid "MKG Pack"
+msgstr "MKG Pack"
+
+msgid "Midi Karaoke OGG"
+msgstr "Midi Karaoke OGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+
+msgid "Choose source…"
+msgstr "Choose source…"
+
+msgid "Karaoke"
+msgstr "Karaoke"
+
+msgid "No source"
+msgstr "No source"
+
+msgid "Choose Ogg audio…"
+msgstr "Choose Ogg audio…"
+
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+msgid "No audio"
+msgstr "No audio"
+
+msgid "Choose output…"
+msgstr "Choose output…"
+
+msgid "No output"
+msgstr "No output"
+
+msgid "Replaced MIDI channels"
+msgstr "Replaced MIDI channels"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+
+msgid "Channel 10"
+msgstr "Channel 10"
+
+msgid "Drums (always MIDI)"
+msgstr "Drums (always MIDI)"
+
+msgid "Channel {}"
+msgstr "Channel {}"
+
+msgid "Pack .mkg"
+msgstr "Pack .mkg"
+
+msgid "Validate output"
+msgstr "Validate output"
+
+msgid "Output is valid"
+msgstr "Output is valid"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "Choose a MIDI/MKC/CBK source"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "Choose an Ogg Vorbis file"
+
+msgid "Choose an output file"
+msgstr "Choose an output file"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "Wrote {} ({} bytes, {} lyric lines)"
+
+msgid "Song files"
+msgstr "Song files"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Channels 1–8"
+msgstr "Channels 1–8"
+
+msgid "Channels 9–16"
+msgstr "Channels 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "No channels are selected by default. Tick the channels the audio should replace."
+
+msgid "Clear all"
+msgstr "Clear all"
+
+msgid "{} channels selected"
+msgstr "{} channels selected"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "SFX"
+
+msgid "No sound effect loaded"
+msgstr "No sound effect loaded"
+
+msgid "No sound effect loaded in this slot"
+msgstr "No sound effect loaded in this slot"
+
+msgid "No audio output available for sound effects"
+msgstr "No audio output available for sound effects"
+
+msgid "Stop sound effect"
+msgstr "Stop sound effect"
+
+msgid "Working…"
+msgstr "Working…"
+
+msgid "Loading SoundFont"
+msgstr "Loading SoundFont"
+
+msgid "Rebuilding audio"
+msgstr "Rebuilding audio"
+
+msgid "The database check stopped unexpectedly"
+msgstr "The database check stopped unexpectedly"
+
+msgid "Scanning plug-ins"
+msgstr "Scanning plug-ins"
+
+msgid "Scan cancelled"
+msgstr "Scan cancelled"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "The plug-in scan stopped unexpectedly"
+
+msgid "Loading plug-in: {}"
+msgstr "Loading plug-in: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "Starting the plug-in, please wait..."
+
+msgid "Please wait, the application is still working."
+msgstr "Please wait, the application is still working."
+
+msgid "Cancelling…"
+msgstr "Cancelling…"
+
+msgid "Auto Balance"
+msgstr "Auto Balance"
+
+
+msgid "32-bit Floating-Point"
+msgstr "32-bit Floating-Point"
+
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "Keeps every instrument and drum near the same peak so nothing clips."
+
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} s"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+
+msgid "Audio Device"
+msgstr "Audio Device"
+
+msgid "Control Panel"
+msgstr "Control Panel"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+
+msgid "Sample rate (Hz)"
+msgstr "Sample rate (Hz)"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Driver = use the device default"
+msgstr "Driver = use the device default"
+
+msgid "Buffer length"
+msgstr "Buffer length"
+
+msgid "35 ms - Performance"
+msgstr "35 ms - Performance"
+
+msgid "80 ms - Balanced"
+msgstr "80 ms - Balanced"
+
+msgid "150 ms - Stable"
+msgstr "150 ms - Stable"
+
+msgid "SoundFont error"
+msgstr "SoundFont error"
+
+msgid "driver default"
+msgstr "driver default"
+
+msgid "System default"
+msgstr "System default"
+
+msgid "default"
+msgstr "default"
+
+msgid "No audio stream is open yet."
+msgstr "No audio stream is open yet."
+
+msgid "Release audio device in background"
+msgstr "Release audio device in background"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "When no song is playing and the window is in the background, the device is released after 30 seconds."
+
+msgid "saved device was not found, using the default"
+msgstr "saved device was not found, using the default"
+
+msgid "Audio device released while idle in the background."
+msgstr "Audio device released while idle in the background."
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "Audio buffer of {} frames is not supported; using the driver default"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "open at"
+msgstr "open at"
+
+msgid "blocks of"
+msgstr "blocks of"
+
+msgid "the driver default buffer"
+msgstr "the driver default buffer"
+
+msgid "Added to playlist: {}"
+msgstr "Added to playlist: {}"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Choose a plug-in"
+msgstr "Choose a plug-in"
+
+msgid "Search this module"
+msgstr "Search this module"
+
+msgid "No matching plug-ins"
+msgstr "No matching plug-ins"
+
+msgid "This module has no effect plug-ins."
+msgstr "This module has no effect plug-ins."
+
+msgid "not found"
+msgstr "not found"
+
+msgid "The plug-in was not found."
+msgstr "The plug-in was not found."
+
+msgid "Right-click to locate it"
+msgstr "Right-click to locate it"
+
+msgid "Locate plug-in..."
+msgstr "Locate plug-in..."
+
+msgid "Locate plug-in"
+msgstr "Locate plug-in"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Finding plug-in: {}"
+msgstr "Finding plug-in: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "{} plug-ins could not be found"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "{} plug-ins moved to a new path"
+
+msgid "Plug-in relocated: {}"
+msgstr "Plug-in relocated: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "Plug-in not found: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "Checking the located plug-in..."
+
+msgid "Hide Virtual Piano"
+msgstr "Hide Virtual Piano"
+
+msgid "Show Virtual Piano"
+msgstr "Show Virtual Piano"
+
+
+msgid "VSTi instrument page"
+msgstr "VSTi instrument page"
+
+msgid "VSTi instruments…"
+msgstr "VSTi instruments…"
+
+msgid "VSTi slots"
+msgstr "VSTi slots"
+
+msgid "Open instrument / load VSTi"
+msgstr "Open instrument / load VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "Click for Insert / Send"
+
+msgid "This module has no instrument plug-ins."
+msgstr "This module has no instrument plug-ins."
+
+msgid "Load"
+msgstr "Load"
+
+msgid "Replace"
+msgstr "Replace"
+
+msgid "Edit"
+msgstr "Edit"
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "Show VST2 files (they may be effects)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 cannot report whether a DLL is an instrument without loading it"
+
+msgid "Open Insert / Send (double-click for VSTi editor)"
+msgstr "Open Insert / Send (double-click for VSTi editor)"
+msgid "VSTi Browser"
+msgstr "VSTi Browser"
+msgid "VSTi Instruments"
+msgstr "VSTi Instruments"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "Load, replace, edit or remove the 16 VSTi instrument slots."
+
+msgid "Open Split MIDI"
+msgstr "Open Split MIDI"
+msgid "Open VSTi editor"
+msgstr "Open VSTi editor"
+msgid "Open VSTi / Insert Send menu"
+msgstr "Open VSTi / Insert Send menu"
+msgid "Follow group"
+msgstr "Follow group"
+msgid "Luk Thung"
+msgstr "Luk Thung"
+
+msgid "Luk Krung"
+msgstr "Luk Krung"
+
+msgid "Puea Cheewit"
+msgstr "Puea Cheewit"
+
+msgid "60's"
+msgstr "60's"
+
+msgid "International"
+msgstr "International"
+
+msgid "Rock"
+msgstr "Rock"
+
+msgid "Remix"
+msgstr "Remix"
+
+msgid "Lam Sing"
+msgstr "Lam Sing"
+
+msgid "Jazz"
+msgstr "Jazz"
+
+msgid "Thai Music"
+msgstr "Thai Music"
+
+msgid "Multi SoundFont"
+msgstr "Multi SoundFont"
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "Multi SoundFont settings…"
+
+msgid "Change main SoundFont"
+msgstr "Change main SoundFont"
+
+msgid "Add SoundFonts"
+msgstr "Add SoundFonts"
+
+msgid "Main"
+msgstr "Main"
+
+msgid "Missing file"
+msgstr "Missing file"
+
+msgid "Preset"
+msgstr "Preset"
+
+msgid "Group"
+msgstr "Group"
+
+msgid "Instrument groups"
+msgstr "Instrument groups"
+
+msgid "Drum groups"
+msgstr "Drum groups"
+
+msgid "No SoundFont"
+msgstr "No SoundFont"
+
+msgid "Bundled SoundFont"
+msgstr "Bundled SoundFont"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Instrument Group"
+msgstr "Instrument Group"
+
+msgid "Drum Channel"
+msgstr "Drum Channel"
+
+msgid "Edit preset"
+msgstr "Edit preset"
+
+msgid "Playing"
+msgstr "Playing"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Audio Output"
+msgstr "Audio Output"
+
+msgid "Stereo Front"
+msgstr "Stereo Front"
+
+msgid "Mono Front Left"
+msgstr "Mono Front Left"
+
+msgid "Mono Front Right"
+msgstr "Mono Front Right"
+
+msgid "{} output channels"
+msgstr "{} output channels"
+
+msgid "No free LINE outputs on this device"
+msgstr "No free LINE outputs on this device"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "Output routing needs {} channels but the device only provides {}"
+
+msgid "Master uses Line 1+2"
+msgstr "Master uses Line 1+2"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "Some output devices could not be opened: {}"
+
+msgid "Dual screen"
+msgstr "Dual screen"
+
+msgid "Single screen"
+msgstr "Single screen"
+
+msgid "Window"
+msgstr "Window"
+
+msgid "Swap screens"
+msgstr "Swap screens"
+
+msgid "Lyrics display"
+msgstr "Lyrics display"
+
+msgid "Chords display"
+msgstr "Chords display"
+
+msgid "Main screen"
+msgstr "Main screen"
+
+msgid "Secondary screen"
+msgstr "Secondary screen"
+
+msgid "Both screens"
+msgstr "Both screens"
+
+msgid "Playlist on screen 2"
+msgstr "Playlist on screen 2"
+
+msgid "Search popup on screen 2"
+msgstr "Search popup on screen 2"
+
+msgid "Karaoke Display"
+msgstr "Karaoke Display"
+
+msgid "No second monitor found."
+msgstr "No second monitor found."
+
+msgid "Playlist is empty"
+msgstr "Playlist is empty"
+
+msgid "No results"
+msgstr "No results"
+
+msgid "Search on the main window"
+msgstr "Search on the main window"
+
+msgid "Click again to hide"
+msgstr "Click again to hide"
+
+msgid "TOP BAR [{}]"
+msgstr "TOP BAR [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "METRONOME [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG (one file)"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab Tools"
+
+msgid "MKC / CBK Converter"
+msgstr "MKC / CBK Converter"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "Karaoke to MKC or CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+
+msgid "Output format"
+msgstr "Output format"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "Files will be created under the CBK prefix folder"
+
+msgid "Overwrite existing .cbk files"
+msgstr "Overwrite existing .cbk files"
+
+msgid "Convert to CBK"
+msgstr "Convert to CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: CBK output currently supports NCN and CBK sources only"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "Converted {} song(s), {} failed, {} skipped"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1  ·  MIDI + LYR + CUR in one file"
+
+msgid "NCN trio in one file"
+msgstr "NCN trio in one file"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: MP3 sources cannot become CBK (no MIDI)"
+
+msgid "Pack messages"
+msgstr "Pack messages"
+
+msgid "Source: {}"
+msgstr "Source: {}"
+
+msgid "Audio: {}"
+msgstr "Audio: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID (one file)"
+
+msgid "Guitar live OGG"
+msgstr "Guitar live OGG"
+
+msgid "Guitar MIDI"
+msgstr "Guitar MIDI"
+
+msgid "Audio {}"
+msgstr "Audio {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+
+msgid "Choose Ogg…"
+msgstr "Choose Ogg…"
+
+msgid "No guitar audio"
+msgstr "No guitar audio"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "Replaced GM guitar programs (fixed)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "No MIDI channel selection is needed; notes are filtered by program change."
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "Choose at least one guitar Ogg file"
+
+msgid "Add OGG file…"
+msgstr "Add OGG file…"
+
+msgid "Change OGG file…"
+msgstr "Change OGG file…"
+
+msgid "Defaults"
+msgstr "Defaults"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+
+msgid "Pack .gtmid"
+msgstr "Pack .gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID (Guitar live OGG)"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "Audio {}: {}"
+
+msgid "Important notice"
+msgstr "Important notice"
+
+msgid "Things to know"
+msgstr "Things to know"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+
+msgid "Don't show this again"
+msgstr "Don't show this again"
+
+msgid "I understand"
+msgstr "I understand"
+
+msgid "Bundled fonts: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), and the egui default fonts. See THIRD_PARTY_NOTICES.md."
+msgstr "Bundled fonts: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), and the egui default fonts. See THIRD_PARTY_NOTICES.md."
+
+msgid "Audio decoding"
+msgstr "Audio decoding"
+
+msgid "Time stretching"
+msgstr "Time stretching"
+
+msgid "SF3 Ogg decoding"
+msgstr "SF3 Ogg decoding"
+
+msgid "Audio ring buffers"
+msgstr "Audio ring buffers"
+
+msgid "CBK compression"
+msgstr "CBK compression"
+
+msgid "Search text normalization"
+msgstr "Search text normalization"
+
+msgid "Text segmentation"
+msgstr "Text segmentation"
+
+msgid "Plug-in state"
+msgstr "Plug-in state"
+
+msgid "VST3 hosting"
+msgstr "VST3 hosting"
+
+msgid "VST3 bindings"
+msgstr "VST3 bindings"
+
+msgid "Dynamic library loading"
+msgstr "Dynamic library loading"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "Lyrics / UI fallback fonts"
+
+msgid "Update check stopped unexpectedly"
+msgstr "Update check stopped unexpectedly"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "Could not locate DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "Could not locate the program folder"
+
+msgid "The update package is missing"
+msgstr "The update package is missing"
+
+msgid "Version {} is available"
+msgstr "Version {} is available"
+
+msgid "View"
+msgstr "View"
+
+msgid "View update"
+msgstr "View update"
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Program update"
+msgstr "Program update"
+
+msgid "Current version:"
+msgstr "Current version:"
+
+msgid "Checking for updates…"
+msgstr "Checking for updates…"
+
+msgid "You have the latest version"
+msgstr "You have the latest version"
+
+msgid "Downloading update…"
+msgstr "Downloading update…"
+
+msgid "Version {} is ready to install"
+msgstr "Version {} is ready to install"
+
+msgid "Check GitHub for a newer build"
+msgstr "Check GitHub for a newer build"
+
+msgid "Download and install"
+msgstr "Download and install"
+
+msgid "Restart and install"
+msgstr "Restart and install"
+
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgid "Update download"
+msgstr "Update download"
+
+msgid "Update extraction"
+msgstr "Update extraction"
+
+msgid "Update checksum"
+msgstr "Update checksum"
+
+msgid "Version comparison"
+msgstr "Version comparison"

@@ -44,6 +44,10 @@ pub struct StripFxSettings {
     pub attack_ms: f32,
     pub ratio: f32,
     pub release_ms: f32,
+    /// Source strip for the compressor detector (`u8::MAX` = own signal).
+    pub sidechain_source: u8,
+    /// Blend between the strip's own signal (0) and the sidechain (1).
+    pub sidechain_mix: f32,
 }
 
 impl Default for StripFxSettings {
@@ -81,6 +85,8 @@ impl Default for StripFxSettings {
             attack_ms: 5.0,
             ratio: 4.0,
             release_ms: 200.0,
+            sidechain_source: u8::MAX,
+            sidechain_mix: 1.0,
         }
     }
 }
@@ -356,7 +362,41 @@ impl StripFx {
         self.coeffs = build_coeffs(&settings, self.sample_rate);
     }
 
+    /// True when the strip has EQ, a compressor or plug-ins that must keep
+    /// running even while the strip has no voices (reverb tails, delay lines).
+    pub(crate) fn has_processing(&self) -> bool {
+        !self.plugins.is_empty() || self.settings.eq_on || self.settings.comp_on
+    }
+
+    /// Sidechain source strip, or `None` when the compressor uses its own signal.
+    pub(crate) fn sidechain_source(&self) -> Option<usize> {
+        (self.settings.sidechain_source != u8::MAX)
+            .then_some(self.settings.sidechain_source as usize)
+    }
+
+    /// Total latency of the plug-in chain, in samples.
+    pub(crate) fn latency(&self) -> usize {
+        self.plugins
+            .iter()
+            .map(|plugin| plugin.latency())
+            .fold(0usize, usize::saturating_add)
+    }
+
     pub(crate) fn process(&mut self, left: &mut [f32], right: &mut [f32]) {
+        self.process_with_sidechain(left, right, None);
+    }
+
+    pub(crate) fn process_with_sidechain(
+        &mut self,
+        left: &mut [f32],
+        right: &mut [f32],
+        sidechain: Option<&[f32]>,
+    ) {
+        // Plug-ins first: guitar amp and instrument plug-ins shape the sound,
+        // then the EQ and compressor sit at the end of the insert chain.
+        for plugin in &self.plugins {
+            plugin.process(left, right);
+        }
         if self.settings.eq_on {
             for index in 0..left.len() {
                 let mut l = left[index];
@@ -377,8 +417,17 @@ impl StripFx {
                 / (self.settings.release_ms.clamp(5.0, 5000.0) * 0.001 * self.sample_rate))
                 .exp();
             let ratio = self.settings.ratio.clamp(1.0, 40.0);
+            let mix = self.settings.sidechain_mix.clamp(0.0, 1.0);
+            let detector = sidechain.filter(|_| self.settings.sidechain_source != u8::MAX);
             for index in 0..left.len() {
-                let peak = left[index].abs().max(right[index].abs()).max(1e-6);
+                let own = left[index].abs().max(right[index].abs()).max(1e-6);
+                let peak = match detector {
+                    Some(sidechain) if mix > 0.0 => {
+                        let external = sidechain.get(index).copied().unwrap_or(0.0).abs();
+                        (own * (1.0 - mix) + external * mix).max(1e-6)
+                    }
+                    _ => own,
+                };
                 let peak_db = 20.0 * peak.log10();
                 let over = peak_db - self.settings.threshold_db;
                 let target_db = if over > 0.0 {
@@ -398,15 +447,54 @@ impl StripFx {
                 right[index] *= gain;
             }
         }
-        for plugin in &self.plugins {
-            plugin.process(left, right);
-        }
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_sidechain_detector_reduces_gain() {
+        let mut settings = StripFxSettings {
+            comp_on: true,
+            threshold_db: -30.0,
+            ratio: 20.0,
+            attack_ms: 0.1,
+            release_ms: 20.0,
+            sidechain_source: 0,
+            sidechain_mix: 1.0,
+            ..StripFxSettings::default()
+        };
+        let mut fx = StripFx::new(48_000.0);
+        fx.set_settings(settings);
+        let mut left = vec![0.2f32; 4_800];
+        let mut right = left.clone();
+        let detector = vec![1.0f32; 4_800];
+        fx.process_with_sidechain(&mut left, &mut right, Some(&detector));
+        let late_peak = left[2_400..]
+            .iter()
+            .fold(0.0f32, |peak, sample| peak.max(sample.abs()));
+        assert!(
+            late_peak < 0.2 * 0.3,
+            "the sidechain did not compress the strip ({late_peak})"
+        );
+
+        settings.sidechain_source = u8::MAX;
+        settings.comp_on = false;
+        let mut fx = StripFx::new(48_000.0);
+        fx.set_settings(settings);
+        let mut left = vec![0.2f32; 4_800];
+        let mut right = left.clone();
+        fx.process_with_sidechain(&mut left, &mut right, Some(&detector));
+        let late_peak = left[2_400..]
+            .iter()
+            .fold(0.0f32, |peak, sample| peak.max(sample.abs()));
+        assert!(
+            (late_peak - 0.2).abs() < 0.01,
+            "a disabled compressor changed the strip ({late_peak})"
+        );
+    }
 
     #[test]
     fn low_and_high_are_bells_until_q_reaches_the_left_end() {

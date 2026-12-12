@@ -1,16 +1,20 @@
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use rustysynth::{SoundFont, Synthesizer, SynthesizerSettings};
 
-use super::midi_out::MidiRouting;
+use super::midi_out::{MidiRoute, MidiRouting};
 use super::monitor::MidiMonitor;
 use crate::meter::MeterMap;
-use crate::model::{EventKind, Song};
+use crate::model::{EventKind, Song, SourceFormat};
 use crate::settings::{MidiReset, TransposeMode};
 
 /// Highest voice limit rustysynth accepts.
 pub const MAXIMUM_POLYPHONY: usize = 256;
+
+/// Frames the mixer renders per block (was the library default of 64).
+pub const MIXER_BLOCK_SIZE: usize = 256;
 
 /// Voice and drum fixes applied while a song plays.
 ///
@@ -90,6 +94,11 @@ pub enum Command {
     Play,
     Pause,
     Stop,
+    /// Fade the master output to silence over `samples` frames and keep it
+    /// silent. Used before the retired stream is closed.
+    FadeOut {
+        samples: usize,
+    },
     /// Seek to an absolute position in microseconds.
     Seek(u64),
     SetVolume(f32),
@@ -97,6 +106,26 @@ pub enum Command {
     SetTranspose(i32),
     /// Playback speed multiplier (1.0 = the song's own tempo).
     SetSpeed(f64),
+    /// Switch an MKG song between Live (Ogg audio replaces the mapped MIDI
+    /// channels) and MIDI (Ogg muted, all channels from the SoundFont).
+    SetMkgLive(bool),
+    /// Play one one-shot sound effect. `index` is the 1-based controller slot
+    /// (0 means "no effect"); `samples` is interleaved stereo at the stream's
+    /// sample rate. A new effect replaces the current one after a short fade.
+    PlaySoundEffect {
+        index: u8,
+        samples: Arc<Vec<f32>>,
+    },
+    /// Fade out and stop the current sound effect.
+    StopSoundEffect,
+    /// Switch the decoded audio between the dual-mono karaoke layout and an
+    /// ordinary stereo mix. `auto` restores layout detection from the file
+    /// (the default when the song has no saved override).
+    SetMediaLayout {
+        stereo: bool,
+        vocal_right: bool,
+        auto: bool,
+    },
     /// Mute or unmute a single MIDI channel (Thailand's karaoke melody track
     /// lives on MIDI channel 9, i.e. index 8).
     SetChannelMuted {
@@ -167,19 +196,13 @@ pub enum Command {
     SetChannelLocks {
         mask: u16,
     },
-    /// 3-band equalizer gains in dB.
-    SetEq {
-        enabled: bool,
-        low_db: f32,
-        mid_db: f32,
-        high_db: f32,
-    },
     /// Voice/drum fixes and the metronome.
     SetMidiOptions(MidiOptions),
     /// Route the song to external MIDI devices (per channel).
     SetMidiRouting(MidiRouting),
     /// Send a MIDI reset now (the Reset MIDI button).
     MidiReset(MidiReset),
+    /// Reverb/chorus send multipliers (1.0 = keep the MIDI file's values).
     /// Reverb/chorus send multipliers (1.0 = keep the MIDI file's values).
     SetEffectSends {
         midi_effects: bool,
@@ -188,13 +211,27 @@ pub enum Command {
         rev_drum: f32,
         cho_drum: f32,
     },
+    /// Enable the SoundFont Auto Balance gains.
+    SetAutoBalance(bool),
+    /// Use 32-bit float processing (off quantises the output to 16-bit).
+    SetFloat32(bool),
+    /// Replace the extra SoundFonts and the per-program/per-note routing used
+    /// by the active Multi SoundFont preset. `soundfonts` excludes the main
+    /// font, which always stays at index 0.
+    SetMultiSoundFont {
+        soundfonts: Vec<Arc<SoundFont>>,
+        instrument_fonts: Vec<u8>,
+        instrument_item_fonts: Vec<Option<u8>>,
+        drum_fonts: Vec<u8>,
+        drum_note_fonts: Vec<Option<u8>>,
+    },
     /// Linear gain for each strip of the separate audio mixer.
     SetMixerGains {
-        gains: [f32; crate::audio::MIXER_STRIPS],
+        gains: [f32; crate::audio::MIXER_CHANNELS],
     },
     /// Pan for each mixer strip and Insert bus (-1 = left, 1 = right).
     SetMixerPans {
-        strips: [f32; crate::audio::MIXER_STRIPS],
+        strips: [f32; crate::audio::MIXER_CHANNELS],
         buses: [f32; crate::audio::MIXER_BUSES],
     },
     /// VST2 insert chain for one strip or Insert bus.
@@ -204,9 +241,10 @@ pub enum Command {
         index: usize,
         plugins: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>>,
     },
-    /// Strip whose spectrum feeds the EQ graph (bus flag, index).
+    /// Strip whose spectrum feeds the EQ graph: 0 = channel, 1 = Insert bus,
+    /// 2 = effect send, followed by the index.
     SetSpectrumTarget {
-        target: Option<(bool, usize)>,
+        target: Option<(u8, usize)>,
     },
     /// Insert effects for one mixer strip or Insert bus.
     SetMixerFx {
@@ -214,9 +252,46 @@ pub enum Command {
         index: usize,
         settings: crate::audio::MixerFx,
     },
+    /// Delay and reverb for one effect send return.
+    SetSendFx {
+        index: usize,
+        settings: crate::audio::MixerSendFx,
+    },
+    /// Pan of the four effect send returns.
+    SetSendPans {
+        pans: [f32; crate::audio::MIXER_SENDS],
+    },
+    /// Insert effects for the master strip.
+    SetMasterFx {
+        settings: crate::audio::MixerFx,
+    },
+    /// VST2 insert chain for the master strip.
+    #[cfg(windows)]
+    SetMasterPlugins {
+        plugins: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>>,
+    },
+    /// Pan of the master strip.
+    SetMasterPan {
+        pan: f32,
+    },
+    /// Mutes the master output.
+    SetMasterMute {
+        muted: bool,
+    },
+    /// EQ and compressor for one effect send return.
+    SetSendStripFx {
+        index: usize,
+        settings: crate::audio::MixerFx,
+    },
+    /// VST2 insert chain for one effect send return.
+    #[cfg(windows)]
+    SetSendPlugins {
+        index: usize,
+        plugins: Vec<std::sync::Arc<dyn rustysynth::InsertPlugin>>,
+    },
     /// Effect send levels per strip/bus and the return gain of each send.
     SetMixerSends {
-        strips: [[f32; crate::audio::MIXER_SENDS]; crate::audio::MIXER_STRIPS],
+        strips: [[f32; crate::audio::MIXER_SENDS]; crate::audio::MIXER_CHANNELS],
         buses: [[f32; crate::audio::MIXER_SENDS]; crate::audio::MIXER_BUSES],
         gains: [f32; crate::audio::MIXER_SENDS],
     },
@@ -226,8 +301,17 @@ pub enum Command {
     },
     /// Insert bus routing (0 = Master, 1..=8) and effective bus gains.
     SetMixerBuses {
-        routes: [u8; crate::audio::MIXER_STRIPS],
+        routes: [u8; crate::audio::MIXER_CHANNELS],
         gains: [f32; crate::audio::MIXER_BUSES],
+    },
+    /// Where each Insert bus goes: 0 = Master, 1..=8 = another bus.
+    SetMixerBusRoutes {
+        routes: [u8; crate::audio::MIXER_BUSES],
+    },
+    /// Loads or removes one VSTi instrument slot.
+    SetInstrument {
+        slot: usize,
+        plugin: Option<Arc<dyn rustysynth::InsertPlugin>>,
     },
 }
 
@@ -292,6 +376,230 @@ struct ActiveNote {
 struct PlayEvent {
     at_us: u64,
     kind: PlayKind,
+    /// True for the click-track notes, so they can follow their own MIDI
+    /// output instead of the drum channel.
+    metronome: bool,
+}
+
+/// The playable content of a song: note events, metronome beats, timeline
+/// length and tempo map. Built once and shared by [`Player::new`] and
+/// [`SongLoad`].
+struct SongPlan {
+    events: Vec<PlayEvent>,
+    beats: Vec<(u64, bool)>,
+    end_us: f64,
+    /// Nominal song length from e.g. the audio container. Used to keep the
+    /// reported position on the declared end when WSOLA resets skip a few
+    /// milliseconds during a live rate change.
+    song_end_us: u64,
+    tempo_map: crate::tempo::TempoMap,
+}
+
+impl SongPlan {
+    fn new(song: &Song) -> Self {
+        let mut events = Vec::with_capacity(song.events.len());
+        for event in &song.events {
+            if let Some(kind) = to_play_kind(&event.kind) {
+                events.push(PlayEvent {
+                    at_us: event.at_us,
+                    kind,
+                    metronome: false,
+                });
+            }
+        }
+        events.sort_by_key(|e| e.at_us);
+
+        // The MIDI end comes from its last event for MKG, where `duration_us`
+        // has already been replaced by the Ogg duration. Other formats keep
+        // the duration the loader calculated from all MIDI events, including
+        // trailing meta events.
+        let last_event_us = if matches!(song.format, SourceFormat::Mkg | SourceFormat::Gtmid) {
+            events
+                .last()
+                .map(|event| event.at_us as f64)
+                .unwrap_or(song.duration_us as f64)
+        } else {
+            song.duration_us as f64
+        };
+        let end_tick = song.tempo_map.us_to_tick(last_event_us.max(0.0) as u64);
+        let meter = MeterMap::new(song.ticks_per_quarter, song.time_signatures.clone());
+        let midi_end_us = song.tempo_map.tick_to_us(meter.bar_end_tick(end_tick));
+        let nominal_end_us = if matches!(song.format, SourceFormat::Mkg | SourceFormat::Gtmid) {
+            // MKG carries a MIDI timeline and a full mix. A file that ends one
+            // of them a little early must not cut the other one short.
+            song.duration_us.max(midi_end_us)
+        } else {
+            song.duration_us
+        };
+        let mut beats = Vec::new();
+        let mut tick = 0u64;
+        while tick <= end_tick {
+            let beat = meter.beat_ticks_at(tick).max(1);
+            let bar_start = meter.bar_start_tick(tick);
+            beats.push((tick, tick == bar_start));
+            tick += beat;
+        }
+        let end_us = if matches!(song.format, SourceFormat::Mkg | SourceFormat::Gtmid) {
+            // The Ogg stream is the authoritative end. Keep only the two
+            // seconds used for effect tails; do not round up to a bar line.
+            nominal_end_us.saturating_add(2_000_000)
+        } else {
+            midi_end_us.saturating_add(2_000_000)
+        };
+        Self {
+            events,
+            beats,
+            end_us: end_us as f64,
+            song_end_us: nominal_end_us,
+            tempo_map: song.tempo_map.clone(),
+        }
+    }
+}
+
+/// A song prepared on the UI thread for a player that is already running.
+///
+/// Loading a song into the running player, instead of starting a new stream,
+/// keeps one continuous timeline: the synthesizer, the insert chains and the
+/// plug-in reverbs and delays carry on, so nothing is cut or doubled at the
+/// change. The media file is decoded and analysed on the UI thread, not on
+/// the audio thread.
+pub struct SongLoad {
+    plan: SongPlan,
+    media: Option<super::media::MediaSource>,
+    mkg: Option<MkgAudio>,
+    gtmid: Option<GtmidAudio>,
+    sample_rate: u32,
+    media_vocal_auto: bool,
+    media_vocal_right: bool,
+    media_stereo: bool,
+    media_detected: (bool, bool),
+    transpose: i32,
+    speed: f64,
+    autoplay: bool,
+}
+
+/// One playing sound effect and its fade/stop state.
+struct SfxPlayback {
+    samples: Arc<Vec<f32>>,
+    /// Next frame in `samples` (interleaved stereo).
+    position: usize,
+    /// Remaining fade-in frames.
+    fade_in_left: usize,
+    /// Remaining fade-out frames; 0 = not stopping.
+    fade_out_left: usize,
+}
+
+/// The full-mix Ogg track of an MKG song and its channel mapping.
+struct MkgAudio {
+    media: super::media::MediaSource,
+    /// Bit mask of MIDI channels whose notes the Ogg audio replaces.
+    replaced: u16,
+    live: bool,
+}
+
+/// Decoded GTMID guitar layers (1–3) and the bottom Live/MIDI state.
+struct GtmidAudio {
+    /// Fixed Audio channels; `None` = that slot was not packaged.
+    tracks: [Option<super::media::MediaSource>; 3],
+    live: bool,
+}
+
+impl SongLoad {
+    /// Prepares `song` for a player rendering at `sample_rate`. `media_path`
+    /// is the decoded audio file for MP3 songs.
+    pub fn new(
+        song: &Song,
+        media_path: Option<&std::path::Path>,
+        sample_rate: u32,
+        transpose: i32,
+        speed: f64,
+        autoplay: bool,
+    ) -> Result<Self> {
+        let transpose = transpose.clamp(-24, 24);
+        let speed = if speed.is_finite() {
+            speed.clamp(0.1, 10.0)
+        } else {
+            1.0
+        };
+        let mut media = None;
+        let mut media_detected = (false, true);
+        if let Some(path) = media_path {
+            let mut source = super::media::MediaSource::open(path, sample_rate)?;
+            if song.vocal_auto {
+                media_detected = source.detect_layout();
+            }
+            source.set_pitch_semitones(transpose as f32);
+            source.set_speed(speed);
+            media = Some(source);
+        }
+        Ok(Self {
+            plan: SongPlan::new(song),
+            media,
+            mkg: None,
+            gtmid: None,
+            sample_rate,
+            media_vocal_auto: song.vocal_auto,
+            media_vocal_right: song.vocal_right,
+            media_stereo: song.media_stereo,
+            media_detected,
+            transpose,
+            speed,
+            autoplay,
+        })
+    }
+
+    /// Attach the MKG full-mix Ogg track, decoded from the package bytes.
+    pub fn attach_mkg(&mut self, bytes: Vec<u8>, replaced: u16, live: bool) -> Result<()> {
+        let mut media = super::media::MediaSource::open_bytes(bytes, self.sample_rate)
+            .context("opening the MKG audio")?;
+        media.set_pitch_semitones(self.transpose as f32);
+        media.set_speed(self.speed);
+        self.mkg = Some(MkgAudio {
+            media,
+            replaced,
+            live,
+        });
+        self.gtmid = None;
+        Ok(())
+    }
+
+    /// Attach the 1–3 GTMID guitar layers. `tracks[0]` is Audio 1, so an
+    /// empty middle slot does not shift the later layers.
+    pub fn attach_gtmid(&mut self, tracks: [Option<Vec<u8>>; 3], live: bool) -> Result<()> {
+        let mut sources: [Option<super::media::MediaSource>; 3] = Default::default();
+        for (slot, bytes) in tracks.into_iter().enumerate() {
+            let Some(bytes) = bytes else {
+                continue;
+            };
+            let mut media = super::media::MediaSource::open_bytes(bytes, self.sample_rate)
+                .context("opening the GTMID guitar audio")?;
+            media.set_pitch_semitones(self.transpose as f32);
+            media.set_speed(self.speed);
+            sources[slot] = Some(media);
+        }
+        self.gtmid = Some(GtmidAudio {
+            tracks: sources,
+            live,
+        });
+        self.mkg = None;
+        Ok(())
+    }
+
+    /// Use a saved per-song layout instead of the file's own/detected one.
+    ///
+    /// Passing `None` for both values keeps the file behaviour.
+    pub fn apply_layout_override(&mut self, stereo: Option<bool>, vocal_right: Option<bool>) {
+        if stereo.is_none() && vocal_right.is_none() {
+            return;
+        }
+        self.media_vocal_auto = false;
+        if let Some(stereo) = stereo {
+            self.media_stereo = stereo;
+        }
+        if let Some(vocal_right) = vocal_right {
+            self.media_vocal_right = vocal_right;
+        }
+    }
 }
 
 /// Block-based renderer. Owns the synth and the event schedule.
@@ -306,6 +614,8 @@ pub struct Player {
     next_event: usize,
     position: f64,
     end_us: f64,
+    /// Nominal song length used to settle the position at the audio end.
+    song_end_us: u64,
     speed: f64,
     playing: bool,
     finished: bool,
@@ -315,10 +625,12 @@ pub struct Player {
     /// Channels whose volume/pan/reverb/chorus ignore song CCs.
     channel_locks: u16,
     muted_channels: u16,
-    eq_enabled: bool,
-    eq_left: [Biquad; 3],
-    eq_right: [Biquad; 3],
     midi_effects: bool,
+    /// Normalise every preset and drum key so their peaks stay below -3 dBFS.
+    auto_balance: bool,
+    /// Keep the mix in 32-bit float (off = quantise the output to 16-bit).
+    float32_processing: bool,
+    loudness: LoudnessMeter,
     rev_inst: f32,
     cho_inst: f32,
     rev_drum: f32,
@@ -349,8 +661,88 @@ pub struct Player {
     /// `(tick, first beat of the bar)` for the click track.
     beats: Vec<(u64, bool)>,
     tempo_map: crate::tempo::TempoMap,
+    /// A song waiting for the current media fade to finish before it takes
+    /// over this player (see [`Player::queue_load`]).
+    pending: Option<SongLoad>,
+    /// Counter incremented whenever a queued song takes over the player.
+    load_generation: Option<Arc<AtomicU64>>,
+    /// Set by `apply_pending`, consumed at the end of `fill` after the new
+    /// position has been published.
+    load_applied: bool,
+    /// Output frames spent waiting for a media fade before a queued song can
+    /// take over. A fade that never runs must not freeze the next song.
+    load_wait_frames: u64,
+    /// Shared playhead, written at the end of every `fill` before the load
+    /// generation is released to the UI.
+    position_counter: Option<Arc<AtomicU64>>,
     /// Song events without the click track, so it can be rebuilt.
     base_events: Vec<PlayEvent>,
+    /// Decoded MP3 source; `None` plays the SoundFont synthesizer.
+    media: Option<super::media::MediaSource>,
+    /// MKG full-mix Ogg source, mixed on the MKG strip.
+    mkg: Option<super::media::MediaSource>,
+    /// GTMID guitar layers (1–3), each on its fixed Audio channel.
+    gtmid: [Option<super::media::MediaSource>; 3],
+    /// Scratch buffers per GTMID layer.
+    gtmid_left: [Vec<f32>; 3],
+    gtmid_right: [Vec<f32>; 3],
+    /// MIDI channels whose notes are muted while `mkg_live` is on.
+    mkg_replaced: u16,
+    /// Live mode: Ogg audio plays and replaces `mkg_replaced`.
+    mkg_live: bool,
+    /// Scratch buffers for one MKG block.
+    mkg_left: Vec<f32>,
+    mkg_right: Vec<f32>,
+    /// One-shot sound effect currently playing.
+    sfx: Option<SfxPlayback>,
+    /// Effect waiting for the current one to fade out.
+    sfx_pending: Option<(u8, Arc<Vec<f32>>)>,
+    /// Slot of the effect that is audible (0 = none), shared with the UI.
+    sfx_status: Option<Arc<AtomicU8>>,
+    /// Fade length used when starting or stopping an effect, in frames.
+    sfx_fade_frames: usize,
+    /// Scratch buffers for one SFX block.
+    sfx_left: Vec<f32>,
+    sfx_right: Vec<f32>,
+    /// Stereo signal for each direct hardware output line group (group-major,
+    /// post-insert and pre-master FX).
+    output_line_left: Vec<f32>,
+    output_line_right: Vec<f32>,
+    /// Scratch for one event-bounded render piece before it is placed into the
+    /// callback-sized line buffers above.
+    output_piece_left: Vec<f32>,
+    output_piece_right: Vec<f32>,
+    /// Active direct line groups for this player.
+    output_line_count: usize,
+    /// Which stereo side carries the vocal in the decoded file.
+    media_vocal_right: bool,
+    /// True for an ordinary stereo MP3; both channels play as-is.
+    media_stereo: bool,
+    /// The file did not say which side has the vocal; detect it on open.
+    media_vocal_auto: bool,
+    /// Layout guessed by `MediaSource::detect_layout`.
+    media_detected_stereo: bool,
+    media_detected_vocal_right: bool,
+    /// Master volume applied to the decoded audio.
+    volume: f32,
+    /// Remaining samples of a master fade-out; 0 = no fade.
+    fade_remaining: usize,
+    /// Total samples of the current fade-out; 0 = no fade.
+    fade_total: usize,
+    /// Short ramp applied when Pause/Stop silences the output.
+    stop_fade_remaining: usize,
+    stop_fade_total: usize,
+    /// True when the ramp belongs to the decoded signal (Pause) rather than
+    /// the master output (Stop, which also holds silence).
+    fade_at_media: bool,
+    /// True for Stop: after the ramp the output stays silent. False is the
+    /// short dip used by Pause on MIDI.
+    stop_fade_hold: bool,
+    /// Second half of the dip (gain back to unity).
+    stop_fade_in: bool,
+    /// Reset the transport to the start once a media Stop fade has finished.
+    /// Resetting first would make the fade play the top of the file again.
+    reset_after_stop_fade: bool,
 }
 
 impl Player {
@@ -380,45 +772,31 @@ impl Player {
         maximum_polyphony: usize,
     ) -> Result<Self> {
         let mut settings = SynthesizerSettings::new(sample_rate as i32);
+        // Render the mixer in 256-frame blocks instead of the library's 64.
+        // Every strip/insert chain (including out-of-process VST3) runs once
+        // per block, so this cuts the bridge IPC traffic fourfold without
+        // adding output latency (the synth buffers and copies).
+        settings.block_size = MIXER_BLOCK_SIZE;
         settings.maximum_polyphony = maximum_polyphony.clamp(8, MAXIMUM_POLYPHONY);
         let mut synth = Synthesizer::new(&sound_font, &settings)?;
         synth.set_master_volume(0.8);
         Self::apply_mixer_map(&mut synth);
 
-        let mut events = Vec::with_capacity(song.events.len());
-        for event in &song.events {
-            if let Some(kind) = to_play_kind(&event.kind) {
-                events.push(PlayEvent {
-                    at_us: event.at_us,
-                    kind,
-                });
-            }
-        }
-        events.sort_by_key(|e| e.at_us);
-
-        let end_tick = song.tempo_map.us_to_tick(song.duration_us);
-        let meter = MeterMap::new(song.ticks_per_quarter, song.time_signatures.clone());
-        let mut beats = Vec::new();
-        let mut tick = 0u64;
-        while tick <= end_tick {
-            let beat = meter.beat_ticks_at(tick).max(1);
-            let bar_start = meter.bar_start_tick(tick);
-            beats.push((tick, tick == bar_start));
-            tick += beat;
-        }
-        let end_us = song
-            .tempo_map
-            .tick_to_us(meter.bar_end_tick(end_tick))
-            .saturating_add(2_000_000);
-
-        let base_events = events.clone();
+        let plan = SongPlan::new(song);
+        let base_events = plan.events.clone();
         Ok(Self {
             synth,
             sample_rate,
-            events,
+            events: plan.events,
             next_event: 0,
             position: 0.0,
-            end_us: end_us as f64,
+            end_us: plan.end_us,
+            song_end_us: plan.song_end_us,
+            pending: None,
+            load_generation: None,
+            load_applied: false,
+            load_wait_frames: 0,
+            position_counter: None,
             speed: 1.0,
             playing: false,
             finished: false,
@@ -426,10 +804,44 @@ impl Player {
             channel_transpose: [0; 16],
             channel_locks: 0,
             muted_channels: 0,
-            eq_enabled: true,
-            eq_left: [Biquad::default(); 3],
-            eq_right: [Biquad::default(); 3],
             midi_effects: true,
+            auto_balance: false,
+            float32_processing: true,
+            loudness: LoudnessMeter::new(sample_rate),
+            media: None,
+            mkg: None,
+            gtmid: Default::default(),
+            gtmid_left: std::array::from_fn(|_| Vec::new()),
+            gtmid_right: std::array::from_fn(|_| Vec::new()),
+            mkg_replaced: 0,
+            mkg_live: true,
+            mkg_left: Vec::new(),
+            mkg_right: Vec::new(),
+            sfx: None,
+            sfx_pending: None,
+            sfx_status: None,
+            sfx_fade_frames: (sample_rate as usize / 200).max(1),
+            sfx_left: Vec::new(),
+            sfx_right: Vec::new(),
+            output_line_left: Vec::new(),
+            output_line_right: Vec::new(),
+            output_piece_left: Vec::new(),
+            output_piece_right: Vec::new(),
+            output_line_count: 0,
+            media_vocal_right: true,
+            media_stereo: false,
+            media_vocal_auto: false,
+            media_detected_stereo: false,
+            media_detected_vocal_right: true,
+            volume: 0.8,
+            fade_remaining: 0,
+            fade_total: 0,
+            stop_fade_remaining: 0,
+            stop_fade_total: 0,
+            fade_at_media: false,
+            stop_fade_hold: false,
+            stop_fade_in: false,
+            reset_after_stop_fade: false,
             rev_inst: 1.0,
             cho_inst: 1.0,
             rev_drum: 1.0,
@@ -447,8 +859,8 @@ impl Player {
             mixer_monitor: None,
             routing: MidiRouting::internal(),
             active_notes: Vec::new(),
-            beats,
-            tempo_map: song.tempo_map.clone(),
+            beats: plan.beats,
+            tempo_map: plan.tempo_map,
             base_events,
         })
     }
@@ -464,6 +876,11 @@ impl Player {
         maximum_polyphony: usize,
     ) -> Result<Self> {
         let mut settings = SynthesizerSettings::new(sample_rate as i32);
+        // Render the mixer in 256-frame blocks instead of the library's 64.
+        // Every strip/insert chain (including out-of-process VST3) runs once
+        // per block, so this cuts the bridge IPC traffic fourfold without
+        // adding output latency (the synth buffers and copies).
+        settings.block_size = MIXER_BLOCK_SIZE;
         settings.maximum_polyphony = maximum_polyphony.clamp(8, MAXIMUM_POLYPHONY);
         let mut synth = Synthesizer::new(&sound_font, &settings)?;
         Self::apply_mixer_map(&mut synth);
@@ -475,6 +892,12 @@ impl Player {
             next_event: 0,
             position: 0.0,
             end_us: f64::MAX,
+            song_end_us: 0,
+            pending: None,
+            load_generation: None,
+            load_applied: false,
+            load_wait_frames: 0,
+            position_counter: None,
             speed: 1.0,
             playing: true,
             finished: false,
@@ -482,10 +905,44 @@ impl Player {
             channel_transpose: [0; 16],
             channel_locks: 0,
             muted_channels: 0,
-            eq_enabled: true,
-            eq_left: [Biquad::default(); 3],
-            eq_right: [Biquad::default(); 3],
             midi_effects: true,
+            auto_balance: false,
+            float32_processing: true,
+            loudness: LoudnessMeter::new(sample_rate),
+            media: None,
+            mkg: None,
+            gtmid: Default::default(),
+            gtmid_left: std::array::from_fn(|_| Vec::new()),
+            gtmid_right: std::array::from_fn(|_| Vec::new()),
+            mkg_replaced: 0,
+            mkg_live: true,
+            mkg_left: Vec::new(),
+            mkg_right: Vec::new(),
+            sfx: None,
+            sfx_pending: None,
+            sfx_status: None,
+            sfx_fade_frames: (sample_rate as usize / 200).max(1),
+            sfx_left: Vec::new(),
+            sfx_right: Vec::new(),
+            output_line_left: Vec::new(),
+            output_line_right: Vec::new(),
+            output_piece_left: Vec::new(),
+            output_piece_right: Vec::new(),
+            output_line_count: 0,
+            media_vocal_right: true,
+            media_stereo: false,
+            media_vocal_auto: false,
+            media_detected_stereo: false,
+            media_detected_vocal_right: true,
+            volume: 0.8,
+            fade_remaining: 0,
+            fade_total: 0,
+            stop_fade_remaining: 0,
+            stop_fade_total: 0,
+            fade_at_media: false,
+            stop_fade_hold: false,
+            stop_fade_in: false,
+            reset_after_stop_fade: false,
             rev_inst: 1.0,
             cho_inst: 1.0,
             rev_drum: 1.0,
@@ -530,6 +987,10 @@ impl Player {
     }
 
     fn publish_mixer_meters(&mut self, left: &[f32], right: &[f32]) {
+        let (fader_left, fader_right) = self.synth.master_output_gain();
+        self.loudness.process(left, right, fader_left, fader_right);
+        let lufs_short = self.loudness.short_lufs();
+        let lufs_integrated = self.loudness.integrated_lufs();
         let peaks = self.synth.take_mixer_peaks();
         let Some(monitor) = &self.mixer_monitor else {
             return;
@@ -540,10 +1001,24 @@ impl Player {
         let master_right = right
             .iter()
             .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        // True peak is shown next to LUFS, so read it at the same pre-fader
+        // point as the loudness meter.
+        let inv_left = if fader_left.abs() > 1e-6 {
+            1.0 / fader_left
+        } else {
+            0.0
+        };
+        let inv_right = if fader_right.abs() > 1e-6 {
+            1.0 / fader_right
+        } else {
+            0.0
+        };
+        let (true_left, true_right) =
+            crate::audio::true_peak_stereo_scaled(left, right, inv_left, inv_right);
         monitor.accumulate(
-            &peaks.strips[..crate::audio::MIXER_STRIPS],
-            &peaks.strip_left[..crate::audio::MIXER_STRIPS],
-            &peaks.strip_right[..crate::audio::MIXER_STRIPS],
+            &peaks.strips[..crate::audio::MIXER_CHANNELS],
+            &peaks.strip_left[..crate::audio::MIXER_CHANNELS],
+            &peaks.strip_right[..crate::audio::MIXER_CHANNELS],
             &peaks.buses[..crate::audio::MIXER_BUSES],
             &peaks.bus_left[..crate::audio::MIXER_BUSES],
             &peaks.bus_right[..crate::audio::MIXER_BUSES],
@@ -551,7 +1026,10 @@ impl Player {
             &peaks.spectrum[..crate::audio::MIXER_SPECTRUM_BANDS],
             master_left,
             master_right,
+            lufs_short,
+            lufs_integrated,
         );
+        monitor.accumulate_true_peak(true_left, true_right);
     }
 
     pub fn sample_rate(&self) -> u32 {
@@ -561,6 +1039,15 @@ impl Player {
     /// Maximum simultaneous voices configured on the synthesizer.
     pub fn maximum_polyphony(&self) -> usize {
         self.synth.get_maximum_polyphony()
+    }
+
+    /// Total latency introduced by plug-in delay compensation, in samples.
+    ///
+    /// Every mixer path is padded to the slowest path so parallel dry/wet
+    /// signals stay phase aligned. The value is 0 while no insert plug-in
+    /// reports latency, and includes the master insert chain.
+    pub fn pdc_latency(&self) -> usize {
+        self.synth.pdc_latency()
     }
 
     pub fn position_us(&self) -> u64 {
@@ -580,43 +1067,371 @@ impl Player {
             self.seek(0);
         }
         self.playing = true;
+        // A previous Stop may have left the declick armed; a new Play must
+        // start at full level.
+        self.stop_fade_remaining = 0;
+        self.stop_fade_total = 0;
+        self.fade_at_media = false;
+        self.stop_fade_hold = false;
+        self.stop_fade_in = false;
+        self.reset_after_stop_fade = false;
+        // A stream promoted from the retiring list may still have a master
+        // fade queued; Play must always start at full level.
+        self.fade_total = 0;
+        self.fade_remaining = 0;
     }
 
     pub fn pause(&mut self) {
+        // Decoded audio is faded at its source so the MP3 does not cut
+        // mid-waveform. MIDI only releases its held notes: the synth, the
+        // insert chains and the send/master tails keep running, so plug-in
+        // reverbs and delays ring out naturally instead of being cut.
+        if self.playing && (self.media.is_some() || (self.has_audio() && self.mkg_live)) {
+            self.stop_fade_total = 1024;
+            self.stop_fade_remaining = 1024;
+            self.fade_at_media = true;
+        }
         self.playing = false;
+        self.reset_after_stop_fade = false;
         self.active_notes.clear();
-        self.synth.note_off_all(true);
+        self.synth.note_off_all(false);
         self.routing.panic_all();
     }
 
     pub fn stop(&mut self) {
+        let was_playing = self.playing;
         self.playing = false;
         self.active_notes.clear();
         if let Some(monitor) = &self.monitor {
             monitor.clear_notes();
         }
-        self.synth.reset();
+        // Do not reset the synthesizer or silence the output here: the caller
+        // keeps the stream alive so the insert/send/master effect tails decay
+        // naturally. Released MIDI notes fade through their own envelopes.
+        self.synth.note_off_all(false);
         self.routing.panic_all();
-        self.source_program = [-1; 16];
-        self.sent_program = [-1; 16];
-        self.channel_transpose = [0; 16];
-        self.channel_locks = 0;
-        self.channel_volume = [100; 16];
-        self.channel_bank = [0; 16];
-        self.channel_pan = [64; 16];
-        self.cc_reverb = [40; 16];
-        self.cc_chorus = [0; 16];
-        if let Some(monitor) = &self.monitor {
-            monitor.reset();
+        let media = self.media.is_some() || (self.has_audio() && self.mkg_live);
+        // A media Stop fades the audio that is playing right now. The
+        // transport must stay at the current position until that ramp ends:
+        // resetting it first made the fade read the top of the file, which
+        // sounded as the first note of the song after Stop or at the end.
+        let fade = media
+            && !self.finished
+            && (was_playing || (self.fade_at_media && self.stop_fade_remaining > 0));
+        if fade {
+            if !self.fade_at_media || self.stop_fade_remaining == 0 {
+                self.stop_fade_total = 1024;
+                self.stop_fade_remaining = 1024;
+                self.fade_at_media = true;
+            }
+            self.reset_after_stop_fade = true;
+        } else {
+            self.position = 0.0;
+            self.next_event = 0;
+            self.finished = false;
+            self.stop_fade_total = 0;
+            self.stop_fade_remaining = 0;
+            self.fade_at_media = false;
+            self.reset_after_stop_fade = false;
         }
-        self.resend_effects();
-        self.position = 0.0;
-        self.next_event = 0;
-        self.finished = false;
+    }
+
+    /// Called when a media Stop ramp reaches zero: the output stays silent and
+    /// `fill` moves the playhead back to the start after the block's position
+    /// update (resetting here would be overwritten by it).
+    fn finish_stop_fade(&mut self) {
+        self.stop_fade_total = 0;
+        self.fade_at_media = false;
     }
 
     pub fn set_volume(&mut self, volume: f32) {
-        self.synth.set_master_volume(volume.clamp(0.0, 2.0));
+        let volume = volume.clamp(0.0, 2.0);
+        self.volume = volume;
+        self.synth.set_master_volume(volume);
+    }
+
+    /// Play the decoded audio of a karaoke MP3 instead of the synthesizer.
+    ///
+    /// The audio callback then ignores the synth completely; the lyric
+    /// timeline still comes from the parsed [`Song`].
+    pub fn open_media(&mut self, path: &std::path::Path) -> anyhow::Result<()> {
+        let mut media = super::media::MediaSource::open(path, self.sample_rate)?;
+        if self.media_vocal_auto {
+            let (stereo, vocal_right) = media.detect_layout();
+            self.media_detected_stereo = stereo;
+            self.media_detected_vocal_right = vocal_right;
+        }
+        // The stream may be rebuilt while a key or speed change is active.
+        media.set_pitch_semitones(self.transpose as f32);
+        media.set_speed(self.speed);
+        self.media = Some(media);
+        Ok(())
+    }
+
+    /// Sets which stereo side carries the vocal (karaoke MP3s).
+    pub fn set_vocal_right(&mut self, right: bool) {
+        self.media_vocal_right = right;
+    }
+
+    /// Asks the player to detect the stereo layout from the decoded audio,
+    /// for files whose metadata does not name the vocal side. Call before
+    /// [`Self::open_media`].
+    pub fn set_vocal_auto(&mut self, auto: bool) {
+        self.media_vocal_auto = auto;
+    }
+
+    /// Switches decoded audio between the dual-mono karaoke layout and an
+    /// ordinary stereo mix.
+    pub fn set_media_stereo(&mut self, stereo: bool) {
+        self.media_stereo = stereo;
+    }
+
+    /// True when the player is decoding an audio file instead of the synth.
+    pub fn has_media(&self) -> bool {
+        self.media.is_some()
+    }
+
+    /// Attach the full-mix Ogg track of an MKG song.
+    ///
+    /// `replaced` is a bit mask of MIDI channels (bit 0 = channel 1) whose
+    /// notes are muted while `live` is on. The drum channel is never included.
+    pub fn open_mkg(&mut self, bytes: Vec<u8>, replaced: u16, live: bool) -> anyhow::Result<()> {
+        let mut media = super::media::MediaSource::open_bytes(bytes, self.sample_rate)
+            .context("opening the MKG audio")?;
+        media.set_pitch_semitones(self.transpose as f32);
+        media.set_speed(self.speed);
+        self.mkg = Some(media);
+        self.mkg_replaced = replaced;
+        self.mkg_live = live;
+        self.gtmid = Default::default();
+        self.synth.clear_external();
+        Ok(())
+    }
+
+    /// Attach 1–3 GTMID guitar layers. Notes on GM guitar programs are muted
+    /// while Live mode is on.
+    pub fn open_gtmid(&mut self, tracks: [Option<Vec<u8>>; 3], live: bool) -> anyhow::Result<()> {
+        let mut sources: [Option<super::media::MediaSource>; 3] = Default::default();
+        for (slot, bytes) in tracks.into_iter().enumerate() {
+            let Some(bytes) = bytes else {
+                continue;
+            };
+            let mut media = super::media::MediaSource::open_bytes(bytes, self.sample_rate)
+                .context("opening the GTMID guitar audio")?;
+            media.set_pitch_semitones(self.transpose as f32);
+            media.set_speed(self.speed);
+            sources[slot] = Some(media);
+        }
+        self.gtmid = sources;
+        self.mkg = None;
+        self.mkg_replaced = 0;
+        self.mkg_live = live;
+        self.synth.clear_external();
+        Ok(())
+    }
+
+    /// True when the player has GTMID guitar layers.
+    pub fn has_gtmid(&self) -> bool {
+        self.gtmid.iter().any(Option::is_some)
+    }
+
+    /// True when the player has an MKG audio track.
+    pub fn has_mkg(&self) -> bool {
+        self.mkg.is_some()
+    }
+
+    /// Switch an MKG song between Live and MIDI mode.
+    pub fn set_mkg_live(&mut self, live: bool) {
+        if self.mkg.is_none() && !self.has_gtmid() {
+            self.mkg_live = live;
+            return;
+        }
+        if self.mkg_live == live {
+            self.mkg_live = live;
+            return;
+        }
+        if self.mkg.is_none() {
+            if live {
+                for media in self.gtmid.iter_mut().flatten() {
+                    media.seek(self.position.max(0.0) as u64);
+                }
+            }
+            self.mkg_live = live;
+            return;
+        }
+        if live {
+            // The Ogg track has not been read while MIDI mode was active, so
+            // align it with the MIDI playhead before it becomes audible.
+            if let Some(media) = self.mkg.as_mut() {
+                media.seek(self.position.max(0.0) as u64);
+            }
+            self.mkg_live = true;
+            // Notes on the replaced channels must stop now; their note-offs
+            // are ignored while Live mode is on.
+            let notes: Vec<ActiveNote> = self
+                .active_notes
+                .iter()
+                .copied()
+                .filter(|note| self.mkg_replaced & (1u16 << note.channel.clamp(0, 15) as u16) != 0)
+                .collect();
+            for note in notes {
+                self.send_active_note(&note, self.transpose, false);
+                self.forget_note(note.channel, note.source_key);
+            }
+        } else {
+            self.mkg_live = false;
+            self.synth.clear_mkg();
+            if self.playing {
+                self.resume_replaced_notes();
+            }
+        }
+    }
+
+    /// Share the current sound-effect slot with the controller UI.
+    pub fn set_sfx_status(&mut self, status: Arc<AtomicU8>) {
+        status.store(0, Ordering::Relaxed);
+        self.sfx_status = Some(status);
+    }
+
+    /// Share a counter that is bumped whenever a queued song takes over this
+    /// player. The UI uses it to tell a stale position from the new song.
+    pub fn set_load_generation(&mut self, generation: Arc<AtomicU64>) {
+        self.load_generation = Some(generation);
+    }
+
+    /// Share the playhead the UI reads. It is written at the end of every
+    /// block before the load generation is released.
+    pub fn set_position_counter(&mut self, position: Arc<AtomicU64>) {
+        self.position_counter = Some(position);
+    }
+
+    /// Start (or restart) a one-shot sound effect.
+    ///
+    /// If another effect is playing it fades out first, so two effects never
+    /// overlap. The new effect starts from the beginning even when the same
+    /// slot is pressed again.
+    pub fn play_sound_effect(&mut self, index: u8, samples: Arc<Vec<f32>>) {
+        if samples.len() < 2 {
+            return;
+        }
+        if self.sfx.is_some() {
+            self.sfx_pending = Some((index, samples));
+            if let Some(current) = self.sfx.as_mut() {
+                current.fade_in_left = 0;
+                current.fade_out_left = self.sfx_fade_frames;
+            }
+        } else {
+            self.start_sound_effect(index, samples);
+        }
+    }
+
+    /// Fade out the current effect (the controller's STOP button).
+    pub fn stop_sound_effect(&mut self) {
+        self.sfx_pending = None;
+        if let Some(current) = self.sfx.as_mut() {
+            current.fade_in_left = 0;
+            current.fade_out_left = self.sfx_fade_frames;
+        } else if let Some(status) = &self.sfx_status {
+            status.store(0, Ordering::Relaxed);
+        }
+    }
+
+    fn start_sound_effect(&mut self, index: u8, samples: Arc<Vec<f32>>) {
+        self.sfx = Some(SfxPlayback {
+            samples,
+            position: 0,
+            fade_in_left: self.sfx_fade_frames,
+            fade_out_left: 0,
+        });
+        if let Some(status) = &self.sfx_status {
+            status.store(index, Ordering::Relaxed);
+        }
+    }
+
+    /// Mix one output block of the current sound effect into its mixer strip.
+    ///
+    /// This runs for every transport state: an effect keeps playing while the
+    /// song is paused, stopped or finished, as requested for the controller.
+    fn fill_sfx(&mut self, frames: usize) {
+        if frames == 0 {
+            return;
+        }
+        self.sfx_left.resize(frames, 0.0);
+        self.sfx_right.resize(frames, 0.0);
+        self.sfx_left[..frames].fill(0.0);
+        self.sfx_right[..frames].fill(0.0);
+        if self.sfx.is_none()
+            && let Some((index, samples)) = self.sfx_pending.take()
+        {
+            self.start_sound_effect(index, samples);
+        }
+        let had_effect = self.sfx.is_some();
+        let mut stop_after = false;
+        let fade = self.sfx_fade_frames.max(1) as f32;
+        if let Some(effect) = self.sfx.as_mut() {
+            let total_frames = effect.samples.len() / 2;
+            let fading_out = effect.fade_out_left > 0;
+            for frame in 0..frames {
+                if effect.position >= total_frames || (fading_out && effect.fade_out_left == 0) {
+                    stop_after = true;
+                    break;
+                }
+                let base = effect.position * 2;
+                let mut left = effect.samples[base];
+                let mut right = effect.samples[base + 1];
+                if effect.fade_in_left > 0 {
+                    let gain = 1.0 - effect.fade_in_left as f32 / fade;
+                    left *= gain;
+                    right *= gain;
+                    effect.fade_in_left -= 1;
+                }
+                if effect.fade_out_left > 0 {
+                    let gain = effect.fade_out_left as f32 / fade;
+                    left *= gain;
+                    right *= gain;
+                    effect.fade_out_left -= 1;
+                }
+                self.sfx_left[frame] = left;
+                self.sfx_right[frame] = right;
+                effect.position += 1;
+            }
+            if effect.position >= total_frames || (fading_out && effect.fade_out_left == 0) {
+                stop_after = true;
+            }
+        }
+        if stop_after {
+            self.sfx = None;
+            if let Some((index, samples)) = self.sfx_pending.take() {
+                self.start_sound_effect(index, samples);
+            } else if let Some(status) = &self.sfx_status {
+                status.store(0, Ordering::Relaxed);
+            }
+        }
+        if had_effect {
+            self.synth
+                .push_sfx_stereo(&self.sfx_left[..frames], &self.sfx_right[..frames]);
+        }
+    }
+
+    /// Whether an MKG/GTMID audio container is attached.
+    fn has_audio(&self) -> bool {
+        self.mkg.is_some() || self.has_gtmid()
+    }
+
+    /// Whether `channel` is replaced by the MKG audio in Live mode.
+    fn mkg_replaces(&self, channel: i32) -> bool {
+        self.mkg_live
+            && (0..16).contains(&channel)
+            && self.mkg_replaced & (1u16 << channel as u16) != 0
+    }
+
+    /// Whether a note on `channel` is a guitar program replaced by GTMID.
+    fn gtmid_replaces(&self, channel: i32) -> bool {
+        self.mkg_live
+            && self.has_gtmid()
+            && (0..16).contains(&channel)
+            && self.source_program[channel as usize] >= 0
+            && crate::gtmid::is_guitar_program_0based(self.source_program[channel as usize] as u8)
     }
 
     /// Voice/drum fixes for the current song, plus the click track.
@@ -640,6 +1455,11 @@ impl Player {
             || self.midi.metronome_first != options.metronome_first
             || self.midi.metronome_other != options.metronome_other;
         self.midi = options;
+        self.synth.set_metronome_routing(
+            self.midi.metronome,
+            self.midi.metronome_first,
+            self.midi.metronome_other,
+        );
 
         for channel in 0..16 {
             let source = self.source_program[channel];
@@ -652,11 +1472,11 @@ impl Player {
                     self.pin_drum_bank();
                 }
                 let route = self.program_route(channel as i32, mapped);
-                if route.is_none() {
+                if route == MidiRoute::Internal {
                     self.synth
                         .process_midi_message(channel as i32, 0xC0, mapped, 0);
                 }
-                self.routing.send(
+                self.send_to_route(
                     route,
                     &[0xC0 | channel_byte(channel as i32), midi_data(mapped)],
                 );
@@ -727,19 +1547,19 @@ impl Player {
         program.clamp(0, 127) as u8
     }
 
-    /// Output index for `channel` (`None` = the built-in synthesizer).
-    fn route_for(&self, channel: i32) -> Option<usize> {
+    /// Route for `channel`.
+    fn route_for(&self, channel: i32) -> MidiRoute {
         if !(0..16).contains(&channel) {
-            return None;
+            return MidiRoute::Internal;
         }
         self.routing
             .route_for(channel as usize, self.effective_program(channel))
     }
 
-    /// Output index for a program change that selects `program` on `channel`.
-    fn program_route(&self, channel: i32, program: i32) -> Option<usize> {
+    /// Route for a program change that selects `program` on `channel`.
+    fn program_route(&self, channel: i32, program: i32) -> MidiRoute {
         if !(0..16).contains(&channel) {
-            return None;
+            return MidiRoute::Internal;
         }
         self.routing
             .route_for(channel as usize, program.clamp(0, 127) as u8)
@@ -768,10 +1588,10 @@ impl Player {
 
     /// True when `channel` is played by the built-in synthesizer.
     fn channel_on_synth(&self, channel: i32) -> bool {
-        self.route_for(channel).is_none()
+        self.route_for(channel) == MidiRoute::Internal
     }
 
-    /// Forward one message to the output selected for `channel`.
+    /// Forward one message to the destination selected for `channel`.
     fn send_to_midi_out(&mut self, channel: i32, message: &[u8]) {
         // Drum notes follow their own group, even when the message is sent by
         // a path that only knows the channel (drum-key remapping, for example).
@@ -784,7 +1604,58 @@ impl Player {
         } else {
             self.route_for(channel)
         };
-        self.routing.send(route, message);
+        self.send_to_route(route, message);
+    }
+
+    /// Send one message to an external output or a VSTi instrument.
+    fn send_to_route(&mut self, route: MidiRoute, message: &[u8]) {
+        match route {
+            MidiRoute::Internal => {}
+            MidiRoute::Output(_) => self.routing.send(route, message),
+            MidiRoute::Vsti(slot) => self.synth.instrument_midi(slot, message),
+        }
+    }
+
+    /// Start a note on the destination selected by `route`.
+    fn note_on_route(&mut self, route: MidiRoute, channel: i32, key: i32, velocity: i32) {
+        match route {
+            MidiRoute::Internal => self.synth.note_on(channel, key, velocity),
+            MidiRoute::Output(_) => self.routing.send(
+                route,
+                &[
+                    0x90 | channel_byte(channel),
+                    midi_data(key),
+                    midi_data(velocity),
+                ],
+            ),
+            MidiRoute::Vsti(slot) => {
+                self.synth.instrument_note_on(slot, channel, key, velocity);
+            }
+        }
+    }
+
+    /// Release a note on the destination selected by `route`.
+    fn note_off_route(&mut self, route: MidiRoute, channel: i32, key: i32) {
+        match route {
+            MidiRoute::Internal => self.synth.note_off(channel, key),
+            MidiRoute::Output(_) => self
+                .routing
+                .send(route, &[0x80 | channel_byte(channel), midi_data(key), 0]),
+            MidiRoute::Vsti(slot) => {
+                self.synth.instrument_note_off(slot, channel, key);
+            }
+        }
+    }
+
+    /// Silence one channel on the destination selected by `route`.
+    fn channel_off_route(&mut self, route: MidiRoute, channel: u8) {
+        match route {
+            MidiRoute::Internal => self.synth.note_off_all_channel(channel as i32, true),
+            MidiRoute::Output(_) => self.routing.channel_off(route, channel),
+            MidiRoute::Vsti(slot) => {
+                self.synth.instrument_all_notes_off(slot, Some(channel));
+            }
+        }
     }
 
     /// Put the drum channel back in the percussion bank (128).
@@ -833,6 +1704,7 @@ impl Player {
                     key: note,
                     velocity,
                 },
+                metronome: true,
             });
             clicks.push(PlayEvent {
                 at_us: at + 40_000,
@@ -840,6 +1712,7 @@ impl Player {
                     channel: 9,
                     key: note,
                 },
+                metronome: true,
             });
         }
         self.events.extend(clicks);
@@ -861,6 +1734,16 @@ impl Player {
             return;
         }
         self.transpose = next;
+        // Decoded audio follows the same key change through the pitch shifter.
+        if let Some(media) = self.media.as_mut() {
+            media.set_pitch_semitones(next as f32);
+        }
+        if let Some(media) = self.mkg.as_mut() {
+            media.set_pitch_semitones(next as f32);
+        }
+        for media in self.gtmid.iter_mut().flatten() {
+            media.set_pitch_semitones(next as f32);
+        }
         if let Some(monitor) = &self.monitor {
             monitor.clear_notes();
         }
@@ -978,6 +1861,15 @@ impl Player {
     pub fn set_speed(&mut self, speed: f64) {
         if speed.is_finite() {
             self.speed = speed.clamp(0.1, 10.0);
+            if let Some(media) = self.media.as_mut() {
+                media.set_speed(self.speed);
+            }
+            if let Some(media) = self.mkg.as_mut() {
+                media.set_speed(self.speed);
+            }
+            for media in self.gtmid.iter_mut().flatten() {
+                media.set_speed(self.speed);
+            }
         }
     }
 
@@ -1314,17 +2206,7 @@ impl Player {
         } else {
             self.route_for(channel as i32)
         };
-        if route.is_none() {
-            self.synth.note_on(channel as i32, key, velocity);
-        }
-        self.routing.send(
-            route,
-            &[
-                0x90 | channel_byte(channel as i32),
-                key as u8,
-                velocity as u8,
-            ],
-        );
+        self.note_on_route(route, channel as i32, key, velocity);
         if let Some(monitor) = &self.monitor {
             monitor.note_on(channel, key as u8, velocity as u8);
         }
@@ -1341,11 +2223,7 @@ impl Player {
         } else {
             self.route_for(channel as i32)
         };
-        if route.is_none() {
-            self.synth.note_off(channel as i32, key);
-        }
-        self.routing
-            .send(route, &[0x80 | channel_byte(channel as i32), key as u8, 0]);
+        self.note_off_route(route, channel as i32, key);
         if let Some(monitor) = &self.monitor {
             monitor.note_off(channel, key as u8);
         }
@@ -1360,9 +2238,8 @@ impl Player {
             self.muted_channels |= bit;
             self.active_notes
                 .retain(|note| note.channel != i32::from(channel));
-            self.synth.note_off_all_channel(channel as i32, true);
             let route = self.route_for(channel as i32);
-            self.routing.channel_off(route, channel);
+            self.channel_off_route(route, channel);
         } else {
             self.muted_channels &= !bit;
         }
@@ -1376,20 +2253,6 @@ impl Player {
 
     fn is_muted(&self, channel: i32) -> bool {
         (0..16).contains(&channel) && (self.muted_channels & (1u16 << channel)) != 0
-    }
-
-    /// Configure the 3-band equalizer. Bands: low shelf (200 Hz),
-    /// peaking mid (1 kHz) and high shelf (4 kHz), all ±12 dB.
-    pub fn set_eq(&mut self, enabled: bool, low_db: f32, mid_db: f32, high_db: f32) {
-        self.eq_enabled = enabled;
-        set_eq_bands(&mut self.eq_left, self.sample_rate, low_db, mid_db, high_db);
-        set_eq_bands(
-            &mut self.eq_right,
-            self.sample_rate,
-            low_db,
-            mid_db,
-            high_db,
-        );
     }
 
     /// Set the reverb/chorus send multipliers and immediately resend the
@@ -1412,6 +2275,145 @@ impl Player {
 
     fn effect_send(&self, raw: i32, multiplier: f32) -> i32 {
         scale_effect(raw, multiplier, self.midi_effects)
+    }
+
+    /// Enable or disable the SoundFont Auto Balance gains.
+    pub fn set_auto_balance(&mut self, enabled: bool) {
+        self.auto_balance = enabled;
+        self.synth.set_auto_balance(enabled);
+    }
+
+    /// Keep the signal in 32-bit float. Turning this off quantises the final
+    /// output to 16-bit, which is what a fixed-point pipeline would do.
+    pub fn set_float32_processing(&mut self, enabled: bool) {
+        self.float32_processing = enabled;
+    }
+
+    /// Applies one Multi SoundFont preset to the synthesizer.
+    ///
+    /// `soundfonts` are the preset's extra fonts in pool order; index 0 is the
+    /// main font. The group tables use the same 20 instrument / 9 drum group
+    /// layout as the Split MIDI window, and `instrument_item_fonts` /
+    /// `drum_note_fonts` override a group per GM program / percussion note.
+    pub fn set_multi_soundfonts(
+        &mut self,
+        soundfonts: Vec<Arc<SoundFont>>,
+        instrument_fonts: &[u8],
+        instrument_item_fonts: &[Option<u8>],
+        drum_fonts: &[u8],
+        drum_note_fonts: &[Option<u8>],
+    ) {
+        let max_extra = soundfonts.len().min(u8::MAX as usize) as u8;
+        let clamp = |font: u8| if font <= max_extra { font } else { 0 };
+
+        let programs: [u8; 128] = std::array::from_fn(|program| {
+            let group = crate::audio::program_group(program as u8);
+            let font = instrument_item_fonts
+                .get(program)
+                .copied()
+                .flatten()
+                .or_else(|| instrument_fonts.get(group).copied())
+                .unwrap_or(0);
+            clamp(font)
+        });
+        let drums: [u8; 128] = std::array::from_fn(|note| {
+            let font = drum_note_fonts
+                .get(note)
+                .copied()
+                .flatten()
+                .or_else(|| {
+                    crate::audio::drum_group(note as u8)
+                        .and_then(|group| drum_fonts.get(group).copied())
+                })
+                .unwrap_or(0);
+            clamp(font)
+        });
+        self.synth.set_multi_soundfonts(soundfonts, programs, drums);
+    }
+
+    /// Applies the hardware output routing to the mixer.
+    ///
+    /// `strip_lines`, `bus_lines` and `send_lines` use `0` for master and
+    /// `1..=line_count` for the direct device buses. The matching `*_modes`
+    /// arrays use `0` = stereo, `1` = mono left, `2` = mono right. A
+    /// `line_count` of `0` keeps every row on the master output.
+    #[allow(clippy::too_many_arguments)]
+    pub fn set_output_routing(
+        &mut self,
+        strip_lines: Vec<u8>,
+        strip_modes: Vec<u8>,
+        bus_lines: Vec<u8>,
+        bus_modes: Vec<u8>,
+        send_lines: Vec<u8>,
+        send_modes: Vec<u8>,
+        line_count: usize,
+    ) {
+        self.output_line_count = line_count;
+        self.synth.set_output_routing(
+            &strip_lines,
+            &strip_modes,
+            &bus_lines,
+            &bus_modes,
+            &send_lines,
+            &send_modes,
+            line_count,
+        );
+    }
+
+    /// Renders the master mix plus the direct line groups for one block.
+    fn render_synth(&mut self, frames: usize, left: &mut [f32], right: &mut [f32]) {
+        self.render_piece(frames, frames, 0, left, right);
+    }
+
+    /// Renders `frames` frames of one event-bounded piece. The piece sits at
+    /// `offset` inside a callback of `total` frames, so the direct line
+    /// buffers keep the callback layout (group-major, `total` frames per
+    /// group) no matter how many pieces one callback is split into.
+    fn render_piece(
+        &mut self,
+        frames: usize,
+        total: usize,
+        offset: usize,
+        left: &mut [f32],
+        right: &mut [f32],
+    ) {
+        let count = self.output_line_count;
+        if count == 0 {
+            self.synth.render_with_lines(left, right, &mut [], &mut []);
+            return;
+        }
+        let piece_length = frames * count;
+        if self.output_piece_left.len() < piece_length {
+            self.output_piece_left.resize(piece_length, 0.0);
+            self.output_piece_right.resize(piece_length, 0.0);
+        }
+        if self.output_line_left.len() < total * count {
+            self.output_line_left.resize(total * count, 0.0);
+            self.output_line_right.resize(total * count, 0.0);
+        }
+        self.synth.render_with_lines(
+            left,
+            right,
+            &mut self.output_piece_left[..piece_length],
+            &mut self.output_piece_right[..piece_length],
+        );
+        for line in 0..count {
+            let src = line * frames;
+            let dst = line * total + offset;
+            self.output_line_left[dst..dst + frames]
+                .copy_from_slice(&self.output_piece_left[src..src + frames]);
+            self.output_line_right[dst..dst + frames]
+                .copy_from_slice(&self.output_piece_right[src..src + frames]);
+        }
+    }
+
+    /// Direct line signals from the last `fill`, as group-major stereo pairs.
+    pub fn direct_outputs(&self) -> (usize, &[f32], &[f32]) {
+        (
+            self.output_line_count,
+            &self.output_line_left,
+            &self.output_line_right,
+        )
     }
 
     fn resend_effects(&mut self) {
@@ -1438,6 +2440,10 @@ impl Player {
             Command::Play => self.play(),
             Command::Pause => self.pause(),
             Command::Stop => self.stop(),
+            Command::FadeOut { samples } => {
+                self.fade_total = samples.max(1);
+                self.fade_remaining = self.fade_total;
+            }
             Command::Seek(us) => {
                 self.seek(us);
                 self.playing = true;
@@ -1448,6 +2454,18 @@ impl Player {
             Command::SetMidiRouting(routing) => self.set_midi_routing(routing),
             Command::MidiReset(reset) => self.reset_midi(reset),
             Command::SetSpeed(speed) => self.set_speed(speed),
+            Command::SetMkgLive(live) => self.set_mkg_live(live),
+            Command::PlaySoundEffect { index, samples } => self.play_sound_effect(index, samples),
+            Command::StopSoundEffect => self.stop_sound_effect(),
+            Command::SetMediaLayout {
+                stereo,
+                vocal_right,
+                auto,
+            } => {
+                self.media_vocal_auto = auto;
+                self.set_media_stereo(stereo);
+                self.set_vocal_right(vocal_right);
+            }
             Command::SetChannelMuted { channel, muted } => self.set_channel_muted(channel, muted),
             Command::SetChannelMutes { mask } => self.set_channel_mutes(mask),
             Command::SetChannelVolume { channel, value } => self.set_channel_volume(channel, value),
@@ -1472,12 +2490,6 @@ impl Player {
                 self.set_channel_transpose(channel, semitones)
             }
             Command::SetChannelLocks { mask } => self.channel_locks = mask,
-            Command::SetEq {
-                enabled,
-                low_db,
-                mid_db,
-                high_db,
-            } => self.set_eq(enabled, low_db, mid_db, high_db),
             Command::SetMixerGains { gains } => self.synth.set_mixer_gains(&gains),
             Command::SetMixerPans { strips, buses } => self.synth.set_mixer_pans(&strips, &buses),
             Command::SetMixerSends {
@@ -1503,49 +2515,35 @@ impl Player {
                 index,
                 settings,
             } => {
-                let bands = [
-                    rustysynth::EqBand {
-                        freq: settings.bands[0].freq,
-                        gain_db: settings.bands[0].gain_db,
-                        q: settings.bands[0].q,
-                    },
-                    rustysynth::EqBand {
-                        freq: settings.bands[1].freq,
-                        gain_db: settings.bands[1].gain_db,
-                        q: settings.bands[1].q,
-                    },
-                    rustysynth::EqBand {
-                        freq: settings.bands[2].freq,
-                        gain_db: settings.bands[2].gain_db,
-                        q: settings.bands[2].q,
-                    },
-                    rustysynth::EqBand {
-                        freq: settings.bands[3].freq,
-                        gain_db: settings.bands[3].gain_db,
-                        q: settings.bands[3].q,
-                    },
-                ];
-                let converted = rustysynth::StripFxSettings {
-                    eq_on: settings.eq_on,
-                    bands,
-                    low_cut: settings.low_cut,
-                    low_cut_freq: settings.low_cut_freq,
-                    high_cut: settings.high_cut,
-                    high_cut_freq: settings.high_cut_freq,
-                    comp_on: settings.comp_on,
-                    threshold_db: settings.threshold_db,
-                    attack_ms: settings.attack_ms,
-                    ratio: settings.ratio,
-                    release_ms: settings.release_ms,
-                };
+                let converted = settings.to_audio();
                 if bus {
                     self.synth.set_bus_fx(index, &converted);
                 } else {
                     self.synth.set_strip_fx(index, &converted);
                 }
             }
+            Command::SetSendFx { index, settings } => {
+                self.synth.set_send_fx(index, &settings.to_audio());
+            }
+            Command::SetSendPans { pans } => self.synth.set_send_pans(&pans),
+            Command::SetMasterFx { settings } => {
+                self.synth.set_master_fx(&settings.to_audio());
+            }
+            #[cfg(windows)]
+            Command::SetMasterPlugins { plugins } => self.synth.set_master_plugins(plugins),
+            Command::SetMasterPan { pan } => self.synth.set_master_pan(pan),
+            Command::SetMasterMute { muted } => self.synth.set_master_mute(muted),
+            Command::SetSendStripFx { index, settings } => {
+                self.synth.set_send_strip_fx(index, &settings.to_audio());
+            }
+            #[cfg(windows)]
+            Command::SetSendPlugins { index, plugins } => {
+                self.synth.set_send_plugins(index, plugins);
+            }
             Command::SetDrumTuning { tuning } => self.synth.set_drum_tuning(&tuning),
             Command::SetMixerBuses { routes, gains } => self.synth.set_mixer_buses(&routes, &gains),
+            Command::SetMixerBusRoutes { routes } => self.synth.set_mixer_bus_routes(&routes),
+            Command::SetInstrument { slot, plugin } => self.synth.set_instrument(slot, plugin),
             Command::SetEffectSends {
                 midi_effects,
                 rev_inst,
@@ -1553,6 +2551,21 @@ impl Player {
                 rev_drum,
                 cho_drum,
             } => self.set_effect_sends(midi_effects, rev_inst, cho_inst, rev_drum, cho_drum),
+            Command::SetAutoBalance(enabled) => self.set_auto_balance(enabled),
+            Command::SetFloat32(enabled) => self.set_float32_processing(enabled),
+            Command::SetMultiSoundFont {
+                soundfonts,
+                instrument_fonts,
+                instrument_item_fonts,
+                drum_fonts,
+                drum_note_fonts,
+            } => self.set_multi_soundfonts(
+                soundfonts,
+                &instrument_fonts,
+                &instrument_item_fonts,
+                &drum_fonts,
+                &drum_note_fonts,
+            ),
         }
     }
 
@@ -1561,6 +2574,26 @@ impl Player {
     /// not restarted.
     pub fn seek(&mut self, us: u64) {
         let target = (us as f64).min(self.end_us);
+        if let Some(media) = self.media.as_mut() {
+            media.seek(target as u64);
+            self.synth.clear_external();
+            self.position = target;
+            self.finished = false;
+            if let Some(monitor) = &self.monitor {
+                monitor.clear_notes();
+            }
+            return;
+        }
+        if let Some(mkg) = self.mkg.as_mut() {
+            // Both timelines follow the same song clock: seek the Ogg track
+            // and rebuild the MIDI state below.
+            mkg.seek(target as u64);
+            self.synth.clear_mkg();
+        }
+        for media in self.gtmid.iter_mut().flatten() {
+            media.seek(target as u64);
+        }
+        self.synth.clear_gtmid();
         self.active_notes.clear();
         if let Some(monitor) = &self.monitor {
             monitor.clear_notes();
@@ -1597,19 +2630,170 @@ impl Player {
     /// Render the next `left.len()` frames. Extra frames beyond the song end
     /// are silence. While paused the song stays frozen but the synthesizer
     /// keeps rendering, so the MIDI Controller's virtual piano can be played.
-    pub fn fill(&mut self, left: &mut [f32], right: &mut [f32]) {
-        let frames = left.len().min(right.len());
+    /// Schedules `load` to take over this player.
+    ///
+    /// The held notes are released now, so their tails start to decay at once.
+    /// A decoded MP3 is faded at its source first, so the old file does not
+    /// stop mid-waveform; the new song then starts on the next block.
+    pub fn queue_load(&mut self, load: SongLoad) {
+        // A new song ends any effect left over from the previous one.
+        self.stop_sound_effect();
+        self.pending = Some(load);
+        self.load_wait_frames = 0;
+        self.active_notes.clear();
+        self.synth.note_off_all(false);
+        self.routing.panic_all();
+        // At the end of a song there is nothing left to fade: the next song
+        // must start immediately instead of waiting for a fade that would
+        // hold the playhead on the last frame.
+        let at_end = self.song_end_us > 0 && self.position >= self.song_end_us as f64;
+        if self.playing
+            && (self.media.is_some() || (self.has_audio() && self.mkg_live))
+            && !self.finished
+            && !at_end
+            && self.stop_fade_remaining == 0
+        {
+            self.stop_fade_total = 1024;
+            self.stop_fade_remaining = 1024;
+            self.fade_at_media = true;
+        }
+        self.playing = false;
+    }
 
-        if self.finished {
-            left[..frames].fill(0.0);
-            right[..frames].fill(0.0);
+    fn apply_pending(&mut self) {
+        let Some(load) = self.pending.take() else {
+            return;
+        };
+        self.base_events = load.plan.events;
+        self.beats = load.plan.beats;
+        self.tempo_map = load.plan.tempo_map;
+        self.end_us = load.plan.end_us;
+        self.song_end_us = load.plan.song_end_us;
+        self.next_event = 0;
+        self.position = 0.0;
+        self.finished = false;
+        // Integrated loudness is per song; stream reuse must not carry the
+        // previous song's blocks into the new measurement.
+        self.loudness.reset();
+        self.speed = load.speed;
+        self.transpose = load.transpose;
+        self.media = load.media;
+        if let Some(mkg) = load.mkg {
+            self.mkg = Some(mkg.media);
+            self.mkg_replaced = mkg.replaced;
+            self.mkg_live = mkg.live;
+        } else {
+            self.mkg = None;
+            self.mkg_replaced = 0;
+            self.mkg_live = true;
+        }
+        if let Some(gtmid) = load.gtmid {
+            self.gtmid = gtmid.tracks;
+            self.mkg_live = gtmid.live;
+            self.mkg = None;
+            self.mkg_replaced = 0;
+        } else {
+            self.gtmid = Default::default();
+        }
+        self.media_vocal_auto = load.media_vocal_auto;
+        self.media_vocal_right = load.media_vocal_right;
+        self.media_stereo = load.media_stereo;
+        self.media_detected_stereo = load.media_detected.0;
+        self.media_detected_vocal_right = load.media_detected.1;
+        // Drop any decoded samples still queued from the previous song.
+        self.synth.clear_external();
+        self.fade_at_media = false;
+        self.stop_fade_total = 0;
+        self.stop_fade_remaining = 0;
+        self.stop_fade_hold = false;
+        self.stop_fade_in = false;
+        self.reset_after_stop_fade = false;
+        // The master fade belongs to a stream that was retired; a stream
+        // reused for the next song must start at full level.
+        self.fade_total = 0;
+        self.fade_remaining = 0;
+        self.active_notes.clear();
+        // Controllers the previous song left behind (sustain, pitch bend,
+        // modulation) must not carry into the new one: GM "reset all
+        // controllers" on every channel. Volume and pan come from the song.
+        for channel in 0..16 {
+            self.synth.process_midi_message(channel, 0xB0, 121, 0);
+        }
+        self.synth.reset_instruments();
+        self.source_program = [-1; 16];
+        self.sent_program = [-1; 16];
+        self.rebuild_metronome();
+        self.playing = load.autoplay;
+        self.load_applied = true;
+        self.load_wait_frames = 0;
+    }
+
+    pub fn fill(&mut self, left: &mut [f32], right: &mut [f32]) {
+        self.fill_inner(left, right);
+        // A media Stop fade resets the transport once its ramp has ended; do it
+        // after the block so the block's own position update cannot undo it.
+        if self.reset_after_stop_fade && self.stop_fade_remaining == 0 {
+            self.reset_after_stop_fade = false;
+            self.position = 0.0;
+            self.next_event = 0;
+            self.finished = false;
+        }
+        if !self.float32_processing {
+            // 16-bit mode: quantise the finished mix like a fixed-point path.
+            for sample in left.iter_mut().chain(right.iter_mut()) {
+                *sample = (*sample * 32767.0).round() / 32767.0;
+            }
+        }
+        // Publish the playhead before releasing the load generation: a UI
+        // thread that sees the new generation must also see the new song's
+        // position, not the previous song's final value.
+        if let Some(position) = &self.position_counter {
+            position.store(self.position_us(), Ordering::Relaxed);
+        }
+        if std::mem::take(&mut self.load_applied)
+            && let Some(generation) = &self.load_generation
+        {
+            generation.fetch_add(1, Ordering::Release);
+        }
+    }
+
+    fn fill_inner(&mut self, left: &mut [f32], right: &mut [f32]) {
+        let frames = left.len().min(right.len());
+        // Take over with a pending song once any media fade has finished. A
+        // fade that cannot run (the song ended, or the source path changed)
+        // must not hold the change: after one second, drop the fade.
+        if self.pending.is_some() {
+            self.load_wait_frames = self.load_wait_frames.saturating_add(frames as u64);
+            if self.load_wait_frames > u64::from(self.sample_rate) {
+                self.fade_at_media = false;
+                self.stop_fade_total = 0;
+                self.stop_fade_remaining = 0;
+            }
+        }
+        if self.pending.is_some()
+            && (self.finished || !(self.fade_at_media && self.stop_fade_remaining > 0))
+        {
+            self.apply_pending();
+        }
+
+        // One-shot effects are mixed for every transport state.
+        self.fill_sfx(frames);
+
+        if self.media.is_some() {
+            self.fill_media(left, right, frames);
+            return;
+        }
+        if self.mkg.is_some() || self.has_gtmid() {
+            self.fill_mkg(left, right, frames);
             return;
         }
 
-        if !self.playing {
-            self.synth.render(&mut left[..frames], &mut right[..frames]);
-            self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+        if self.finished || !self.playing {
+            // Render the released voices and effect tails instead of cutting
+            // them when the transport stops or the song ends.
+            self.render_synth(frames, &mut left[..frames], &mut right[..frames]);
             self.publish_mixer_meters(&left[..frames], &right[..frames]);
+            self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
             return;
         }
 
@@ -1650,16 +2834,20 @@ impl Player {
 
             len = len.max(1).min(frames - done);
 
-            self.synth
-                .render(&mut left[done..done + len], &mut right[done..done + len]);
-
-            self.apply_output_effects(&mut left[done..done + len], &mut right[done..done + len]);
+            self.render_piece(
+                len,
+                frames,
+                done,
+                &mut left[done..done + len],
+                &mut right[done..done + len],
+            );
 
             done += len;
             self.position += len as f64 * us_per_frame * self.speed;
         }
 
         self.publish_mixer_meters(&left[..frames], &right[..frames]);
+        self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
 
         if self.position >= self.end_us {
             self.active_notes.clear();
@@ -1670,100 +2858,463 @@ impl Player {
         }
     }
 
-    /// Equalizer and limiter shared by song playback and paused auditioning.
-    fn apply_output_effects(&mut self, left: &mut [f32], right: &mut [f32]) {
-        if self.eq_enabled {
-            for i in 0..left.len() {
-                let mut l = left[i];
-                let mut r = right[i];
-                for band in 0..3 {
-                    l = self.eq_left[band].process(l);
-                    r = self.eq_right[band].process(r);
+    /// MKG path: render the MIDI schedule and mix the full-mix Ogg track on
+    /// the MKG strip. In Live mode the mapped MIDI channels are muted by
+    /// [`Self::dispatch`]; the drum channel always stays on the MIDI side.
+    fn fill_mkg(&mut self, left: &mut [f32], right: &mut [f32], frames: usize) {
+        if self.finished || (!self.playing && self.stop_fade_remaining == 0) {
+            self.render_synth(frames, &mut left[..frames], &mut right[..frames]);
+            self.publish_mixer_meters(&left[..frames], &right[..frames]);
+            self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+            return;
+        }
+
+        let us_per_frame = 1_000_000.0 / self.sample_rate as f64;
+        let start_position = self.position;
+        let mut consumed_us = 0.0;
+        let live_audio = self.mkg_live && (self.mkg.is_some() || self.has_gtmid());
+        let mut audio_finished = false;
+        if self.mkg_live {
+            self.mkg_left.resize(frames, 0.0);
+            self.mkg_right.resize(frames, 0.0);
+            // Take the source out so the scratch buffers and the decoder can
+            // be borrowed at the same time without cloning the audio.
+            let mut media = self.mkg.take();
+            if let Some(source) = media.as_mut() {
+                let before = source.content_time_us();
+                source.read(&mut self.mkg_left[..frames], &mut self.mkg_right[..frames]);
+                consumed_us = (source.content_time_us() - before).max(0.0);
+                audio_finished = source.is_finished();
+            }
+            self.mkg = media;
+            let mut gtmid_sources: [Option<super::media::MediaSource>; 3] = Default::default();
+            let use_gtmid = self.mkg.is_none() && self.has_gtmid();
+            if use_gtmid {
+                // Each guitar layer keeps its own buffers so it can feed a
+                // separate mixer strip (fader, pan and mute per audio channel).
+                gtmid_sources = std::mem::take(&mut self.gtmid);
+                for (slot, source) in gtmid_sources.iter_mut().enumerate() {
+                    let Some(source) = source else {
+                        continue;
+                    };
+                    self.gtmid_left[slot].resize(frames, 0.0);
+                    self.gtmid_right[slot].resize(frames, 0.0);
+                    let before = source.content_time_us();
+                    source.read(
+                        &mut self.gtmid_left[slot][..frames],
+                        &mut self.gtmid_right[slot][..frames],
+                    );
+                    consumed_us = consumed_us.max((source.content_time_us() - before).max(0.0));
                 }
-                left[i] = l;
-                right[i] = r;
+                audio_finished = gtmid_sources
+                    .iter()
+                    .flatten()
+                    .all(|source| source.is_finished());
+            }
+            if self.fade_at_media && self.stop_fade_total > 0 {
+                let total = self.stop_fade_total as f32;
+                if use_gtmid {
+                    for index in 0..frames {
+                        let gain = if self.stop_fade_remaining > 0 {
+                            self.stop_fade_remaining as f32 / total
+                        } else {
+                            0.0
+                        };
+                        for slot in 0..3 {
+                            if gtmid_sources[slot].is_none() {
+                                continue;
+                            }
+                            self.gtmid_left[slot][index] *= gain;
+                            self.gtmid_right[slot][index] *= gain;
+                        }
+                        self.stop_fade_remaining = self.stop_fade_remaining.saturating_sub(1);
+                    }
+                } else {
+                    for index in 0..frames {
+                        let gain = if self.stop_fade_remaining > 0 {
+                            self.stop_fade_remaining as f32 / total
+                        } else {
+                            0.0
+                        };
+                        self.mkg_left[index] *= gain;
+                        self.mkg_right[index] *= gain;
+                        self.stop_fade_remaining = self.stop_fade_remaining.saturating_sub(1);
+                    }
+                }
+                if self.stop_fade_remaining == 0 {
+                    self.finish_stop_fade();
+                }
+            }
+            if use_gtmid {
+                for slot in 0..3 {
+                    if gtmid_sources[slot].is_none() {
+                        continue;
+                    }
+                    self.synth.push_gtmid_stereo(
+                        slot,
+                        &self.gtmid_left[slot][..frames],
+                        &self.gtmid_right[slot][..frames],
+                    );
+                }
+                self.gtmid = gtmid_sources;
+            } else {
+                self.synth
+                    .push_mkg_stereo(&self.mkg_left[..frames], &self.mkg_right[..frames]);
             }
         }
 
+        // The exact audio time consumed by this block, expressed as an average
+        // rate for the event split inside the block. The final position is
+        // overwritten with `consumed_us`, so no rounding accumulates.
+        let block_speed = if live_audio && frames > 0 && consumed_us > 0.0 {
+            consumed_us / (frames as f64 * us_per_frame)
+        } else {
+            self.speed
+        };
+        let mut done = 0usize;
+        while done < frames {
+            if self.position >= self.end_us {
+                let len = frames - done;
+                self.render_piece(
+                    len,
+                    frames,
+                    done,
+                    &mut left[done..done + len],
+                    &mut right[done..done + len],
+                );
+                break;
+            }
+
+            while self.next_event < self.events.len()
+                && (self.events[self.next_event].at_us as f64) <= self.position
+            {
+                self.dispatch(self.next_event);
+                self.next_event += 1;
+            }
+
+            let mut len = frames - done;
+            if let Some(next) = self.events.get(self.next_event) {
+                let delta_us = (next.at_us as f64 - self.position).max(0.0);
+                let frames_to_event = (delta_us / us_per_frame / block_speed).floor() as usize;
+                if frames_to_event < len {
+                    len = frames_to_event.max(1);
+                }
+            }
+            let frames_to_end =
+                ((self.end_us - self.position) / us_per_frame / block_speed).ceil() as usize;
+            if frames_to_end < len {
+                len = frames_to_end.max(1);
+            }
+            len = len.max(1).min(frames - done);
+
+            self.render_piece(
+                len,
+                frames,
+                done,
+                &mut left[done..done + len],
+                &mut right[done..done + len],
+            );
+            done += len;
+            self.position += len as f64 * us_per_frame * block_speed;
+        }
+
+        if live_audio {
+            // The Ogg stream is the clock: use its exact consumed time so a
+            // mid-block BPM/key transition cannot accumulate drift.
+            self.position = start_position + consumed_us;
+        }
+
+        self.publish_mixer_meters(&left[..frames], &right[..frames]);
+        self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+
+        // Live mode ends at the declared audio/MIDI end, not at the first
+        // decoder EOF: a short or damaged Ogg tail must not cut the MIDI and
+        // lyrics off. With MIDI mode there is no audio clock, so `end_us`
+        // wins.
+        let reached_end = if live_audio {
+            if self.song_end_us > 0 {
+                self.position >= self.song_end_us as f64
+            } else {
+                audio_finished
+            }
+        } else {
+            self.position >= self.end_us
+        };
+        if reached_end {
+            self.active_notes.clear();
+            if !self.finished {
+                self.routing.panic_all();
+            }
+            self.finished = true;
+            if live_audio && self.song_end_us > 0 {
+                // The audio clock can stop a few milliseconds off after a
+                // rate change; report the exact media end instead.
+                self.position = self.song_end_us as f64;
+            }
+            if !live_audio {
+                self.position = self.position.min(self.end_us);
+            }
+        }
+    }
+
+    /// Audio-file path of [`fill`]: decode the selected vocal/music side and
+    /// feed it through the MP3 mixer strip. The synth then applies the strip
+    /// fader, EQ, inserts, sends, bus routing and the master chain, exactly
+    /// like an instrument channel.
+    fn fill_media(&mut self, left: &mut [f32], right: &mut [f32], frames: usize) {
+        if self.finished || (!self.playing && self.stop_fade_remaining == 0) {
+            // Paused/stopped: render the synth and the MP3 strip without
+            // feeding new decoded samples. This lets delay/reverb tails decay
+            // and keeps the controller's virtual piano available.
+            self.render_synth(frames, &mut left[..frames], &mut right[..frames]);
+            self.publish_mixer_meters(&left[..frames], &right[..frames]);
+            self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+            return;
+        }
+        let vocal_muted = self.muted_channels & (1 << 8) != 0;
+        // The file's metadata wins; only when it did not say do we use the
+        // layout detected from the decoded audio.
+        let (stereo, vocal_right) = if self.media_vocal_auto {
+            (
+                self.media_stereo || self.media_detected_stereo,
+                self.media_detected_vocal_right,
+            )
+        } else {
+            (self.media_stereo, self.media_vocal_right)
+        };
+        let play_right = if vocal_muted {
+            !vocal_right
+        } else {
+            vocal_right
+        };
+        let Some(media) = self.media.as_mut() else {
+            return;
+        };
+        let content_before = media.content_time_us();
+        media.read(&mut left[..frames], &mut right[..frames]);
+        let consumed_us = (media.content_time_us() - content_before).max(0.0);
+        if self.fade_at_media && self.stop_fade_total > 0 {
+            let total = self.stop_fade_total as f32;
+            for index in 0..frames {
+                let gain = if self.stop_fade_remaining > 0 {
+                    self.stop_fade_remaining as f32 / total
+                } else {
+                    0.0
+                };
+                left[index] *= gain;
+                right[index] *= gain;
+                self.stop_fade_remaining = self.stop_fade_remaining.saturating_sub(1);
+            }
+            if self.stop_fade_remaining == 0 {
+                self.stop_fade_total = 0;
+                self.fade_at_media = false;
+            }
+        }
+        let finished = media.is_finished();
+        if !stereo {
+            for index in 0..frames {
+                let sample = if play_right {
+                    right[index]
+                } else {
+                    left[index]
+                };
+                left[index] = sample;
+                right[index] = sample;
+            }
+        }
+        self.synth
+            .push_external_stereo(&left[..frames], &right[..frames]);
+        self.render_synth(frames, &mut left[..frames], &mut right[..frames]);
+        self.publish_mixer_meters(&left[..frames], &right[..frames]);
+        // MIDI playback runs the same global EQ and safety limiter; decoded
+        // audio must not bypass them after leaving the mixer master.
+        self.apply_output_effects(&mut left[..frames], &mut right[..frames]);
+        // The source accumulated the exact content time for these frames,
+        // including a key/tempo change that happened inside the block.
+        self.position += consumed_us;
+        // A decoder EOF before the declared media length is a damaged or
+        // truncated tail, not the end of the song: keep the transport alive
+        // until the declared length (the source outputs silence meanwhile).
+        let target = if self.song_end_us > 0 {
+            self.song_end_us as f64
+        } else {
+            self.end_us
+        };
+        if finished && self.song_end_us == 0 || self.position >= target {
+            self.finished = true;
+            if finished && self.song_end_us > 0 {
+                self.position = self.song_end_us as f64;
+            }
+            self.position = self.position.min(self.end_us);
+        }
+    }
+
+    /// Safety limiter and fades shared by song playback and paused
+    /// auditioning. (The mixer's Master insert provides the EQ now.)
+    fn apply_output_effects(&mut self, left: &mut [f32], right: &mut [f32]) {
         // Safety net: a hot mix must not hard-clip ("mushy" sound).
         for i in 0..left.len() {
             left[i] = soft_limit(left[i]);
             right[i] = soft_limit(right[i]);
         }
+
+        // Fade the master output when pausing or stopping (and before a
+        // retired stream is dropped). After the ramp the gain stays at zero
+        // until Play, so a tail cannot pop back up and no waveform is cut.
+        if !self.fade_at_media && self.stop_fade_total > 0 {
+            let total = self.stop_fade_total as f32;
+            for i in 0..left.len() {
+                let gain = if self.stop_fade_in {
+                    let gain = 1.0 - self.stop_fade_remaining as f32 / total;
+                    self.stop_fade_remaining = self.stop_fade_remaining.saturating_sub(1);
+                    gain
+                } else if self.stop_fade_remaining > 0 {
+                    let gain = self.stop_fade_remaining as f32 / total;
+                    self.stop_fade_remaining -= 1;
+                    if self.stop_fade_remaining == 0 && !self.stop_fade_hold {
+                        self.stop_fade_in = true;
+                        self.stop_fade_remaining = self.stop_fade_total;
+                    }
+                    gain
+                } else {
+                    0.0
+                };
+                left[i] *= gain;
+                right[i] *= gain;
+            }
+            if self.stop_fade_in && self.stop_fade_remaining == 0 {
+                self.stop_fade_total = 0;
+                self.stop_fade_in = false;
+            }
+        }
+        if self.fade_total > 0 {
+            for i in 0..left.len() {
+                let gain = if self.fade_remaining > 0 {
+                    let gain = self.fade_remaining as f32 / self.fade_total as f32;
+                    self.fade_remaining -= 1;
+                    gain
+                } else {
+                    0.0
+                };
+                left[i] *= gain;
+                right[i] *= gain;
+            }
+        }
+    }
+
+    /// Start one note with the same mapping, velocity, routing and monitor
+    /// updates as a scheduled [`PlayKind::NoteOn`].
+    fn note_on_event(&mut self, channel: i32, key: i32, velocity: i32, metronome: bool) {
+        if !self.is_muted(channel) {
+            let source_key = key;
+            let total = self.transpose + self.channel_transpose[channel as usize];
+            let key = map_key(&self.midi, channel, transpose_key(channel, key, total));
+            let velocity = if channel == 9 {
+                self.drum_velocity(key, velocity)
+            } else {
+                self.group_velocity(channel, velocity)
+            };
+            if velocity > 0 {
+                self.active_notes.push(ActiveNote {
+                    channel,
+                    source_key,
+                    velocity,
+                });
+            } else {
+                self.forget_note(channel, source_key);
+            }
+            if let Some(monitor) = &self.monitor {
+                let note = key.clamp(0, 127) as u8;
+                if velocity > 0 {
+                    monitor.note_on(
+                        channel.clamp(0, 15) as u8,
+                        note,
+                        velocity.clamp(0, 127) as u8,
+                    );
+                } else {
+                    monitor.note_off(channel.clamp(0, 15) as u8, note);
+                }
+            }
+            let route = if metronome {
+                self.routing.route_for_metronome(key.clamp(0, 127) as u8)
+            } else if channel == 9 {
+                self.routing.route_for_drum(key.clamp(0, 127) as u8)
+            } else {
+                self.route_for(channel)
+            };
+            self.note_on_route(route, channel, key, velocity);
+        }
+    }
+
+    /// After leaving Live mode, start the notes that are still held on the
+    /// channels the audio replaced. They were skipped while Live was active,
+    /// so without this a sustained pad would stay silent until its next
+    /// note-on event.
+    fn resume_replaced_notes(&mut self) {
+        let mask = self.mkg_replaced & !(1u16 << 9);
+        if mask == 0 {
+            return;
+        }
+        let mut active: Vec<(i32, i32, i32)> = Vec::new();
+        for event in self.events.iter().take(self.next_event) {
+            let channel_bit = |channel: i32| 1u16 << channel.clamp(0, 15) as u16;
+            match event.kind {
+                PlayKind::NoteOn {
+                    channel,
+                    key,
+                    velocity,
+                } if mask & channel_bit(channel) != 0 => {
+                    active.retain(|(active_channel, active_key, _)| {
+                        !(*active_channel == channel && *active_key == key)
+                    });
+                    if velocity > 0 {
+                        active.push((channel, key, velocity));
+                    }
+                }
+                PlayKind::NoteOff { channel, key } if mask & channel_bit(channel) != 0 => {
+                    active.retain(|(active_channel, active_key, _)| {
+                        !(*active_channel == channel && *active_key == key)
+                    });
+                }
+                _ => {}
+            }
+        }
+        for (channel, key, velocity) in active {
+            self.note_on_event(channel, key, velocity, false);
+        }
     }
 
     fn dispatch(&mut self, index: usize) {
+        let metronome = self.events[index].metronome;
         match self.events[index].kind.clone() {
             PlayKind::NoteOn {
                 channel,
                 key,
                 velocity,
             } => {
-                if !self.is_muted(channel) {
-                    let source_key = key;
-                    let total = self.transpose + self.channel_transpose[channel as usize];
-                    let key = map_key(&self.midi, channel, transpose_key(channel, key, total));
-                    let velocity = if channel == 9 {
-                        self.drum_velocity(key, velocity)
-                    } else {
-                        self.group_velocity(channel, velocity)
-                    };
-                    if velocity > 0 {
-                        self.active_notes.push(ActiveNote {
-                            channel,
-                            source_key,
-                            velocity,
-                        });
-                    } else {
-                        self.forget_note(channel, source_key);
-                    }
-                    if let Some(monitor) = &self.monitor {
-                        let note = key.clamp(0, 127) as u8;
-                        if velocity > 0 {
-                            monitor.note_on(
-                                channel.clamp(0, 15) as u8,
-                                note,
-                                velocity.clamp(0, 127) as u8,
-                            );
-                        } else {
-                            monitor.note_off(channel.clamp(0, 15) as u8, note);
-                        }
-                    }
-                    let route = if channel == 9 {
-                        self.routing.route_for_drum(key.clamp(0, 127) as u8)
-                    } else {
-                        self.route_for(channel)
-                    };
-                    if route.is_none() {
-                        self.synth.note_on(channel, key, velocity);
-                    }
-                    self.routing.send(
-                        route,
-                        &[
-                            0x90 | channel_byte(channel),
-                            midi_data(key),
-                            midi_data(velocity),
-                        ],
-                    );
+                if !metronome && (self.mkg_replaces(channel) || self.gtmid_replaces(channel)) {
+                    return;
                 }
+                self.note_on_event(channel, key, velocity, metronome);
             }
             PlayKind::NoteOff { channel, key } => {
                 self.forget_note(channel, key);
+                if !metronome && self.mkg_replaces(channel) {
+                    return;
+                }
                 let total = self.transpose + self.channel_transpose[channel as usize];
                 let key = map_key(&self.midi, channel, transpose_key(channel, key, total));
-                let route = if channel == 9 {
+                let route = if metronome {
+                    self.routing.route_for_metronome(key.clamp(0, 127) as u8)
+                } else if channel == 9 {
                     self.routing.route_for_drum(key.clamp(0, 127) as u8)
                 } else {
                     self.route_for(channel)
                 };
-                if route.is_none() {
-                    self.synth.note_off(channel, key);
-                }
+                self.note_off_route(route, channel, key);
                 if let Some(monitor) = &self.monitor {
                     monitor.note_off(channel.clamp(0, 15) as u8, key.clamp(0, 127) as u8);
                 }
-                self.routing
-                    .send(route, &[0x80 | channel_byte(channel), midi_data(key), 0]);
             }
             PlayKind::Control {
                 channel,
@@ -2051,7 +3602,214 @@ fn transpose_key(channel: i32, key: i32, semitones: i32) -> i32 {
     }
 }
 
-// ------------------------------------------------------------------------ EQ
+// ------------------------------------------------------- loudness metering
+
+/// Real-time loudness (K-weighted) for the master strip.
+#[derive(Debug)]
+struct LoudnessMeter {
+    shelf_left: Biquad,
+    shelf_right: Biquad,
+    high_pass_left: Biquad,
+    high_pass_right: Biquad,
+    /// Samples in one 100 ms segment.
+    segment_target: usize,
+    segment_frames: usize,
+    segment_energy: f64,
+    /// Mean square of the last 100 ms segments (30 = the 3 s short-term window).
+    segments: std::collections::VecDeque<f64>,
+    /// Absolute-gated 400 ms block mean squares for the integrated value.
+    blocks: Vec<f32>,
+    short_cache: f32,
+    integrated_cache: f32,
+}
+
+impl LoudnessMeter {
+    fn new(sample_rate: u32) -> Self {
+        let sample_rate = sample_rate.max(1) as f64;
+        let mut meter = Self {
+            shelf_left: Biquad::default(),
+            shelf_right: Biquad::default(),
+            high_pass_left: Biquad::default(),
+            high_pass_right: Biquad::default(),
+            segment_target: (sample_rate * 0.1).round().max(1.0) as usize,
+            segment_frames: 0,
+            segment_energy: 0.0,
+            segments: std::collections::VecDeque::with_capacity(30),
+            blocks: Vec::new(),
+            short_cache: -70.0,
+            integrated_cache: -70.0,
+        };
+        // BS.1770 K-weighting, derived for the actual device rate. The old
+        // fixed 48 kHz coefficients were noticeably wrong at 44.1 kHz and
+        // very wrong at 96 kHz.
+        let (b0, b1, b2, a1, a2) = k_weighting_shelf(sample_rate);
+        meter.shelf_left.set_coefficients(b0, b1, b2, 1.0, a1, a2);
+        meter.shelf_right = meter.shelf_left;
+        let (b0, b1, b2, a1, a2) = k_weighting_high_pass(sample_rate);
+        meter
+            .high_pass_left
+            .set_coefficients(b0, b1, b2, 1.0, a1, a2);
+        meter.high_pass_right = meter.high_pass_left;
+        meter
+    }
+
+    /// Forget the current song, keeping the filter design.
+    fn reset(&mut self) {
+        for filter in [
+            &mut self.shelf_left,
+            &mut self.shelf_right,
+            &mut self.high_pass_left,
+            &mut self.high_pass_right,
+        ] {
+            filter.z1 = 0.0;
+            filter.z2 = 0.0;
+        }
+        self.segment_frames = 0;
+        self.segment_energy = 0.0;
+        self.segments.clear();
+        self.blocks.clear();
+        self.short_cache = -70.0;
+        self.integrated_cache = -70.0;
+    }
+
+    /// `master_left`/`master_right` are the master fader/pan gains applied
+    /// after the insert chain. Dividing them out measures the same signal a
+    /// meter plug-in on the master strip sees: before the fader.
+    fn process(&mut self, left: &[f32], right: &[f32], master_left: f32, master_right: f32) {
+        let frames = left.len().min(right.len());
+        if frames == 0 {
+            return;
+        }
+        let inv_left = if master_left.abs() > 1e-6 {
+            1.0 / master_left as f64
+        } else {
+            0.0
+        };
+        let inv_right = if master_right.abs() > 1e-6 {
+            1.0 / master_right as f64
+        } else {
+            0.0
+        };
+        for index in 0..frames {
+            let l = self
+                .high_pass_left
+                .process(self.shelf_left.process(left[index])) as f64
+                * inv_left;
+            let r = self
+                .high_pass_right
+                .process(self.shelf_right.process(right[index])) as f64
+                * inv_right;
+            self.segment_energy += l * l + r * r;
+            self.segment_frames += 1;
+            if self.segment_frames >= self.segment_target {
+                self.finish_segment();
+            }
+        }
+    }
+
+    /// Close one 100 ms segment, update short-term and the 400 ms block.
+    fn finish_segment(&mut self) {
+        if self.segment_frames == 0 {
+            return;
+        }
+        // BS.1770 sums the channel powers; dividing by the frame count only
+        // (not by the two channels) keeps stereo at the standard 0 dB channel
+        // weight. Averaging both channels made every reading 3.01 dB low.
+        let mean_square = self.segment_energy / self.segment_frames as f64;
+        self.segment_energy = 0.0;
+        self.segment_frames = 0;
+        self.segments.push_back(mean_square);
+        while self.segments.len() > 30 {
+            self.segments.pop_front();
+        }
+        let short: f64 = self.segments.iter().sum::<f64>() / self.segments.len() as f64;
+        self.short_cache = lufs(short);
+        // BS.1770 integrated loudness: 400 ms blocks with a 100 ms hop. The
+        // first few blocks use whatever segments exist yet, so the read-out
+        // does not stay blank during the opening 400 ms.
+        if !self.segments.is_empty() {
+            let count = self.segments.len().min(4);
+            let block: f64 = self.segments.iter().rev().take(count).sum::<f64>() / count as f64;
+            // Absolute gate at -70 LUFS keeps silence out of the average.
+            if block > 1e-7 {
+                self.blocks.push(block as f32);
+                self.integrated_cache = gated_lufs(&self.blocks);
+            }
+        }
+    }
+
+    fn short_lufs(&self) -> f32 {
+        self.short_cache
+    }
+
+    fn integrated_lufs(&self) -> f32 {
+        self.integrated_cache
+    }
+}
+
+/// Integrated loudness with the absolute (-70 LUFS) and relative (-10 LU)
+/// gates from BS.1770. Without the relative gate, quiet verses dragged the
+/// displayed value several dB below what meter plug-ins report.
+fn gated_lufs(blocks: &[f32]) -> f32 {
+    if blocks.is_empty() {
+        return -70.0;
+    }
+    let mean = blocks.iter().map(|value| *value as f64).sum::<f64>() / blocks.len() as f64;
+    let relative = lufs(mean) - 10.0;
+    let mut sum = 0.0;
+    let mut count = 0usize;
+    for value in blocks {
+        if lufs(*value as f64) > relative {
+            sum += *value as f64;
+            count += 1;
+        }
+    }
+    if count == 0 {
+        lufs(mean)
+    } else {
+        lufs(sum / count as f64)
+    }
+}
+
+/// BS.1770 stage 1 high-shelf coefficients for any sample rate.
+fn k_weighting_shelf(sample_rate: f64) -> (f32, f32, f32, f32, f32) {
+    const F0: f64 = 1681.974_450_955_533;
+    const GAIN_DB: f64 = 3.999_843_853_973_347;
+    const Q: f64 = 0.707_175_236_955_419_6;
+    let k = (std::f64::consts::PI * F0 / sample_rate).tan();
+    let vh = 10f64.powf(GAIN_DB / 20.0);
+    let vb = vh.powf(0.499_666_774_154_541_6);
+    let a0 = 1.0 + k / Q + k * k;
+    (
+        ((vh + vb * k / Q + k * k) / a0) as f32,
+        (2.0 * (k * k - vh) / a0) as f32,
+        ((vh - vb * k / Q + k * k) / a0) as f32,
+        (2.0 * (k * k - 1.0) / a0) as f32,
+        ((1.0 - k / Q + k * k) / a0) as f32,
+    )
+}
+
+/// BS.1770 stage 2 high-pass coefficients for any sample rate.
+fn k_weighting_high_pass(sample_rate: f64) -> (f32, f32, f32, f32, f32) {
+    const F0: f64 = 38.135_470_876_024_44;
+    const Q: f64 = 0.500_327_037_323_877_3;
+    let k = (std::f64::consts::PI * F0 / sample_rate).tan();
+    let a0 = 1.0 + k / Q + k * k;
+    (
+        1.0,
+        -2.0,
+        1.0,
+        (2.0 * (k * k - 1.0) / a0) as f32,
+        ((1.0 - k / Q + k * k) / a0) as f32,
+    )
+}
+
+fn lufs(mean_square: f64) -> f32 {
+    if mean_square <= 1e-10 {
+        return -70.0;
+    }
+    ((-0.691 + 10.0 * mean_square.log10()) as f32).max(-70.0)
+}
 
 /// One second-order filter (biquad) in transposed direct form II.
 #[derive(Debug, Clone, Copy)]
@@ -2097,98 +3855,6 @@ impl Biquad {
         self.z2 = self.b2 * x - self.a2 * y;
         y
     }
-
-    fn set_low_shelf(&mut self, sample_rate: f64, frequency: f64, gain_db: f32) {
-        let (b0, b1, b2, a0, a1, a2) = low_shelf(sample_rate, frequency, gain_db);
-        self.set_coefficients(b0, b1, b2, a0, a1, a2);
-    }
-
-    fn set_high_shelf(&mut self, sample_rate: f64, frequency: f64, gain_db: f32) {
-        let (b0, b1, b2, a0, a1, a2) = high_shelf(sample_rate, frequency, gain_db);
-        self.set_coefficients(b0, b1, b2, a0, a1, a2);
-    }
-
-    fn set_peaking(&mut self, sample_rate: f64, frequency: f64, gain_db: f32, q: f64) {
-        let (b0, b1, b2, a0, a1, a2) = peaking(sample_rate, frequency, gain_db, q);
-        self.set_coefficients(b0, b1, b2, a0, a1, a2);
-    }
-}
-
-/// Configure the three bands: low shelf 200 Hz, peak 1 kHz, high shelf 4 kHz.
-fn set_eq_bands(bands: &mut [Biquad; 3], sample_rate: u32, low_db: f32, mid_db: f32, high_db: f32) {
-    let rate = sample_rate.max(1) as f64;
-    bands[0].set_low_shelf(rate, 200.0, low_db);
-    bands[1].set_peaking(rate, 1_000.0, mid_db, 0.9);
-    bands[2].set_high_shelf(rate, 4_000.0, high_db);
-}
-
-// RBJ audio EQ cookbook coefficients (S = 1 for the shelves).
-
-fn shelf_a(gain_db: f32) -> f64 {
-    10f64.powf(gain_db as f64 / 40.0)
-}
-
-fn low_shelf(sample_rate: f64, frequency: f64, gain_db: f32) -> (f32, f32, f32, f32, f32, f32) {
-    let a = shelf_a(gain_db);
-    let w0 = 2.0 * std::f64::consts::PI * frequency / sample_rate;
-    let cos = w0.cos();
-    let sin = w0.sin();
-    let alpha = 0.5 * sin * std::f64::consts::SQRT_2;
-    let k = 2.0 * a.sqrt() * alpha;
-
-    let b0 = a * ((a + 1.0) - (a - 1.0) * cos + k);
-    let b1 = 2.0 * a * ((a - 1.0) - (a + 1.0) * cos);
-    let b2 = a * ((a + 1.0) - (a - 1.0) * cos - k);
-    let a0 = (a + 1.0) + (a - 1.0) * cos + k;
-    let a1 = -2.0 * ((a - 1.0) + (a + 1.0) * cos);
-    let a2 = (a + 1.0) + (a - 1.0) * cos - k;
-
-    (
-        b0 as f32, b1 as f32, b2 as f32, a0 as f32, a1 as f32, a2 as f32,
-    )
-}
-
-fn high_shelf(sample_rate: f64, frequency: f64, gain_db: f32) -> (f32, f32, f32, f32, f32, f32) {
-    let a = shelf_a(gain_db);
-    let w0 = 2.0 * std::f64::consts::PI * frequency / sample_rate;
-    let cos = w0.cos();
-    let sin = w0.sin();
-    let alpha = 0.5 * sin * std::f64::consts::SQRT_2;
-    let k = 2.0 * a.sqrt() * alpha;
-
-    let b0 = a * ((a + 1.0) + (a - 1.0) * cos + k);
-    let b1 = -2.0 * a * ((a - 1.0) + (a + 1.0) * cos);
-    let b2 = a * ((a + 1.0) + (a - 1.0) * cos - k);
-    let a0 = (a + 1.0) - (a - 1.0) * cos + k;
-    let a1 = 2.0 * ((a - 1.0) - (a + 1.0) * cos);
-    let a2 = (a + 1.0) - (a - 1.0) * cos - k;
-
-    (
-        b0 as f32, b1 as f32, b2 as f32, a0 as f32, a1 as f32, a2 as f32,
-    )
-}
-
-fn peaking(
-    sample_rate: f64,
-    frequency: f64,
-    gain_db: f32,
-    q: f64,
-) -> (f32, f32, f32, f32, f32, f32) {
-    let a = shelf_a(gain_db);
-    let w0 = 2.0 * std::f64::consts::PI * frequency / sample_rate;
-    let cos = w0.cos();
-    let alpha = w0.sin() / (2.0 * q);
-
-    let b0 = 1.0 + alpha * a;
-    let b1 = -2.0 * cos;
-    let b2 = 1.0 - alpha * a;
-    let a0 = 1.0 + alpha / a;
-    let a1 = -2.0 * cos;
-    let a2 = 1.0 - alpha / a;
-
-    (
-        b0 as f32, b1 as f32, b2 as f32, a0 as f32, a1 as f32, a2 as f32,
-    )
 }
 
 /// Scale a raw MIDI controller value by a send multiplier.
@@ -2276,6 +3942,117 @@ fn soft_limit(sample: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_stuck_source_fade_does_not_hold_the_next_song() {
+        let path =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../testdata/meter34.mid");
+        let song = crate::load(&path, &crate::LoadOptions::default()).unwrap();
+        let font = crate::soundfont::silent().unwrap();
+        let mut player = Player::new(&song, font, 44_100, 0).unwrap();
+        player.play();
+        // Simulate a media fade that cannot advance (for example after the
+        // media path changed underneath it).
+        player.fade_at_media = true;
+        player.stop_fade_total = 1024;
+        player.stop_fade_remaining = 1024;
+
+        let load = SongLoad::new(&song, None, 44_100, 0, 1.0, true).unwrap();
+        player.queue_load(load);
+        assert!(player.pending.is_some());
+
+        let mut left = vec![0.0f32; 256];
+        let mut right = vec![0.0f32; 256];
+        for _ in 0..(44_100 / 256 + 4) {
+            player.fill(&mut left, &mut right);
+        }
+        assert!(
+            player.pending.is_none(),
+            "the queued song never took over from a stuck fade"
+        );
+        assert!(player.playing);
+        assert!(player.position_us() < 2_000_000);
+    }
+
+    #[test]
+    fn k_weighting_coefficients_match_the_48_khz_reference() {
+        let (b0, b1, b2, a1, a2) = k_weighting_shelf(48_000.0);
+        assert!((b0 - 1.535_124_9).abs() < 1e-4);
+        assert!((b1 + 2.691_696_2).abs() < 1e-4);
+        assert!((b2 - 1.198_392_8).abs() < 1e-4);
+        assert!((a1 + 1.690_659_3).abs() < 1e-4);
+        assert!((a2 - 0.732_480_8).abs() < 1e-4);
+        let (b0, b1, b2, a1, a2) = k_weighting_high_pass(48_000.0);
+        assert!((b0 - 1.0).abs() < 1e-6);
+        assert!((b1 + 2.0).abs() < 1e-6);
+        assert!((b2 - 1.0).abs() < 1e-6);
+        assert!((a1 + 1.990_047_5).abs() < 1e-4);
+        assert!((a2 - 0.990_072_3).abs() < 1e-4);
+    }
+
+    #[test]
+    fn loudness_is_measured_before_the_master_fader() {
+        let rate = 48_000u32;
+        let frames = rate as usize * 4;
+        let mut left = Vec::with_capacity(frames);
+        let mut right = Vec::with_capacity(frames);
+        for index in 0..frames {
+            let value = (index as f32 / rate as f32 * 440.0 * std::f32::consts::TAU).sin() * 0.2;
+            left.push(value);
+            right.push(value);
+        }
+        let mut unity = LoudnessMeter::new(rate);
+        let mut quiet = LoudnessMeter::new(rate);
+        let quiet_left: Vec<f32> = left.iter().map(|value| value * 0.5).collect();
+        let quiet_right: Vec<f32> = right.iter().map(|value| value * 0.5).collect();
+        for start in (0..frames).step_by(512) {
+            let end = (start + 512).min(frames);
+            unity.process(&left[start..end], &right[start..end], 1.0, 1.0);
+            // 0.5 linear = -6 dB on the master fader; the meter must show the
+            // same pre-fader loudness as it does at unity.
+            quiet.process(&quiet_left[start..end], &quiet_right[start..end], 0.5, 0.5);
+        }
+        assert!(
+            (unity.short_lufs() - quiet.short_lufs()).abs() < 0.1,
+            "{} vs {}",
+            unity.short_lufs(),
+            quiet.short_lufs()
+        );
+    }
+
+    #[test]
+    fn stereo_loudness_sums_both_channels() {
+        let rate = 48_000u32;
+        let frames = rate as usize * 2;
+        let left: Vec<f32> = (0..frames)
+            .map(|index| (index as f32 / rate as f32 * 440.0 * std::f32::consts::TAU).sin() * 0.2)
+            .collect();
+        let silence = vec![0.0f32; frames];
+        let mut stereo = LoudnessMeter::new(rate);
+        let mut mono = LoudnessMeter::new(rate);
+        for start in (0..frames).step_by(512) {
+            let end = (start + 512).min(frames);
+            stereo.process(&left[start..end], &left[start..end], 1.0, 1.0);
+            mono.process(&left[start..end], &silence[start..end], 1.0, 1.0);
+        }
+        // Two equal channels carry twice the power, i.e. +3.01 LU.
+        let difference = stereo.short_lufs() - mono.short_lufs();
+        assert!(
+            (difference - 3.01).abs() < 0.05,
+            "stereo/mono difference was {difference} LU"
+        );
+    }
+
+    #[test]
+    fn integrated_loudness_applies_the_relative_gate() {
+        let mut blocks = vec![0.01f32; 10];
+        blocks.extend(std::iter::repeat(1e-6f32).take(90));
+        let gated = gated_lufs(&blocks);
+        assert!(
+            gated > -21.5,
+            "quiet blocks must not drag the integrated value down: {gated}"
+        );
+    }
 
     #[test]
     fn midi_locks_replace_programs_and_drum_notes() {
@@ -2420,55 +4197,6 @@ mod tests {
     }
 
     #[test]
-    fn flat_eq_is_transparent() {
-        let mut bands = [Biquad::default(); 3];
-        set_eq_bands(&mut bands, 44_100, 0.0, 0.0, 0.0);
-
-        for input in [0.25, -0.5, 0.1, -0.2, 0.0, 0.7] {
-            let mut output = input;
-            for band in &mut bands {
-                output = band.process(output);
-            }
-            assert!(
-                (output - input).abs() < 1e-4,
-                "{input} -> {output} is not transparent"
-            );
-        }
-    }
-
-    #[test]
-    fn eq_boosts_the_expected_band() {
-        // Feed a 100 Hz sine through a +12 dB low shelf and compare energy.
-        let rate = 44_100u32;
-        let input: Vec<f32> = (0..rate)
-            .map(|i| (2.0 * std::f32::consts::PI * 100.0 * i as f32 / rate as f32).sin() * 0.25)
-            .collect();
-
-        let mut bands = [Biquad::default(); 3];
-        set_eq_bands(&mut bands, rate, 12.0, 0.0, 0.0);
-
-        let output: Vec<f32> = input
-            .iter()
-            .map(|&x| {
-                let mut y = x;
-                for band in &mut bands {
-                    y = band.process(y);
-                }
-                y
-            })
-            .collect();
-
-        // Skip the start-up transient and compare RMS.
-        let measure = |data: &[f32]| {
-            let slice = &data[2_000..];
-            (slice.iter().map(|x| x * x).sum::<f32>() / slice.len() as f32).sqrt()
-        };
-        let gain = measure(&output) / measure(&input);
-        // +12 dB is roughly 4x; allow for the shelf's slope at 100 Hz.
-        assert!(gain > 2.5, "low band gain was only {gain:.2}x");
-    }
-
-    #[test]
     fn effect_sends_are_scaled_and_can_be_muted() {
         assert_eq!(scale_effect(64, 1.0, true), 64);
         assert_eq!(scale_effect(64, 0.5, true), 32);
@@ -2476,5 +4204,94 @@ mod tests {
         assert_eq!(scale_effect(64, 1.0, false), 0);
         assert_eq!(scale_effect(200, 1.0, true), 127);
         assert_eq!(scale_effect(-5, 1.0, true), 0);
+    }
+
+    #[test]
+    fn a_vsti_route_replaces_the_soundfont_and_plays_its_output() {
+        use std::sync::atomic::AtomicBool;
+
+        #[derive(Debug)]
+        struct TestInstrument {
+            active: AtomicBool,
+        }
+
+        impl rustysynth::InsertPlugin for TestInstrument {
+            fn name(&self) -> &str {
+                "Test VSTi"
+            }
+            fn prepare(&self, _sample_rate: f32, _block_size: usize) {}
+            fn process(&self, left: &mut [f32], right: &mut [f32]) {
+                self.process_instrument(left, right);
+            }
+            fn process_instrument(&self, left: &mut [f32], right: &mut [f32]) {
+                left.fill(0.0);
+                right.fill(0.0);
+                if self.active.load(Ordering::Relaxed) {
+                    left.fill(0.25);
+                    right.fill(0.25);
+                }
+            }
+            fn send_midi(&self, message: &[u8]) {
+                match message.first().copied().unwrap_or(0) & 0xF0 {
+                    0x90 => {
+                        let on = message.get(2).copied().unwrap_or(0) > 0;
+                        self.active.store(on, Ordering::Relaxed);
+                    }
+                    0x80 => self.active.store(false, Ordering::Relaxed),
+                    _ => {}
+                }
+            }
+            fn has_editor(&self) -> bool {
+                false
+            }
+            fn editor_size(&self) -> (i32, i32) {
+                (0, 0)
+            }
+            fn open_editor(&self, _parent: isize) -> bool {
+                false
+            }
+            fn close_editor(&self) {}
+            fn editor_idle(&self) {}
+        }
+
+        let path =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../testdata/meter34.mid");
+        let song = crate::load(&path, &crate::LoadOptions::default()).unwrap();
+        let font = crate::soundfont::silent().unwrap();
+        let mut player = Player::new(&song, font, 44_100, 0).unwrap();
+        player.apply(Command::SetInstrument {
+            slot: 0,
+            plugin: Some(Arc::new(TestInstrument {
+                active: AtomicBool::new(false),
+            })),
+        });
+        let routing = MidiRouting::open(
+            "vsti:1",
+            &Default::default(),
+            &Default::default(),
+            &Default::default(),
+            &[],
+            &[],
+        )
+        .unwrap();
+        player.apply(Command::SetMidiRouting(routing));
+        player.audition_note_on(0, 60, 100);
+
+        let mut left = vec![0.0_f32; 256];
+        let mut right = vec![0.0_f32; 256];
+        player.fill(&mut left, &mut right);
+        let peak = left
+            .iter()
+            .chain(&right)
+            .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        assert!(peak > 0.01, "the VSTi output did not reach the mixer");
+
+        player.audition_note_off(0, 60);
+        player.fill(&mut left, &mut right);
+        let peak = left
+            .iter()
+            .chain(&right)
+            .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        assert!(peak < 0.01, "note-off did not silence the VSTi");
     }
 }

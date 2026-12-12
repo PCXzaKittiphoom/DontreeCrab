@@ -1,7 +1,10 @@
 #![allow(dead_code)]
 
+use std::sync::Arc;
+
 use crate::channel::Channel;
 use crate::instrument_region::InstrumentRegion;
+use crate::soundfont::SoundFont;
 use crate::synthesizer_settings::SynthesizerSettings;
 use crate::voice::Voice;
 
@@ -70,7 +73,7 @@ impl VoiceCollection {
         Some(&mut self.voices[candidate])
     }
 
-    pub(crate) fn process(&mut self, data: &[i16], channels: &[Channel]) {
+    pub(crate) fn process(&mut self, fonts: &[Arc<SoundFont>], channels: &[Channel]) {
         let mut i: usize = 0;
 
         loop {
@@ -78,6 +81,12 @@ impl VoiceCollection {
                 return;
             }
 
+            let font_index = self.voices[i].font_index();
+            let data = fonts
+                .get(font_index)
+                .or_else(|| fonts.first())
+                .map(|font| font.wave_data.as_slice())
+                .unwrap_or(&[]);
             if self.voices[i].process(data, channels) {
                 i += 1;
             } else {

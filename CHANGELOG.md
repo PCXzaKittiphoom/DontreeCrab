@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-Adds the mixer with insert buses, sends, per-strip effects and VST2 plug-in
-hosting.
+Major release: the mixer with insert buses, sends and per-strip effects,
+VST2/VST3 plug-in hosting, new song formats, the automatic updater and a
+bundled SoundFont.
 
 ### Mixer
 
@@ -33,6 +34,73 @@ hosting.
 - Plug-in editors open in their own window (host window for 64-bit, helper
   window for 32-bit); plug-in chains are rebuilt on the audio thread without
   blocking it.
+
+### VST3 plug-ins
+
+- VST3 modules load in-process; the editor follows `resizeView` inside a
+  borderless child container, and component/controller messages are queued
+  from the audio thread and delivered on the UI thread.
+- Plug-in scan, per-slot bypass, removal and state stored with the mixer
+  preset; the same slots run on channel strips, insert buses and the master.
+
+### Formats
+
+- **MKG** (Midi Karaoke OGG): a ZIP package with MIDI + full-mix Ogg, a
+  Live/MIDI switch, `manifest.audio.replaced_channels`, per-layer mixer
+  strips and the `mkg-pack` CLI (`pack`, `validate`, `inspect`).
+- **GTMID** (Guitar MIDI): one to three Ogg layers that replace guitar
+  channels, Live/MIDI mode, `GTMID 1`-`GTMID 3` mixer strips and its own
+  converter page.
+- **MP3 karaoke**: timed lyrics from the ID3 `TEXT` frame (`LyrHdr`), dual-mono
+  vocal detection, WSOLA speed/key change without clicks, a dedicated MP3
+  mixer strip and a per-song lyric delay.
+- **CBK** packages open and play with the same library/search support.
+
+### Player
+
+- The playlist is saved to `playlist.json` and restored on startup without
+  auto-play.
+- Dual-screen display: lyrics and chords can be routed to either monitor, with
+  an optional secondary playlist/search panel and a Window menu for swapping
+  screens.
+- The library loads only when **Song Data** opens (98k songs open lazily); the
+  missing-file scan is deferred and caches are released when the window
+  closes.
+- The startup splash waits for the SoundFont and the VSTi restore and shows
+  progress such as `0 / 1`.
+- Master true-peak metering, mixer automation read/write, per-song mixer
+  curves and the drum tuner.
+
+### Updates and first run
+
+- Automatic update check against GitHub Releases once a day, with a notice
+  that lists the release notes and an About row that shows download progress.
+  The ZIP is verified with SHA-256, a temporary helper replaces the files and
+  relaunches the new build; `soundfonts/` and `soundeffect/` are preserved.
+- **Things to know**: the usage notice appears before the first-time setup,
+  with a "don't show this again" choice; the setup wizard now scrolls.
+
+### SoundFont
+
+- The release bundles **microGM** (`soundfonts/microgm.sf2`, WTFPL 2.0), so a
+  fresh install makes sound; the font is looked up next to the executable
+  before the working directory.
+
+### Tools
+
+- `DontreeCrabTools` gains MKG and GTMID converter pages with the same card
+  layout, defaults reset, per-slot audio selection and a first-run notice.
+
+### Interface
+
+- One shared right-click menu for the player, playlist background and song
+  rows, grouped into files, playback, song, sound, view/window and application
+  sections.
+
+### Other
+
+- Bundled license texts/`THIRD_PARTY_NOTICES.md` in the package and updated
+  credits for the new dependencies.
 
 ## 0.1.3
 

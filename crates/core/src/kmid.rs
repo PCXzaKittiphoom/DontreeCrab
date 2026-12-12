@@ -52,7 +52,7 @@ fn find_payload(doc: &MidiDoc) -> Option<&[u8]> {
 }
 
 /// Turn `LyrHdr<version><base64>` into the XML text.
-fn decode_payload(payload: &[u8]) -> Result<String> {
+pub(crate) fn decode_payload(payload: &[u8]) -> Result<String> {
     let rest = payload
         .strip_prefix(MAGIC)
         .context("missing KMID lyric magic")?;
@@ -253,6 +253,9 @@ fn build(doc: &MidiDoc, data: KmidData) -> Song {
         lyric_lines,
         chords,
         vocal_channel: data.vocal_channel,
+        vocal_right: false,
+        media_stereo: false,
+        vocal_auto: false,
         year: data.year,
         creator: data.creator,
     }

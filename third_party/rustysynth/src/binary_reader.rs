@@ -116,8 +116,15 @@ impl BinaryReader {
     }
 
     pub(crate) fn discard_data<R: Read>(reader: &mut R, size: usize) -> Result<(), io::Error> {
+        let mut limited = reader.take(size as u64);
+        io::copy(&mut limited, &mut io::sink())?;
+        Ok(())
+    }
+
+    pub(crate) fn read_data<R: Read>(reader: &mut R, size: usize) -> Result<Vec<u8>, io::Error> {
         let mut data: Vec<u8> = vec![0; size];
-        reader.read_exact(&mut data)
+        reader.read_exact(&mut data)?;
+        Ok(data)
     }
 
     // The size must be even. SoundFontSampleData::new rejects odd sizes before

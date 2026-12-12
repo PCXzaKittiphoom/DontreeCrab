@@ -8,7 +8,9 @@ License: see `LICENSE.txt` (MIT, Copyright (c) 2022 Nobuaki Tanaka).
 
 ## Local changes
 
-The patch is intentionally small and limited to `src/synthesizer.rs`:
+The patch started in `src/synthesizer.rs` and now also touches the SoundFont
+loader (`src/soundfont_sampledata.rs`, `src/soundfont_parameters.rs`),
+`src/voice.rs` and `src/region_pair.rs`; the sections below list each change.
 
 - Added `MixerPeaks` and `MIXER_STRIP_COUNT`.
 - Added a program/percussion-note to mixer-strip map and a per-strip gain
@@ -57,3 +59,40 @@ existing mixes do not change. `MixerPeaks` now also reports `strip_left`,
 `strip_right`, `bus_left` and `bus_right`, which feed the L/R meters in the
 effect panel. The reverb/chorus send contributions are still summed before the
 pan.
+
+## SoundFont3 (SF3) support
+
+In a SoundFont3 the `smpl` chunk holds one Ogg Vorbis stream per sample
+instead of 16-bit PCM. `SoundFontSampleData` keeps the raw bytes until the
+sample headers have been read, then decodes every stream with `lewton` on all
+cores and rewrites each header's `start`/`end` to decoded frame positions.
+The loop points in an SF3 header are already frame indices inside the sample,
+so they are only shifted by the sample's new base offset. One zero frame is
+appended after the last sample, matching the padding that PCM files carry and
+that the sanity check expects. The sample rate from the Ogg stream replaces
+the value in the header so the pitch stays correct.
+
+## Auto Balance
+
+`SoundFont::new` measures the peak of every instrument's samples once, then
+stores a gain per preset (aligned with `presets`) and a gain per percussion
+key. The gain brings the peak to -3 dBFS, clamped to +12 dB/-26 dB so quiet
+patches are not boosted out of proportion. `Synthesizer::set_auto_balance`
+applies the gains to new voices (`Voice::balance_gain`), so toggling it never
+needs a reload. The measurement runs on all cores.
+
+## SoundFont3 decoding speed
+
+The Ogg streams are decoded in parallel with a shared work counter instead of
+fixed chunks: with fixed chunks a few large samples could leave one thread
+working alone after the others finished (roughly 2.7 s vs 1.5 s for a 40 MB
+SF3 on a 4-core machine). The decoded PCM is also written into a pre-sized
+buffer, and the Auto Balance peak scan is split across threads.
+
+## Dry SoundFont output
+
+`RegionPair::get_reverb_effects_send` and `get_chorus_effects_send` return
+zero: the effect amounts stored in the SoundFont file are ignored, so the
+instrument is heard as recorded. Reverb and chorus are driven only by the
+MIDI controllers (CC91/CC93) and the player's send multipliers, which the
+SoundFont settings page and the mixer control.

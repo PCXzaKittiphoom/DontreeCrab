@@ -58,6 +58,7 @@ pub enum SoundFontError {
     SampleDataNotFound,
     InvalidSampleData,
     UnsupportedSampleFormat,
+    CompressedSampleData(String),
     SubChunkNotFound(FourCC),
     InvalidPresetList,
     InvalidInstrumentId {
@@ -111,6 +112,9 @@ impl fmt::Display for SoundFontError {
             SoundFontError::SampleDataNotFound => write!(f, "no valid sample data was found"),
             SoundFontError::InvalidSampleData => write!(f, "the sample data chunk is invalid"),
             SoundFontError::UnsupportedSampleFormat => write!(f, "SoundFont3 is not yet supported"),
+            SoundFontError::CompressedSampleData(err) => {
+                write!(f, "the compressed sample data could not be decoded: {err}")
+            }
             SoundFontError::SubChunkNotFound(id) => {
                 write!(f, "the '{}' sub-chunk was not found", id)
             }

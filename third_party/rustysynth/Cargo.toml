@@ -40,3 +40,4 @@ path = "src/lib.rs"
 
 [dependencies]
 libloading = "0.8"
+lewton = "0.10"

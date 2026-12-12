@@ -87,12 +87,16 @@ impl<'a> RegionPair<'a> {
         0.1_f32 * self.gs(GeneratorType::MODULATION_LFO_TO_VOLUME as usize) as f32
     }
 
+    /// DontreeCrab: the SoundFont's own send amounts are ignored so the
+    /// instrument is heard dry. Reverb/chorus come from the MIDI file's
+    /// controllers and the player's send controls, never from the SF2.
     pub(crate) fn get_chorus_effects_send(&self) -> f32 {
-        0.1_f32 * self.gs(GeneratorType::CHORUS_EFFECTS_SEND as usize) as f32
+        0_f32
     }
 
+    /// See [`Self::get_chorus_effects_send`].
     pub(crate) fn get_reverb_effects_send(&self) -> f32 {
-        0.1_f32 * self.gs(GeneratorType::REVERB_EFFECTS_SEND as usize) as f32
+        0_f32
     }
 
     pub(crate) fn get_pan(&self) -> f32 {

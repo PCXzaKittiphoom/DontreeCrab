@@ -18,10 +18,11 @@ use egui::{
 use karaoke_player::audio::{self, AudioHandle, Command, MidiOptions, Player};
 use karaoke_player::chord_detect::{self, DetectWindow};
 use karaoke_player::chord_write::{self, ChordEventKind, ChordToWrite};
-use karaoke_player::chords::{canonical_chord, is_chord_symbol};
+use karaoke_player::chords::{canonical_chord, is_chord_symbol, transpose_symbol};
 use karaoke_player::i18n;
 use karaoke_player::meter::MeterMap;
 use karaoke_player::model::Song;
+use karaoke_player::native_dialog::dialog_on_top;
 use karaoke_player::settings::Settings;
 use karaoke_player::soundfont;
 use karaoke_player::text::EncodingChoice;
@@ -34,6 +35,7 @@ const BG: Color32 = Color32::from_rgb(8, 8, 8);
 const CELL: Color32 = Color32::BLACK;
 const CELL_ACTIVE: Color32 = Color32::from_rgb(52, 52, 52);
 const CELL_SELECTED: Color32 = Color32::from_rgb(60, 40, 12);
+const CELL_RANGE: Color32 = Color32::from_rgb(30, 46, 64);
 const BORDER: Color32 = Color32::WHITE;
 const FG: Color32 = Color32::from_gray(235);
 const DIM: Color32 = Color32::from_gray(150);
@@ -104,8 +106,10 @@ impl Config {
             return Self::default();
         };
         let mut config: Self = serde_json::from_str(&text).unwrap_or_default();
-        config.channels.resize(16, true);
-        config.channels.truncate(16);
+        // Analysis channels are per-song. Always start from every channel
+        // enabled except channel 10 (drums), even if an older config saved a
+        // different selection.
+        config.channels = vec![true; 16];
         config.channels[9] = false;
         config
     }
@@ -143,6 +147,11 @@ enum MenuKind {
     File,
     Analysis,
     Settings,
+}
+
+/// Separate OS window for the whole-song transpose dialog.
+fn transpose_viewport() -> egui::ViewportId {
+    egui::ViewportId::from_hash_of("chord_editor_transpose_window")
 }
 
 /// What should happen after the user resolves unsaved chord edits.
@@ -209,17 +218,43 @@ impl PopupState {
     }
 }
 
+/// One undo step: the chord grid plus how far the MIDI notes have been
+/// transposed since the file on disk was the source.
+#[derive(Clone)]
+struct EditorSnapshot {
+    grid: Vec<Vec<Option<String>>>,
+    note_transposes: Vec<(u64, u64, i32)>,
+}
+
 pub struct ChordEditor {
     path: Option<PathBuf>,
     song: Option<Song>,
     meter: MeterMap,
     bars: Vec<BarInfo>,
     grid: Vec<Vec<Option<String>>>,
+    /// Note shifts still to apply when saving, as `(start_tick, end_tick,
+    /// semitones)`. The grid already holds the transposed symbols; the list is
+    /// reset after every save.
+    note_transposes: Vec<(u64, u64, i32)>,
+    /// Transpose dialog.
+    transpose_open: bool,
+    transpose_value: i32,
+    /// The separate transpose viewport is currently shown.
+    transpose_shown: bool,
+    /// The dialog only moves the selected range instead of the whole song.
+    transpose_selection: bool,
+    /// Anchor of a shift-click range (`selected` is the other end).
+    range_anchor: Option<(u32, u32)>,
+    /// Copied chord block, one row per bar and one entry per beat.
+    clipboard: Vec<Vec<Option<String>>>,
+    /// Fill-selection dialog.
+    fill_open: bool,
+    fill_text: String,
     page_start: u32,
     selected: (u32, u32),
     edit: Option<EditState>,
-    undo: Vec<Vec<Vec<Option<String>>>>,
-    redo: Vec<Vec<Vec<Option<String>>>>,
+    undo: Vec<EditorSnapshot>,
+    redo: Vec<EditorSnapshot>,
     dirty: bool,
     playback: Option<Playback>,
     paused: bool,
@@ -246,6 +281,15 @@ impl Default for ChordEditor {
             meter: MeterMap::new(96, Vec::new()),
             bars: Vec::new(),
             grid: Vec::new(),
+            note_transposes: Vec::new(),
+            transpose_open: false,
+            transpose_value: 0,
+            transpose_shown: false,
+            transpose_selection: false,
+            range_anchor: None,
+            clipboard: Vec::new(),
+            fill_open: false,
+            fill_text: String::new(),
             page_start: 1,
             selected: (1, 0),
             edit: None,
@@ -296,10 +340,11 @@ impl ChordEditor {
     }
 
     fn choose_soundfont(&mut self) {
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("SoundFont", &["sf2"])
-            .pick_file()
-        else {
+        let Some(path) = dialog_on_top(|| {
+            rfd::FileDialog::new()
+                .add_filter("SoundFont", &["sf2", "sf3"])
+                .pick_file()
+        }) else {
             return;
         };
         match soundfont::load(&path) {
@@ -324,10 +369,11 @@ impl ChordEditor {
 
     /// The file picker itself, without the unsaved-changes guard.
     fn open_dialog_now(&mut self) {
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("MIDI / Karaoke", &["mid", "midi", "kar"])
-            .pick_file()
-        else {
+        let Some(path) = dialog_on_top(|| {
+            rfd::FileDialog::new()
+                .add_filter("MIDI / Karaoke", &["mid", "midi", "kar"])
+                .pick_file()
+        }) else {
             return;
         };
         self.open_path(path);
@@ -371,9 +417,23 @@ impl ChordEditor {
         self.page_start = 1;
         self.selected = (1, 0);
         self.edit = None;
+        self.note_transposes.clear();
+        self.transpose_open = false;
+        self.range_anchor = None;
+        self.clipboard.clear();
+        self.fill_open = false;
         self.undo.clear();
         self.redo.clear();
         self.dirty = false;
+        // Every newly opened song starts from the same analysis defaults:
+        // every channel enabled except channel 10 (drums).
+        self.config.channels = vec![true; 16];
+        self.config.channels[9] = false;
+        self.config.save();
+        if let Ok(mut popups) = self.popups.lock() {
+            popups.channels = [true; 16];
+            popups.channels[9] = false;
+        }
         self.status = Some((i18n::tr("File opened"), false));
         self.start_playback(false);
     }
@@ -401,13 +461,13 @@ impl ChordEditor {
         };
         let position_for_audio = Arc::clone(&position);
         let handle = match audio::start(
-            move |rate| {
+            move |rate, _channels| {
                 let mut player = Player::new(&song, font.clone(), rate, 0)?;
                 player.set_midi_options(options);
                 Ok(player)
             },
             position_for_audio,
-            0,
+            &karaoke_player::audio::OutputOptions::default(),
         ) {
             Ok(handle) => handle,
             Err(error) => {
@@ -696,16 +756,30 @@ impl ChordEditor {
     }
 
     fn push_undo(&mut self) {
-        self.undo.push(self.grid.clone());
+        self.undo.push(EditorSnapshot {
+            grid: self.grid.clone(),
+            note_transposes: self.note_transposes.clone(),
+        });
         if self.undo.len() > 50 {
             self.undo.remove(0);
         }
         self.redo.clear();
     }
 
+    fn current_snapshot(&mut self, replacement: EditorSnapshot) -> EditorSnapshot {
+        EditorSnapshot {
+            grid: std::mem::replace(&mut self.grid, replacement.grid),
+            note_transposes: std::mem::replace(
+                &mut self.note_transposes,
+                replacement.note_transposes,
+            ),
+        }
+    }
+
     fn undo(&mut self) {
         if let Some(previous) = self.undo.pop() {
-            self.redo.push(std::mem::replace(&mut self.grid, previous));
+            let current = self.current_snapshot(previous);
+            self.redo.push(current);
             self.dirty = true;
             self.edit = None;
         }
@@ -713,9 +787,375 @@ impl ChordEditor {
 
     fn redo(&mut self) {
         if let Some(next) = self.redo.pop() {
-            self.undo.push(std::mem::replace(&mut self.grid, next));
+            let current = self.current_snapshot(next);
+            self.undo.push(current);
             self.dirty = true;
             self.edit = None;
+        }
+    }
+
+    /// Normalised range: `(first bar, first beat, last bar, last beat)`.
+    /// Without a shift-click anchor this is the single selected cell.
+    fn range_bounds(&self) -> (u32, u32, u32, u32) {
+        let (bar, beat) = self.selected;
+        match self.range_anchor {
+            Some((anchor_bar, anchor_beat)) if (anchor_bar, anchor_beat) <= (bar, beat) => {
+                (anchor_bar, anchor_beat, bar, beat)
+            }
+            Some((anchor_bar, anchor_beat)) => (bar, beat, anchor_bar, anchor_beat),
+            None => (bar, beat, bar, beat),
+        }
+    }
+
+    fn has_range(&self) -> bool {
+        let (bar0, beat0, bar1, beat1) = self.range_bounds();
+        bar0 != bar1 || beat0 != beat1
+    }
+
+    /// Ticks covered by the selected cells (the last cell's full beat).
+    fn range_ticks(&self) -> Option<(u64, u64)> {
+        let (bar0, beat0, bar1, beat1) = self.range_bounds();
+        let start = self.tick_at(bar0, beat0)?;
+        let info = self.bars.iter().find(|info| info.number == bar1)?;
+        let end = self.tick_at(bar1, beat1)? + info.beat_ticks;
+        Some((start, end))
+    }
+
+    /// Walks the grid cells of the current selection: `(bar, beat)` pairs.
+    fn range_cells(&self) -> Vec<(u32, u32)> {
+        let (bar0, beat0, bar1, beat1) = self.range_bounds();
+        let mut cells = Vec::new();
+        for bar in bar0..=bar1 {
+            let Some(info) = self.bars.iter().find(|info| info.number == bar) else {
+                continue;
+            };
+            let beats = info.beats.max(1);
+            let first = if bar == bar0 { beat0 } else { 0 };
+            let last = if bar == bar1 { beat1 } else { beats - 1 };
+            for beat in first..=last.min(beats - 1) {
+                cells.push((bar, beat));
+            }
+        }
+        cells
+    }
+
+    /// Chord shown in the selected cell, for prefilling the fill dialog.
+    fn selected_chord(&self) -> String {
+        let (bar, beat) = self.selected;
+        self.grid
+            .get((bar.saturating_sub(1)) as usize)
+            .and_then(|row| row.get(beat as usize))
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+
+    /// Selects every bar so the batch actions cover the whole song.
+    fn select_whole_song(&mut self) {
+        let Some(last) = self.bars.last() else {
+            return;
+        };
+        self.range_anchor = Some((1, 0));
+        self.selected = (last.number, last.beats.saturating_sub(1));
+        self.ensure_page();
+    }
+
+    fn copy_selection(&mut self) {
+        if !self.commit_edit() {
+            return;
+        }
+        let (bar0, beat0, bar1, beat1) = self.range_bounds();
+        let mut block = Vec::new();
+        for bar in bar0..=bar1 {
+            let Some(info) = self.bars.iter().find(|info| info.number == bar) else {
+                continue;
+            };
+            let beats = info.beats.max(1);
+            let first = if bar == bar0 { beat0 } else { 0 };
+            let last = if bar == bar1 { beat1 } else { beats - 1 };
+            let mut row = Vec::new();
+            for beat in first..=last.min(beats - 1) {
+                row.push(
+                    self.grid
+                        .get((bar - 1) as usize)
+                        .and_then(|row| row.get(beat as usize))
+                        .cloned()
+                        .flatten(),
+                );
+            }
+            block.push(row);
+        }
+        let count = block
+            .iter()
+            .flatten()
+            .filter(|chord| chord.is_some())
+            .count();
+        self.clipboard = block;
+        self.status = Some((
+            i18n::tr_args("Copied {} chord(s)", &[&count as &dyn std::fmt::Display]),
+            false,
+        ));
+    }
+
+    fn paste_selection(&mut self) {
+        if self.clipboard.is_empty() || !self.commit_edit() {
+            return;
+        }
+        let clipboard = std::mem::take(&mut self.clipboard);
+        self.push_undo();
+        let mut bar = self.selected.0;
+        let mut beat = self.selected.1;
+        'rows: for row in &clipboard {
+            for value in row {
+                loop {
+                    let Some(info) = self.bars.iter().find(|info| info.number == bar) else {
+                        break 'rows;
+                    };
+                    if beat < info.beats.max(1) {
+                        break;
+                    }
+                    beat = 0;
+                    bar += 1;
+                }
+                if let Some(slot) = self
+                    .grid
+                    .get_mut((bar - 1) as usize)
+                    .and_then(|row| row.get_mut(beat as usize))
+                {
+                    *slot = value.clone();
+                }
+                beat += 1;
+            }
+        }
+        self.clipboard = clipboard;
+        self.dirty = true;
+        self.status = Some((i18n::tr("Pasted chords"), false));
+    }
+
+    fn clear_selection(&mut self) {
+        if !self.commit_edit() {
+            return;
+        }
+        self.push_undo();
+        let cells = self.range_cells();
+        for (bar, beat) in &cells {
+            if let Some(slot) = self
+                .grid
+                .get_mut((bar - 1) as usize)
+                .and_then(|row| row.get_mut(*beat as usize))
+            {
+                *slot = None;
+            }
+        }
+        self.dirty = true;
+        self.status = Some((
+            i18n::tr_args(
+                "Cleared {} cell(s)",
+                &[&cells.len() as &dyn std::fmt::Display],
+            ),
+            false,
+        ));
+    }
+
+    /// Places the typed chord at the first cell of the selection and clears the
+    /// rest, so the chord holds through the selected range.
+    fn apply_fill(&mut self) {
+        if !self.commit_edit() {
+            return;
+        }
+        let text = self.fill_text.trim().to_owned();
+        let value = if text.is_empty() {
+            None
+        } else if is_chord_symbol(&text) {
+            canonical_chord(&text)
+        } else {
+            self.status = Some((i18n::tr_args("\"{}\" is not a chord", &[&text]), true));
+            return;
+        };
+        self.push_undo();
+        let cells = self.range_cells();
+        for (index, (bar, beat)) in cells.iter().enumerate() {
+            if let Some(slot) = self
+                .grid
+                .get_mut((bar - 1) as usize)
+                .and_then(|row| row.get_mut(*beat as usize))
+            {
+                *slot = if index == 0 { value.clone() } else { None };
+            }
+        }
+        self.dirty = true;
+        self.status = Some((i18n::tr("Filled the selection"), false));
+    }
+
+    fn fill_window(&mut self, ctx: &egui::Context) {
+        if !self.fill_open {
+            return;
+        }
+        let mut text = self.fill_text.clone();
+        let mut apply = false;
+        let mut close = false;
+        egui::Window::new(i18n::tr("Fill selection"))
+            .collapsible(false)
+            .resizable(false)
+            .default_pos(ctx.content_rect().center())
+            .show(ctx, |ui| {
+                ui.label(i18n::tr("Chord"));
+                ui.add(egui::TextEdit::singleline(&mut text).desired_width(140.0));
+                ui.horizontal(|ui| {
+                    if ui.button(i18n::tr("Apply")).clicked() {
+                        apply = true;
+                    }
+                    if ui.button(i18n::tr("Cancel")).clicked() {
+                        close = true;
+                    }
+                });
+            });
+        self.fill_text = text;
+        if apply {
+            self.apply_fill();
+            close = true;
+        }
+        if close {
+            self.fill_open = false;
+        }
+    }
+
+    /// Shifts the selected cells' chord symbols (or the whole song) and
+    /// records the same shift for the MIDI notes; one undo step.
+    fn apply_transpose(&mut self, semitones: i32, only_selection: bool) {
+        if semitones == 0 {
+            return;
+        }
+        let cells = if only_selection && self.has_range() {
+            self.range_cells()
+        } else {
+            let mut cells = Vec::new();
+            for (index, row) in self.grid.iter().enumerate() {
+                for beat in 0..row.len() {
+                    cells.push(((index + 1) as u32, beat as u32));
+                }
+            }
+            cells
+        };
+        let ticks = if only_selection && self.has_range() {
+            self.range_ticks()
+        } else {
+            Some((0, u64::MAX))
+        };
+        self.push_undo();
+        for (bar, beat) in cells {
+            if let Some(slot) = self
+                .grid
+                .get_mut((bar - 1) as usize)
+                .and_then(|row| row.get_mut(beat as usize))
+                && let Some(chord) = slot
+            {
+                *chord = transpose_symbol(chord, semitones);
+            }
+        }
+        if let Some((start, end)) = ticks {
+            self.note_transposes.push((start, end, semitones));
+        }
+        self.dirty = true;
+        self.status = Some((
+            i18n::tr_args(
+                "Transposed by {} semitone(s)",
+                &[&semitones as &dyn std::fmt::Display],
+            ),
+            false,
+        ));
+    }
+
+    /// Whole-song transpose dialog (chords and the MIDI notes on save).
+    fn transpose_window(&mut self, ctx: &egui::Context) {
+        let id = transpose_viewport();
+        if !self.transpose_open {
+            if self.transpose_shown {
+                self.transpose_shown = false;
+                ctx.send_viewport_cmd_to(id, egui::ViewportCommand::Visible(false));
+                ctx.request_repaint();
+            }
+            return;
+        }
+        if !self.transpose_shown {
+            self.transpose_shown = true;
+            ctx.send_viewport_cmd_to(id, egui::ViewportCommand::Visible(true));
+        }
+        let mut value = self.transpose_value;
+        let mut only_selection = self.transpose_selection;
+        let mut apply = false;
+        let mut close = false;
+        let range = self.has_range();
+        let mut builder = egui::ViewportBuilder::default()
+            .with_title(i18n::tr("Transpose chords and notes"))
+            .with_inner_size([320.0, 150.0])
+            .with_min_inner_size([320.0, 110.0])
+            .with_max_inner_size([320.0, 220.0])
+            .with_resizable(false)
+            .with_minimize_button(false)
+            .with_maximize_button(false)
+            .with_always_on_top();
+        if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
+            builder = builder.with_position([rect.center().x - 160.0, rect.center().y - 75.0]);
+        }
+        ctx.show_viewport_immediate(id, builder, |ui, _class| {
+            let viewport_ctx = ui.ctx().clone();
+            if viewport_ctx.input(|i| i.viewport().close_requested())
+                || viewport_ctx.input(|i| i.key_pressed(egui::Key::Escape))
+            {
+                close = true;
+            }
+            let mut content_height = 0.0f32;
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(Color32::from_rgb(10, 10, 10))
+                        .inner_margin(egui::Margin::symmetric(16, 14)),
+                )
+                .show(ui, |ui| {
+                    let content = ui.scope(|ui| {
+                        ui.label(i18n::tr("Semitones"));
+                        ui.add(egui::DragValue::new(&mut value).range(-24..=24));
+                        if range {
+                            ui.checkbox(&mut only_selection, i18n::tr("Selected range only"));
+                        }
+                        ui.add_space(6.0);
+                        ui.horizontal(|ui| {
+                            if ui.button(i18n::tr("Apply")).clicked() {
+                                apply = true;
+                            }
+                            if ui.button(i18n::tr("Cancel")).clicked() {
+                                close = true;
+                            }
+                        });
+                    });
+                    content_height = content.response.rect.height();
+                });
+            // Match the window height to the controls so no empty strip is
+            // left under Apply/Cancel.
+            if content_height > 0.0 {
+                let wanted = content_height + 28.0 + 2.0;
+                if let Some(rect) = viewport_ctx.input(|i| i.viewport().inner_rect)
+                    && (rect.height() - wanted).abs() > 1.0
+                {
+                    let size = egui::vec2(rect.width(), wanted);
+                    viewport_ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
+                    viewport_ctx.send_viewport_cmd(egui::ViewportCommand::MinInnerSize(size));
+                }
+            }
+        });
+        self.transpose_value = value;
+        self.transpose_selection = only_selection && range;
+        if apply {
+            self.commit_edit();
+            self.apply_transpose(value, self.transpose_selection);
+            close = true;
+        }
+        if close {
+            self.transpose_open = false;
+            self.transpose_shown = false;
+            ctx.send_viewport_cmd_to(id, egui::ViewportCommand::Visible(false));
+            ctx.request_repaint();
         }
     }
 
@@ -739,30 +1179,29 @@ impl ChordEditor {
     }
 
     fn request_save(&mut self) {
-        let Some(path) = self.path.clone() else {
-            self.save_as();
-            return;
-        };
-        let mut popups = self.popups.lock().unwrap();
-        popups.save_target = Some(path);
-        popups.save_open = true;
-        popups.save_choice = None;
-        popups.save_focus = true;
+        // Saving never overwrites the opened song: every save is a Save As, so
+        // the original file (and the player's copy) stays intact.
+        self.save_as();
     }
 
     fn save_as(&mut self) {
         let Some(source) = self.path.clone() else {
             return;
         };
-        let file_name = source
-            .file_name()
+        let stem = source
+            .file_stem()
             .map(|name| name.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "song.mid".to_owned());
+            .unwrap_or_else(|| "song".to_owned());
+        let extension = source
+            .extension()
+            .map(|ext| ext.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "mid".to_owned());
+        let file_name = format!("{stem} - chords.{extension}");
         let mut dialog = rfd::FileDialog::new().set_file_name(file_name);
         if let Some(folder) = source.parent() {
             dialog = dialog.set_directory(folder);
         }
-        let Some(mut target) = dialog.save_file() else {
+        let Some(mut target) = dialog_on_top(|| dialog.save_file()) else {
             return;
         };
         if target.extension().is_none()
@@ -786,13 +1225,28 @@ impl ChordEditor {
             return false;
         };
         let chords = self.grid_chords();
-        match chord_write::write_chords(&source, &target, &chords, self.config.event_kind, true) {
+        match chord_write::write_chords_with_transposes(
+            &source,
+            &target,
+            &chords,
+            self.config.event_kind,
+            true,
+            &self.note_transposes,
+        ) {
             Ok(()) => {
-                let moved = target != source;
-                if moved {
-                    self.path = Some(target.clone());
-                }
+                // The saved file is now the source: future saves start from it
+                // and the note shift has already been written.
+                self.path = Some(target.clone());
+                self.note_transposes.clear();
                 self.dirty = false;
+                // The saved file is the new baseline; undoing past it would
+                // restore chord symbols whose notes are already transposed on
+                // disk.
+                self.undo.clear();
+                self.redo.clear();
+                // Tell a running player to reload this file immediately.
+                let signal = std::env::temp_dir().join("DontreeCrab-chord-save.txt");
+                let _ = std::fs::write(&signal, target.to_string_lossy().as_bytes());
                 self.status = Some((
                     i18n::tr_args(
                         "Saved {} chord(s) to {}",
@@ -1168,6 +1622,12 @@ impl ChordEditor {
         let mut save_as = false;
         let mut clear = false;
         let mut analyze = false;
+        let mut transpose = false;
+        let mut select_all = false;
+        let mut copy = false;
+        let mut paste = false;
+        let mut fill = false;
+        let mut clear_selection = false;
         let mut channels = false;
         let mut choose_font = false;
         let area = egui::Area::new(egui::Id::unique("chord_menu"))
@@ -1189,27 +1649,6 @@ impl ChordEditor {
                                     close = true;
                                 }
                                 ui.separator();
-                                ui.label(
-                                    RichText::new(i18n::tr("Save events as"))
-                                        .size(11.0)
-                                        .color(DIM),
-                                );
-                                ui.radio_value(
-                                    &mut self.config.event_kind,
-                                    ChordEventKind::Text,
-                                    i18n::tr("Text Event"),
-                                );
-                                ui.radio_value(
-                                    &mut self.config.event_kind,
-                                    ChordEventKind::Marker,
-                                    i18n::tr("Marker"),
-                                );
-                                ui.radio_value(
-                                    &mut self.config.event_kind,
-                                    ChordEventKind::Both,
-                                    i18n::tr("Both"),
-                                );
-                                ui.separator();
                                 if ui.button(i18n::tr("Save")).clicked() {
                                     save = true;
                                     close = true;
@@ -1218,11 +1657,65 @@ impl ChordEditor {
                                     save_as = true;
                                     close = true;
                                 }
-                                ui.separator();
                                 if ui.button(i18n::tr("Clear chords…")).clicked() {
                                     clear = true;
                                     close = true;
                                 }
+                                if ui.button(i18n::tr("Transpose chords and notes…")).clicked() {
+                                    transpose = true;
+                                    close = true;
+                                }
+                                ui.separator();
+                                ui.menu_button(
+                                    format!("{}  \u{203a}", i18n::tr("Save events as")),
+                                    |ui| {
+                                        ui.radio_value(
+                                            &mut self.config.event_kind,
+                                            ChordEventKind::Text,
+                                            i18n::tr("Text Event"),
+                                        );
+                                        ui.radio_value(
+                                            &mut self.config.event_kind,
+                                            ChordEventKind::Marker,
+                                            i18n::tr("Marker"),
+                                        );
+                                        ui.radio_value(
+                                            &mut self.config.event_kind,
+                                            ChordEventKind::Both,
+                                            i18n::tr("Both"),
+                                        );
+                                    },
+                                );
+                                ui.menu_button(
+                                    format!("{}  \u{203a}", i18n::tr("Selection")),
+                                    |ui| {
+                                        ui.label(
+                                            RichText::new(i18n::tr("Selection (shift-click)"))
+                                                .size(11.0)
+                                                .color(DIM),
+                                        );
+                                        if ui.button(i18n::tr("Select whole song")).clicked() {
+                                            select_all = true;
+                                            close = true;
+                                        }
+                                        if ui.button(i18n::tr("Copy selection")).clicked() {
+                                            copy = true;
+                                            close = true;
+                                        }
+                                        if ui.button(i18n::tr("Paste at selection")).clicked() {
+                                            paste = true;
+                                            close = true;
+                                        }
+                                        if ui.button(i18n::tr("Fill selection…")).clicked() {
+                                            fill = true;
+                                            close = true;
+                                        }
+                                        if ui.button(i18n::tr("Clear selection")).clicked() {
+                                            clear_selection = true;
+                                            close = true;
+                                        }
+                                    },
+                                );
                             }
                             MenuKind::Analysis => {
                                 ui.label(
@@ -1341,6 +1834,30 @@ impl ChordEditor {
         if clear {
             self.request_clear();
         }
+        if transpose {
+            self.transpose_value = 0;
+            self.transpose_selection = self.has_range();
+            self.transpose_open = true;
+        }
+        if select_all {
+            self.commit_edit();
+            self.select_whole_song();
+        }
+        if copy {
+            self.copy_selection();
+        }
+        if paste {
+            self.paste_selection();
+        }
+        if fill {
+            if self.commit_edit() {
+                self.fill_text = self.selected_chord();
+                self.fill_open = true;
+            }
+        }
+        if clear_selection {
+            self.clear_selection();
+        }
         if analyze {
             let mut popups = self.popups.lock().unwrap();
             popups.analyze_open = true;
@@ -1409,6 +1926,7 @@ impl ChordEditor {
         let row_height = area.height() / 8.0;
         let bar_width = ((area.width() - gap) / 2.0).max(20.0);
         let mut clicked: Option<(u32, u32)> = None;
+        let bounds = self.range_bounds();
 
         for row in 0..8usize {
             for side in 0..2usize {
@@ -1443,8 +1961,11 @@ impl ChordEditor {
                     );
                     let active = bar_number == current_bar && beat == current_beat;
                     let selected = self.selected == (bar_number, beat);
+                    let in_range = cell_in_bounds(bounds, bar_number, beat);
                     let fill = if selected {
                         CELL_SELECTED
+                    } else if in_range {
+                        CELL_RANGE
                     } else if active {
                         CELL_ACTIVE
                     } else {
@@ -1504,7 +2025,11 @@ impl ChordEditor {
 
         if let Some((bar, beat)) = clicked {
             if self.commit_edit() {
+                let extend = ctx.input(|i| i.modifiers.shift);
                 self.select(bar, beat);
+                if !extend {
+                    self.range_anchor = Some(self.selected);
+                }
             }
         }
 
@@ -1588,6 +2113,21 @@ fn icon_button(
         .min_size(egui::vec2(width, 30.0)),
     );
     response.on_hover_text(tooltip)
+}
+
+/// Is a grid cell inside a `(bar0, beat0, bar1, beat1)` range?
+fn cell_in_bounds(bounds: (u32, u32, u32, u32), bar: u32, beat: u32) -> bool {
+    let (bar0, beat0, bar1, beat1) = bounds;
+    if bar < bar0 || bar > bar1 {
+        return false;
+    }
+    if bar == bar0 && beat < beat0 {
+        return false;
+    }
+    if bar == bar1 && beat > beat1 {
+        return false;
+    }
+    true
 }
 
 /// Transport slider drawn like the design: a grey rail with a slim white grip.
@@ -2195,6 +2735,8 @@ impl eframe::App for ChordEditor {
 
         self.menus(&ctx);
         self.show_popups(&ctx);
+        self.transpose_window(&ctx);
+        self.fill_window(&ctx);
 
         if !self.paused {
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
@@ -2244,6 +2786,21 @@ fn main() -> eframe::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn analysis_channels_default_to_all_except_drums() {
+        let config = Config::default();
+        let channels = config.channels();
+        assert!(
+            channels[..9].iter().all(|enabled| *enabled),
+            "channels 1-9 must be enabled"
+        );
+        assert!(!channels[9], "channel 10 is the drum channel");
+        assert!(
+            channels[10..].iter().all(|enabled| *enabled),
+            "channels 11-16 must be enabled"
+        );
+    }
 
     #[test]
     fn grid_stores_chord_changes_only() {
@@ -2343,5 +2900,83 @@ mod tests {
     fn format_time_is_stable() {
         assert_eq!(format_time(0), "00:00.000");
         assert_eq!(format_time(61_500_000), "01:01.500");
+    }
+
+    fn two_bar_editor() -> ChordEditor {
+        let mut editor = ChordEditor::default();
+        editor.bars = vec![
+            BarInfo {
+                number: 1,
+                start: 0,
+                beats: 4,
+                beat_ticks: 96,
+            },
+            BarInfo {
+                number: 2,
+                start: 384,
+                beats: 4,
+                beat_ticks: 96,
+            },
+        ];
+        editor.grid = vec![vec![None; 4], vec![None; 4]];
+        editor.selected = (1, 1);
+        editor.range_anchor = Some((1, 1));
+        editor
+    }
+
+    #[test]
+    fn selection_transpose_keeps_notes_in_range() {
+        let mut editor = two_bar_editor();
+        editor.grid[0][1] = Some("C".to_owned());
+        editor.grid[1][1] = Some("G".to_owned());
+        editor.range_anchor = Some((2, 1));
+        editor.apply_transpose(2, true);
+        assert_eq!(editor.grid[0][1].as_deref(), Some("D"));
+        assert_eq!(editor.grid[1][1].as_deref(), Some("A"));
+        assert_eq!(editor.note_transposes, vec![(96, 576, 2)]);
+    }
+
+    #[test]
+    fn fill_and_clear_operate_on_the_selected_range() {
+        let mut editor = two_bar_editor();
+        editor.range_anchor = Some((2, 2));
+        editor.fill_text = "Am".to_owned();
+        editor.apply_fill();
+        assert_eq!(editor.grid[0][1].as_deref(), Some("Am"));
+        assert!(editor.grid[0][2].is_none());
+        assert!(editor.grid[1][2].is_none());
+
+        editor.clear_selection();
+        assert!(editor.grid[0][1].is_none());
+    }
+
+    #[test]
+    fn copy_and_paste_moves_a_range() {
+        let mut editor = two_bar_editor();
+        editor.grid[0][1] = Some("C".to_owned());
+        editor.grid[0][2] = Some("G".to_owned());
+        editor.range_anchor = Some((1, 2));
+        editor.copy_selection();
+        editor.selected = (2, 0);
+        editor.range_anchor = Some((2, 0));
+        editor.paste_selection();
+        assert_eq!(editor.grid[1][0].as_deref(), Some("C"));
+        assert_eq!(editor.grid[1][1].as_deref(), Some("G"));
+    }
+
+    #[test]
+    fn transpose_moves_chords_and_notes_and_undoes() {
+        let mut editor = ChordEditor::default();
+        editor.grid = vec![vec![Some("C".to_owned()), None, Some("Am".to_owned())]];
+        editor.apply_transpose(2, false);
+        assert_eq!(editor.grid[0][0].as_deref(), Some("D"));
+        assert_eq!(editor.grid[0][2].as_deref(), Some("Bm"));
+        assert_eq!(editor.note_transposes, vec![(0, u64::MAX, 2)]);
+        editor.undo();
+        assert_eq!(editor.grid[0][0].as_deref(), Some("C"));
+        assert!(editor.note_transposes.is_empty());
+        editor.redo();
+        assert_eq!(editor.note_transposes, vec![(0, u64::MAX, 2)]);
+        assert_eq!(editor.grid[0][0].as_deref(), Some("D"));
     }
 }

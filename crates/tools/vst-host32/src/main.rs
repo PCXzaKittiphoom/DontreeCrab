@@ -9,14 +9,17 @@
 mod host {
     use rustysynth::VstPlugin;
     use rustysynth::vst_shared::{
-        VST32_CMD_CLOSE_EDITOR, VST32_CMD_NONE, VST32_CMD_OPEN_EDITOR, VST32_CMD_QUIT,
-        VST32_CMD_SET_FORMAT, VST32_FLAG_HAS_EDITOR, VST32_MAGIC, VST32_MAP_SIZE, VST32_MAX_FRAMES,
+        VST32_CHUNK_WINDOW, VST32_CMD_CLOSE_EDITOR, VST32_CMD_GET_CHUNK_DATA,
+        VST32_CMD_GET_CHUNK_INFO, VST32_CMD_GET_PARAMS, VST32_CMD_NONE, VST32_CMD_OPEN_EDITOR,
+        VST32_CMD_QUIT, VST32_CMD_SET_CHUNK_APPLY, VST32_CMD_SET_CHUNK_BEGIN,
+        VST32_CMD_SET_CHUNK_DATA, VST32_CMD_SET_FORMAT, VST32_CMD_SET_PARAMS,
+        VST32_FLAG_HAS_EDITOR, VST32_MAGIC, VST32_MAP_SIZE, VST32_MAX_FRAMES, VST32_PARAM_MAX,
         VST32_STATUS_FAILED, VST32_STATUS_READY, VST32_VERSION, vst32_block, vst32_header,
     };
     use std::ffi::{OsStr, c_void};
     use std::os::windows::ffi::OsStrExt;
     use std::path::PathBuf;
-    use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU32, Ordering};
     use std::sync::{Arc, OnceLock};
     use windows_sys::Win32::Foundation::{
         CloseHandle, HANDLE, HWND, LPARAM, LRESULT, WAIT_OBJECT_0, WPARAM,
@@ -27,14 +30,19 @@ mod host {
         FILE_MAP_ALL_ACCESS, MapViewOfFile, OpenFileMappingW, UnmapViewOfFile,
     };
     use windows_sys::Win32::System::Threading::{
-        OpenEventW, OpenProcess, SetEvent, WaitForSingleObject,
+        ABOVE_NORMAL_PRIORITY_CLASS, GetCurrentProcess, GetCurrentThread, OpenEventW, OpenProcess,
+        PROCESS_POWER_THROTTLING_CURRENT_VERSION, PROCESS_POWER_THROTTLING_EXECUTION_SPEED,
+        PROCESS_POWER_THROTTLING_STATE, ProcessPowerThrottling, SetEvent, SetPriorityClass,
+        SetProcessInformation, SetThreadPriority, THREAD_PRIORITY_TIME_CRITICAL, TerminateProcess,
+        WaitForSingleObject,
     };
     use windows_sys::Win32::UI::WindowsAndMessaging::{
-        AdjustWindowRectEx, CW_USEDEFAULT, CreateWindowExW, DefWindowProcW, DestroyWindow,
-        DispatchMessageW, GetMessageW, KillTimer, MSG, PostMessageW, PostQuitMessage,
-        RegisterClassW, SW_SHOW, SetTimer, ShowWindow, TranslateMessage, WM_APP, WM_CLOSE,
-        WM_DESTROY, WM_TIMER, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPED, WS_SYSMENU,
-        WS_VISIBLE,
+        AdjustWindowRectEx, CW_USEDEFAULT, CreateIconFromResourceEx, CreateWindowExW,
+        DefWindowProcW, DestroyWindow, DispatchMessageW, GetMessageW, HICON, HWND_TOPMOST,
+        ICON_BIG, ICON_SMALL, KillTimer, MSG, PostMessageW, PostQuitMessage, RegisterClassW,
+        SW_SHOW, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SWP_SHOWWINDOW, SendMessageW, SetTimer,
+        SetWindowPos, ShowWindow, TranslateMessage, WM_APP, WM_CLOSE, WM_DESTROY, WM_SETICON,
+        WM_TIMER, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPED, WS_SYSMENU, WS_VISIBLE,
     };
 
     const CONTROL_CLASS: &str = "DontreeCrabVst32Control";
@@ -113,6 +121,85 @@ mod host {
         }
     }
 
+    /// Application icon (ICO bytes) so the plug-in editor window looks like
+    /// the player instead of a generic console process.
+    const ICON: &[u8] = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../../logo/DontreeCrab_icon.ico"
+    ));
+
+    static ICONS: OnceLock<(usize, usize)> = OnceLock::new();
+
+    /// Finds the ICO image closest to `size` pixels (0 in the directory means
+    /// 256).
+    fn ico_image(size: u32) -> Option<&'static [u8]> {
+        if ICON.len() < 6 || ICON[2] != 1 || ICON[3] != 0 {
+            return None;
+        }
+        let count = u16::from_le_bytes([ICON[4], ICON[5]]) as usize;
+        let mut best: Option<(u32, &'static [u8])> = None;
+        for index in 0..count {
+            let base = 6 + index * 16;
+            if base + 16 > ICON.len() {
+                break;
+            }
+            let width = if ICON[base] == 0 {
+                256
+            } else {
+                ICON[base] as u32
+            };
+            let bytes = u32::from_le_bytes([
+                ICON[base + 8],
+                ICON[base + 9],
+                ICON[base + 10],
+                ICON[base + 11],
+            ]) as usize;
+            let offset = u32::from_le_bytes([
+                ICON[base + 12],
+                ICON[base + 13],
+                ICON[base + 14],
+                ICON[base + 15],
+            ]) as usize;
+            let Some(image) = ICON.get(offset..offset + bytes) else {
+                continue;
+            };
+            let closer =
+                best.is_none_or(|(current, _)| width.abs_diff(size) < current.abs_diff(size));
+            if closer {
+                best = Some((width, image));
+            }
+        }
+        best.map(|(_, image)| image)
+    }
+
+    fn create_icon(image: &[u8], size: i32) -> usize {
+        unsafe {
+            CreateIconFromResourceEx(
+                image.as_ptr(),
+                image.len() as u32,
+                1,
+                0x0003_0000,
+                size,
+                size,
+                0,
+            ) as usize
+        }
+    }
+
+    /// Small (16 px) and large (32 px) title-bar icons, created once.
+    fn editor_icons() -> (usize, usize) {
+        *ICONS.get_or_init(|| {
+            let small = ico_image(16)
+                .map(|image| create_icon(image, 16))
+                .unwrap_or(0);
+            let big = ico_image(32)
+                .map(|image| create_icon(image, 32))
+                .filter(|handle| *handle != 0)
+                .unwrap_or(small);
+            (small, big)
+        })
+    }
+
     fn wide(text: &str) -> Vec<u16> {
         OsStr::new(text)
             .encode_wide()
@@ -127,18 +214,44 @@ mod host {
         quit: AtomicBool,
         editor: AtomicIsize,
         control: AtomicIsize,
+        /// Sequence number of the last command this thread handled.
+        last_command: AtomicU32,
+        /// Chunk read for `GET_CHUNK_INFO`, served window by window through
+        /// `GET_CHUNK_DATA`.
+        read_chunk: std::sync::Mutex<Vec<u8>>,
+        /// Chunk being uploaded through `SET_CHUNK_*`.
+        write_chunk: std::sync::Mutex<Vec<u8>>,
     }
 
     unsafe impl Send for Host {}
     unsafe impl Sync for Host {}
 
     static HOST: OnceLock<Host> = OnceLock::new();
+    static AUDIO_THREAD: std::sync::Mutex<Option<std::thread::JoinHandle<()>>> =
+        std::sync::Mutex::new(None);
 
     fn host() -> &'static Host {
         HOST.get().expect("host is initialized first")
     }
 
     pub fn main() -> i32 {
+        unsafe {
+            // Stay responsive while the player renders audio in the foreground.
+            SetPriorityClass(GetCurrentProcess(), ABOVE_NORMAL_PRIORITY_CLASS);
+            // Windows 11 otherwise power-throttles a background process; a
+            // throttled audio thread misses the bridge's 20 ms block deadline.
+            let state = PROCESS_POWER_THROTTLING_STATE {
+                Version: PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+                ControlMask: PROCESS_POWER_THROTTLING_EXECUTION_SPEED,
+                StateMask: 0,
+            };
+            let _ = SetProcessInformation(
+                GetCurrentProcess(),
+                ProcessPowerThrottling,
+                &state as *const PROCESS_POWER_THROTTLING_STATE as *const c_void,
+                std::mem::size_of::<PROCESS_POWER_THROTTLING_STATE>() as u32,
+            );
+        }
         let arguments = match Arguments::parse() {
             Ok(arguments) => arguments,
             Err(error) => {
@@ -210,6 +323,9 @@ mod host {
                 quit: AtomicBool::new(false),
                 editor: AtomicIsize::new(0),
                 control: AtomicIsize::new(0),
+                last_command: AtomicU32::new(0),
+                read_chunk: std::sync::Mutex::new(Vec::new()),
+                write_chunk: std::sync::Mutex::new(Vec::new()),
             });
 
             // The control window must exist before the player is told that we
@@ -242,11 +358,15 @@ mod host {
             header.set_name(VstPlugin::name(&plugin));
             header.set_vendor(VstPlugin::vendor(&plugin));
             header.flags = if has_editor { VST32_FLAG_HAS_EDITOR } else { 0 };
+            header.latency = VstPlugin::latency(&plugin) as u32;
             header.editor_width = width;
             header.editor_height = height;
-            header.status = VST32_STATUS_READY;
-            SetEvent(ready);
+            header.unique_id = VstPlugin::unique_id(&plugin);
+            header.plugin_version = VstPlugin::plugin_version(&plugin);
 
+            // The audio thread must be waiting before the player is told that
+            // the host is ready, otherwise the first blocks race the thread
+            // start and the bridge can time out.
             // Audio thread: one block per data event.
             {
                 let plugin = plugin.clone();
@@ -256,7 +376,8 @@ mod host {
                 let done = done as usize;
                 let mut sample_rate = arguments.sample_rate;
                 let mut block_size = arguments.block_size;
-                std::thread::spawn(move || {
+                let handle = std::thread::spawn(move || {
+                    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL);
                     let data = data as HANDLE;
                     let done = done as HANDLE;
                     let view = view as *mut u8;
@@ -287,6 +408,7 @@ mod host {
                             plugin.prepare(rate, block);
                             sample_rate = rate;
                             block_size = block;
+                            vst32_header(view).latency = VstPlugin::latency(&plugin) as u32;
                         }
                         if frames == 0 || frames > VST32_MAX_FRAMES {
                             continue;
@@ -297,7 +419,11 @@ mod host {
                         SetEvent(done);
                     }
                 });
+                *AUDIO_THREAD.lock().unwrap() = Some(handle);
             }
+
+            header.status = VST32_STATUS_READY;
+            SetEvent(ready);
 
             // Control thread: turn control events into window messages.
             {
@@ -342,7 +468,13 @@ mod host {
             }
             host().quit.store(true, Ordering::Relaxed);
             DestroyWindow(control);
+            // The audio thread reads the shared mapping and the events, so it
+            // must be finished before anything is released.
+            if let Some(handle) = AUDIO_THREAD.lock().unwrap().take() {
+                let _ = handle.join();
+            }
             plugin.close_editor();
+            VstPlugin::close(&plugin);
             CloseHandle(data);
             CloseHandle(done);
             CloseHandle(ctrl);
@@ -353,19 +485,29 @@ mod host {
                 },
             );
             CloseHandle(mapping);
+            // Everything the plug-in owns is released; end the process
+            // without running DLL detach handlers, which many plug-ins do not
+            // expect from a host that is already shutting down.
+            TerminateProcess(
+                windows_sys::Win32::System::Threading::GetCurrentProcess(),
+                0,
+            );
+            0
         }
-        0
     }
 
     fn register_class(name: &str, instance: windows_sys::Win32::Foundation::HINSTANCE) {
-        let class_name = wide(name);
+        // Windows keeps the pointer, not a copy, so the UTF-16 name must live
+        // for as long as the class is registered.
+        let class_name: &'static [u16] = Box::leak(wide(name).into_boxed_slice());
+        let (_, big_icon) = editor_icons();
         let class = WNDCLASSW {
             style: 0,
             lpfnWndProc: Some(window_proc),
             cbClsExtra: 0,
             cbWndExtra: 0,
             hInstance: instance,
-            hIcon: std::ptr::null_mut(),
+            hIcon: big_icon as HICON,
             hCursor: std::ptr::null_mut(),
             hbrBackground: (COLOR_WINDOW as usize + 1) as HBRUSH,
             lpszMenuName: std::ptr::null(),
@@ -414,9 +556,23 @@ mod host {
                 return;
             }
             state.editor.store(hwnd as isize, Ordering::Relaxed);
+            let (small_icon, big_icon) = editor_icons();
+            SendMessageW(hwnd, WM_SETICON, ICON_SMALL as usize, small_icon as isize);
+            SendMessageW(hwnd, WM_SETICON, ICON_BIG as usize, big_icon as isize);
             state.plugin.open_editor(hwnd as isize);
             ShowWindow(hwnd, SW_SHOW);
             UpdateWindow(hwnd);
+            // The player's effect panel is always-on-top; keep the editor
+            // above it too.
+            SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW,
+            );
             SetTimer(hwnd, EDITOR_TIMER, 15, None);
         }
     }
@@ -430,8 +586,48 @@ mod host {
         }
     }
 
+    /// Follows a size request the plug-in made with `audioMasterSizeWindow`
+    /// (its own zoom button or resize grip) by growing the editor window.
+    unsafe fn apply_editor_resize(hwnd: HWND) {
+        let Some((width, height)) = host().plugin.take_editor_resize_request() else {
+            return;
+        };
+        let width = width.clamp(120, 4096);
+        let height = height.clamp(80, 4096);
+        unsafe {
+            let style = windows_sys::Win32::UI::WindowsAndMessaging::GetWindowLongPtrW(
+                hwnd,
+                windows_sys::Win32::UI::WindowsAndMessaging::GWL_STYLE,
+            ) as u32;
+            let mut rect = windows_sys::Win32::Foundation::RECT {
+                left: 0,
+                top: 0,
+                right: width,
+                bottom: height,
+            };
+            AdjustWindowRectEx(&mut rect, style, 0, 0);
+            SetWindowPos(
+                hwnd,
+                std::ptr::null_mut(),
+                0,
+                0,
+                rect.right - rect.left,
+                rect.bottom - rect.top,
+                SWP_NOMOVE | SWP_NOZORDER,
+            );
+        }
+    }
+
     unsafe fn handle_command() {
         let header = unsafe { vst32_header(host().view as *mut u8) };
+        // The player and this thread share one command slot; compare the
+        // sequence number instead of clearing the slot, otherwise a command
+        // written while another one is being handled would be lost.
+        let sequence = header.command_seq;
+        if sequence == host().last_command.load(Ordering::Relaxed) {
+            return;
+        }
+        host().last_command.store(sequence, Ordering::Relaxed);
         let command = header.command;
         match command {
             VST32_CMD_OPEN_EDITOR => open_editor(),
@@ -440,6 +636,93 @@ mod host {
                 let rate = header.sample_rate;
                 let block = header.block_size as usize;
                 host().plugin.prepare(rate, block);
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                header.latency = VstPlugin::latency(&host().plugin) as u32;
+            }
+            VST32_CMD_GET_PARAMS => {
+                let values = host().plugin.parameters();
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let count = values.len().min(VST32_PARAM_MAX);
+                header.params[..count].copy_from_slice(&values[..count]);
+                header.param_count = count as u32;
+                header.param_ack = sequence;
+            }
+            VST32_CMD_SET_PARAMS => {
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let count = (header.param_count as usize).min(VST32_PARAM_MAX);
+                let values = header.params[..count].to_vec();
+                host().plugin.set_parameters(&values);
+                header.param_ack = sequence;
+            }
+            VST32_CMD_GET_CHUNK_INFO => {
+                let chunk = host().plugin.state_chunk(1).unwrap_or_default();
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                header.chunk_total = chunk.len() as u32;
+                header.unique_id = VstPlugin::unique_id(&host().plugin);
+                header.plugin_version = VstPlugin::plugin_version(&host().plugin);
+                if let Ok(mut cache) = host().read_chunk.lock() {
+                    *cache = chunk;
+                }
+                header.param_ack = sequence;
+            }
+            VST32_CMD_GET_CHUNK_DATA => {
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let offset = header.chunk_offset as usize;
+                let Ok(cache) = host().read_chunk.lock() else {
+                    header.set_error("the preset chunk cache is unavailable");
+                    return;
+                };
+                let remaining = cache.len().saturating_sub(offset);
+                let count = remaining.min(VST32_CHUNK_WINDOW);
+                header.chunk[..count].copy_from_slice(&cache[offset..offset + count]);
+                header.chunk_size = count as u32;
+                header.param_ack = sequence;
+            }
+            VST32_CMD_SET_CHUNK_BEGIN => {
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let total = header.chunk_total as usize;
+                // A host can only send what it has already parsed from a file;
+                // the cap keeps a malformed size from reserving the world.
+                const MAX_CHUNK: usize = 64 * 1024 * 1024;
+                if total > MAX_CHUNK {
+                    header.set_error("the preset chunk is too large for the 32-bit bridge");
+                    return;
+                }
+                if let Ok(mut pending) = host().write_chunk.lock() {
+                    pending.clear();
+                    pending.resize(total, 0);
+                }
+                header.param_ack = sequence;
+            }
+            VST32_CMD_SET_CHUNK_DATA => {
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let offset = header.chunk_offset as usize;
+                let count = (header.chunk_size as usize).min(VST32_CHUNK_WINDOW);
+                let Ok(mut pending) = host().write_chunk.lock() else {
+                    header.set_error("the preset chunk buffer is unavailable");
+                    return;
+                };
+                if offset + count > pending.len() {
+                    header.set_error("the preset chunk window is out of range");
+                    return;
+                }
+                pending[offset..offset + count].copy_from_slice(&header.chunk[..count]);
+                header.param_ack = sequence;
+            }
+            VST32_CMD_SET_CHUNK_APPLY => {
+                let header = unsafe { vst32_header(host().view as *mut u8) };
+                let chunk = match host().write_chunk.lock() {
+                    Ok(pending) => pending.clone(),
+                    Err(_) => {
+                        header.set_error("the preset chunk buffer is unavailable");
+                        return;
+                    }
+                };
+                if !host().plugin.set_state_chunk(1, &chunk) {
+                    header.set_error("the plug-in rejected the preset chunk");
+                    return;
+                }
+                header.param_ack = sequence;
             }
             VST32_CMD_QUIT => {
                 host().quit.store(true, Ordering::Relaxed);
@@ -449,7 +732,6 @@ mod host {
             }
             VST32_CMD_NONE | _ => {}
         }
-        header.command = VST32_CMD_NONE;
     }
 
     unsafe extern "system" fn window_proc(
@@ -472,6 +754,7 @@ mod host {
             }
             WM_TIMER if wparam == EDITOR_TIMER => {
                 host().plugin.editor_idle();
+                unsafe { apply_editor_resize(hwnd) };
                 0
             }
             WM_CLOSE if is_editor(hwnd) => {

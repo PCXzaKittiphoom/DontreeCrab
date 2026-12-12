@@ -1,0 +1,28 @@
+[package]
+name = "mkg-pack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Packer and validator for MKG (Midi Karaoke OGG) files"
+
+[lib]
+name = "mkg_pack"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mkg-pack"
+path = "src/main.rs"
+
+[dependencies]
+karaoke_player = { path = "../../core" }
+anyhow.workspace = true
+clap.workspace = true
+eframe.workspace = true
+image = { workspace = true, features = ["ico"] }
+rfd.workspace = true
+serde_json.workspace = true
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1"

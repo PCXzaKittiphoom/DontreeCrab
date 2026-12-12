@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Core library for reading, timing and playing MIDI karaoke songs"
+description = "Core library for reading, timing and playing MIDI, MKG and MP3 karaoke songs"
 
 [lib]
 name = "karaoke_player"
@@ -12,6 +12,8 @@ path = "src/lib.rs"
 
 [dependencies]
 anyhow.workspace = true
+base64.workspace = true
+brotli.workspace = true
 clap.workspace = true
 cpal.workspace = true
 directories.workspace = true
@@ -21,13 +23,17 @@ hound.workspace = true
 midir.workspace = true
 midly.workspace = true
 roxmltree.workspace = true
+rtrb.workspace = true
 rustysynth.workspace = true
 rusqlite.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+symphonia.workspace = true
 unicode-normalization.workspace = true
 unicode-segmentation.workspace = true
+wsola.workspace = true
 
 [target."cfg(windows)".dependencies]
+vst3-host.workspace = true
 winreg.workspace = true
-windows-sys = { workspace = true, features = ["Win32_Security", "Win32_System_Memory", "Win32_System_Threading"] }
+windows-sys = { workspace = true, features = ["Win32_Security", "Win32_System_Memory", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }

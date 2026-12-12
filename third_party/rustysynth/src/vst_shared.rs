@@ -5,7 +5,9 @@
 //! ready event per 32-bit plug-in instance, starts the helper with the object
 //! names on the command line, and then exchanges stereo blocks synchronously:
 //! the player writes a block, signals `data`, the helper processes it and
-//! signals `done`.
+//! signals `done`. Control commands carry parameters and preset chunks: a
+//! chunk of any size moves through the mapping in
+//! [`VST32_CHUNK_WINDOW`]-byte windows.
 #![cfg(windows)]
 
 /// Largest block the bridge accepts in one round trip.
@@ -13,7 +15,14 @@ pub const VST32_MAX_FRAMES: usize = 16_384;
 /// Magic value stored in [`Vst32Header::magic`].
 pub const VST32_MAGIC: u32 = 0x4453_5433;
 /// Protocol version; the helper refuses anything else.
-pub const VST32_VERSION: u32 = 1;
+pub const VST32_VERSION: u32 = 4;
+
+/// Bytes of a preset chunk moved per control command. Presets of any size are
+/// transferred in windows of this size, so the mapping stays small.
+pub const VST32_CHUNK_WINDOW: usize = 64 * 1024;
+
+/// Largest number of parameters exchanged in one control command.
+pub const VST32_PARAM_MAX: usize = 4096;
 
 /// The helper is still loading the plug-in.
 pub const VST32_STATUS_STARTING: i32 = 0;
@@ -32,6 +41,24 @@ pub const VST32_CMD_OPEN_EDITOR: u32 = 1;
 pub const VST32_CMD_CLOSE_EDITOR: u32 = 2;
 pub const VST32_CMD_SET_FORMAT: u32 = 3;
 pub const VST32_CMD_QUIT: u32 = 4;
+/// Asks the helper to copy the plug-in's parameters into [`Vst32Header::params`].
+pub const VST32_CMD_GET_PARAMS: u32 = 5;
+/// Asks the helper to apply [`Vst32Header::params`] to the plug-in.
+pub const VST32_CMD_SET_PARAMS: u32 = 6;
+/// Asks the helper to read the plug-in state chunk and report its size in
+/// [`Vst32Header::chunk_total`] (0 when the plug-in has none), together with
+/// the plug-in's FXP identity.
+pub const VST32_CMD_GET_CHUNK_INFO: u32 = 7;
+/// Copies the next window of the cached chunk into [`Vst32Header::chunk`].
+/// The player sets [`Vst32Header::chunk_offset`] first.
+pub const VST32_CMD_GET_CHUNK_DATA: u32 = 8;
+/// Starts a chunk upload; the player sets [`Vst32Header::chunk_total`].
+pub const VST32_CMD_SET_CHUNK_BEGIN: u32 = 9;
+/// Copies one window from [`Vst32Header::chunk`] into the pending upload.
+/// The player sets `chunk_offset` and `chunk_size` first.
+pub const VST32_CMD_SET_CHUNK_DATA: u32 = 10;
+/// Applies the uploaded chunk to the plug-in.
+pub const VST32_CMD_SET_CHUNK_APPLY: u32 = 11;
 
 /// Control block shared by both processes.
 ///
@@ -49,6 +76,8 @@ pub struct Vst32Header {
     pub editor_width: i32,
     pub editor_height: i32,
     pub flags: u32,
+    /// Plug-in latency in samples, used for delay compensation.
+    pub latency: u32,
     pub sample_rate: f32,
     pub block_size: u32,
     /// Incremented by the player for every block it wants processed.
@@ -61,6 +90,25 @@ pub struct Vst32Header {
     pub frames: u32,
     pub command: u32,
     pub command_seq: u32,
+    /// Sequence number the helper stamps after a parameter command.
+    pub param_ack: u32,
+    /// Number of valid entries in `params`.
+    pub param_count: u32,
+    /// VST2 unique id of the plug-in, stored in FXP presets.
+    pub unique_id: i32,
+    /// VST2 version of the plug-in, stored in FXP presets.
+    pub plugin_version: i32,
+    /// Total size of the current preset chunk (0 when there is none).
+    pub chunk_total: u32,
+    /// Offset of the window in [`Self::chunk`] being transferred.
+    pub chunk_offset: u32,
+    /// Valid bytes in [`Self::chunk`] for the current window.
+    pub chunk_size: u32,
+    /// One window of preset chunk bytes.
+    pub chunk: [u8; VST32_CHUNK_WINDOW],
+    /// Parameter values exchanged with [`VST32_CMD_GET_PARAMS`] and
+    /// [`VST32_CMD_SET_PARAMS`].
+    pub params: [f32; VST32_PARAM_MAX],
     pub error: [u8; 512],
     pub name: [u8; 128],
     pub vendor: [u8; 128],

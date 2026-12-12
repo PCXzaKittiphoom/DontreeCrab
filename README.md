@@ -1,42 +1,50 @@
 # DontreeCrab
 
-A MIDI karaoke player for **KAR**, **NCN**, **KMID**, **MKC** and plain MIDI files, written
-in Rust with `eframe`/`egui` and `rustysynth`.
+A MIDI/MP3 karaoke player for **KAR**, **NCN**, **KMID**, **MKC**, **CBK**,
+**MKG**, **GTMID**, **MP3** and plain MIDI files, written in Rust with
+`eframe`/`egui` and `rustysynth`.
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.1.3
+> **Status:** 0.2.0
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
-does not need a network connection.
+only uses the network when you ask it to check for updates.
 
-> **No songs or SoundFonts are bundled.** You supply your own karaoke files and
-> a General MIDI SoundFont. The synthetic files under `testdata/` are only for
-> tests and examples.
+> **No songs are bundled.** The release ships the **microGM** General MIDI
+> SoundFont (WTFPL 2.0), so playback works out of the box; drop your own
+> `.sf2`/`.sf3` next to it to replace it. The synthetic files under
+> `testdata/` are only for tests and examples.
 
 ## Features
 
 - KAR (`.kar`), NCN (`.mid` + `.lyr` + `.cur`), KMID (`LyrHdr` payload), MKC
-  (`.mkc`) and ordinary MIDI playback.
+  (`.mkc`), CBK (`.cbk`), MKG (`.mkg`), GTMID (`.gtmid`) and MP3 karaoke.
 - Timed lyric lines with a feathered per-syllable wipe, Thai leading-vowel
   handling, and support for the classic alternating cursor.
 - Lyric languages: Thai, English/Latin, Vietnamese (Sarabun) plus bundled
   Japanese, Korean, Chinese and Lao font packs; `manifest.language` records the
   song language and text is normalised to Unicode NFC.
-- Standalone `mkc` CLI and `mkc-converter` GUI for building `.mkc` packages from
-  NCN, KMID, KAR or lyric-bearing MIDI, with a source-encoding picker and the
-  `MKC` prefix output layout.
+- **Mixer**: 16 channel strips, eight insert buses, four sends and a master
+  strip with EQ, compressor, spectrum, automation and true-peak metering.
+- **VST2 and VST3** plug-ins in eight insert slots per strip and bus (64-bit
+  in-process, 32-bit through the bundled `vst-host32.exe` helper).
+- **Dual-screen display** with lyrics/chords routed to either monitor and an
+  optional read-only playlist on the second screen.
+- **Chord display** (five boxes per bar) and a standalone **chord editor** for
+  the chord symbols stored in MIDI text events.
 - Bar/beat display that follows the MIDI time-signature map.
 - Tempo map support: the BPM readout and speed follow tempo changes, with a
   constant user BPM offset.
 - Key transposition with chord-aware display (`G [0]` → `A# [+3]`).
 - Playlist, drag & drop, auto-advance, repeat, musical interval and JSON
-  import/export.
+  import/export; the playlist is restored on the next launch.
 - Song search popup: type to search the library by code, title, artist or
   lyrics, browse with `←`/`→` and press `Enter` to play.
 - SQLite song database with folder scanning, incremental rescans, missing-file
-  checks, backups and a compact action.
+  checks, backups and a compact action. The library loads when **Song Data**
+  opens and releases its caches when the window closes.
 - External MIDI output: the built-in SoundFont or any MIDI port on the machine,
   with per-channel routing in the **Split MIDI** window.
 - Voice locks (bass, drum kit, kick, snare) and a metronome with configurable
@@ -45,8 +53,11 @@ does not need a network connection.
 - Runtime translations from GNU gettext `.po` files (English and Thai included).
 - Window/file associations on Windows.
 - Large, multi-layer SoundFont support with configurable polyphony.
-- Startup splash that shows the loading progress while the SoundFont loads.
+- Startup splash that waits for the SoundFont and plug-ins and shows progress.
 - Fullscreen state that is remembered between launches.
+- **Automatic updates** from GitHub Releases, with release notes in the notice,
+  SHA-256 verification and a restart into the new build.
+- A one-time **Things to know** notice on first launch.
 - About page with version, credits, GitHub link, MIT licence and a build/credits
   popup.
 - Background behind the lyrics: the artwork shipped with the player, a flat
@@ -55,7 +66,7 @@ does not need a network connection.
 ## Requirements
 
 - Rust stable (edition 2024).
-- A General MIDI SoundFont (`.sf2`) for audio playback.
+- A General MIDI SoundFont (`.sf2`); the release already includes microGM.
 - Windows, macOS or Linux. The GUI is tested mainly on Windows.
 
 ## Build
@@ -64,9 +75,11 @@ does not need a network connection.
 cargo build --release
 ```
 
-The workspace has two crates: `karaoke_player` (library) and `dontreecrab`
-(desktop app). The default member is the app, so the command above builds the
-player. The executable is `target/release/DontreeCrab` (`.exe` on Windows).
+The workspace has the `karaoke_player` library, the `dontreecrab` desktop app
+and the tools under `crates/tools` (`mkc`, `mkc-gui`, `converter`/DontreeCrabTools,
+`mkg-pack`, `chord-editor`, `vst-host32`, `vst-test-plugin`). The default member
+is the app, so the command above builds the player. The executable is
+`target/release/DontreeCrab` (`.exe` on Windows).
 
 ## SoundFont
 
@@ -74,11 +87,13 @@ DontreeCrab looks for a SoundFont in this order:
 
 1. `--sf2 <path>`
 2. `$KARAOKE_SF2`
-3. the first `.sf2` in `./soundfonts`
-4. the first `.sf2` in the working directory
+3. the first `.sf2`/`.sf3` in `soundfonts/` next to the executable
+4. the first `.sf2`/`.sf3` in `./soundfonts`
+5. the first `.sf2`/`.sf3` in the working directory
 
-Put your SoundFont in `soundfonts/` or set `KARAOKE_SF2`. Do not commit
-SoundFont files to the repository.
+The release ships `soundfonts/microgm.sf2` (microGM, WTFPL 2.0) with its
+licence next to it, so a fresh install makes sound. Put your own fonts beside
+it; do not commit other SoundFont files to the repository.
 
 ## Run
 
@@ -110,22 +125,31 @@ created for the test suite. They are not real songs.
 |---|---|
 | `F5` | play / pause |
 | `F6` | stop and unload the current song |
-| `F7` / `F8` | previous / next bar (`BACK <<<` / `NEXT >>>`) |
-| `Space` | show the song card when Song info is off and the playlist is closed |
-| `Esc` | close the search popup or open menu, then dismiss the song card and close the playlist |
-| `Ctrl+,` / `Ctrl+.` | transpose −1 / +1 |
-| `Ctrl+;` / `Ctrl+'` | BPM −1 / +1 |
-| `Ctrl+\` | mute / unmute the melody channel |
-| `Alt+-` / `Alt++` | smaller / larger lyric text |
-| `Ctrl+-` / `Ctrl++` / `Ctrl+0` | UI zoom out / in / reset |
+| `F7` / `F8` | previous / next bar |
 | `Ctrl+O` | open a file or import a playlist JSON |
 | `Ctrl+R` | toggle playlist repeat |
+| `Ctrl+M` | metronome on/off |
+| `Ctrl+A` | show/hide the MIDI Controller |
+| `Ctrl+S` | show/hide the chord display |
+| `Ctrl+Z` | show/hide the transport bar |
+| `Ctrl+X` | show/hide the whole top bar |
+| `Ctrl+\\` | mute / unmute the melody channel |
+| `Ctrl+,` / `Ctrl+.` | transpose −1 / +1 |
+| `Ctrl+;` / `Ctrl+'` | BPM −1 / +1 |
+| `Alt+-` / `Alt++` | smaller / larger lyric text |
+| `Ctrl+-` / `Ctrl++` / `Ctrl+0` | UI zoom out / in / reset |
+| `Space` | show the song card when Song info is off and the playlist is closed |
+| `Esc` | close the search popup or open menu, then dismiss the song card and close the playlist |
 | `Delete` | remove the highlighted or current playlist entry |
 
-Right-click the lyrics for **Song Player** (open/add files, add folder,
-import/export playlist, repeat, clear), **Song Data**, **Split MIDI**,
-**MIDI Out**, fullscreen, minimize, cursor visibility, playlist visibility,
-settings, about and exit.
+Right-click anywhere for the shared context menu: **Song Player** (open/add
+files, add folder, import/export playlist), playback (Prev, Next, Repeat),
+**Song Data**, **Song editing**, **Split MIDI**, **Mixer**, **Multi SoundFont**,
+**MIDI Out**, **View** (playlist, chord display, metronome, MIDI Controller,
+background, cursor, transport bar), **Window** (fullscreen, minimize,
+dual/single screen, swap screens, lyrics/chords display, secondary panel),
+Setting, About and Exit. Right-clicking a playlist row adds **Remove from
+playlist** on top.
 
 The playlist is also a drop target for `.kar`, `.mid` and `.midi` files.
 
@@ -133,7 +157,8 @@ The playlist is also a drop target for `.kar`, `.mid` and `.midi` files.
 
 Open Settings from the right-click menu. The pages are:
 
-- **General** — readout/playlist display durations, top-bar visibility, language.
+- **General** — readout/playlist display durations, top-bar visibility, language
+  and the MP3 lyric delay.
 - **Text** — lyric font size, outline, distance, visibility, style and colours.
 - **MIDI** — output port, SysEx, MIDI reset, voice locks, metronome and the
   Split MIDI window.
@@ -145,10 +170,12 @@ Open Settings from the right-click menu. The pages are:
   4:3 / 16:9 preview.
 - **Song Data** — the SQLite song database, folder list, scanning, missing-file
   checks and backups.
-- **About** — version, credits, licence and third-party notices.
+- **About** — version, credits, licence, third-party notices and the program
+  update row.
 
-Settings are stored in the platform config directory (`%APPDATA%\DontreeCrab\
-DontreeCrab\config\settings.json` on Windows).
+Settings are stored in the platform config directory
+(`%APPDATA%\DontreeCrab\DontreeCrab\config\settings.json` on Windows); the
+playlist is saved as `playlist.json` beside it.
 
 ### Polyphony and buffer
 
@@ -159,6 +186,19 @@ you lower it if the CPU cannot keep up.
 The SoundFont buffer defaults to **0 = driver default**. The manual range is
 **10–100 ms**; 20–30 ms is a good balance. Very small values are often rejected
 by Windows shared-mode drivers and fall back to the driver default.
+
+## Updates
+
+The player asks GitHub for the latest stable release once a day and shows a
+small notice when a newer build exists; the notice lists the first lines of the
+release notes and can open the release page. The **About → Program update** row
+checks on demand and shows download progress.
+
+An update is installed only when the release publishes both
+`DontreeCrab-<version>.zip` and its `.sha256`. The ZIP is downloaded to `%TEMP%`,
+verified, and installed by a temporary copy of the program after the player
+exits; the new build starts automatically. `soundfonts/`, `soundeffect/`,
+`settings.json` and `playlist.json` are preserved.
 
 ## Languages
 
@@ -214,6 +254,40 @@ An open ZIP-based container (`.mkc`) with a stored `mimetype`, a UTF-8
 documented in [`docs/MKC-v0.1.md`](docs/MKC-v0.1.md); the converter always
 writes results under an `MKC` prefix folder.
 
+### CBK
+
+CBK wraps the NCN `.mid` + `.lyr` + `.cur` trio in one Brotli-compressed,
+XOR-obfuscated file (`.cbk`). NCN and CBK sources keep their original
+MIDI/lyric/cursor bytes exactly; other MIDI-based sources get generated lyric
+and cursor streams so their text and timing survive the round trip. The
+**MKC / CBK** page of DontreeCrabTools writes them under a `CBK` prefix folder.
+
+### MKG (Midi Karaoke OGG)
+
+MKG (`.mkg`) is a ZIP package with `manifest.json`, `song.mid`, a full-mix
+`song.ogg` (44.1 kHz stereo Vorbis) and timed lyrics. `replaced_channels`
+lists the MIDI channels the audio replaces (channel 10/drums is never
+replaced). The **Live/MIDI** button switches between the Ogg mix and the
+SoundFont; key and tempo changes apply to both sides together. The format is
+documented in [`docs/MKG-v1.md`](docs/MKG-v1.md) and
+[`docs/mkg-manifest.schema.json`](docs/mkg-manifest.schema.json).
+
+### GTMID (Guitar Live OGG)
+
+GTMID (`.gtmid`) is a guitar-focused MKG: one MIDI file, timed lyrics and one
+to three Ogg guitar layers that replace the fixed General MIDI programs 25–32
+(nylon/steel/electric guitars and harmonics). Each filled layer has its own
+mixer strip (`GTMID 1`–`GTMID 3`). See [`docs/GTMID-v1.md`](docs/GTMID-v1.md).
+
+### MP3
+
+Karaoke MP3s keep the KMID lyric document in the ID3 `TEXT` frame (`LyrHdr` +
+Base64 + zlib XML); DontreeCrab reads the same word-level timings as KMID.
+Ordinary MP3s without that payload also play, without lyrics. The vocal side of
+dual-mono files is detected automatically, speed uses WSOLA time stretching and
+key changes resample the mix; the decoded audio feeds its own **MP3** mixer
+strip. MP3 playback needs no SoundFont (a built-in silent font is used).
+
 ### MIDI
 
 Any other Standard MIDI File plays normally and is labelled `MIDI Common` when
@@ -228,15 +302,87 @@ repairs the magic **in memory only** when opening the file. The original file is
 never modified. This is intended for interoperability with files the user
 already owns.
 
+## Mixer and plug-ins
+
+The mixer opens as its own always-on-top window:
+
+- 16 channel strips, eight insert buses, four send returns and a fixed master.
+  Faders run 0–200 (100 = unity); mute/solo, pan, stereo meters and editable
+  names are per strip.
+- Each strip has a four-band parametric EQ, a stereo-linked compressor and a
+  spectrum view, plus eight VST insert slots and sends A–D.
+- VST2 and VST3 plug-ins load in-process; 32-bit VST2 plug-ins run in the
+  bundled `vst-host32.exe` helper so both bitnesses can be mixed in one chain.
+  Plug-in editors open in their own window and state is saved with the mixer
+  preset.
+- Automation can be written and read against the song timeline; curves are
+  stored per song path in `settings.json`.
+- The master strip shows a 4x oversampled true-peak read-out.
+
+## Dual-screen display
+
+With a second monitor connected, choose **Dual screen** to open a borderless,
+display-only window that fills that monitor. The **Window** submenu groups
+**Swap screens**, **Lyrics display**, **Chords display** and the secondary
+playlist/search panel; the assignment is remembered for the next launch. On a
+one-monitor machine the entry shows a message instead.
+
+## Chord display and editor
+
+Chord symbols written in MIDI text events become a five-box bar display; `%`
+repeats the previous chord, chords sharing a bar are joined with `|`, empty
+bars show `-`, and the panel follows the key transpose.
+
+`chord-editor` is a small standalone editor for those symbols. It shows two
+bars per row, plays through the same SoundFont engine, can guess chords from
+the notes, and writes one Text/Marker event per filled cell (saving replaces
+its own `Chords made with DontreeCrab Chord Editor` track). Keys: arrows move
+the selection, `F5`/`F6` play/pause and stop, `F7`/`F8` move a bar,
+`Page Up`/`Page Down` change page, `Ctrl+Z`/`Ctrl+Y` undo/redo, `Ctrl+S` save.
+
+## Playlist and library
+
+The playlist lives in `playlist.json` next to `settings.json` and is restored
+on the next launch without auto-play; missing files stay in the list until you
+remove them. **Import playlist…** / **Export playlist…** read and write the
+same JSON.
+
+The SQLite library indexes the configured folders (up to six levels), reuses
+rows whose size and modification time are unchanged, records missing files and
+keeps timestamped backups. The **Song Data** window loads it on a worker thread
+and releases the caches when it closes.
+
+## Tools
+
+`DontreeCrabTools` bundles the converters:
+
+- **MKC / CBK** — build `.mkc` or `.cbk` from NCN, KMID, KAR, MIDI, MKC or MKG.
+- **MKG** — pack a MIDI/MKC/CBK source with an Ogg full mix.
+- **GTMID** — pack a source with one to three guitar Ogg layers.
+
+The `mkg-pack` CLI shares the same packer:
+
+```powershell
+cargo run -p mkg-pack --bin mkg-pack -- pack "Songs\song.mid" --audio "Songs\song.ogg" --out "Songs\song.mkg"
+cargo run -p mkg-pack --bin mkg-pack -- validate song.mkg
+cargo run -p mkg-pack --bin mkg-pack -- inspect song.mkg
+```
+
+## Usage notice
+
+The first launch shows a **Things to know** notice with the same usage terms as
+**About → License**, then the first-time setup (SoundFont and song folders).
+Tick "Don't show this again" and press "I understand" to stop it.
+
 ## Testing
 
 ```sh
 cargo test --workspace
 ```
 
-The audio tests use any `.sf2` found in `soundfonts/` or `$KARAOKE_SF2` and
-skip cleanly when none is present. The MIDI fixtures under `testdata/` are
-synthetic and safe to redistribute.
+The audio tests use any `.sf2` found next to the executable or in `soundfonts/`
+or `$KARAOKE_SF2`, and skip cleanly when none is present. The MIDI fixtures
+under `testdata/` are synthetic and safe to redistribute.
 
 ## Packaging
 
@@ -244,10 +390,10 @@ synthetic and safe to redistribute.
 powershell -ExecutionPolicy Bypass -File scripts/build-release.ps1
 ```
 
-This creates `dist/DontreeCrab-<version>.zip` with the player, `mkc` CLI,
-`mkc-converter` GUI, README, MKC specification, translation catalogs, font
-licenses and the bundled language font packs. A `soundfonts/` placeholder is
-added; no SoundFont is bundled.
+This creates `dist/DontreeCrab-<version>.zip` with the player, DontreeCrabTools,
+the `mkc` CLI, `mkg-pack`, the chord editor, `vst-host32.exe`, README, format
+specifications, translation catalogs, font licenses, `THIRD_PARTY_NOTICES.md`,
+`licenses/` and `soundfonts/microgm.sf2` with its WTFPL text.
 
 ## Project layout
 
@@ -263,22 +409,42 @@ crates/
 │  │  ├─ kar.rs        KAR metadata + lyric extraction
 │  │  ├─ kmid.rs       embedded LyrHdr XML lyrics
 │  │  ├─ ncn.rs        .lyr/.cur loader
+│  │  ├─ mkc.rs        MKC package read/write
+│  │  ├─ cbk.rs        CBK package read/write
+│  │  ├─ mkg.rs        MKG package read/write
+│  │  ├─ gtmid.rs      GTMID package read/write
+│  │  ├─ mp3.rs        ID3 LyrHdr lyrics for MP3
 │  │  ├─ loader.rs     format sniffing
 │  │  ├─ soundfont.rs  .sf2 discovery
+│  │  ├─ library.rs    SQLite song database
 │  │  ├─ i18n.rs       runtime .po catalogs
 │  │  └─ audio/
 │  │     ├─ player.rs  synth + event scheduler + transport
+│  │     ├─ mixer.rs   strips, buses, sends, automation
+│  │     ├─ vst3.rs    VST3 plug-in hosting
+│  │     ├─ vst32.rs   32-bit VST2 helper bridge
+│  │     ├─ media.rs   MP3/MKG/GTMID audio sources
 │  │     ├─ output.rs  cpal output stream
 │  │     └─ wav.rs     offline render
 │  ├─ tests/           integration tests
 │  └─ examples/        melody and SoundFont inspection tools
-└─ player/             dontreecrab desktop app
-   ├─ build.rs         Windows icon and resources
-   └─ src/
-      ├─ main.rs       CLI (info / dump / lyrics / play / render)
-      ├─ gui.rs        eframe/egui player
-      ├─ icons.rs      embedded Lucide icon font
-      └─ assoc.rs      Windows file associations
+├─ player/             dontreecrab desktop app
+│  ├─ build.rs         Windows icon and resources
+│  └─ src/
+│     ├─ main.rs       CLI (info / dump / lyrics / play / render)
+│     ├─ gui.rs        eframe/egui player
+│     ├─ update.rs     GitHub release check and updater host
+│     ├─ displays.rs   dual-screen windows
+│     ├─ icons.rs      embedded Lucide icon font
+│     └─ assoc.rs      Windows file associations
+└─ tools/
+   ├─ mkc/             mkc CLI
+   ├─ mkc-gui/         MKC converter GUI
+   ├─ converter/       DontreeCrabTools (MKC / CBK / MKG / GTMID)
+   ├─ mkg-pack/        MKG pack/validate/inspect CLI
+   ├─ chord-editor/    chord symbol editor
+   ├─ vst-host32/      32-bit VST2 host process
+   └─ vst-test-plugin/ test plug-in
 
 testdata/               synthetic fixtures
 assets/ logo/ locales/  shared assets
@@ -297,4 +463,6 @@ MIT. See [LICENSE](LICENSE).
 Third-party assets and dependencies are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The embedded fonts are
 distributed under the SIL Open Font License 1.1 (Sarabun, E1234) and the ISC
-License (Lucide). No SoundFont or karaoke song is included.
+License (Lucide). The only SoundFont in the package is microGM, distributed
+under the WTFPL 2.0 (`licenses/WTFPL-2.0-microgm.txt`). No karaoke song is
+included.

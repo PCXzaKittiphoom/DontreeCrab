@@ -32,13 +32,16 @@ pub enum Icon {
     SkipBack,
     SkipForward,
     AudioLines,
-    Wrench,
+    Volume2,
     Image,
     Palette,
     Type,
     Info,
     ExternalLink,
     Database,
+    Monitor,
+    Search,
+    Timer,
 }
 
 impl Icon {
@@ -68,13 +71,16 @@ impl Icon {
             Self::SkipBack => "\u{e15f}",
             Self::SkipForward => "\u{e160}",
             Self::AudioLines => "\u{e55a}",
-            Self::Wrench => "\u{e1b1}",
+            Self::Volume2 => "\u{e1ab}",
             Self::Image => "\u{e0f6}",
             Self::Palette => "\u{e1dd}",
             Self::Type => "\u{e198}",
             Self::Info => "\u{e0f9}",
             Self::ExternalLink => "\u{e0b9}",
             Self::Database => "\u{e0ad}",
+            Self::Monitor => "\u{e11d}",
+            Self::Search => "\u{e151}",
+            Self::Timer => "\u{e1e0}",
         }
     }
 

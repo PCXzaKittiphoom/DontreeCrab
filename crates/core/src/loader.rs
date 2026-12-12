@@ -25,6 +25,60 @@ pub struct LoadOptions {
 /// `.kar` is always KAR. For a `.mid`, the NCN `.mid/.lyr/.cur` trio wins
 /// when its companions can be found; otherwise a file with an embedded
 /// `LyrHdr` payload is KMID, and anything left is an ordinary MIDI/KAR file.
+/// Read a CarbonKaraoke Bundle and feed its embedded NCN parts to the normal
+/// NCN lyric/cursor parser.
+fn load_cbk(path: &Path, opts: &LoadOptions) -> Result<Song> {
+    let bundle = crate::cbk::unpack(path).with_context(|| format!("reading {}", path.display()))?;
+    let doc = midi::parse(&bundle.mid, opts.encoding)
+        .with_context(|| format!("parsing embedded MIDI in {}", path.display()))?;
+    let info = vec![
+        "CBK (CarbonKaraoke Bundle) - .cbk".to_owned(),
+        format!("file: {}", path.display()),
+        format!("code: {}", bundle.metadata.code),
+        format!("midi: embedded ({} bytes)", bundle.mid.len()),
+        format!("lyrics: embedded ({} bytes)", bundle.lyr.len()),
+        format!("cursor: embedded ({} bytes)", bundle.cur.len()),
+    ];
+    let mut song = ncn::build_from_bytes(
+        doc,
+        &bundle.lyr,
+        &bundle.cur,
+        opts.encoding,
+        SourceFormat::Cbk,
+        info,
+        &path.display().to_string(),
+    )?;
+
+    // The header carries a copy of the NCN title/artist/key. Use it only when
+    // the embedded lyric file did not provide one.
+    if song
+        .title
+        .as_deref()
+        .is_none_or(|value| value.trim().is_empty())
+        && !bundle.metadata.title.trim().is_empty()
+    {
+        song.title = Some(bundle.metadata.title.trim().to_owned());
+    }
+    if song
+        .artist
+        .as_deref()
+        .is_none_or(|value| value.trim().is_empty())
+        && !bundle.metadata.artist.trim().is_empty()
+        && bundle.metadata.artist.trim() != "-"
+    {
+        song.artist = Some(bundle.metadata.artist.trim().to_owned());
+    }
+    if song
+        .key
+        .as_deref()
+        .is_none_or(|value| value.trim().is_empty())
+        && !bundle.metadata.tempo_key.trim().is_empty()
+    {
+        song.key = Some(bundle.metadata.tempo_key.trim().to_owned());
+    }
+    Ok(song)
+}
+
 pub fn load(path: &Path, opts: &LoadOptions) -> Result<Song> {
     let extension = path
         .extension()
@@ -32,6 +86,18 @@ pub fn load(path: &Path, opts: &LoadOptions) -> Result<Song> {
         .unwrap_or_default();
     if extension == "mkc" || opts.format == Some(SourceFormat::Mkc) {
         return crate::mkc::load_song(path, opts);
+    }
+    if extension == "mp3" || opts.format == Some(SourceFormat::Mp3) {
+        return crate::mp3::load_song(path);
+    }
+    if extension == "cbk" || opts.format == Some(SourceFormat::Cbk) {
+        return load_cbk(path, opts);
+    }
+    if extension == "mkg" || opts.format == Some(SourceFormat::Mkg) {
+        return crate::mkg::load_song(path, opts);
+    }
+    if extension == "gtmid" || opts.format == Some(SourceFormat::Gtmid) {
+        return crate::gtmid::load_song(path, opts);
     }
 
     let bytes = std::fs::read(path).with_context(|| format!("reading {}", path.display()))?;

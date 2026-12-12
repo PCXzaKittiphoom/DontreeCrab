@@ -22,6 +22,10 @@ pub struct SoundFont {
     pub(crate) sample_headers: Vec<SampleHeader>,
     pub(crate) presets: Vec<Preset>,
     pub(crate) instruments: Vec<Instrument>,
+    /// Auto Balance gain for each preset (indexed like `presets`).
+    pub(crate) balance_presets: Vec<f32>,
+    /// Auto Balance gain for each percussion key.
+    pub(crate) balance_drums: [f32; 128],
 }
 
 impl SoundFont {
@@ -47,21 +51,103 @@ impl SoundFont {
         }
 
         let info = SoundFontInfo::new(reader)?;
-        let sample_data = SoundFontSampleData::new(reader)?;
-        let parameters = SoundFontParameters::new(reader)?;
+        let mut sample_data = SoundFontSampleData::new(reader)?;
+        let parameters = SoundFontParameters::new(reader, &mut sample_data)?;
 
-        let sound_font = Self {
+        let mut sound_font = Self {
             info,
             bits_per_sample: sample_data.bits_per_sample,
             wave_data: sample_data.wave_data,
             sample_headers: parameters.sample_headers,
             presets: parameters.presets,
             instruments: parameters.instruments,
+            balance_presets: Vec::new(),
+            balance_drums: [1_f32; 128],
         };
 
         sound_font.sanity_check()?;
+        sound_font.compute_balance();
 
         Ok(sound_font)
+    }
+
+    /// Measure each preset and drum key so Auto Balance can bring them to a
+    /// common peak. Runs once, on the loader thread.
+    fn compute_balance(&mut self) {
+        let mut instrument_peak = vec![0_f32; self.instruments.len()];
+        let workers = std::thread::available_parallelism()
+            .map(|count| count.get())
+            .unwrap_or(1)
+            .clamp(1, 8)
+            .min(self.instruments.len().max(1));
+        let chunk = self.instruments.len().div_ceil(workers).max(1);
+        let instruments = &self.instruments;
+        let wave_data = &self.wave_data;
+        std::thread::scope(|scope| {
+            for (instrument_chunk, peak_chunk) in instruments
+                .chunks(chunk)
+                .zip(instrument_peak.chunks_mut(chunk))
+            {
+                scope.spawn(move || {
+                    for (instrument, slot) in instrument_chunk.iter().zip(peak_chunk.iter_mut()) {
+                        let mut peak = 0_f32;
+                        for region in &instrument.regions {
+                            let start = region.get_sample_start().max(0) as usize;
+                            let end =
+                                (region.get_sample_end().max(0) as usize).min(wave_data.len());
+                            if start >= end {
+                                continue;
+                            }
+                            // Find the integer peak first and convert once.
+                            // Dividing per sample made large SoundFonts take
+                            // seconds to load for no audible benefit.
+                            let mut raw_peak = 0_u16;
+                            for sample in &wave_data[start..end] {
+                                raw_peak = raw_peak.max(sample.unsigned_abs());
+                            }
+                            peak = peak.max(f32::from(raw_peak) / 32768.0);
+                        }
+                        *slot = peak;
+                    }
+                });
+            }
+        });
+
+        self.balance_presets = self
+            .presets
+            .iter()
+            .map(|preset| {
+                let mut peak = 0_f32;
+                for region in &preset.regions {
+                    if let Some(value) = instrument_peak.get(region.instrument) {
+                        peak = peak.max(*value);
+                    }
+                }
+                balance_gain(peak)
+            })
+            .collect();
+
+        self.balance_drums = [1_f32; 128];
+        for key in 0..128_usize {
+            let key_index = key as i32;
+            let mut peak = 0_f32;
+            for preset in &self.presets {
+                if preset.bank_number < 128 {
+                    continue;
+                }
+                for region in &preset.regions {
+                    if key_index < region.get_key_range_start()
+                        || key_index > region.get_key_range_end()
+                    {
+                        continue;
+                    }
+                    if let Some(value) = instrument_peak.get(region.instrument) {
+                        peak = peak.max(*value);
+                    }
+                }
+            }
+            self.balance_drums[key] = balance_gain(peak);
+        }
     }
 
     fn sanity_check(&self) -> Result<(), SoundFontError> {
@@ -123,6 +209,16 @@ impl SoundFont {
     pub fn get_instruments(&self) -> &[Instrument] {
         &self.instruments[..]
     }
+}
+
+/// Gain that brings a preset or drum peak to -3 dBFS. Boosts are capped at
+/// +12 dB and cuts at -26 dB so the balance never goes wild.
+fn balance_gain(peak: f32) -> f32 {
+    const TARGET: f32 = 0.707_945_8;
+    if !(peak > 0.000_1) {
+        return 1.0;
+    }
+    (TARGET / peak).clamp(0.05, 4.0)
 }
 
 #[cfg(test)]

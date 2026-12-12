@@ -64,6 +64,19 @@ pub struct LyricHit {
     pub preview: String,
 }
 
+/// Lowercases and strips combining marks (Thai tone marks and similar), so a
+/// query typed without accents still finds the song.
+pub fn search_key(text: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    let mut key = String::with_capacity(text.len());
+    for ch in text.to_lowercase().nfd() {
+        if !unicode_normalization::char::is_combining_mark(ch) {
+            key.push(ch);
+        }
+    }
+    key
+}
+
 /// Result of scanning the configured folder roots.
 #[derive(Debug, Default)]
 pub struct ScanOutcome {
@@ -82,6 +95,17 @@ pub struct Library {
     path: Option<PathBuf>,
     /// True when the FTS5 lyric index exists and can answer substring queries.
     fts: bool,
+    /// In-memory search keys for the popup search. Built on first use; cleared
+    /// whenever the rows change. Searching here (instead of SQL) lets the
+    /// query use the same case/tone-mark folding as the library window and
+    /// matches several words in any order.
+    search_cache: std::cell::RefCell<Option<Vec<SearchEntry>>>,
+}
+
+/// One row of the in-memory search cache.
+struct SearchEntry {
+    key: String,
+    hit: LyricHit,
 }
 
 impl Library {
@@ -108,6 +132,7 @@ impl Library {
             conn,
             path: Some(path.to_path_buf()),
             fts: false,
+            search_cache: std::cell::RefCell::new(None),
         };
         library.init_schema()?;
         Ok(library)
@@ -119,6 +144,7 @@ impl Library {
             conn: Connection::open_in_memory()?,
             path: None,
             fts: false,
+            search_cache: std::cell::RefCell::new(None),
         };
         library.init_schema()?;
         Ok(library)
@@ -296,6 +322,7 @@ impl Library {
     /// Replace scanned rows while keeping manual rows and marking vanished
     /// files as missing.
     pub fn upsert_scan(&mut self, songs: &[SongRecord], formats: &[&str]) -> Result<()> {
+        self.search_cache.borrow_mut().take();
         let tx = self.conn.transaction()?;
         for format in formats {
             tx.execute(
@@ -314,6 +341,7 @@ impl Library {
     /// rows of formats that were not scanned must disappear too. Songs added
     /// with the importer (`origin = "manual"`) are kept.
     pub fn rebuild_scan(&mut self, songs: &[SongRecord]) -> Result<()> {
+        self.search_cache.borrow_mut().take();
         let tx = self.conn.transaction()?;
         tx.execute("DELETE FROM songs WHERE origin = 'scan'", [])?;
         write_records(&tx, songs, "scan")?;
@@ -324,6 +352,7 @@ impl Library {
     /// Add or update specific songs without marking anything else as missing.
     /// Used by the Add a song importer, which does not scan a whole folder.
     pub fn insert_records(&mut self, songs: &[SongRecord]) -> Result<()> {
+        self.search_cache.borrow_mut().take();
         let tx = self.conn.transaction()?;
         write_records(&tx, songs, "manual")?;
         tx.commit()?;
@@ -335,6 +364,7 @@ impl Library {
     /// The caller decides whether the files themselves should be deleted;
     /// this only updates the database.
     pub fn delete_paths(&mut self, paths: &[PathBuf]) -> Result<usize> {
+        self.search_cache.borrow_mut().take();
         let tx = self.conn.transaction()?;
         let mut removed = 0;
         for path in paths {
@@ -343,6 +373,94 @@ impl Library {
         }
         tx.commit()?;
         Ok(removed)
+    }
+
+    /// Point a row at a new file the user located for a missing song.
+    ///
+    /// The code, title and artist stay as they were so the entry keeps its
+    /// identity; only the path, file name and file metadata change.
+    pub fn relink_song(&mut self, old_path: &Path, new_path: &Path) -> Result<()> {
+        self.search_cache.borrow_mut().take();
+        let old = old_path.to_string_lossy();
+        let new = new_path.to_string_lossy();
+        if old == new {
+            return Ok(());
+        }
+        let file_name = new_path
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let metadata = std::fs::metadata(new_path).ok();
+        let file_size = metadata
+            .as_ref()
+            .map(|meta| meta.len().min(i64::MAX as u64) as i64)
+            .unwrap_or(0);
+        let modified_at = metadata
+            .and_then(|meta| meta.modified().ok())
+            .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|age| age.as_secs().min(i64::MAX as u64) as i64)
+            .unwrap_or(0);
+        // Parse the new file so the row carries its title, key, tempo and
+        // duration instead of the old file's metadata. A file that cannot be
+        // parsed still relinks; only the path and file stamp change.
+        let parsed = load(new_path, &LoadOptions::default())
+            .ok()
+            .map(|song| record_from_song(new_path, &song, "all"));
+        let tx = self.conn.transaction()?;
+        // If the destination is already indexed, drop that row first: the
+        // stale entry is the one the user is relinking.
+        tx.execute(
+            "DELETE FROM songs WHERE path = ?1 AND path <> ?2",
+            params![new.as_ref(), old.as_ref()],
+        )?;
+        match parsed {
+            Some(record) => {
+                tx.execute(
+                    "UPDATE songs
+                     SET path = ?1, file_name = ?2, title = ?3, artist = ?4,
+                         key = ?5, tempo = ?6, bars = ?7, duration_ms = ?8,
+                         language = ?9, vocal_channel = ?10, year = ?11,
+                         creator = ?12, lyr_preview = ?13, file_size = ?14,
+                         modified_at = ?15, missing = 0
+                     WHERE path = ?16",
+                    params![
+                        new.as_ref(),
+                        file_name,
+                        record.title,
+                        record.artist,
+                        record.key,
+                        record.tempo,
+                        record.bars,
+                        record.duration_ms as i64,
+                        record.language,
+                        record.vocal_channel,
+                        record.year,
+                        record.creator,
+                        record.lyr_preview,
+                        file_size,
+                        modified_at,
+                        old.as_ref()
+                    ],
+                )?;
+            }
+            None => {
+                tx.execute(
+                    "UPDATE songs
+                     SET path = ?1, file_name = ?2, file_size = ?3, modified_at = ?4,
+                         missing = 0
+                     WHERE path = ?5",
+                    params![
+                        new.as_ref(),
+                        file_name,
+                        file_size,
+                        modified_at,
+                        old.as_ref()
+                    ],
+                )?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
     }
 
     /// Every row in browse order.
@@ -379,93 +497,82 @@ impl Library {
     /// Queries of three characters or more use the trigram index. Shorter ones
     /// cannot use it and a full scan costs about a quarter of a second in a
     /// 100k-song library, so they return nothing while the user types.
+    /// Find songs by code, file name, title or artist.
+    ///
+    /// Every word must appear somewhere in those fields, in any order. The
+    /// comparison folds case and combining marks, so typing Thai without its
+    /// tone marks (or Latin without accents) still finds the song. The rows are
+    /// cached in memory once, which keeps repeated typing instant.
     pub fn search(&self, query: &str, limit: usize) -> Result<Vec<LyricHit>> {
-        let query = query.trim();
-        if query.is_empty() || limit == 0 || query.chars().count() < 3 {
+        let words: Vec<String> = search_key(query)
+            .split_whitespace()
+            .map(str::to_owned)
+            .collect();
+        if words.is_empty() || limit == 0 {
             return Ok(Vec::new());
         }
-        let Some(matched) = self.fts_match(query) else {
-            return self.search_with_like(query, limit);
+        if self.search_cache.borrow().is_none() {
+            let entries = self.load_search_entries()?;
+            *self.search_cache.borrow_mut() = Some(entries);
+        }
+        let cache = self.search_cache.borrow();
+        let Some(entries) = cache.as_ref() else {
+            return Ok(Vec::new());
         };
-        // Bounding the candidates keeps a very common word cheap even in a
-        // 100k-song library.
-        let candidates = limit.saturating_mul(20).clamp(200, 4_000);
-        let mut statement = self
-            .conn
-            .prepare("SELECT rowid FROM songs_fts WHERE songs_fts MATCH ?1 LIMIT ?2")?;
-        let ids: Vec<i64> = statement
-            .query_map(params![matched, candidates as i64], |row| row.get(0))?
-            .collect::<rusqlite::Result<_>>()?;
-        if ids.is_empty() {
-            return Ok(Vec::new());
-        }
-
-        let list = join_ids(&ids);
-        let mut statement = self.conn.prepare(&format!(
-            "SELECT id FROM songs
-             WHERE id IN ({list}) AND missing = 0
-             ORDER BY code COLLATE NOCASE, format
-             LIMIT ?1"
-        ))?;
-        let ordered: Vec<i64> = statement
-            .query_map(params![limit as i64], |row| row.get(0))?
-            .collect::<rusqlite::Result<_>>()?;
-        if ordered.is_empty() {
-            return Ok(Vec::new());
-        }
-
-        let list = join_ids(&ordered);
-        let mut statement = self.conn.prepare(&format!(
-            "SELECT code, format, path, title, artist, key, tempo, bars,
-                    COALESCE(lyr_preview, '')
-             FROM songs
-             WHERE id IN ({list})
-             ORDER BY code COLLATE NOCASE, format"
-        ))?;
-        let mut hits = Vec::new();
-        for row in statement.query_map([], hit_row)? {
-            hits.push(row?);
-        }
-        Ok(hits)
+        Ok(entries
+            .iter()
+            .filter(|entry| words.iter().all(|word| entry.key.contains(word)))
+            .take(limit)
+            .map(|entry| entry.hit.clone())
+            .collect())
     }
 
-    /// The plain `LIKE` scan, used for short queries and libraries without an
-    /// FTS index.
-    fn search_with_like(&self, query: &str, limit: usize) -> Result<Vec<LyricHit>> {
-        let pattern = format!("%{}%", escape_like(&query.to_lowercase()));
+    fn load_search_entries(&self) -> Result<Vec<SearchEntry>> {
         let mut statement = self.conn.prepare(
-            "SELECT code, format, path, title, artist, key, tempo, bars,
+            "SELECT code, format, path, file_name, title, artist, key, tempo, bars,
                     COALESCE(lyr_preview, '')
              FROM songs
              WHERE missing = 0
-               AND (LOWER(title) LIKE ?1 ESCAPE '\\'
-                    OR LOWER(artist) LIKE ?1 ESCAPE '\\'
-                    OR LOWER(code) LIKE ?1 ESCAPE '\\'
-                    OR LOWER(file_name) LIKE ?1 ESCAPE '\\')
-             ORDER BY code COLLATE NOCASE
-             LIMIT ?2",
+             ORDER BY code COLLATE NOCASE, format",
         )?;
-        let mut hits = Vec::new();
-        for row in statement.query_map(params![pattern, limit as i64], hit_row)? {
-            hits.push(row?);
+        let mut entries = Vec::new();
+        for row in statement.query_map([], |row| {
+            let code: String = row.get(0)?;
+            let format: String = row.get(1)?;
+            let path: String = row.get(2)?;
+            let file_name: String = row.get(3)?;
+            let title: String = row.get(4)?;
+            let artist: String = row.get(5)?;
+            let key_field: Option<String> = row.get(6)?;
+            let tempo: Option<f64> = row.get(7)?;
+            let bars: Option<u32> = row.get(8)?;
+            let preview: String = row.get(9)?;
+            let mut key = String::with_capacity(file_name.len() + title.len() + artist.len() + 32);
+            key.push_str(&search_key(&code));
+            key.push(' ');
+            key.push_str(&search_key(&file_name));
+            key.push(' ');
+            key.push_str(&search_key(&title));
+            key.push(' ');
+            key.push_str(&search_key(&artist));
+            Ok(SearchEntry {
+                key,
+                hit: LyricHit {
+                    code,
+                    format,
+                    path: PathBuf::from(path),
+                    title,
+                    artist,
+                    key: key_field,
+                    tempo,
+                    bars,
+                    preview,
+                },
+            })
+        })? {
+            entries.push(row?);
         }
-        Ok(hits)
-    }
-
-    /// A quoted FTS5 phrase for the trigram index, or `None` when the index
-    /// cannot answer the query and `LIKE` must be used.
-    fn fts_match(&self, query: &str) -> Option<String> {
-        if !self.fts || query.chars().count() < 3 {
-            return None;
-        }
-        if !query.chars().any(char::is_alphanumeric) {
-            return None;
-        }
-        // A quote would need FTS5 escaping; the plain scan is safer there.
-        if query.contains('"') {
-            return None;
-        }
-        Some(format!("\"{query}\""))
+        Ok(entries)
     }
 
     /// Number of songs that can be browsed (not missing).
@@ -575,6 +682,7 @@ impl Library {
     /// Check every row against the filesystem and update its `missing` flag.
     /// Returns `(newly_missing, restored)`.
     pub fn mark_missing_files(&mut self) -> Result<(usize, usize)> {
+        self.search_cache.borrow_mut().take();
         let mut statement = self.conn.prepare("SELECT id, path, missing FROM songs")?;
         let rows = statement.query_map([], |row| {
             Ok((
@@ -631,27 +739,6 @@ fn song_row(row: &Row<'_>) -> rusqlite::Result<SongRecord> {
         modified_at: row.get(16)?,
         missing: row.get::<_, i64>(17)? != 0,
     })
-}
-
-/// One search result row.
-fn hit_row(row: &Row<'_>) -> rusqlite::Result<LyricHit> {
-    Ok(LyricHit {
-        code: row.get(0)?,
-        format: row.get(1)?,
-        path: PathBuf::from(row.get::<_, String>(2)?),
-        title: row.get(3)?,
-        artist: row.get(4)?,
-        key: row.get(5)?,
-        tempo: row.get(6)?,
-        bars: row.get::<_, Option<i64>>(7)?.map(|value| value as u32),
-        preview: row.get(8)?,
-    })
-}
-
-/// Comma-separated row ids for an `IN (...)` list. The values are integers
-/// from SQLite, so they need no quoting.
-fn join_ids(ids: &[i64]) -> String {
-    ids.iter().map(i64::to_string).collect::<Vec<_>>().join(",")
 }
 
 fn write_records(tx: &Transaction<'_>, songs: &[SongRecord], origin: &str) -> Result<()> {
@@ -875,7 +962,14 @@ fn is_song_for_kind(path: &Path, kind: &str) -> bool {
         "kar" => extension == "kar",
         "ncn" | "kmid" => extension == "mid" || extension == "midi",
         "mkc" => extension == "mkc",
-        _ => matches!(extension.as_str(), "kar" | "mid" | "midi" | "mkc"),
+        "cbk" => extension == "cbk",
+        "mkg" => extension == "mkg",
+        "gtmid" => extension == "gtmid",
+        "mp3" => extension == "mp3",
+        _ => matches!(
+            extension.as_str(),
+            "kar" | "mid" | "midi" | "mkc" | "cbk" | "mkg" | "gtmid" | "mp3"
+        ),
     }
 }
 
@@ -907,14 +1001,18 @@ pub fn record_from_song(path: &Path, song: &Song, kind: &str) -> SongRecord {
         SourceFormat::Kmid => "kmid",
         SourceFormat::Midi => "midi",
         SourceFormat::Mkc => "mkc",
+        SourceFormat::Cbk => "cbk",
+        SourceFormat::Mkg => "mkg",
+        SourceFormat::Mp3 => "mp3",
+        SourceFormat::Gtmid => "gtmid",
     };
     let format = match kind {
-        "ncn" | "kmid" | "kar" | "mkc" => kind,
+        "ncn" | "kmid" | "kar" | "mkc" | "cbk" | "mkg" | "gtmid" => kind,
         _ => detected,
     };
     let (language, vocal_channel) = match format {
-        "ncn" | "kar" => (Some("th".to_owned()), Some(9)),
-        "kmid" | "mkc" => (song.language.clone(), song.vocal_channel),
+        "ncn" | "kar" | "cbk" => (Some("th".to_owned()), Some(9)),
+        "kmid" | "mkc" | "mkg" | "gtmid" => (song.language.clone(), song.vocal_channel),
         _ => (None, None),
     };
     let metadata = std::fs::metadata(path).ok();
@@ -974,13 +1072,6 @@ pub fn bar_count(song: &Song) -> Option<u32> {
     Some(meter.position_at_tick(last_tick).bar)
 }
 
-fn escape_like(value: &str) -> String {
-    value
-        .replace('\\', "\\\\")
-        .replace('%', "\\%")
-        .replace('_', "\\_")
-}
-
 fn lyric_preview(song: &Song) -> Option<String> {
     let mut preview = String::new();
     for line in song.lyric_lines.iter().take(5) {
@@ -1035,6 +1126,31 @@ mod tests {
     }
 
     #[test]
+    fn relinks_a_missing_song_to_a_new_file() {
+        let mut library = Library::open_in_memory().unwrap();
+        let mut song = record("1001");
+        song.path = std::env::temp_dir().join("dontreecrab-missing-1001.mid");
+        song.missing = true;
+        library.insert_records(&[song.clone()]).unwrap();
+
+        let dir = std::env::temp_dir().join("dontreecrab-relink-test");
+        std::fs::create_dir_all(&dir).unwrap();
+        let target = dir.join("found.mid");
+        std::fs::write(&target, b"MThd").unwrap();
+
+        library.relink_song(&song.path, &target).unwrap();
+        let rows = library.songs().unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].path, target);
+        assert_eq!(rows[0].file_name, "found.mid");
+        assert!(!rows[0].missing);
+        assert_eq!(rows[0].code, "1001");
+        assert_eq!(rows[0].file_size, 4);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn deletes_specific_songs_by_path() {
         let mut library = Library::open_in_memory().unwrap();
         let first = record("1001");
@@ -1059,6 +1175,19 @@ mod tests {
             assert_eq!(hits.len(), 1, "{query}");
             assert_eq!(hits[0].code, "1001");
             assert_eq!(hits[0].preview, "preview");
+        }
+    }
+
+    #[test]
+    fn searches_words_in_any_order_without_accents() {
+        let mut library = Library::open_in_memory().unwrap();
+        let mut song = record("1001");
+        song.title = "Caf\u{e9} Blue Moon".to_owned();
+        library.insert_records(&[song]).unwrap();
+        for query in ["moon cafe", "CAFE moon", "blue"] {
+            let hits = library.search(query, 10).unwrap();
+            assert_eq!(hits.len(), 1, "{query}");
+            assert_eq!(hits[0].code, "1001");
         }
     }
 
@@ -1362,6 +1491,47 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(outcome.songs.len(), 1, "scan errors: {:?}", outcome.errors);
         assert_eq!(outcome.songs[0].format, "ncn");
+    }
+
+    #[test]
+    fn scans_cbk_bundles_as_their_own_format() {
+        let dir = std::env::temp_dir().join(format!("dontreecrab-cbk-scan-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+
+        let track: &[u8] = &[
+            0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20, 0x00, 0x90, 0x3C, 0x64, 0x83, 0x60, 0x80,
+            0x3C, 0x00, 0x00, 0xFF, 0x2F, 0x00,
+        ];
+        let mut mid = Vec::new();
+        mid.extend_from_slice(b"MThd");
+        mid.extend_from_slice(&6u32.to_be_bytes());
+        mid.extend_from_slice(&0u16.to_be_bytes());
+        mid.extend_from_slice(&1u16.to_be_bytes());
+        mid.extend_from_slice(&384u16.to_be_bytes());
+        mid.extend_from_slice(b"MTrk");
+        mid.extend_from_slice(&(track.len() as u32).to_be_bytes());
+        mid.extend_from_slice(track);
+
+        let lyr = b"Test Song\nArtist\nC\n\nHello\n".to_vec();
+        let cur = vec![0xFF, 0xFF];
+        let metadata = crate::cbk::CbkMetadata {
+            code: "TEST01".to_owned(),
+            title: "Test Song".to_owned(),
+            artist: "Artist".to_owned(),
+            tempo_key: "C".to_owned(),
+            bpm: 120,
+            lyric_preview: "Hello".to_owned(),
+            midi_intro_hash: 0,
+        };
+        crate::cbk::pack(&dir.join("TEST01.cbk"), &metadata, &mid, &lyr, &cur).unwrap();
+
+        let outcome = scan_folders(&[("cbk".to_owned(), dir.clone())], &[], &|_, _| {});
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(outcome.songs.len(), 1, "scan errors: {:?}", outcome.errors);
+        assert_eq!(outcome.songs[0].format, "cbk");
+        assert_eq!(outcome.songs[0].language.as_deref(), Some("th"));
+        assert_eq!(outcome.songs[0].vocal_channel, Some(9));
     }
 
     #[test]

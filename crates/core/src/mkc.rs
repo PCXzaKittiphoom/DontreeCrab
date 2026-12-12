@@ -292,6 +292,10 @@ pub fn format_prefix(format: SourceFormat) -> &'static str {
         SourceFormat::Kar => "KAR",
         SourceFormat::Midi => "MIDI",
         SourceFormat::Mkc => MKC_PREFIX,
+        SourceFormat::Cbk => "CBK",
+        SourceFormat::Mkg => "MKG",
+        SourceFormat::Gtmid => "GTMID",
+        SourceFormat::Mp3 => "MP3",
     }
 }
 
@@ -303,6 +307,10 @@ pub fn format_name(format: SourceFormat) -> &'static str {
         SourceFormat::Kar => "kar",
         SourceFormat::Midi => "midi",
         SourceFormat::Mkc => "mkc",
+        SourceFormat::Cbk => "cbk",
+        SourceFormat::Mkg => "mkg",
+        SourceFormat::Gtmid => "gtmid",
+        SourceFormat::Mp3 => "mp3",
     }
 }
 
@@ -320,6 +328,9 @@ pub fn format_root(path: &Path) -> Option<(PathBuf, SourceFormat)> {
             "KAR" => SourceFormat::Kar,
             "MIDI" => SourceFormat::Midi,
             "MKC" => SourceFormat::Mkc,
+            "CBK" => SourceFormat::Cbk,
+            "MKG" => SourceFormat::Mkg,
+            "GTMID" => SourceFormat::Gtmid,
             _ => continue,
         };
         return Some((ancestor.to_path_buf(), format));
@@ -344,6 +355,17 @@ pub fn default_output_root(source: &Path) -> PathBuf {
 
 /// Destination of one source song under a base folder.
 pub fn output_path(source: &Path, output_root: &Path) -> PathBuf {
+    output_path_for(source, output_root, MKC_PREFIX, MKC_EXTENSION)
+}
+
+/// Destination of one source song for another container format (for example
+/// CBK), using the same relative layout and prefix-folder rule as MKC.
+pub fn output_path_for(
+    source: &Path,
+    output_root: &Path,
+    prefix: &str,
+    extension: &str,
+) -> PathBuf {
     let relative = if let Some((root, format)) = format_root(source) {
         let relative = source
             .strip_prefix(&root)
@@ -362,9 +384,9 @@ pub fn output_path(source: &Path, output_root: &Path) -> PathBuf {
         .map(|stem| stem.to_string_lossy().into_owned())
         .unwrap_or_else(|| "song".to_owned());
     output_root
-        .join(MKC_PREFIX)
+        .join(prefix)
         .join(parent)
-        .join(format!("{stem}.{MKC_EXTENSION}"))
+        .join(format!("{stem}.{extension}"))
 }
 
 fn strip_song_component(relative: &Path) -> PathBuf {

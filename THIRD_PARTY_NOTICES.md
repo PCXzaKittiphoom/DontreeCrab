@@ -67,6 +67,8 @@ cargo about generate about.hbs > THIRD_PARTY_LICENSES.html
 or inspect each crate's metadata with `cargo metadata`. The short table above is
 not a substitute for the license texts shipped by the crates.
 
-No SoundFont (`.sf2`) and no karaoke song or lyric is distributed with this
-repository. MIDI files under `testdata/` were generated from scratch for the
-test suite.
+The release ships the `microGM` SoundFont (`soundfonts/microgm.sf2`,
+distributed under the WTFPL 2.0 — see `licenses/WTFPL-2.0-microgm.txt` and
+`soundfonts/microGM-LICENSE.txt` in the package). No karaoke song or lyric is
+distributed with this repository. MIDI files under `testdata/` were generated
+from scratch for the test suite.

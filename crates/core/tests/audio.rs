@@ -75,7 +75,7 @@ fn renders_audible_audio_at_44k_stereo() {
 }
 
 #[test]
-fn eq_and_effect_settings_keep_the_mix_audible() {
+fn effect_settings_keep_the_mix_audible() {
     let Some(sf) = soundfont() else {
         eprintln!("skipping: no .sf2 found in soundfonts/ or KARAOKE_SF2");
         return;
@@ -83,7 +83,6 @@ fn eq_and_effect_settings_keep_the_mix_audible() {
 
     let song = load(&sample("sample.kar"), &LoadOptions::default()).unwrap();
     let mut player = Player::new(&song, sf, 44_100, 0).unwrap();
-    player.set_eq(true, 9.0, -6.0, 6.0);
     player.set_effect_sends(true, 0.5, 0.0, 0.25, 1.0);
     player.play();
     player.seek(30_000_000);
@@ -93,12 +92,15 @@ fn eq_and_effect_settings_keep_the_mix_audible() {
     player.fill(&mut left, &mut right);
 
     let level = rms(&left, &right);
-    assert!(level > 0.001, "EQ made the output silent (rms={level})");
+    assert!(
+        level > 0.001,
+        "effects made the output silent (rms={level})"
+    );
     assert!(
         left.iter()
             .chain(right.iter())
             .all(|s| s.is_finite() && s.abs() < 2.0),
-        "EQ/effects produced invalid samples"
+        "effects produced invalid samples"
     );
 
     // Turning the effects off must not silence the music itself.
@@ -123,21 +125,21 @@ fn seek_moves_the_clock() {
     let song = load(&sample("sample.kar"), &LoadOptions::default()).unwrap();
     let mut player = Player::new(&song, sf, 44_100, 0).unwrap();
 
-    player.seek(60_000_000);
-    assert!((player.position_us() as i64 - 60_000_000).abs() < 1_000);
+    player.seek(20_000_000);
+    assert!((player.position_us() as i64 - 20_000_000).abs() < 1_000);
 
     player.play();
     let mut left = vec![0.0f32; 4_410];
     let mut right = vec![0.0f32; 4_410];
     player.fill(&mut left, &mut right);
-    assert!((player.position_us() as i64 - 60_100_000).abs() < 2_000);
+    assert!((player.position_us() as i64 - 20_100_000).abs() < 2_000);
 
     player.seek(0);
     assert_eq!(player.position_us(), 0);
 }
 
 #[test]
-fn pause_emits_silence_and_freezes_the_clock() {
+fn pause_freezes_the_clock_but_keeps_auditioning_notes() {
     let Some(sf) = soundfont() else {
         eprintln!("skipping: no .sf2 found in soundfonts/ or KARAOKE_SF2");
         return;
@@ -155,7 +157,21 @@ fn pause_emits_silence_and_freezes_the_clock() {
     player.pause();
     player.fill(&mut left, &mut right);
     assert_eq!(player.position_us(), before);
-    assert!(left.iter().chain(right.iter()).all(|s| *s == 0.0));
+
+    // The paused stream keeps the synthesizer alive so the controller's
+    // virtual piano still sounds, without moving the playhead.
+    player.audition_note_on(0, 60, 100);
+    player.fill(&mut left, &mut right);
+    let level = rms(&left, &right);
+    assert!(
+        level > 0.0002,
+        "paused keyboard note is silent (rms={level})"
+    );
+    assert_eq!(player.position_us(), before);
+
+    player.audition_note_off(0, 60);
+    player.fill(&mut left, &mut right);
+    assert_eq!(player.position_us(), before);
 }
 
 #[test]

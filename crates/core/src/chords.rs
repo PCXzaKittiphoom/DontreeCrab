@@ -483,6 +483,9 @@ mod tests {
                 })
                 .collect(),
             vocal_channel: None,
+            vocal_right: false,
+            media_stereo: false,
+            vocal_auto: false,
             year: None,
             creator: None,
         }

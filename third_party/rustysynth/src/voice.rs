@@ -55,8 +55,12 @@ pub(crate) struct Voice {
     velocity: i32,
     /// Extra pitch offset in semitones, used for per-note drum tuning.
     pitch_offset: f32,
+    /// Font this voice reads its sample data from (0 = the main SoundFont).
+    font_index: usize,
 
     note_gain: f32,
+    /// Auto Balance gain applied on top of the note gain.
+    balance_gain: f32,
 
     cutoff: f32,
     resonance: f32,
@@ -109,7 +113,9 @@ impl Voice {
             key: 0,
             velocity: 0,
             pitch_offset: 0_f32,
+            font_index: 0,
             note_gain: 0_f32,
+            balance_gain: 1_f32,
             cutoff: 0_f32,
             resonance: 0_f32,
             vib_lfo_to_pitch: 0_f32,
@@ -250,7 +256,8 @@ impl Voice {
         let ve = channel_info.get_volume() * channel_info.get_expression();
         let channel_gain = ve * ve;
 
-        let mut mix_gain = self.note_gain * channel_gain * self.vol_env.get_value();
+        let mut mix_gain =
+            self.note_gain * self.balance_gain * channel_gain * self.vol_env.get_value();
         if self.dynamic_volume {
             let decibels = self.mod_lfo_to_volume * self.mod_lfo.get_value();
             mix_gain *= SoundFontMath::decibels_to_linear(decibels);
@@ -323,6 +330,20 @@ impl Voice {
     /// Adds a pitch offset in semitones (used by the drum tuner).
     pub(crate) fn set_pitch_offset(&mut self, semitones: f32) {
         self.pitch_offset = semitones;
+    }
+
+    /// Selects the SoundFont whose wave data this voice reads.
+    pub(crate) fn set_font_index(&mut self, index: usize) {
+        self.font_index = index;
+    }
+
+    pub(crate) fn font_index(&self) -> usize {
+        self.font_index
+    }
+
+    /// Sets the Auto Balance gain for this voice.
+    pub(crate) fn set_balance_gain(&mut self, gain: f32) {
+        self.balance_gain = gain;
     }
 
     pub(crate) fn priority(&self) -> f32 {

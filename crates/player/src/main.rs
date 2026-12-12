@@ -10,15 +10,17 @@ use std::time::Duration;
 use anyhow::Result;
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use karaoke_player::audio::wav;
-use karaoke_player::audio::{self, Command, Player};
+use karaoke_player::audio::{self, Command, OutputOptions, Player};
 use karaoke_player::model::Song;
 use karaoke_player::text::EncodingChoice;
 use karaoke_player::{EventKind, LoadOptions, SourceFormat, load, soundfont};
 
 mod assoc;
+mod displays;
 mod fonts;
 mod gui;
 mod icons;
+mod update;
 #[cfg(windows)]
 mod vst_editor;
 
@@ -60,6 +62,23 @@ enum CliCommand {
     },
     /// Remove the file associations created by `associate`
     Unassociate,
+    /// Internal: replace files after the parent process exits
+    #[command(hide = true)]
+    ApplyUpdate(ApplyUpdateArgs),
+}
+
+#[derive(Args)]
+struct ApplyUpdateArgs {
+    #[arg(long)]
+    source: PathBuf,
+    #[arg(long)]
+    zip: Option<PathBuf>,
+    #[arg(long)]
+    target: PathBuf,
+    #[arg(long)]
+    relaunch: PathBuf,
+    #[arg(long)]
+    parent: u32,
 }
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
@@ -144,7 +163,7 @@ struct PlayArgs {
     #[command(flatten)]
     common: Common,
 
-    /// SoundFont (.sf2). Defaults to $KARAOKE_SF2 or ./soundfonts/*.sf2
+    /// SoundFont (.sf2/.sf3). Defaults to $KARAOKE_SF2 or ./soundfonts/*.sf2
     #[arg(long, value_name = "PATH")]
     sf2: Option<PathBuf>,
 
@@ -174,7 +193,7 @@ struct RenderArgs {
     #[arg(short, long, default_value = "out.wav")]
     output: PathBuf,
 
-    /// SoundFont (.sf2). Defaults to $KARAOKE_SF2 or ./soundfonts/*.sf2
+    /// SoundFont (.sf2/.sf3). Defaults to $KARAOKE_SF2 or ./soundfonts/*.sf2
     #[arg(long, value_name = "PATH")]
     sf2: Option<PathBuf>,
 
@@ -200,6 +219,14 @@ struct RenderArgs {
 }
 
 fn main() -> Result<()> {
+    // Keep a crash breadcrumb for GUI runs: a panic inside a Win32 callback
+    // cannot unwind normally, but the hook still runs and records where it
+    // happened before Windows terminates the process.
+    std::panic::set_hook(Box::new(|info| {
+        let text = format!("{info}\n\n{}", std::backtrace::Backtrace::force_capture());
+        let path = std::env::temp_dir().join("DontreeCrab-panic.log");
+        let _ = std::fs::write(path, text);
+    }));
     prepare_console();
     let cli = Cli::parse();
     match cli.command {
@@ -212,6 +239,16 @@ fn main() -> Result<()> {
         Some(CliCommand::Play(args)) => cmd_play(args),
         Some(CliCommand::Render(args)) => cmd_render(args),
         Some(CliCommand::Gui { files }) => gui::run(files).map_err(|e| anyhow::anyhow!("gui: {e}")),
+        Some(CliCommand::ApplyUpdate(args)) => {
+            update::apply_update(
+                &args.source,
+                args.zip.as_deref(),
+                &args.target,
+                &args.relaunch,
+                args.parent,
+            );
+            Ok(())
+        }
         Some(CliCommand::Associate { mid }) => {
             let exe = std::env::current_exe()?;
             assoc::associate(&exe, mid)?;
@@ -435,13 +472,13 @@ fn cmd_play(args: PlayArgs) -> Result<()> {
     let transpose = args.transpose;
 
     let handle = audio::start(
-        |rate| {
+        |rate, _channels| {
             let mut player = Player::new(&song, sound_font.clone(), rate, transpose)?;
             player.set_volume(volume);
             Ok(player)
         },
         position.clone(),
-        0,
+        &OutputOptions::default(),
     )?;
     let sender = handle.commands.clone();
 
@@ -564,6 +601,10 @@ fn format_name(format: SourceFormat) -> &'static str {
         SourceFormat::Kmid => "KMID (embedded lyrics)",
         SourceFormat::Midi => "MIDI (plain)",
         SourceFormat::Mkc => "MKC (MIDI Karaoke Container)",
+        SourceFormat::Cbk => "CBK (CarbonKaraoke Bundle)",
+        SourceFormat::Mkg => "MKG (Midi Karaoke OGG)",
+        SourceFormat::Gtmid => "GTMID (Guitar live OGG)",
+        SourceFormat::Mp3 => "MP3 (karaoke audio)",
     }
 }
 

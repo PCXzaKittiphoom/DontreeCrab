@@ -4,6 +4,8 @@ members = [
     "crates/player",
     "crates/tools/mkc",
     "crates/tools/mkc-gui",
+    "crates/tools/converter",
+    "crates/tools/mkg-pack",
     "crates/tools/chord-editor",
     "crates/tools/vst-host32",
     "crates/tools/vst-test-plugin",
@@ -15,15 +17,17 @@ default-members = ["crates/player"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.3"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/PCXzaKittiphoom/DontreeCrab"
 homepage = "https://github.com/PCXzaKittiphoom/DontreeCrab"
-description = "DontreeCrab - MIDI karaoke player for KAR, NCN and KMID files"
+description = "DontreeCrab - MIDI/MP3 karaoke player for KAR, NCN, KMID, MKC, CBK, MKG and MP3 files"
 
 [workspace.dependencies]
 anyhow = "1"
+base64 = "0.22"
+brotli = "9.1.3"
 clap = { version = "4", features = ["derive"] }
 cpal = "0.18.2"
 directories = "6.0.0"
@@ -36,14 +40,29 @@ midir = "0.11"
 midly = "0.5"
 rfd = "0.17.2"
 roxmltree = "0.21"
+rtrb = "0.3"
 rustysynth = { path = "third_party/rustysynth" }
 rusqlite = { version = "0.42", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+semver = "1"
+sha2 = "0.10"
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm"] }
 unicode-normalization = "0.1"
 unicode-segmentation = "1"
-windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi"] }
+ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
+vst3-host = { version = "0.11.1", default-features = false, features = ["process-isolation"] }
+windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi"] }
 winreg = "0.56.0"
+wsola = "0.3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# Local patch: vst3-host drops component↔controller messages that a plug-in
+# pushes from its processing thread (VST3's connection point is UI-thread
+# only). The vendored copy queues them and delivers them on the UI thread so
+# FabFilter-style meters, gain-reduction readouts and analysers update.
+[patch.crates-io]
+vst3-host = { path = "third_party/vst3-host" }
 
 [profile.release]
 lto = true

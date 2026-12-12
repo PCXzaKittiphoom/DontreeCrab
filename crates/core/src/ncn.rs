@@ -122,14 +122,45 @@ pub fn build(
     cur_path: &Path,
     enc: EncodingChoice,
 ) -> Result<Song> {
-    let lyric_text = decode(&std::fs::read(lyr_path)?, enc);
-    let cursor = read_cursor(&std::fs::read(cur_path)?);
+    let lyr = std::fs::read(lyr_path)?;
+    let cur = std::fs::read(cur_path)?;
+    let info = vec![
+        "NCN (Nick Karaoke) - .mid + .lyr + .cur".to_owned(),
+        format!("midi: {}", mid_path.display()),
+        format!("lyrics: {}", lyr_path.display()),
+        format!("cursor: {}", cur_path.display()),
+    ];
+    build_from_bytes(
+        doc,
+        &lyr,
+        &cur,
+        enc,
+        SourceFormat::Ncn,
+        info,
+        &lyr_path.display().to_string(),
+    )
+}
+
+/// Build a song from NCN lyric and cursor bytes. CBK uses this after
+/// decompressing its payload, so the three-file and single-file formats share
+/// exactly the same lyric/cursor parser.
+pub fn build_from_bytes(
+    doc: MidiDoc,
+    lyr_bytes: &[u8],
+    cur_bytes: &[u8],
+    enc: EncodingChoice,
+    format: SourceFormat,
+    info: Vec<String>,
+    source_label: &str,
+) -> Result<Song> {
+    let lyric_text = decode(lyr_bytes, enc);
+    let cursor = read_cursor(cur_bytes);
 
     let mut lines = split_lines(&lyric_text);
     if lines.len() < 5 {
         bail!(
             "{}: expected title/artist/key/blank header, found {} lines",
-            lyr_path.display(),
+            source_label,
             lines.len()
         );
     }
@@ -180,20 +211,13 @@ pub fn build(
     let lyric_lines = build_lines(raw_lines, doc.duration_us);
     let chords = crate::chords::extract(&doc, enc);
 
-    let info = vec![
-        "NCN (Nick Karaoke) - .mid + .lyr + .cur".to_owned(),
-        format!("midi: {}", mid_path.display()),
-        format!("lyrics: {}", lyr_path.display()),
-        format!("cursor: {}", cur_path.display()),
-    ];
-
     let bpm = doc.bpm();
     let ticks_per_quarter = doc.ticks_per_quarter;
     let duration_us = doc.duration_us;
     let track_count = doc.track_count;
 
     Ok(Song {
-        format: SourceFormat::Ncn,
+        format,
         title: (!title.is_empty()).then_some(title),
         artist,
         key,
@@ -209,6 +233,9 @@ pub fn build(
         lyric_lines,
         chords,
         vocal_channel: None,
+        vocal_right: false,
+        media_stereo: false,
+        vocal_auto: false,
         year: None,
         creator: None,
     })

@@ -12,6 +12,7 @@ use crate::preset::Preset;
 use crate::preset_info::PresetInfo;
 use crate::read_counter::ReadCounter;
 use crate::sample_header::SampleHeader;
+use crate::soundfont_sampledata::SoundFontSampleData;
 use crate::zone::Zone;
 use crate::zone_info::ZoneInfo;
 
@@ -23,7 +24,10 @@ pub(crate) struct SoundFontParameters {
 }
 
 impl SoundFontParameters {
-    pub(crate) fn new<R: Read>(reader: &mut R) -> Result<Self, SoundFontError> {
+    pub(crate) fn new<R: Read>(
+        reader: &mut R,
+        sample_data: &mut SoundFontSampleData,
+    ) -> Result<Self, SoundFontError> {
         let chunk_id = BinaryReader::read_four_cc(reader)?;
         if chunk_id != b"LIST" {
             return Err(SoundFontError::ListChunkNotFound);
@@ -93,6 +97,11 @@ impl SoundFontParameters {
         let sample_headers = sample_headers.ok_or(SoundFontError::SubChunkNotFound(
             FourCC::from_bytes(*b"SHDR"),
         ))?;
+
+        // SoundFont3 keeps Ogg Vorbis streams in `smpl`; decoding here rewrites
+        // the sample headers to PCM offsets before the instruments copy them.
+        let mut sample_headers = sample_headers;
+        sample_data.decode(&mut sample_headers)?;
 
         let instrument_zones = Zone::create(&instrument_bag, &instrument_generators)?;
         let instruments =

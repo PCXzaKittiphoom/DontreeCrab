@@ -6,7 +6,7 @@ A MIDI/MP3 karaoke player for **KAR**, **NCN**, **KMID**, **MKC**, **CBK**,
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.2.0
+> **Status:** 0.2.1
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -318,6 +318,19 @@ The mixer opens as its own always-on-top window:
 - Automation can be written and read against the song timeline; curves are
   stored per song path in `settings.json`.
 - The master strip shows a 4x oversampled true-peak read-out.
+
+## MIDI Controller sound effects
+
+The MIDI Controller panel has eight one-shot sound-effect buttons and a yellow
+STOP button. Put up to eight WAV, MP3 or OGG files in the `soundeffect` folder
+next to `DontreeCrab.exe` (the release zip ships the folder with a README).
+Files are assigned to buttons 1–8 in file-name order, so numeric prefixes keep
+the order predictable; extra files are ignored and empty slots stay dimmed.
+
+The first press decodes and caches the file. Pressing another button fades the
+current effect out and starts the new one; pressing the same button restarts it
+from the beginning; STOP fades it out. Effects keep playing while a song is
+paused, are not muted by Drum Solo, and feed the **SFX** mixer strip after MP3.
 
 ## Dual-screen display
 

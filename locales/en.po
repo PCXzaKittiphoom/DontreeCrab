@@ -668,8 +668,8 @@ msgstr "blocks of"
 msgid "the driver default buffer"
 msgstr "the driver default buffer"
 
-msgid "Added to playlist: {}"
-msgstr "Added to playlist: {}"
+msgid "Added to playlist"
+msgstr "Added to playlist"
 
 msgid "Back"
 msgstr "Back"

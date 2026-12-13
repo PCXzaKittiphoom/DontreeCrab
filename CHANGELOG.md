@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+Fixes the MKG converter icon, the queue indicator, the missing
+`soundeffect/` folder and the mixer meter speeds.
+
+See [docs/release-notes-0.2.1.md](docs/release-notes-0.2.1.md) for the full
+notes.
+
 ## 0.2.0
 
 Major release: the mixer with insert buses, sends and per-strip effects,

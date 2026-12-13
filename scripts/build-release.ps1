@@ -62,6 +62,17 @@ New-Item -ItemType Directory -Force $packDir | Out-Null
 Copy-Item "assets\fonts\packs\*" $packDir
 Write-Host "bundled font licenses and language font packs"
 
+$sfxDir = Join-Path $dist "soundeffect"
+New-Item -ItemType Directory -Force $sfxDir | Out-Null
+Set-Content -Path (Join-Path $sfxDir "README.txt") -Value @"
+Put up to 8 one-shot sound-effect files in this folder.
+Supported formats: WAV, MP3, OGG.
+The files are assigned to the MIDI Controller buttons 1-8 in file-name
+order, so prefixes such as 01-, 02- make the order obvious.
+Example: 01-applause.mp3, 02-drumroll.ogg, ...
+"@
+Write-Host "bundled the sound-effect folder"
+
 # microGM (WTFPL 2.0) ships so the player makes sound on a fresh install;
 # users can drop their own fonts next to it.
 $sfDir = Join-Path $dist "soundfonts"

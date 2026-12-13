@@ -666,7 +666,7 @@ msgid "Type to find a song"
 msgstr "พิมพ์เพื่อค้นหาเพลง"
 
 msgid "Added to playlist"
-msgstr "เพิ่มลง Playlist แล้ว"
+msgstr "เพิ่มเข้าคิวแล้ว"
 
 msgid "Check missing"
 msgstr "ตรวจไฟล์หาย"
@@ -2335,9 +2335,6 @@ msgstr "บล็อกละ"
 
 msgid "the driver default buffer"
 msgstr "บัฟเฟอร์ค่าเริ่มต้นของไดรเวอร์"
-
-msgid "Added to playlist: {}"
-msgstr "เพิ่มเข้าคิวแล้ว: {}"
 
 msgid "Back"
 msgstr "ย้อนกลับ"

@@ -10460,15 +10460,8 @@ impl KaraokeApp {
     fn select_search_song(&mut self, path: PathBuf, ctx: &egui::Context) {
         let playing = self.song.is_some() && !self.paused && self.playback.is_some();
         if playing {
-            let info = self.playlist_info(&path);
-            let label = if info.title.trim().is_empty() {
-                info.code.clone()
-            } else {
-                info.title.clone()
-            };
             self.queue_song(path);
-            let text = tr_args("Added to playlist: {}", &[&label as &dyn std::fmt::Display]);
-            self.show_indicator(text, ctx);
+            self.show_indicator(tr("Added to playlist"), ctx);
         } else {
             self.open(path);
         }
@@ -23866,15 +23859,13 @@ impl KaraokeApp {
                     meters.strip_right[index],
                     dt,
                 );
-                let target = meter_norm(meters.strips[index]);
-                if target >= s.meter[index] {
-                    s.meter[index] = target;
-                    s.hold[index] = 0.30;
-                } else if s.hold[index] > 0.0 {
-                    s.hold[index] = (s.hold[index] - dt).max(0.0);
-                } else {
-                    s.meter[index] = (s.meter[index] - dt * 0.8).max(0.0);
-                }
+                // The strip's single bar follows the same smoothed values as
+                // the stereo meters in the effect panel, so both fall at the
+                // same speed. (The raw mono peak sits about 3 dB above each
+                // side when the pan is centred, which made the single bar
+                // start higher and appear to fall more slowly.)
+                s.meter[index] = s.meter_left[index].max(s.meter_right[index]);
+                s.hold[index] = s.hold_left[index].max(s.hold_right[index]);
             }
             for send in 0..karaoke_player::audio::MIXER_SENDS {
                 (s.send_meter[send], s.send_hold[send]) = meter_next(
@@ -23902,8 +23893,10 @@ impl KaraokeApp {
                     meters.bus_right[bus],
                     dt,
                 );
-                (s.bus_meter[bus], s.bus_hold[bus]) =
-                    meter_next(s.bus_meter[bus], s.bus_hold[bus], meters.buses[bus], dt);
+                // Same rule as the channel strips: the bus's single bar is
+                // the louder of its two smoothed sides, not the raw mono peak.
+                s.bus_meter[bus] = s.bus_meter_left[bus].max(s.bus_meter_right[bus]);
+                s.bus_hold[bus] = s.bus_hold_left[bus].max(s.bus_hold_right[bus]);
             }
             (s.master_l, s.hold_l) = meter_next(s.master_l, s.hold_l, meters.master_left, dt);
             (s.master_r, s.hold_r) = meter_next(s.master_r, s.hold_r, meters.master_right, dt);
@@ -34734,7 +34727,20 @@ fn format_bytes(bytes: u64) -> String {
 }
 
 fn ensure_program_folders() {
-    for name in ["NCN", "KMID", "KAR", "MKC", "CBK", "MKG", "GTMID", "MP3"] {
+    // "soundeffect" is not a song folder, but creating it here means an
+    // existing install gains the MIDI Controller effects folder after an
+    // update (the updater never touches user files in it).
+    for name in [
+        "NCN",
+        "KMID",
+        "KAR",
+        "MKC",
+        "CBK",
+        "MKG",
+        "GTMID",
+        "MP3",
+        "soundeffect",
+    ] {
         if let Some(path) = program_folder(name) {
             let _ = std::fs::create_dir_all(path);
         }

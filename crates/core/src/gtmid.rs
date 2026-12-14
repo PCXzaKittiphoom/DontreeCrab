@@ -367,6 +367,18 @@ pub fn load_song(path: &Path, options: &crate::LoadOptions) -> Result<crate::mod
         .with_context(|| format!("parsing song.mid in {}", path.display()))?;
     let mut song = crate::kar::from_doc(doc, options.encoding);
     song.format = SourceFormat::Gtmid;
+    // The guitar audio is the playback clock, exactly like MKG: a package
+    // whose MIDI timeline is shorter must not end before the audio does (and
+    // a longer one must not keep the transport alive after the audio ends).
+    let audio_us = manifest
+        .audio_slots
+        .iter()
+        .map(|slot| slot.duration_ms.saturating_mul(1_000))
+        .max()
+        .unwrap_or(0);
+    if audio_us > 0 {
+        song.duration_us = audio_us;
+    }
     if !manifest.title.trim().is_empty() {
         song.title = Some(manifest.title.clone());
     }
@@ -762,6 +774,7 @@ mod tests {
         assert_eq!(song.format, SourceFormat::Gtmid);
         assert_eq!(song.title.as_deref(), Some("Test Song"));
         assert_eq!(song.artist.as_deref(), Some("Artist"));
+        assert_eq!(song.duration_us, 2_500_000);
         assert!(!song.lyric_lines.is_empty());
         let _ = std::fs::remove_file(&path);
     }

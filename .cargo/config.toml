@@ -1,0 +1,8 @@
+# Ship self-contained executables: the static C runtime removes the
+# dependency on the Visual C++ 2015-2022 redistributable (VCRUNTIME140.dll),
+# which a clean Windows 10 install does not provide.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

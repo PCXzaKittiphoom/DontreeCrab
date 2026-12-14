@@ -1063,7 +1063,12 @@ impl Player {
     }
 
     pub fn play(&mut self) {
-        if self.finished {
+        // A finished song starts over. A live-audio song can also be paused on
+        // its last block by the UI's end check while `finished` is still
+        // false, so treat "at the declared end" the same way; otherwise Play
+        // would resume a drained decoder and appear to hang.
+        let at_end = self.song_end_us > 0 && self.position + 50_000.0 >= self.song_end_us as f64;
+        if self.finished || at_end {
             self.seek(0);
         }
         self.playing = true;
@@ -3029,14 +3034,12 @@ impl Player {
 
         // Live mode ends at the declared audio/MIDI end, not at the first
         // decoder EOF: a short or damaged Ogg tail must not cut the MIDI and
-        // lyrics off. With MIDI mode there is no audio clock, so `end_us`
-        // wins.
+        // lyrics off. A drained decoder still counts as the end, though, so a
+        // declared length that is a few milliseconds long cannot freeze the
+        // transport on the last block. With MIDI mode there is no audio clock,
+        // so `end_us` wins.
         let reached_end = if live_audio {
-            if self.song_end_us > 0 {
-                self.position >= self.song_end_us as f64
-            } else {
-                audio_finished
-            }
+            audio_finished || (self.song_end_us > 0 && self.position >= self.song_end_us as f64)
         } else {
             self.position >= self.end_us
         };

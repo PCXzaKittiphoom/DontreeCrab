@@ -17,7 +17,7 @@ default-members = ["crates/player"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/PCXzaKittiphoom/DontreeCrab"
@@ -31,7 +31,7 @@ brotli = "9.1.3"
 clap = { version = "4", features = ["derive"] }
 cpal = "0.18.2"
 directories = "6.0.0"
-eframe = "0.37.0"
+eframe = { version = "0.37.0", features = ["glow"] }
 encoding_rs = "0.8"
 flate2 = "1"
 hound = "3.5.1"

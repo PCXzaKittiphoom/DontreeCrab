@@ -15,6 +15,18 @@ own licenses.
 The fonts are embedded in the executable. Modified versions must not use the
 reserved font names; see the OFL and Ubuntu font licence texts for details.
 
+## CBK (CarbonKaraoke Bundle)
+
+The `.cbk` karaoke package format is part of **CarbonKaraoke**
+(<https://github.com/SEMET-GH/CarbonKaraoke>). CarbonKaraoke is freeware, not
+open source; the format owner gave permission to use the format and the
+NCN2CBK converter source as a reference.
+
+DontreeCrab's CBK reader and writer are an independent Rust implementation
+written from the `CbkFile` format description and that source. No
+CarbonKaraoke or NCN2CBK code, and no CBK sample songs, are distributed with
+DontreeCrab.
+
 ## Rust dependencies
 
 The main dependencies and their upstream licenses are listed below. This table

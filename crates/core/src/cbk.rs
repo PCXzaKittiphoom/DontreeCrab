@@ -1,5 +1,12 @@
 //! CarbonKaraoke Bundle (`.cbk`) support.
 //!
+//! The `.cbk` format belongs to **CarbonKaraoke**
+//! (<https://github.com/SEMET-GH/CarbonKaraoke>), which is freeware but not
+//! open source. This is an independent Rust implementation written from the
+//! `CbkFile` format description and the NCN2CBK converter source that the
+//! format's author provided, and it is used with the author's permission. No
+//! CarbonKaraoke or NCN2CBK code is included here.
+//!
 //! A `.cbk` file is a single-file wrapper around an NCN trio. The layout is:
 //!
 //! ```text

@@ -47,6 +47,9 @@ msgstr "ข้อความ"
 msgid "Bundled SoundFont"
 msgstr "ซาวด์ฟอนต์ที่มาพร้อมโปรแกรม"
 
+msgid "File format (with permission)"
+msgstr "รูปแบบไฟล์ (ได้รับอนุญาต)"
+
 msgid "SoundFont"
 msgstr "ซาวด์ฟอนต์"
 

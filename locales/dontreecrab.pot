@@ -51,6 +51,9 @@ msgstr ""
 msgid "Bundled SoundFont"
 msgstr ""
 
+msgid "File format (with permission)"
+msgstr ""
+
 msgid "SoundFont"
 msgstr ""
 

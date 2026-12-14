@@ -6670,11 +6670,7 @@ impl Default for KaraokeApp {
             import_gen: 0,
             library_songs_gen: 0,
             library_view_gen: 0,
-            playlist: if cfg!(test) {
-                Vec::new()
-            } else {
-                load_playlist_state()
-            },
+            playlist: Vec::new(),
             playlist_index: usize::MAX,
             titles: std::collections::HashMap::new(),
             library_meta: std::collections::HashMap::new(),
@@ -6840,7 +6836,48 @@ pub fn run(initial: Vec<PathBuf>) -> eframe::Result {
         "/../../logo/DontreeCrab_icon.png"
     )))
     .expect("valid DontreeCrab icon");
-    let options = eframe::NativeOptions {
+
+    // wgpu needs a working Direct3D 12 adapter. Older Windows 10 machines,
+    // virtual machines and Remote Desktop sessions sometimes have none, and
+    // the failure used to close the windowless process without a word. Try
+    // the preferred renderer first and fall back to the other one.
+    let preferred = match std::env::var("DONTREECRAB_RENDERER")
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+        .as_str()
+    {
+        "glow" | "opengl" | "gl" => eframe::Renderer::Glow,
+        _ => eframe::Renderer::Wgpu,
+    };
+    let attempts: [eframe::Renderer; 2] = match preferred {
+        eframe::Renderer::Glow => [eframe::Renderer::Glow, eframe::Renderer::Wgpu],
+        _ => [eframe::Renderer::Wgpu, eframe::Renderer::Glow],
+    };
+
+    let mut last_error = None;
+    for renderer in attempts {
+        let options = native_options(icon.clone(), renderer);
+        let initial = initial.clone();
+        match eframe::run_native(
+            "DontreeCrab",
+            options,
+            Box::new(move |cc| Ok(Box::new(KaraokeApp::new(cc, initial)))),
+        ) {
+            Ok(()) => return Ok(()),
+            Err(error) => {
+                append_startup_log(&format!("{renderer:?} renderer failed: {error}"));
+                last_error = Some(error);
+            }
+        }
+    }
+
+    let error = last_error.expect("at least one renderer was attempted");
+    report_startup_error(&error.to_string());
+    Err(error)
+}
+
+fn native_options(icon: egui::IconData, renderer: eframe::Renderer) -> eframe::NativeOptions {
+    eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_icon(icon)
             // The window opens as a small, borderless splash and is expanded
@@ -6850,14 +6887,49 @@ pub fn run(initial: Vec<PathBuf>) -> eframe::Result {
             .with_resizable(false)
             .with_decorations(false)
             .with_title("DontreeCrab"),
+        renderer,
         ..Default::default()
-    };
+    }
+}
 
-    eframe::run_native(
-        "DontreeCrab",
-        options,
-        Box::new(move |cc| Ok(Box::new(KaraokeApp::new(cc, initial)))),
-    )
+/// Append one line to `%TEMP%\DontreeCrab-startup.log`.
+fn append_startup_log(message: &str) {
+    use std::io::Write as _;
+    let path = std::env::temp_dir().join("DontreeCrab-startup.log");
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(file, "{message}");
+    }
+}
+
+/// Make a failed startup visible: the GUI subsystem has no console, so a
+/// silent `Err` looks like "the program does not open".
+fn report_startup_error(message: &str) {
+    let path = std::env::temp_dir().join("DontreeCrab-startup.log");
+    append_startup_log(&format!("startup failed: {message}"));
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW};
+        let title: Vec<u16> = "DontreeCrab".encode_utf16().chain(Some(0)).collect();
+        let body = format!(
+            "DontreeCrab could not open its window.\n\n{message}\n\nDetails: {}",
+            path.display()
+        );
+        let body: Vec<u16> = body.encode_utf16().chain(Some(0)).collect();
+        unsafe {
+            MessageBoxW(
+                std::ptr::null_mut(),
+                body.as_ptr(),
+                title.as_ptr(),
+                MB_OK | MB_ICONERROR,
+            );
+        }
+    }
+    #[cfg(not(windows))]
+    eprintln!("{message}");
 }
 
 impl KaraokeApp {
@@ -20122,10 +20194,13 @@ impl KaraokeApp {
         self.save_settings();
     }
 
-    /// Persist the playlist paths so the list survives a restart.
+    /// The playlist is session-only: any state file left by an older build
+    /// is removed so the next launch always starts with an empty list.
     fn save_playlist_state(&self) {
-        if !cfg!(test) {
-            save_playlist_state(&self.playlist);
+        if !cfg!(test)
+            && let Some(path) = playlist_state_path()
+        {
+            let _ = std::fs::remove_file(path);
         }
     }
 
@@ -30190,53 +30265,6 @@ fn playlist_state_path() -> Option<PathBuf> {
     karaoke_player::settings::Settings::config_dir().map(|dir| dir.join("playlist.json"))
 }
 
-/// Load the saved playlist paths, keeping duplicates out and resolving relative
-/// entries against the current directory.
-fn load_playlist_state() -> Vec<PathBuf> {
-    let Some(path) = playlist_state_path() else {
-        return Vec::new();
-    };
-    let Ok(file) = PlaylistFile::load(&path) else {
-        return Vec::new();
-    };
-    let mut out: Vec<PathBuf> = Vec::new();
-    for entry in file.songs {
-        let path = std::path::absolute(&entry.path).unwrap_or(entry.path);
-        if path.as_os_str().is_empty() || out.contains(&path) {
-            continue;
-        }
-        out.push(path);
-    }
-    out
-}
-
-/// Write the current playlist paths to the config directory. Missing files are
-/// kept so a temporarily disconnected drive does not erase the list.
-fn save_playlist_state(paths: &[PathBuf]) {
-    let Some(path) = playlist_state_path() else {
-        return;
-    };
-    if let Some(parent) = path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    let songs = paths
-        .iter()
-        .map(|path| {
-            let file_type = path
-                .extension()
-                .map(|extension| extension.to_string_lossy().to_ascii_lowercase())
-                .unwrap_or_default();
-            PlaylistEntry {
-                path: path.clone(),
-                file_type,
-                title: String::new(),
-                artist: String::new(),
-            }
-        })
-        .collect();
-    let _ = PlaylistFile::new(songs).save(&path);
-}
-
 fn file_type_guess(path: &Path) -> String {
     let extension = path
         .extension()
@@ -30374,6 +30402,11 @@ fn draw_created(ui: &mut egui::Ui) {
         ("cpal", tr("Audio output"), "Apache-2.0"),
         ("rustysynth", tr("SoundFont synthesis"), "MIT"),
         ("microGM", tr("Bundled SoundFont"), "WTFPL"),
+        (
+            "CarbonKaraoke CBK",
+            tr("File format (with permission)"),
+            "Freeware",
+        ),
         ("symphonia", tr("Audio decoding"), "MPL-2.0"),
         ("wsola", tr("Time stretching"), "MIT"),
         ("lewton", tr("SF3 Ogg decoding"), "MIT / Apache-2.0"),

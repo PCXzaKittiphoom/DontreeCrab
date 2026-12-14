@@ -850,6 +850,9 @@ msgstr "No SoundFont"
 msgid "Bundled SoundFont"
 msgstr "Bundled SoundFont"
 
+msgid "File format (with permission)"
+msgstr "File format (with permission)"
+
 msgid "SoundFont"
 msgstr "SoundFont"
 

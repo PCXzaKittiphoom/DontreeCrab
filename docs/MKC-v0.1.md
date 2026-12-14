@@ -69,7 +69,7 @@ ZIP32 limits apply in v1: each entry must be smaller than 4 GiB.
   "ticks_per_quarter": 480,
   "track_count": 8,
   "vocal_channel": 9,
-  "created_by": "DontreeCrab MKC 0.2.1",
+  "created_by": "DontreeCrab MKC 0.2.2",
   "sections": {
     "midi": "song.mid",
     "lyrics": "lyrics.json",

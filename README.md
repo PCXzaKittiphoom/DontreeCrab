@@ -6,7 +6,7 @@ A MIDI/MP3 karaoke player for **KAR**, **NCN**, **KMID**, **MKC**, **CBK**,
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.2.1
+> **Status:** 0.2.2
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -39,7 +39,7 @@ only uses the network when you ask it to check for updates.
   constant user BPM offset.
 - Key transposition with chord-aware display (`G [0]` → `A# [+3]`).
 - Playlist, drag & drop, auto-advance, repeat, musical interval and JSON
-  import/export; the playlist is restored on the next launch.
+  import/export; the playlist is session-only and clears when the player closes.
 - Song search popup: type to search the library by code, title, artist or
   lyrics, browse with `←`/`→` and press `Enter` to play.
 - SQLite song database with folder scanning, incremental rescans, missing-file
@@ -68,6 +68,10 @@ only uses the network when you ask it to check for updates.
 - Rust stable (edition 2024).
 - A General MIDI SoundFont (`.sf2`); the release already includes microGM.
 - Windows, macOS or Linux. The GUI is tested mainly on Windows.
+- **Windows 10 22H2 or newer (x64).** The release uses the static C runtime, so
+  no Visual C++ redistributable is needed. The window uses Direct3D 12 (wgpu)
+  and falls back to OpenGL automatically; set `DONTREECRAB_RENDERER=glow` to
+  force OpenGL on machines without a D3D12 adapter.
 
 ## Build
 
@@ -174,8 +178,8 @@ Open Settings from the right-click menu. The pages are:
   update row.
 
 Settings are stored in the platform config directory
-(`%APPDATA%\DontreeCrab\DontreeCrab\config\settings.json` on Windows); the
-playlist is saved as `playlist.json` beside it.
+(`%APPDATA%\DontreeCrab\DontreeCrab\config\settings.json` on Windows). The
+playlist is session-only and is not restored on the next launch.
 
 ### Polyphony and buffer
 
@@ -197,8 +201,8 @@ checks on demand and shows download progress.
 An update is installed only when the release publishes both
 `DontreeCrab-<version>.zip` and its `.sha256`. The ZIP is downloaded to `%TEMP%`,
 verified, and installed by a temporary copy of the program after the player
-exits; the new build starts automatically. `soundfonts/`, `soundeffect/`,
-`settings.json` and `playlist.json` are preserved.
+exits; the new build starts automatically. `soundfonts/`, `soundeffect/` and
+`settings.json` are preserved (the playlist is session-only).
 
 ## Languages
 
@@ -261,6 +265,13 @@ XOR-obfuscated file (`.cbk`). NCN and CBK sources keep their original
 MIDI/lyric/cursor bytes exactly; other MIDI-based sources get generated lyric
 and cursor streams so their text and timing survive the round trip. The
 **MKC / CBK** page of DontreeCrabTools writes them under a `CBK` prefix folder.
+
+The `.cbk` format belongs to **CarbonKaraoke**
+(<https://github.com/SEMET-GH/CarbonKaraoke>), which is freeware but not open
+source. DontreeCrab's reader and writer are an independent Rust implementation
+written from the `CbkFile` description and the NCN2CBK source the author
+provided, and are used with the author's permission. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### MKG (Midi Karaoke OGG)
 
@@ -355,10 +366,9 @@ the selection, `F5`/`F6` play/pause and stop, `F7`/`F8` move a bar,
 
 ## Playlist and library
 
-The playlist lives in `playlist.json` next to `settings.json` and is restored
-on the next launch without auto-play; missing files stay in the list until you
-remove them. **Import playlist…** / **Export playlist…** read and write the
-same JSON.
+The playlist is **session-only**: it clears when the player closes, and a
+`playlist.json` left by an older build is removed. **Import playlist…** /
+**Export playlist…** read and write the same JSON format.
 
 The SQLite library indexes the configured folders (up to six levels), reuses
 rows whose size and modification time are unchanged, records missing files and

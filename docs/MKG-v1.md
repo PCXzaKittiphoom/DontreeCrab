@@ -84,7 +84,7 @@ conforming writer must produce a file that does.
   "ticks_per_quarter": 480,
   "track_count": 8,
   "vocal_channel": null,
-  "created_by": "DontreeCrab MKG 0.2.1",
+  "created_by": "DontreeCrab MKG 0.2.2",
   "sections": {
     "midi": "song.mid",
     "lyrics": "lyrics.json",

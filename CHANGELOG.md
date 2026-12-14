@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2
+
+Fixes the Windows 10 startup (static C runtime, OpenGL fallback, visible
+startup errors), the GTMID end-of-song freeze, and makes the playlist
+session-only. Adds the CarbonKaraoke CBK credit.
+
+See [docs/release-notes-0.2.2.md](docs/release-notes-0.2.2.md) for the full
+notes.
+
 ## 0.2.1
 
 Fixes the MKG converter icon, the queue indicator, the missing

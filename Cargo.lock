@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "chord-editor"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "directories",
  "eframe",
@@ -1167,7 +1167,7 @@ dependencies = [
 
 [[package]]
 name = "dontreecrab"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -1197,7 +1197,7 @@ dependencies = [
 
 [[package]]
 name = "dontreecrab-tools"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "eframe",
@@ -1247,6 +1247,7 @@ dependencies = [
  "egui-winit",
  "egui_glow",
  "egui_system_font_provider",
+ "glow",
  "glutin",
  "glutin-winit",
  "image",
@@ -2254,7 +2255,7 @@ dependencies = [
 
 [[package]]
 name = "karaoke_player"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "base64",
@@ -2510,7 +2511,7 @@ dependencies = [
 
 [[package]]
 name = "mkc"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -2520,7 +2521,7 @@ dependencies = [
 
 [[package]]
 name = "mkc-gui"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "eframe",
  "image",
@@ -2531,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "mkg-pack"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -4669,7 +4670,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vst-host32"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "rustysynth",
  "windows-sys 0.61.2",
@@ -4677,7 +4678,7 @@ dependencies = [
 
 [[package]]
 name = "vst-test-plugin"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "windows-sys 0.61.2",
 ]

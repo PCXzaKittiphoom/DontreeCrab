@@ -1,0 +1,2378 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DontreeCrab Remote</title>
+<style>
+  :root {
+    --bg: #08090b;
+    --card: #14161a;
+    --control: #1b1e23;
+    --control-hover: #25292f;
+    --input: #0d0f12;
+    --border: #2d3137;
+    --border-strong: #464d54;
+    --text: #f2f4ee;
+    --muted: #9aa198;
+    --accent: #b4ff46;
+    --accent-ink: #0c1606;
+    --accent-soft: #5c8428;
+    --blue: #56a0ff;
+    --error: #eb6e6e;
+    --lyric-size: 22px;
+    --lyric-min: 31px;
+    --lyric-list-min: 76px;
+    --chord-size: 18px;
+    --chord-min: 44px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: thin; scrollbar-color: #3d444d #0d0f12; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0d0f12; border-radius: 8px; margin: 2px 0; }
+  ::-webkit-scrollbar-thumb {
+    background: #3d444d;
+    border-radius: 8px;
+    border: 1px solid #0d0f12;
+    min-height: 32px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #5c8428; }
+  ::-webkit-scrollbar-thumb:active { background: #7fbf2f; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "Sarabun", "Noto Sans Thai", sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    padding: 0 10px 28px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; display: block; }
+  .header { position: -webkit-sticky; position: sticky; top: 0; z-index: 100; background: var(--bg); padding-top: 12px; padding-bottom: 6px; box-shadow: 0 10px 18px -12px rgba(0, 0, 0, 0.9); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 0; min-width: 0; }
+  .top > * + * { margin-left: 8px; }
+  .brand { font-size: 17px; font-weight: 700; color: var(--accent); letter-spacing: 0.2px; white-space: nowrap; flex: 0 0 auto; }
+  .brand small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 6px; }
+  .status { display: inline-flex; align-items: center; font-size: 12px; color: var(--muted); min-width: 0; }
+  .status .dot { margin-right: 6px; flex: 0 0 auto; }
+  #statusText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; min-width: 0; }
+  .top-actions > * + * { margin-left: 8px; }
+  .icon-btn { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 9px; background: var(--control); border: 1px solid var(--border-strong); color: var(--muted); }
+  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent-soft); }
+  .icon-btn:active { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  .icon-btn.on { color: var(--accent); border-color: var(--accent-soft); background: #1f2916; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--error); }
+  .dot.ok { background: var(--accent); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+  }
+  .now-head { display: flex; align-items: center; justify-content: space-between; }
+  .now-head > * + * { margin-left: 8px; }
+  .now .code { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .now .format { color: var(--muted); background: var(--input); border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+  .now .format:empty { display: none; }
+  .now .title { font-size: 20px; font-weight: 700; margin: 2px 0 0; word-break: break-word; }
+  .now .artist { color: var(--muted); font-size: 13.5px; margin-top: 2px; word-break: break-word; }
+  .next-song { display: flex; flex-direction: column; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .next-label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .next-title { color: var(--text); font-size: 15px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+  .next-title.empty { color: var(--muted); font-weight: 500; }
+  .next-meta { color: var(--muted); font-size: 12px; margin-top: 2px; word-break: break-word; }
+  .next-meta:empty { display: none; }
+  .times { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    background: transparent;
+    margin: 0;
+    touch-action: none;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--accent-soft) var(--fill, 0%), #1f2328 var(--fill, 0%));
+  }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #1f2328; }
+  input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--accent-soft); }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px; height: 22px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--text);
+    box-shadow: 0 0 0 1px #0008;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--text);
+  }
+  .transport { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  button {
+    font: inherit;
+    color: var(--text);
+    background: var(--control);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    min-height: 44px;
+    padding: 6px 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  button:active { background: #32363d; border-color: var(--accent-soft); }
+  button:disabled { opacity: 0.4; }
+  input:disabled, select:disabled { opacity: 0.45; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  button.primary:active { background: #a3ec3f; }
+  button.toggle.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  button.toggle.mute-on { background: #3a1f1f; border-color: var(--error); color: var(--error); }
+  button.toggle.solo-on { background: #1f2c40; border-color: var(--blue); color: var(--blue); }
+  button.small { min-height: 36px; padding: 4px 8px; font-size: 13px; }
+  .transport button { font-size: 16px; font-weight: 600; }
+  .icon { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; line-height: 1; }
+  .icon svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+  .ico-pause { display: none; }
+  #btnPlay.playing .ico-play { display: none; }
+  #btnPlay.playing .ico-pause { display: block; }
+  .row { display: flex; align-items: center; margin-top: 10px; }
+  .row > * + * { margin-left: 8px; }
+  .row .label { width: 62px; flex: 0 0 auto; color: var(--muted); font-size: 12.5px; }
+  .row .value { min-width: 44px; text-align: center; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 .row { margin-top: 0; }
+  .grid2 .row > * + * { margin-left: 6px; }
+  .grid2 .row .label { width: 48px; font-size: 11.5px; }
+  .grid2 .row .value { min-width: 28px; font-size: 12.5px; }
+  .stepper { display: flex; align-items: center; }
+  .stepper > * + * { margin-left: 6px; }
+  .stepper button { flex: 1; min-height: 38px; font-size: 16px; }
+  .stepper .value { flex: 0 0 48px; font-size: 14px; }
+  .stepper .reset { flex: 0 0 auto; min-width: 38px; font-size: 11px; color: var(--muted); }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .toggles.three { grid-template-columns: repeat(3, 1fr); }
+  .toggles button { min-height: 42px; font-size: 13.5px; }
+  .searchrow { display: flex; }
+  .searchrow > * + * { margin-left: 6px; }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    flex: 1;
+    min-width: 0;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 0 12px;
+    font: inherit;
+    height: 42px;
+  }
+  input[type=number] { text-align: center; padding: 0 4px; }
+  input[type=password] { text-align: center; letter-spacing: 3px; }
+  select {
+    padding: 0 30px 0 10px;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--input);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa198' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px 6px;
+  }
+  textarea { height: auto; min-height: 74px; padding: 8px 10px; margin: 0; resize: vertical; width: 100%; display: block; }
+  input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent-soft); }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .field > * + * { margin-top: 4px; }
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .fields button { min-height: 34px; font-size: 12px; padding: 2px 4px; }
+  .fields button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  .list { display: flex; flex-direction: column; margin-top: 8px; max-height: 260px; padding-right: 4px; overflow-y: auto; overscroll-behavior: contain; }
+  .list > * { flex: 0 0 auto; }
+  .list > * + * { margin-top: 4px; }
+  .list.search-results { max-height: 220px; }
+  .list.playlist-list { max-height: calc(100vh - 420px); min-height: 140px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; }
+  .tabs button { display: flex; align-items: center; justify-content: center; min-height: 42px; font-size: 12.5px; font-weight: 600; padding: 4px 3px; line-height: 1.15; }
+  .tabs button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  .tab-icon { display: block; width: 16px; height: 16px; flex: 0 0 auto; }
+  .tab-icon + .tab-label { margin-left: 6px; }
+  .page { display: flex; flex-direction: column; margin-top: 4px; }
+  .page > * + * { margin-top: 10px; }
+  .item-row { display: flex; align-items: stretch; flex: 0 0 auto; }
+  .item-row > * + * { margin-left: 6px; }
+  .item-row .item { flex: 1; min-width: 0; }
+  .item-row .remove { flex: 0 0 44px; min-height: 44px; font-size: 19px; line-height: 1; color: var(--muted); }
+  .item-row .remove:active { color: var(--error); border-color: var(--error); }
+  .item-row .add { flex: 0 0 44px; min-height: 44px; font-size: 22px; line-height: 1; font-weight: 700; color: var(--accent); }
+  .item-row .add:active { background: #2a381a; border-color: var(--accent); }
+  .item-row .add.added, .item-row .add.added:disabled { opacity: 1; color: var(--accent); border-color: var(--accent-soft); background: #1f2916; }
+  .item-row.current .item { border-color: var(--accent); background: #1f2916; }
+  .item-row.current .item .t { color: var(--accent); }
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 44px;
+    padding: 7px 10px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+  }
+  .item > * + * { margin-top: 1px; }
+  .item .t { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
+  .lyric-list { display: flex; flex-direction: column; justify-content: center; margin-top: 6px; min-height: var(--lyric-list-min, 76px); }
+  .lyric-line { flex: 0 0 auto; text-align: center; padding: 4px 6px; color: var(--muted); font-size: var(--lyric-size, 22px); line-height: 1.35; word-break: break-word; white-space: pre-wrap; min-height: var(--lyric-min, 31px); }
+  .lyric-line + .lyric-line { margin-top: 4px; }
+  .lyric-line.current { color: var(--accent); }
+  .lyric-line.next { color: var(--muted); }
+  .lyric-line.empty { color: var(--muted); font-size: 13px; }
+  .chord-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .chord-box { display: flex; align-items: center; justify-content: center; min-height: var(--chord-min, 44px); padding: 6px 4px; background: var(--input); border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); font-size: var(--chord-size, 18px); font-weight: 700; text-align: center; word-break: break-word; line-height: 1.15; }
+  .chord-box.current { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  .always-scrollbars .list, .always-scrollbars .mixer-list { overflow-y: scroll; }
+  .modal { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal.hidden { display: none !important; }
+  .modal-backdrop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.68); }
+  .modal-card { position: relative; z-index: 1; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 12px 40px #000c; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .modal-head h2 { margin: 0; font-size: 15px; color: var(--accent); }
+  .modal-close { width: 34px; min-height: 34px; padding: 0; font-size: 22px; line-height: 1; color: var(--muted); }
+  .setting-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .setting-row > * + * { margin-left: 10px; }
+  .setting-label { color: var(--muted); font-size: 13px; }
+  .setting-row select { flex: 0 0 auto; width: 160px; height: 36px; font-size: 12.5px; }
+  .setting-group { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .setting-title { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+  .setting-switch { flex: 0 0 auto; min-width: 58px; min-height: 34px; padding: 2px 10px; font-size: 12px; }
+  .modal-actions { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .modal-actions button { min-height: 36px; font-size: 12.5px; }
+  .item .s { font-size: 11.5px; color: var(--muted); word-break: break-word; }
+  .item.current { border-color: var(--accent); background: #1f2916; }
+  .item.current .t { color: var(--accent); }
+  .empty { color: var(--muted); font-size: 12.5px; padding: 6px 2px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .hidden { display: none !important; }
+  .error { color: var(--error); font-size: 12.5px; }
+  .wrap > #errorCard { margin-top: 10px; }
+  .channel-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .ch-btn { min-height: 34px; padding: 2px; font-size: 12px; font-weight: 600; border-radius: 7px; background: var(--input); border-color: var(--border); color: var(--muted); }
+  .ch-btn.used { color: var(--text); border-color: var(--border-strong); background: var(--control); }
+  .ch-btn.muted { color: var(--error); border-color: #7a3030; }
+  .ch-btn.soloed { border-color: var(--blue); color: var(--blue); }
+  .ch-btn.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+  .ch-btn.locked::after { content: "•"; font-size: 9px; margin-left: 2px; }
+  .piano-head { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .piano-head > * + * { margin-left: 8px; }
+  .piano-oct { display: flex; align-items: center; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .piano-oct > * + * { margin-left: 6px; }
+  .piano-oct button { min-height: 30px; min-width: 32px; padding: 2px 8px; font-size: 15px; }
+  .piano {
+    position: relative;
+    height: 110px;
+    margin-top: 6px;
+    user-select: none;
+    touch-action: none;
+    background: #eaeee4;
+    border: 1px solid #747b7d;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .pkey {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    background: #eaeee4;
+    color: transparent;
+    font-size: 0;
+    box-shadow: inset -2px 0 0 #707779;
+    z-index: 1;
+    outline: none;
+  }
+  .pkey.bkey {
+    top: 0;
+    bottom: 39%;
+    background: #16191c;
+    border: none;
+    border-radius: 0 0 2px 2px;
+    box-shadow: none;
+    z-index: 2;
+  }
+  .pkey:active, .pkey.on, .pkey.pressed {
+    background: #b4ff46;
+  }
+  .pkey.bkey:active, .pkey.bkey.on, .pkey.bkey.pressed {
+    background: #5c8428;
+  }
+  .sfx-block { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); grid-column: 1 / -1; }
+  .sfx-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .sfx-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .sfx-btn { min-height: 38px; padding: 2px; font-size: 12.5px; font-weight: 700; border-radius: 8px; background: var(--input); border-color: var(--border); color: var(--muted); }
+  .sfx-btn.available { background: var(--control); border-color: var(--border-strong); color: var(--text); }
+  .sfx-btn.available:active { background: #32363d; border-color: var(--accent-soft); }
+  .sfx-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .sfx-btn:disabled { opacity: 0.4; }
+  .sfx-stop { width: 100%; min-height: 36px; margin-top: 6px; font-size: 12px; font-weight: 700; background: #3a1f1f; border-color: #7a3030; color: var(--error); }
+  .mixer-head { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .mixer-head > * + * { margin-left: 8px; }
+  .mixer-head button { flex: 0 0 auto; white-space: nowrap; min-height: 32px; padding: 2px 8px; font-size: 11.5px; }
+  .mixer-list { display: flex; flex-direction: column; margin-top: 8px; max-height: 340px; min-height: 0; padding-right: 4px; overflow-y: auto; overscroll-behavior: contain; }
+  .mixer-list > * { flex: 0 0 auto; }
+  .mixer-list > * + * { margin-top: 6px; }
+  .mixer-list.bus-list { max-height: 280px; min-height: 0; }
+  .mixer-list.send-list { max-height: 220px; min-height: 0; }
+  .strip-row { display: flex; flex-direction: column; padding: 6px 8px; background: var(--input); border: 1px solid var(--border); border-radius: 8px; flex: 0 0 auto; }
+  .strip-row > * + * { margin-top: 3px; }
+  .strip-row.inactive { opacity: 0.75; }
+  .strip-top { display: flex; align-items: center; }
+  .strip-top > * + * { margin-left: 6px; }
+  .strip-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .strip-val { font-size: 11.5px; color: var(--accent); min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+  .strip-controls { display: flex; align-items: center; }
+  .strip-controls > * + * { margin-left: 5px; }
+  .strip-controls input[type=range] { flex: 1; height: 24px; }
+  .strip-controls input[type=range]::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -4px; }
+  .strip-controls input[type=range]::-moz-range-thumb { width: 15px; height: 15px; }
+  .ms-btn { flex: 0 0 auto; min-height: 30px; min-width: 30px; padding: 2px 6px; font-size: 11.5px; font-weight: 700; border-radius: 7px; }
+  .ms-btn.m-on { background: #3a1f1f; border-color: var(--error); color: var(--error); }
+  .ms-btn.s-on { background: #1f2c40; border-color: var(--blue); color: var(--blue); }
+  .btnrow { display: flex; margin-top: 8px; }
+  .btnrow > * + * { margin-left: 8px; }
+  .btnrow button { flex: 1; min-height: 42px; font-size: 13.5px; }
+  @media (max-width: 420px) {
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  /* Phone: fixed bottom navigation bar (safe-area aware). */
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: 88px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+    .header {
+      padding-top: 10px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom: 4px;
+      box-shadow: 0 8px 16px -12px rgba(0, 0, 0, 0.9);
+    }
+    .tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 6px 8px;
+      padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+    .tabs button {
+      flex-direction: column;
+      min-height: 52px;
+      padding: 5px 2px;
+      font-size: 11px;
+      line-height: 1.1;
+      border-radius: 10px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .tabs button .tab-icon { width: 22px; height: 22px; }
+    .tabs button .tab-icon + .tab-label { margin-left: 0; margin-top: 3px; }
+    .tabs button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+    .tabs button:active { background: #32363d; border-color: transparent; }
+    .tabs button.on:active { background: #2a381a; border-color: var(--accent); }
+  }
+  /* Tablet: 641-1099 px — two-column dashboard layout. */
+  @media (min-width: 641px) {
+    body { padding: 0 18px 32px; }
+    .wrap { max-width: 920px; }
+    .header { padding-top: 14px; }
+    .brand { font-size: 18px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      max-width: 600px;
+      margin: 12px auto 0;
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; }
+    .tabs button {
+      min-height: 36px;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 10px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .tabs button:hover { color: var(--text); }
+    .tabs button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+    .tabs button:active { background: #32363d; border-color: transparent; }
+    .tabs button.on:active { background: #2a381a; border-color: var(--accent); }
+    .card { padding: 14px; border-radius: 14px; }
+    #page-remote, #page-library, #page-midi, #page-mixer {
+      display: grid;
+      gap: 12px;
+      align-items: start;
+      margin-top: 6px;
+    }
+    .page > * + * { margin-top: 0; }
+    #page-remote { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch; }
+    .now { display: flex; flex-direction: column; }
+    .now input[type=range] { margin-top: auto; }
+    .chord-card, .lyric-card { grid-column: 1 / -1; }
+    .chord-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    #page-library {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      height: calc(100vh - 160px);
+      min-height: 420px;
+      max-height: 920px;
+    }
+    .search-card, .playlist-card { display: flex; flex-direction: column; min-height: 0; }
+    .search-card .searchrow, .search-card .fields { flex: 0 0 auto; }
+    .search-card .list.search-results,
+    .playlist-card .list.playlist-list { flex: 1 1 0; min-height: 0; max-height: none; }
+    #page-midi { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .midi-card { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-column-gap: 18px; align-items: stretch; }
+    .midi-card h2 { grid-column: 1 / -1; }
+    .grid2.prog-bank { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+    .midi-left { min-width: 0; }
+    .midi-right { display: flex; flex-direction: column; justify-content: center; min-width: 0; transform: translateY(-10px); }
+    .midi-right .piano-head { margin-top: 0; }
+    .midi-right .piano { height: 150px; }
+    .tools-card { display: grid; grid-template-columns: minmax(190px, 230px) minmax(0, 1fr); gap: 10px 18px; align-items: start; }
+    .tools-card h2 { grid-column: 1 / -1; margin-bottom: 2px; }
+    .tools-card .tool-top { display: flex; flex-direction: column; min-width: 0; }
+    .tools-card .tool-top > * + * { margin-top: 10px; }
+    .tools-card .tool-message { min-width: 0; }
+    .tools-card .tool-message > .muted { margin-top: 0 !important; }
+    .tools-card .tool-message > .muted,
+    .tools-card .tool-message > textarea { transform: translateY(-8px); }
+    .tools-card textarea { min-height: 108px; height: 108px; resize: vertical; }
+    #page-mixer {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      height: calc(100vh - 160px);
+      min-height: 540px;
+      max-height: 980px;
+    }
+    .mixer-strips-card { grid-column: 1 / -1; }
+    .mixer-strips-card, .mixer-buses-card, .mixer-sends-card { display: flex; flex-direction: column; min-height: 0; }
+    .search-card > *, .playlist-card > *,
+    .mixer-strips-card > *, .mixer-buses-card > *, .mixer-sends-card > * { flex: 0 0 auto; }
+    .mixer-strips-card .mixer-list,
+    .mixer-buses-card .mixer-list,
+    .mixer-sends-card .mixer-list { flex: 1 1 0; min-height: 0; max-height: none; }
+    #mixerStrips { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; align-content: start; }
+    #mixerStrips > * + * { margin-top: 0; }
+  }
+  /* Desktop: 1100 px and wider — left navigation sidebar + dashboard. */
+  @media (min-width: 1100px) {
+    body { padding: 0 24px 40px; }
+    .wrap {
+      max-width: 1410px;
+      display: grid;
+      grid-template-columns: 228px minmax(0, 1fr);
+      grid-column-gap: 22px;
+      align-items: start;
+      padding-top: 18px;
+    }
+    .header {
+      grid-column: 1;
+      grid-row: 1;
+      position: -webkit-sticky;
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 58px);
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: none;
+    }
+    .top { flex-direction: column; align-items: stretch; padding: 0; }
+    .top > * + * { margin-left: 0; margin-top: 14px; }
+    .brand { font-size: 20px; letter-spacing: 0.1px; }
+    .brand small { display: block; margin-left: 0; margin-top: 2px; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; }
+    .top-actions { justify-content: space-between; }
+    .top-actions .status { flex: 1 1 auto; }
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: none;
+      margin: 18px 0 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      gap: 0;
+    }
+    .tabs.two-tabs { grid-template-columns: none; max-width: none; }
+    .tabs > * + * { margin-top: 6px; }
+    .tabs button {
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      font-size: 13.5px;
+      text-align: left;
+      border-radius: 10px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .tabs button:hover { background: var(--control); color: var(--text); }
+    .tabs button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+    .tabs button.on:hover { background: #2a381a; }
+    .tabs button:active { background: #32363d; border-color: transparent; }
+    .tabs button.on:active { background: #2a381a; border-color: var(--accent); }
+    .tabs button .tab-icon { width: 18px; height: 18px; }
+    .tabs button .tab-icon + .tab-label { margin-left: 10px; }
+    .page, #page-remote, #page-library, #page-midi, #page-mixer {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      margin-top: 0;
+    }
+    .page > * + * { margin-top: 0; }
+    .card { padding: 16px; border-radius: 16px; }
+    .card h2 { margin-bottom: 10px; font-size: 13.5px; }
+    .chord-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    #page-remote { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 14px; }
+    #page-library { gap: 14px; height: calc(100vh - 58px); }
+    #page-midi { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .midi-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-column-gap: 24px; }
+    .midi-right .piano { height: 178px; }
+    .tools-card { grid-template-columns: 240px minmax(0, 1fr); gap: 12px 24px; }
+    #page-mixer {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      gap: 14px;
+      height: calc(100vh - 58px);
+    }
+    .mixer-strips-card { grid-column: auto; }
+    #mixerStrips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .now .title { font-size: 25px; }
+    .now .artist { font-size: 14px; }
+  }
+  /* Phone landscape: keep the bottom navigation bar with inline icons so the
+     compact header does not waste vertical space. */
+  @media (max-height: 480px) and (max-width: 950px) {
+    body {
+      padding-bottom: 74px;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+    .tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 4px 12px;
+      padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+      border: 0;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+    .tabs button {
+      flex-direction: row;
+      min-height: 44px;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 10px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .tabs button .tab-icon { width: 18px; height: 18px; }
+    .tabs button .tab-icon + .tab-label { margin-left: 6px; margin-top: 0; }
+    .tabs button.on { background: #2a381a; border-color: var(--accent); color: var(--accent); }
+    .tabs button:active { background: #32363d; border-color: transparent; }
+    .tabs button.on:active { background: #2a381a; border-color: var(--accent); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+  <div class="top">
+    <div class="brand">DontreeCrab <small data-i18n="remote">Remote</small></div>
+    <div class="top-actions">
+      <div class="status"><span id="dot" class="dot"></span><span id="statusText">…</span></div>
+      <button id="btnLogin" class="icon-btn" type="button" aria-label="Controller login" title="Controller login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a2 2 0 100-4 2 2 0 000 4zm6-6h-1V9a5 5 0 00-10 0v2H6a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2v-7a2 2 0 00-2-2zM9 9a3 3 0 016 0v2H9V9z"/></svg>
+      </button>
+      <button id="btnSettings" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs two-tabs" id="mainTabs" aria-label="Remote pages">
+    <button id="tabRemote" data-tab="remote" class="on">
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></svg>
+      <span class="tab-label" data-i18n="tabPlayback">Playback</span>
+    </button>
+    <button id="tabLibrary" data-tab="library">
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M4 11h10M4 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 12l6 3.5-6 3.5z" fill="currentColor"/></svg>
+      <span class="tab-label" data-i18n="tabLibrary">Search/Playlist</span>
+    </button>
+    <button id="tabTools" data-tab="midi" class="hidden">
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h5M15 7h5M4 17h4M14 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/><circle cx="11" cy="17" r="2.4" fill="currentColor"/></svg>
+      <span class="tab-label" data-i18n="tabTools">Tools</span>
+    </button>
+    <button id="tabMixer" data-tab="mixer" class="hidden">
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19V9M10 19V5M14 19V12M18 19V7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="tab-label" data-i18n="tabMixer">Mixer</span>
+    </button>
+  </nav>
+  </div>
+
+  <section id="page-remote" class="page">
+  <div class="card chord-card hidden" id="chordCard">
+    <h2 data-i18n="chords">Chords</h2>
+    <div id="chordGrid" class="chord-grid"></div>
+  </div>
+
+  <div class="card lyric-card hidden" id="lyricCard">
+    <h2 data-i18n="lyrics">Lyrics</h2>
+    <div id="lyricList" class="lyric-list">
+      <div id="lyricRow0" class="lyric-line"></div>
+      <div id="lyricRow1" class="lyric-line next"></div>
+    </div>
+  </div>
+
+  <div class="card now">
+    <div class="now-head">
+      <div id="songCode" class="code"></div>
+      <span id="songFormat" class="format"></span>
+    </div>
+    <div id="songTitle" class="title">—</div>
+    <div id="songArtist" class="artist"></div>
+    <div class="next-song" id="nextSongBlock">
+      <span class="next-label" data-i18n="nextSong">Next song</span>
+      <span id="nextSongTitle" class="next-title"></span>
+      <span id="nextSongMeta" class="next-meta"></span>
+    </div>
+    <div class="times"><span id="timeNow">0:00</span><span id="timeTotal">0:00</span></div>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">
+  </div>
+
+  <div class="card playback-card">
+    <h2 data-i18n="playback">Playback</h2>
+    <div class="transport">
+      <button id="btnPrev" aria-label="Previous"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5L9 12l11 7z"/></svg></span></button>
+      <button id="btnPlay" class="primary" aria-label="Play/Pause"><span id="playIcon" class="icon"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span></button>
+      <button id="btnStop" aria-label="Stop"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></span></button>
+      <button id="btnNext" aria-label="Next"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></span></button>
+    </div>
+    <div class="row">
+      <span class="label" data-i18n="volume">Volume</span>
+      <input id="volume" type="range" min="0" max="100" step="1" value="70" aria-label="Volume">
+      <span id="volumeValue" class="value">70</span>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <div class="muted" style="margin-bottom:4px" data-i18n="key">Key</div>
+        <div class="stepper">
+          <button id="keyDown" class="small">−</button>
+          <span id="keyValue" class="value">0</span>
+          <button id="keyUp" class="small">+</button>
+          <button id="keyReset" class="reset small" data-i18n="reset">Reset</button>
+        </div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:4px" data-i18n="bpm">BPM</div>
+        <div class="stepper">
+          <button id="bpmDown" class="small">−</button>
+          <span id="bpmValue" class="value">0</span>
+          <button id="bpmUp" class="small">+</button>
+          <button id="bpmReset" class="reset small" data-i18n="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="toggles">
+      <button id="btnMelody" class="toggle">Melody</button>
+      <button id="btnRepeat" class="toggle">Repeat</button>
+    </div>
+  </div>
+  </section>
+
+  <section id="page-library" class="page hidden">
+  <div class="card search-card">
+    <h2 data-i18n="search">Search songs</h2>
+    <div class="searchrow">
+      <input id="searchInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="searchClear" class="small" data-i18n="clear">Clear</button>
+    </div>
+    <div class="fields">
+      <button data-field="all" class="on">All</button>
+      <button data-field="file">File name</button>
+      <button data-field="title">Title</button>
+      <button data-field="artist">Artist</button>
+    </div>
+    <div id="searchResults" class="list search-results"></div>
+  </div>
+  <div class="card playlist-card">
+    <h2 data-i18n="playlist">Playlist</h2>
+    <div id="playlist" class="list playlist-list"></div>
+  </div>
+  </section>
+
+  <section id="page-midi" class="page hidden">
+  <div class="card midi-card">
+    <h2 data-i18n="midiController">MIDI Controller</h2>
+    <div class="midi-left">
+    <div id="channelGrid" class="channel-grid"></div>
+    <div id="channelInfo" class="muted" style="margin-top:6px"></div>
+    <div class="grid2 prog-bank" style="margin-top:10px">
+      <label class="field">
+        <span class="muted" data-i18n="program">Program</span>
+        <select id="programSelect"></select>
+      </label>
+      <div class="field">
+        <span class="muted" data-i18n="bank">Bank</span>
+        <div class="stepper">
+          <button id="bankDown" class="small">−</button>
+          <input id="bankInput" type="number" min="0" max="127" step="1" value="0">
+          <button id="bankUp" class="small">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="toggles three" style="margin-top:10px">
+      <button id="btnMute" class="toggle">Mute</button>
+      <button id="btnSolo" class="toggle">Solo</button>
+      <button id="btnLock" class="toggle">Lock</button>
+    </div>
+    <div class="row">
+      <span class="label" data-i18n="transpose">Transpose</span>
+      <div class="stepper" style="flex:1">
+        <button id="chTransDown" class="small">−</button>
+        <span id="chTransValue" class="value">0</span>
+        <button id="chTransUp" class="small">+</button>
+        <button id="chTransReset" class="reset small" data-i18n="reset">Reset</button>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="row">
+        <span class="label" data-i18n="volume">Volume</span>
+        <input id="chVolume" type="range" min="0" max="127" step="1" value="100">
+        <span id="chVolumeValue" class="value">100</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="pan">Pan</span>
+        <input id="chPan" type="range" min="0" max="127" step="1" value="64">
+        <span id="chPanValue" class="value">64</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="reverb">Reverb</span>
+        <input id="chReverb" type="range" min="0" max="127" step="1" value="40">
+        <span id="chReverbValue" class="value">40</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="chorus">Chorus</span>
+        <input id="chChorus" type="range" min="0" max="127" step="1" value="0">
+        <span id="chChorusValue" class="value">0</span>
+      </div>
+    </div>
+    </div>
+    <div class="midi-right">
+    <div class="piano-head">
+      <span class="muted" data-i18n="virtualPiano">Virtual Piano</span>
+      <div class="piano-oct">
+        <button id="octDown" class="small" aria-label="Octave down">−</button>
+        <span id="octLabel">C4 – B5</span>
+        <button id="octUp" class="small" aria-label="Octave up">+</button>
+      </div>
+    </div>
+    <div id="piano" class="piano"></div>
+    </div>
+    <div class="sfx-block">
+      <div class="sfx-head">
+        <span class="muted" data-i18n="soundEffects">Sound effects</span>
+      </div>
+      <div id="sfxButtons" class="sfx-grid"></div>
+      <button id="btnStopSfx" class="sfx-stop" type="button" data-i18n="stopSoundEffect">Stop sound effect</button>
+    </div>
+  </div>
+
+  <div class="card tools-card">
+    <h2 data-i18n="tools">Tools</h2>
+    <div class="tool-top">
+    <button id="btnMetronome" class="toggle" style="width:100%">Metronome</button>
+    <label class="field" style="margin-top:10px">
+      <span class="muted" data-i18n="soundfontPreset">Multi SoundFont preset</span>
+      <select id="presetSelect"></select>
+    </label>
+    </div>
+    <div class="tool-message">
+    <div class="muted" style="margin-top:12px" data-i18n="sendMessage">Send message</div>
+    <textarea id="messageInput" rows="3"></textarea>
+    <div class="btnrow">
+      <button id="btnSendMessage" class="primary" data-i18n="send">Send</button>
+      <button id="btnStopMessage" data-i18n="stop">Stop</button>
+    </div>
+    <div id="messageStatus" class="muted" style="margin-top:6px"></div>
+    </div>
+  </div>
+  </section>
+
+  <section id="page-mixer" class="page hidden">
+  <div class="card mixer-strips-card">
+    <h2 data-i18n="mixer">Mixer</h2>
+    <div class="row" style="margin-top:0">
+      <span class="label" data-i18n="masterVolume">Master volume</span>
+      <input id="mixerMaster" type="range" min="0" max="100" step="1" value="70">
+      <span id="mixerMasterValue" class="value">70</span>
+    </div>
+    <div class="mixer-head">
+      <span class="muted" data-i18n="mixerStrips">Mixer strips</span>
+      <button id="btnAllStrips" class="small toggle" data-i18n="showAllStrips">Show all strips</button>
+    </div>
+    <div id="mixerStrips" class="mixer-list"></div>
+  </div>
+  <div class="card mixer-buses-card">
+    <h2 data-i18n="mixerBuses">Insert buses</h2>
+    <div id="mixerBuses" class="mixer-list bus-list"></div>
+  </div>
+  <div class="card mixer-sends-card">
+    <h2 data-i18n="mixerSends">Send returns</h2>
+    <div id="mixerSends" class="mixer-list send-list"></div>
+  </div>
+  </section>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div id="settingsBackdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-i18n="settings">Settings</h2>
+        <button id="btnSettingsClose" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label" data-i18n="lyricSize">Lyric text size</span>
+        <select id="setLyricSize">
+          <option value="small" data-i18n="sizeSmall">Small</option>
+          <option value="medium" data-i18n="sizeMedium">Medium</option>
+          <option value="large" data-i18n="sizeLarge">Large</option>
+          <option value="xlarge" data-i18n="sizeXLarge">Extra large</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label" data-i18n="chordSize">Chord text size</span>
+        <select id="setChordSize">
+          <option value="small" data-i18n="sizeSmall">Small</option>
+          <option value="medium" data-i18n="sizeMedium">Medium</option>
+          <option value="large" data-i18n="sizeLarge">Large</option>
+        </select>
+      </div>
+      <div class="setting-group">
+        <div class="setting-title" data-i18n="showOnPlayback">Show on Playback</div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="chords">Chords</span>
+          <button id="setShowChords" class="toggle setting-switch" type="button">On</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="lyrics">Lyrics</span>
+          <button id="setShowLyrics" class="toggle setting-switch" type="button">On</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" data-i18n="nextSong">Next song</span>
+          <button id="setShowNext" class="toggle setting-switch" type="button">On</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label" data-i18n="alwaysScrollbars">Always show scrollbars</span>
+        <button id="setScrollbars" class="toggle setting-switch" type="button">Off</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btnSettingsReset" type="button" data-i18n="resetDefaults">Reset defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div id="loginBackdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-i18n="controllerLogin">Controller login</h2>
+        <button id="btnLoginClose" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="loginForm">
+        <div id="loginPinNote" class="muted"></div>
+        <label class="field" style="margin-top:10px">
+          <span class="muted" data-i18n="pinLabel">Controller PIN (6 digits)</span>
+          <input id="loginPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+        </label>
+        <div id="loginError" class="error" style="margin-top:6px"></div>
+        <div class="modal-actions">
+          <button id="btnLoginSubmit" class="primary" type="button" data-i18n="login">Log in</button>
+        </div>
+      </div>
+      <div id="loginStatus" class="hidden">
+        <div class="muted" data-i18n="controllerLoggedIn">This device is logged in as controller.</div>
+        <div class="modal-actions">
+          <button id="btnLogout" type="button" data-i18n="logout">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="errorCard">
+    <div class="error" id="errorText"></div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var token = params.get("t") || "";
+  var I18N = {
+    th: {
+      remote: "รีโมท", connecting: "กำลังเชื่อมต่อ…", connected: "เชื่อมต่อแล้ว", disconnected: "ขาดการเชื่อมต่อ",
+      playback: "เล่น / หยุด", volume: "เสียง", key: "คีย์", bpm: "ความเร็ว (BPM)", reset: "รีเซ็ต",
+      melody: "เสียงร้อง", repeat: "เล่นซ้ำ", search: "ค้นหาเพลง", clear: "ล้าง",
+      all: "ทั้งหมด", file: "ชื่อไฟล์", title: "ชื่อเพลง", artist: "ศิลปิน",
+      playlist: "รายการเพลง", emptyPlaylist: "ยังไม่มีเพลงในรายการ", noResults: "ไม่พบเพลงที่ค้นหา",
+      lyrics: "เนื้อเพลง", noLyrics: "ไม่มีเนื้อเพลงสำหรับเพลงนี้",
+      chords: "คอร์ด",
+      nextSong: "เพลงถัดไป", noNextSong: "ไม่มีเพลงถัดไปในรายการ",
+      settings: "ตั้งค่า", close: "ปิด", lyricSize: "ขนาดตัวอักษรเนื้อเพลง", chordSize: "ขนาดตัวอักษรคอร์ด",
+      sizeSmall: "เล็ก", sizeMedium: "กลาง", sizeLarge: "ใหญ่", sizeXLarge: "ใหญ่มาก",
+      showOnPlayback: "แสดงในหน้าเล่นเพลง", alwaysScrollbars: "แสดงสกอร์บาร์ตลอดเวลา", resetDefaults: "คืนค่าเริ่มต้น",
+      controllerLogin: "เข้าสู่ระบบผู้ควบคุม", controller: "ผู้ควบคุม",
+      pinLabel: "รหัสผู้ควบคุม (6 หลัก)", login: "เข้าสู่ระบบ", logout: "ออกจากระบบ",
+      pinNotSet: "ยังไม่ได้ตั้งรหัสผู้ควบคุม — ตั้งค่าจากหน้าต่าง Remote control บนโปรแกรมหลัก",
+      pinInvalidFormat: "กรุณาใส่ตัวเลข 6 หลัก",
+      wrongPin: "รหัสผู้ควบคุมไม่ถูกต้อง",
+      tooManyAttempts: "ใส่รหัสผิดหลายครั้งเกินไป กรุณารอสักครู่",
+      controllerLoggedIn: "อุปกรณ์นี้เข้าสู่ระบบผู้ควบคุมแล้ว",
+      loginFailed: "เข้าสู่ระบบไม่สำเร็จ",
+      typeSearch: "พิมพ์เพื่อค้นหาเพลง", on: "เปิด", off: "ปิด", noSong: "ยังไม่มีเพลงที่เล่นอยู่",
+      prev: "เพลงก่อนหน้า", next: "เพลงถัดไป", play: "เล่น", pause: "หยุดชั่วคราว", stop: "หยุด",
+      tabPlayback: "เล่นเพลง", tabLibrary: "ค้นหา/รายการ", tabTools: "เครื่องมือ", tabMixer: "มิกเซอร์",
+      removeFromPlaylist: "ลบออกจากรายการเพลง",
+      addToPlaylist: "เพิ่มลงรายการเพลง", inPlaylist: "อยู่ในรายการเพลงแล้ว",
+      midiController: "ตัวควบคุม MIDI", program: "โปรแกรมเสียง", bank: "แบงก์",
+      mute: "ปิดเสียง", solo: "โซโล", lock: "ล็อก", transpose: "คีย์ช่อง",
+      unusedChannel: "ไม่มีในเพลงนี้", mutedLabel: "ปิดเสียงอยู่", soloLabel: "โซโลอยู่", lockedLabel: "ล็อกอยู่",
+      pan: "แพน", reverb: "รีเวิร์บ", chorus: "คอรัส", virtualPiano: "เปียโนเสมือน",
+      mixer: "มิกเซอร์", masterVolume: "เสียงหลัก", mixerStrips: "แถบมิกเซอร์",
+      mixerBuses: "บัสอินเสิร์ต", mixerSends: "ช่องส่งเอฟเฟกต์",
+      showAllStrips: "แสดงทุกแถบ", allStripsOn: "แสดงทุกแถบแล้ว",
+      tools: "เครื่องมือ", metronome: "เมโทรนอม", soundfontPreset: "ชุด Multi SoundFont",
+      soundEffects: "เสียงเอฟเฟค", noSoundEffect: "ช่องนี้ยังไม่มีไฟล์เสียงเอฟเฟค",
+      stopSoundEffect: "หยุดเสียงเอฟเฟค",
+      sendMessage: "ส่งข้อความ", send: "ส่ง", messagePlaceholder: "พิมพ์ข้อความเพื่อแสดงบนหน้าจอโปรแกรม",
+      messageShowing: "กำลังแสดงบนหน้าจอ", messageIdle: "ไม่ได้แสดงอยู่",
+      invalidToken: "ลิงก์ไม่ถูกต้องหรือ token หมดอายุ กรุณาสแกน QR Code ใหม่อีกครั้ง"
+    },
+    en: {
+      remote: "Remote", connecting: "Connecting…", connected: "Connected", disconnected: "Disconnected",
+      playback: "Playback", volume: "Volume", key: "Key", bpm: "Tempo (BPM)", reset: "Reset",
+      melody: "Melody", repeat: "Repeat", search: "Search songs", clear: "Clear",
+      all: "All", file: "File name", title: "Title", artist: "Artist",
+      playlist: "Playlist", emptyPlaylist: "The playlist is empty", noResults: "No matching songs",
+      lyrics: "Lyrics", noLyrics: "No lyrics for this song",
+      chords: "Chords",
+      nextSong: "Next song", noNextSong: "No next song in playlist",
+      settings: "Settings", close: "Close", lyricSize: "Lyric text size", chordSize: "Chord text size",
+      sizeSmall: "Small", sizeMedium: "Medium", sizeLarge: "Large", sizeXLarge: "Extra large",
+      showOnPlayback: "Show on Playback", alwaysScrollbars: "Always show scrollbars", resetDefaults: "Reset defaults",
+      controllerLogin: "Controller login", controller: "Controller",
+      pinLabel: "Controller PIN (6 digits)", login: "Log in", logout: "Log out",
+      pinNotSet: "No controller PIN is set — configure it from the Remote control window on the player.",
+      pinInvalidFormat: "Enter exactly 6 digits.",
+      wrongPin: "Incorrect controller PIN.",
+      tooManyAttempts: "Too many attempts. Please wait a moment.",
+      controllerLoggedIn: "This device is logged in as controller.",
+      loginFailed: "Login failed.",
+      typeSearch: "Type to search songs", on: "On", off: "Off", noSong: "No song loaded",
+      prev: "Previous", next: "Next", play: "Play", pause: "Pause", stop: "Stop",
+      tabPlayback: "Playback", tabLibrary: "Search/Playlist", tabTools: "Tools", tabMixer: "Mixer",
+      removeFromPlaylist: "Remove from playlist",
+      addToPlaylist: "Add to playlist", inPlaylist: "Already in playlist",
+      midiController: "MIDI Controller", program: "Program", bank: "Bank",
+      mute: "Mute", solo: "Solo", lock: "Lock", transpose: "Transpose",
+      unusedChannel: "Not used by this song", mutedLabel: "Muted", soloLabel: "Solo", lockedLabel: "Locked",
+      pan: "Pan", reverb: "Reverb", chorus: "Chorus", virtualPiano: "Virtual Piano",
+      mixer: "Mixer", masterVolume: "Master volume", mixerStrips: "Mixer strips",
+      mixerBuses: "Insert buses", mixerSends: "Send returns",
+      showAllStrips: "Show all strips", allStripsOn: "Showing all strips",
+      tools: "Tools", metronome: "Metronome", soundfontPreset: "Multi SoundFont preset",
+      soundEffects: "Sound effects", noSoundEffect: "No sound effect loaded",
+      stopSoundEffect: "Stop sound effect",
+      sendMessage: "Send message", send: "Send", messagePlaceholder: "Type a message to show on the player screen",
+      messageShowing: "Showing on screen", messageIdle: "Not showing",
+      invalidToken: "Invalid link or token. Please scan the QR code again."
+    }
+  };
+  var GM_NAMES = ["Acoustic Grand Piano", "Bright Acoustic Piano", "Electric Grand Piano", "Honky-tonk Piano", "Electric Piano 1", "Electric Piano 2", "Harpsichord", "Clavinet", "Celesta", "Glockenspiel", "Music Box", "Vibraphone", "Marimba", "Xylophone", "Tubular Bells", "Dulcimer", "Drawbar Organ", "Percussive Organ", "Rock Organ", "Church Organ", "Reed Organ", "Accordion", "Harmonica", "Tango Accordion", "Acoustic Guitar (nylon)", "Acoustic Guitar (steel)", "Electric Guitar (jazz)", "Electric Guitar (clean)", "Electric Guitar (muted)", "Overdriven Guitar", "Distortion Guitar", "Guitar Harmonics", "Acoustic Bass", "Electric Bass (finger)", "Electric Bass (pick)", "Fretless Bass", "Slap Bass 1", "Slap Bass 2", "Synth Bass 1", "Synth Bass 2", "Violin", "Viola", "Cello", "Contrabass", "Tremolo Strings", "Pizzicato Strings", "Orchestral Harp", "Timpani", "String Ensemble 1", "String Ensemble 2", "SynthStrings 1", "SynthStrings 2", "Choir Aahs", "Voice Oohs", "Synth Voice", "Orchestra Hit", "Trumpet", "Trombone", "Tuba", "Muted Trumpet", "French Horn", "Brass Section", "SynthBrass 1", "SynthBrass 2", "Soprano Sax", "Alto Sax", "Tenor Sax", "Baritone Sax", "Oboe", "English Horn", "Bassoon", "Clarinet", "Piccolo", "Flute", "Recorder", "Pan Flute", "Blown Bottle", "Shakuhachi", "Whistle", "Ocarina", "Lead 1 (square)", "Lead 2 (sawtooth)", "Lead 3 (calliope)", "Lead 4 (chiff)", "Lead 5 (charang)", "Lead 6 (voice)", "Lead 7 (fifths)", "Lead 8 (bass + lead)", "Pad 1 (new age)", "Pad 2 (warm)", "Pad 3 (polysynth)", "Pad 4 (choir)", "Pad 5 (bowed)", "Pad 6 (metallic)", "Pad 7 (halo)", "Pad 8 (sweep)", "FX 1 (rain)", "FX 2 (soundtrack)", "FX 3 (crystal)", "FX 4 (atmosphere)", "FX 5 (brightness)", "FX 6 (goblins)", "FX 7 (echoes)", "FX 8 (sci-fi)", "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba", "Bag pipe", "Fiddle", "Shanai", "Tinkle Bell", "Agogo", "Steel Drums", "Woodblock", "Taiko Drum", "Melodic Tom", "Synth Drum", "Reverse Cymbal", "Guitar Fret Noise", "Breath Noise", "Seashore", "Bird Tweet", "Telephone Ring", "Helicopter", "Applause", "Gunshot"];
+  var DRUM_KITS = [[0, "Drum Kit 1 Standard"], [8, "Drum Kit 9 Room"], [16, "Drum Kit 17 Power"], [24, "Drum Kit 25 Electronic"], [25, "Drum Kit 26 TR-808"], [32, "Drum Kit 33 Jazz"], [40, "Drum Kit 41 Brush"], [48, "Drum Kit 49 Orchestra"], [56, "Drum Kit 57 SFX"]];
+  var NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  var lang = "th";
+  var state = null;
+  var DISPLAY_KEY = "dontreecrab_remote_display_v1";
+  var displaySettings = loadDisplaySettings();
+  var SESSION_KEY = "dontreecrab_remote_session";
+  var sessionToken = "";
+  var controller = false;
+  var controllerPinSet = false;
+  try { sessionToken = window.localStorage.getItem(SESSION_KEY) || ""; } catch (e) {}
+  var seeking = false;
+  var seekResetTimer = null;
+  var volumeDragging = false;
+  var volumeTimer = null;
+  var masterDragging = false;
+  var masterTimer = null;
+  var searchField = "all";
+  var searchTimer = null;
+  var lastPlaylistJson = "";
+  var lastSearchJson = "";
+  var lastSearchMeta = "";
+  var chordKey = "";
+  var lastSearchRequest = { query: "", field: "all" };
+  var connected = false;
+  var selectedChannel = 0;
+  var selectedInitialized = false;
+  var selectedLocalUntil = 0;
+  var channelButtons = [];
+  var controllerDragging = {};
+  var controllerTimers = {};
+  var pianoBase = 60;
+  var pianoKeys = {};
+  var localNotes = {};
+  var activePointers = {};
+  var mixerSections = {
+    strips: { key: "", rows: {}, dragging: {}, timers: {}, container: "mixerStrips", cmdVolume: "mixer_volume", cmdMute: "mixer_mute", cmdSolo: "mixer_solo", param: "strip", filter: true },
+    buses: { key: "", rows: {}, dragging: {}, timers: {}, container: "mixerBuses", cmdVolume: "mixer_bus_volume", cmdMute: "mixer_bus_mute", cmdSolo: "mixer_bus_solo", param: "bus", filter: false },
+    sends: { key: "", rows: {}, dragging: {}, timers: {}, container: "mixerSends", cmdVolume: "mixer_send_volume", cmdMute: "mixer_send_mute", cmdSolo: "mixer_send_solo", param: "send", filter: false }
+  };
+  var showAllStrips = false;
+  var presetKey = "";
+  var messageTouched = false;
+  var noteChain = Promise.resolve();
+
+  function $(id) { return document.getElementById(id); }
+  function detectDevice() {
+    var width = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (width <= 640) return "mobile";
+    if (width < 1100) return "tablet";
+    return "desktop";
+  }
+  function applyDevice() {
+    document.documentElement.setAttribute("data-device", detectDevice());
+    applyDisplaySettings();
+    if (state) renderChords(state);
+  }
+  function defaultDisplaySettings() {
+    return { lyricSize: "large", chordSize: "medium", showChords: false, showLyrics: false, showNext: true, alwaysScrollbars: false };
+  }
+  function loadDisplaySettings() {
+    var settings = defaultDisplaySettings();
+    try {
+      var raw = window.localStorage.getItem(DISPLAY_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed) {
+          if (parsed.lyricSize === "small" || parsed.lyricSize === "medium" || parsed.lyricSize === "large" || parsed.lyricSize === "xlarge") settings.lyricSize = parsed.lyricSize;
+          if (parsed.chordSize === "small" || parsed.chordSize === "medium" || parsed.chordSize === "large") settings.chordSize = parsed.chordSize;
+          if (typeof parsed.showChords === "boolean") settings.showChords = parsed.showChords;
+          if (typeof parsed.showLyrics === "boolean") settings.showLyrics = parsed.showLyrics;
+          if (typeof parsed.showNext === "boolean") settings.showNext = parsed.showNext;
+          if (typeof parsed.alwaysScrollbars === "boolean") settings.alwaysScrollbars = parsed.alwaysScrollbars;
+        }
+      }
+    } catch (e) {}
+    return settings;
+  }
+  function saveDisplaySettings() {
+    try {
+      window.localStorage.setItem(DISPLAY_KEY, JSON.stringify(displaySettings));
+    } catch (e) {}
+  }
+  function applyDisplaySettings() {
+    var device = detectDevice();
+    var baseLyric = device === "desktop" ? 32 : device === "tablet" ? 28 : 22;
+    var baseChord = device === "desktop" ? 22 : device === "tablet" ? 20 : 18;
+    var lyricScale = displaySettings.lyricSize === "small" ? 0.78 : displaySettings.lyricSize === "medium" ? 0.89 : displaySettings.lyricSize === "xlarge" ? 1.16 : 1;
+    var chordScale = displaySettings.chordSize === "small" ? 0.82 : displaySettings.chordSize === "large" ? 1.18 : 1;
+    var lyricSize = Math.round(baseLyric * lyricScale);
+    var chordSize = Math.round(baseChord * chordScale);
+    var root = document.documentElement;
+    root.style.setProperty("--lyric-size", lyricSize + "px");
+    root.style.setProperty("--lyric-min", Math.round(lyricSize * 1.4) + "px");
+    root.style.setProperty("--lyric-list-min", Math.round(lyricSize * 2.1) + "px");
+    root.style.setProperty("--chord-size", chordSize + "px");
+    root.style.setProperty("--chord-min", Math.round(chordSize * 2.5) + "px");
+    if (displaySettings.alwaysScrollbars) root.classList.add("always-scrollbars");
+    else root.classList.remove("always-scrollbars");
+    var chordCard = $("chordCard");
+    if (chordCard) chordCard.classList.toggle("hidden", !displaySettings.showChords);
+    var lyricCard = $("lyricCard");
+    if (lyricCard) lyricCard.classList.toggle("hidden", !displaySettings.showLyrics);
+    var nextBlock = $("nextSongBlock");
+    if (nextBlock) nextBlock.classList.toggle("hidden", !displaySettings.showNext);
+  }
+  function setSettingToggle(id, on) {
+    var btn = $(id);
+    if (!btn) return;
+    if (on) btn.classList.add("on");
+    else btn.classList.remove("on");
+    btn.textContent = on ? t("on") : t("off");
+  }
+  function refreshSettingsUi() {
+    if (!$("setLyricSize")) return;
+    $("setLyricSize").value = displaySettings.lyricSize;
+    $("setChordSize").value = displaySettings.chordSize;
+    setSettingToggle("setShowChords", displaySettings.showChords);
+    setSettingToggle("setShowLyrics", displaySettings.showLyrics);
+    setSettingToggle("setShowNext", displaySettings.showNext);
+    setSettingToggle("setScrollbars", displaySettings.alwaysScrollbars);
+  }
+  function toggleDisplaySetting(key) {
+    displaySettings[key] = !displaySettings[key];
+    saveDisplaySettings();
+    applyDisplaySettings();
+    refreshSettingsUi();
+  }
+  function openSettings() {
+    refreshSettingsUi();
+    $("settingsModal").classList.remove("hidden");
+  }
+  function closeSettings() {
+    $("settingsModal").classList.add("hidden");
+  }
+  function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function fmtTime(ms) {
+    ms = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(ms / 60), s = ms % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function midiName(n) { return NOTE_NAMES[n % 12] + (Math.floor(n / 12) - 1); }
+  function applyLanguage(next) {
+    lang = next === "th" ? "th" : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (key === "melody") { el.textContent = t("melody") + ": " + (state && state.melody_on ? t("on") : t("off")); return; }
+      if (key === "repeat") { el.textContent = t("repeat") + ": " + (state && state.repeat ? t("on") : t("off")); return; }
+      el.textContent = t(key);
+    });
+    $("searchInput").placeholder = t("typeSearch");
+    document.querySelectorAll(".fields button").forEach(function (btn) {
+      btn.textContent = t(btn.getAttribute("data-field"));
+    });
+    $("btnPrev").title = t("prev"); $("btnNext").title = t("next");
+    $("btnPlay").title = state && state.playing ? t("pause") : t("play");
+    $("btnStop").title = t("stop");
+    $("btnAllStrips").textContent = showAllStrips ? t("allStripsOn") : t("showAllStrips");
+    $("messageInput").placeholder = t("messagePlaceholder");
+    $("btnSendMessage").textContent = t("send");
+    $("btnStopMessage").textContent = t("stop");
+    $("btnStopSfx").title = t("stopSoundEffect");
+    $("btnStopSfx").setAttribute("aria-label", t("stopSoundEffect"));
+    $("btnSettings").title = t("settings");
+    $("btnSettings").setAttribute("aria-label", t("settings"));
+    $("btnSettingsClose").setAttribute("aria-label", t("close"));
+    $("btnLoginClose").setAttribute("aria-label", t("close"));
+    refreshSettingsUi();
+    updateAuthUi();
+  }
+  function setStatus(ok) {
+    connected = ok;
+    $("dot").className = "dot" + (ok ? " ok" : "");
+    $("statusText").textContent = ok ? t("connected") : t("disconnected");
+  }
+  function showError(text) {
+    if (!text) { $("errorCard").classList.add("hidden"); return; }
+    $("errorText").textContent = text;
+    $("errorCard").classList.remove("hidden");
+  }
+  function sessionQuery() {
+    return sessionToken ? "&s=" + encodeURIComponent(sessionToken) : "";
+  }
+  function deviceLabel() {
+    var ua = navigator.userAgent || "";
+    var os = /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Macintosh|Mac OS X/.test(ua) ? "Mac" : "Device";
+    var browser = /CriOS|Chrome/.test(ua) ? "Chrome" : /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "Browser";
+    return os + " - " + browser;
+  }
+  function refreshLoginUi() {
+    if (!$("loginForm")) return;
+    $("loginPinNote").textContent = controllerPinSet ? "" : t("pinNotSet");
+    $("loginPinNote").classList.toggle("hidden", controllerPinSet);
+    var pinInput = $("loginPin");
+    var submit = $("btnLoginSubmit");
+    pinInput.disabled = !controllerPinSet;
+    submit.disabled = !controllerPinSet;
+    if (controller) {
+      $("loginForm").classList.add("hidden");
+      $("loginStatus").classList.remove("hidden");
+    } else {
+      $("loginForm").classList.remove("hidden");
+      $("loginStatus").classList.add("hidden");
+    }
+  }
+  function updateAuthUi() {
+    var tabs = $("mainTabs");
+    if (tabs) tabs.classList.toggle("two-tabs", !controller);
+    ["tabTools", "tabMixer"].forEach(function (id) {
+      var btn = $(id);
+      if (btn) btn.classList.toggle("hidden", !controller);
+    });
+    if (!controller) {
+      var active = document.querySelector(".tabs button.on");
+      var activeTab = active ? active.getAttribute("data-tab") : "remote";
+      if (activeTab === "midi" || activeTab === "mixer") switchTab("remote");
+    }
+    var lock = $("btnLogin");
+    if (lock) {
+      lock.classList.toggle("on", controller);
+      var label = controller ? t("controller") : t("controllerLogin");
+      lock.title = label;
+      lock.setAttribute("aria-label", label);
+    }
+    refreshLoginUi();
+  }
+  function openLogin() {
+    $("loginError").textContent = "";
+    $("loginPin").value = "";
+    refreshLoginUi();
+    $("loginModal").classList.remove("hidden");
+    if (!controller && controllerPinSet) {
+      setTimeout(function () { try { $("loginPin").focus(); } catch (e) {} }, 50);
+    }
+  }
+  function closeLogin() {
+    $("loginModal").classList.add("hidden");
+  }
+  function submitLogin() {
+    var pinInput = $("loginPin");
+    var pin = (pinInput.value || "").replace(/[^0-9]/g, "");
+    pinInput.value = pin;
+    var error = $("loginError");
+    error.textContent = "";
+    if (!controllerPinSet) {
+      error.textContent = t("pinNotSet");
+      return;
+    }
+    if (!/^\d{6}$/.test(pin)) {
+      error.textContent = t("pinInvalidFormat");
+      return;
+    }
+    var submit = $("btnLoginSubmit");
+    submit.disabled = true;
+    fetch("/api/login?t=" + encodeURIComponent(token), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: pin, device: deviceLabel() })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        return { status: r.status, data: data };
+      });
+    }).then(function (result) {
+      submit.disabled = !controllerPinSet;
+      if (result.status === 200 && result.data && result.data.ok && result.data.session) {
+        sessionToken = result.data.session;
+        try { window.localStorage.setItem(SESSION_KEY, sessionToken); } catch (e) {}
+        controller = true;
+        pinInput.value = "";
+        updateAuthUi();
+        refresh();
+        closeLogin();
+      } else {
+        var code = result.data && result.data.error;
+        if (code === "invalid_pin") error.textContent = t("wrongPin");
+        else if (code === "too_many_attempts") error.textContent = t("tooManyAttempts");
+        else if (code === "not_configured") error.textContent = t("pinNotSet");
+        else error.textContent = t("loginFailed");
+      }
+    }).catch(function () {
+      submit.disabled = !controllerPinSet;
+      error.textContent = t("loginFailed");
+    });
+  }
+  function logoutController() {
+    var old = sessionToken;
+    sessionToken = "";
+    controller = false;
+    try { window.localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    updateAuthUi();
+    if (old) {
+      fetch("/api/logout?t=" + encodeURIComponent(token), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: old })
+      }).catch(function () {});
+    }
+    closeLogin();
+    refresh();
+  }
+  function api(cmd) {
+    if (!token) return Promise.resolve();
+    return fetch("/api/command?t=" + encodeURIComponent(token) + sessionQuery(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cmd)
+    }).then(function (r) {
+      if (r.ok) return;
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (r.status === 403 && data && data.error === "controller_required") {
+          controller = false;
+          updateAuthUi();
+        }
+      });
+    }).catch(function () { setStatus(false); });
+  }
+  function sendNoteCommand(cmd) {
+    noteChain = noteChain.then(function () { return api(cmd); });
+    return noteChain;
+  }
+  function setSliderFill(input) {
+    var min = Number(input.min || 0), max = Number(input.max || 100);
+    var pct = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
+    input.style.setProperty("--fill", Math.max(0, Math.min(100, pct)) + "%");
+  }
+  function makeItem(track, current) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "item" + (current ? " current" : "");
+    var title = document.createElement("span");
+    title.className = "t";
+    title.textContent = track.title || track.code || track.path;
+    var sub = document.createElement("span");
+    sub.className = "s";
+    var bits = [];
+    if (track.code && track.code !== title.textContent) bits.push(track.code);
+    if (track.format) bits.push(String(track.format).toUpperCase());
+    if (track.artist) bits.push(track.artist);
+    sub.textContent = bits.join(" · ");
+    btn.appendChild(title);
+    if (sub.textContent) btn.appendChild(sub);
+    btn.addEventListener("click", function () { api({ cmd: "play_path", path: track.path }); });
+    return btn;
+  }
+  function inPlaylist(path) {
+    var playlist = (state && state.playlist) || [];
+    for (var i = 0; i < playlist.length; i++) {
+      if (playlist[i].path === path) return true;
+    }
+    return false;
+  }
+  function makeSearchItem(track) {
+    var row = document.createElement("div");
+    row.className = "item-row";
+    row.appendChild(makeItem(track, false));
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "add";
+    add.textContent = "+";
+    var added = inPlaylist(track.path);
+    if (added) {
+      add.classList.add("added");
+      add.disabled = true;
+    }
+    add.title = added ? t("inPlaylist") : t("addToPlaylist");
+    add.setAttribute("aria-label", add.title);
+    add.addEventListener("click", function () {
+      api({ cmd: "add_path", path: track.path }).then(function () {
+        setTimeout(refresh, 120);
+      });
+    });
+    row.appendChild(add);
+    return row;
+  }
+  function makePlaylistItem(track, current) {
+    var row = document.createElement("div");
+    row.className = "item-row" + (current ? " current" : "");
+    row.appendChild(makeItem(track, false));
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.title = t("removeFromPlaylist");
+    remove.setAttribute("aria-label", t("removeFromPlaylist"));
+    remove.addEventListener("click", function (event) {
+      event.stopPropagation();
+      api({ cmd: "remove_path", path: track.path }).then(function () {
+        setTimeout(refresh, 120);
+      });
+    });
+    row.appendChild(remove);
+    return row;
+  }
+  function renderPlaylist(playlist, currentPath) {
+    var key = JSON.stringify([playlist || [], currentPath || "", lang]);
+    if (key === lastPlaylistJson) return;
+    lastPlaylistJson = key;
+    var box = $("playlist");
+    box.innerHTML = "";
+    if (!playlist || playlist.length === 0) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = t("emptyPlaylist");
+      box.appendChild(empty);
+      return;
+    }
+    playlist.forEach(function (track) {
+      box.appendChild(makePlaylistItem(track, currentPath && track.path === currentPath));
+    });
+  }
+  function renderSearch() {
+    var results = (state && state.search_results) || [];
+    var query = ($("searchInput").value || "").trim();
+    var playlistKey = ((state && state.playlist) || []).map(function (track) { return track.path; }).join("|");
+    var meta = JSON.stringify([results, query, lang, searchField, playlistKey]);
+    if (meta === lastSearchJson) return;
+    lastSearchJson = meta;
+    var box = $("searchResults");
+    box.innerHTML = "";
+    if (!query) {
+      var hint = document.createElement("div");
+      hint.className = "empty";
+      hint.textContent = t("typeSearch");
+      box.appendChild(hint);
+      return;
+    }
+    if (results.length === 0) {
+      var none = document.createElement("div");
+      none.className = "empty";
+      none.textContent = t("noResults");
+      box.appendChild(none);
+      return;
+    }
+    results.forEach(function (track) { box.appendChild(makeSearchItem(track)); });
+  }
+
+  function buildChannels() {
+    var grid = $("channelGrid");
+    grid.innerHTML = "";
+    channelButtons = [];
+    for (var i = 0; i < 16; i++) {
+      (function (idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-btn";
+        btn.textContent = String(idx + 1);
+        btn.addEventListener("click", function () { selectChannel(idx); });
+        grid.appendChild(btn);
+        channelButtons.push(btn);
+      })(i);
+    }
+  }
+  function selectChannel(idx) {
+    if (idx < 0 || idx > 15) return;
+    releaseAllNotes();
+    sendNoteCommand({ cmd: "stop_notes" });
+    selectedChannel = idx;
+    selectedInitialized = true;
+    selectedLocalUntil = Date.now() + 1200;
+    api({ cmd: "controller_channel", channel: idx }).then(function () {
+      setTimeout(refresh, 100);
+    });
+    if (state) renderController(state);
+  }
+  function buildProgramOptions(channel) {
+    var sel = $("programSelect");
+    var drum = channel === 9;
+    var kind = drum ? "drum" : "gm";
+    if (sel.getAttribute("data-kind") === kind) return;
+    sel.innerHTML = "";
+    if (drum) {
+      DRUM_KITS.forEach(function (pair) {
+        var opt = document.createElement("option");
+        opt.value = String(pair[0]);
+        opt.textContent = pair[1];
+        sel.appendChild(opt);
+      });
+    } else {
+      GM_NAMES.forEach(function (name, idx) {
+        var opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = pad2(idx + 1) + " - " + name;
+        sel.appendChild(opt);
+      });
+    }
+    sel.setAttribute("data-kind", kind);
+  }
+  function ensureProgramValue(sel, value, label) {
+    var text = String(value);
+    var exists = false;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === text) { exists = true; break; }
+    }
+    if (!exists) {
+      var opt = document.createElement("option");
+      opt.value = text;
+      opt.textContent = label || text;
+      sel.appendChild(opt);
+    }
+  }
+  function setControllerSlider(inputId, valueId, value, field) {
+    if (controllerDragging[field]) return;
+    var input = $(inputId);
+    input.value = String(value);
+    setSliderFill(input);
+    $(valueId).textContent = String(value);
+  }
+  function renderController(s) {
+    var channels = s.controller_channels || [];
+    if (!selectedInitialized || (Date.now() > selectedLocalUntil && typeof s.controller_channel === "number" && s.controller_channel !== selectedChannel)) {
+      selectedChannel = Math.max(0, Math.min(15, s.controller_channel || 0));
+      selectedInitialized = true;
+    }
+    var ch = channels[selectedChannel] || null;
+    channelButtons.forEach(function (btn, idx) {
+      var info = channels[idx];
+      btn.className = "ch-btn"
+        + (idx === selectedChannel ? " on" : "")
+        + (info && info.used ? " used" : "")
+        + (info && info.muted ? " muted" : "")
+        + (info && info.soloed ? " soloed" : "")
+        + (info && info.locked ? " locked" : "");
+      btn.title = info ? (info.program_name || "") : "";
+    });
+    var infoBits = [];
+    if (ch) {
+      infoBits.push("CH " + pad2(ch.index + 1) + " · " + (ch.program_name || ""));
+      if (!ch.used) infoBits.push(t("unusedChannel"));
+      if (ch.muted) infoBits.push(t("mutedLabel"));
+      if (ch.soloed) infoBits.push(t("soloLabel"));
+      if (ch.locked) infoBits.push(t("lockedLabel"));
+    }
+    $("channelInfo").textContent = infoBits.join(" · ");
+    buildProgramOptions(selectedChannel);
+    var programSelect = $("programSelect");
+    if (ch) {
+      ensureProgramValue(programSelect, ch.program, ch.program_name);
+      if (document.activeElement !== programSelect) programSelect.value = String(ch.program);
+    }
+    var bankDisabled = selectedChannel === 9;
+    var bankInput = $("bankInput");
+    bankInput.disabled = bankDisabled;
+    $("bankDown").disabled = bankDisabled;
+    $("bankUp").disabled = bankDisabled;
+    if (ch && document.activeElement !== bankInput) bankInput.value = String(ch.bank || 0);
+    var mute = $("btnMute");
+    mute.textContent = ch && ch.muted ? t("mutedLabel") : t("mute");
+    mute.classList.toggle("mute-on", !!(ch && ch.muted));
+    var solo = $("btnSolo");
+    solo.textContent = ch && ch.soloed ? t("soloLabel") : t("solo");
+    solo.classList.toggle("solo-on", !!(ch && ch.soloed));
+    var lock = $("btnLock");
+    lock.textContent = ch && ch.locked ? t("lockedLabel") : t("lock");
+    lock.classList.toggle("on", !!(ch && ch.locked));
+    var keyOffset = ch ? (ch.key_offset || 0) : 0;
+    $("chTransValue").textContent = (keyOffset > 0 ? "+" : "") + keyOffset;
+    ["chTransDown", "chTransUp", "chTransReset"].forEach(function (id) {
+      $(id).disabled = selectedChannel === 9;
+    });
+    setControllerSlider("chVolume", "chVolumeValue", ch ? ch.volume : 100, "volume");
+    setControllerSlider("chPan", "chPanValue", ch ? ch.pan : 64, "pan");
+    setControllerSlider("chReverb", "chReverbValue", ch ? ch.reverb : 40, "reverb");
+    setControllerSlider("chChorus", "chChorusValue", ch ? ch.chorus : 0, "chorus");
+    renderPiano(ch);
+  }
+  function renderPiano(ch) {
+    var active = {};
+    if (ch && ch.notes) ch.notes.forEach(function (n) { active[n] = true; });
+    Object.keys(pianoKeys).forEach(function (key) {
+      var midi = Number(key);
+      var el = pianoKeys[key];
+      el.classList.toggle("on", !!active[midi] || !!localNotes[midi]);
+      el.classList.toggle("pressed", !!localNotes[midi]);
+    });
+  }
+  function buildPiano() {
+    var box = $("piano");
+    box.innerHTML = "";
+    pianoKeys = {};
+    var whiteOffsets = [0, 2, 4, 5, 7, 9, 11];
+    var blackDefs = [[1, 0], [3, 1], [6, 3], [8, 4], [10, 5]];
+    var whiteCount = 14;
+    var whiteW = 100 / whiteCount;
+    for (var oct = 0; oct < 2; oct++) {
+      whiteOffsets.forEach(function (off, wi) {
+        var midi = pianoBase + oct * 12 + off;
+        if (midi > 127) return;
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "pkey";
+        el.style.left = ((oct * 7 + wi) * whiteW) + "%";
+        el.style.width = whiteW + "%";
+        el.setAttribute("data-midi", String(midi));
+        el.title = midiName(midi);
+        el.setAttribute("aria-label", midiName(midi));
+        attachPianoKey(el, midi);
+        box.appendChild(el);
+        pianoKeys[midi] = el;
+      });
+      blackDefs.forEach(function (def) {
+        var midi = pianoBase + oct * 12 + def[0];
+        if (midi > 127) return;
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "pkey bkey";
+        el.style.left = "calc(" + ((oct * 7 + def[1] + 1) * whiteW) + "% - " + (whiteW * 0.30) + "%)";
+        el.style.width = (whiteW * 0.60) + "%";
+        el.setAttribute("data-midi", String(midi));
+        el.title = midiName(midi);
+        el.setAttribute("aria-label", midiName(midi));
+        attachPianoKey(el, midi);
+        box.appendChild(el);
+        pianoKeys[midi] = el;
+      });
+    }
+    $("octLabel").textContent = midiName(pianoBase) + " – " + midiName(Math.min(127, pianoBase + 23));
+  }
+  function attachPianoKey(el, midi) {
+    el.addEventListener("pointerdown", function (event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      event.preventDefault();
+      var channel = selectedChannel;
+      try { el.setPointerCapture(event.pointerId); } catch (_) {}
+      activePointers[event.pointerId] = { key: midi, channel: channel };
+      localNotes[midi] = true;
+      el.classList.add("pressed");
+      sendNoteCommand({ cmd: "note_on", channel: channel, key: midi, velocity: 100 });
+    });
+    function end(event) {
+      var info = activePointers[event.pointerId];
+      if (!info) return;
+      delete activePointers[event.pointerId];
+      localNotes[info.key] = false;
+      var keyEl = pianoKeys[info.key];
+      if (keyEl) keyEl.classList.remove("pressed");
+      sendNoteCommand({ cmd: "note_off", channel: info.channel, key: info.key });
+    }
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (name) {
+      el.addEventListener(name, end);
+    });
+    el.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+  }
+  function releaseAllNotes() {
+    Object.keys(activePointers).forEach(function (id) {
+      var info = activePointers[id];
+      delete activePointers[id];
+      localNotes[info.key] = false;
+      var el = pianoKeys[info.key];
+      if (el) el.classList.remove("pressed");
+      sendNoteCommand({ cmd: "note_off", channel: info.channel, key: info.key });
+    });
+    localNotes = {};
+  }
+
+  function renderMixerList(section, strips) {
+    var key = strips.map(function (strip) { return strip.index + ":" + strip.name; }).join("|");
+    if (key !== section.key) {
+      section.key = key;
+      section.rows = {};
+      var box = $(section.container);
+      box.innerHTML = "";
+      strips.forEach(function (strip) {
+        var index = strip.index;
+        var row = document.createElement("div");
+        row.className = "strip-row";
+        var top = document.createElement("div");
+        top.className = "strip-top";
+        var name = document.createElement("span");
+        name.className = "strip-name";
+        name.textContent = strip.name;
+        var value = document.createElement("span");
+        value.className = "strip-val";
+        top.appendChild(name);
+        top.appendChild(value);
+        var controls = document.createElement("div");
+        controls.className = "strip-controls";
+        var slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = "200";
+        slider.step = "1";
+        slider.value = String(Math.round(strip.volume));
+        setSliderFill(slider);
+        var mute = document.createElement("button");
+        mute.type = "button";
+        mute.className = "ms-btn";
+        mute.textContent = "M";
+        var solo = document.createElement("button");
+        solo.type = "button";
+        solo.className = "ms-btn";
+        solo.textContent = "S";
+        controls.appendChild(slider);
+        controls.appendChild(mute);
+        controls.appendChild(solo);
+        row.appendChild(top);
+        row.appendChild(controls);
+        box.appendChild(row);
+        section.rows[index] = { row: row, slider: slider, value: value, mute: mute, solo: solo };
+        function volumeMessage() {
+          var message = { cmd: section.cmdVolume, volume: Number(slider.value) };
+          message[section.param] = index;
+          return message;
+        }
+        function toggleMessage(command) {
+          var message = { cmd: command };
+          message[section.param] = index;
+          return message;
+        }
+        slider.addEventListener("pointerdown", function () { section.dragging[index] = true; });
+        slider.addEventListener("input", function () {
+          section.dragging[index] = true;
+          setSliderFill(slider);
+          value.textContent = slider.value;
+          if (section.timers[index]) return;
+          section.timers[index] = setTimeout(function () {
+            section.timers[index] = null;
+            api(volumeMessage()).then(function () {
+              setTimeout(refresh, 120);
+            });
+            setTimeout(function () { section.dragging[index] = false; }, 350);
+          }, 90);
+        });
+        slider.addEventListener("change", function () {
+          setSliderFill(slider);
+          value.textContent = slider.value;
+          api(volumeMessage()).then(function () {
+            setTimeout(refresh, 120);
+          });
+          setTimeout(function () { section.dragging[index] = false; }, 350);
+        });
+        ["pointerup", "pointercancel"].forEach(function (name) {
+          slider.addEventListener(name, function () {
+            setTimeout(function () { section.dragging[index] = false; }, 350);
+          });
+        });
+        mute.addEventListener("click", function () {
+          api(toggleMessage(section.cmdMute)).then(function () { setTimeout(refresh, 120); });
+        });
+        solo.addEventListener("click", function () {
+          api(toggleMessage(section.cmdSolo)).then(function () { setTimeout(refresh, 120); });
+        });
+      });
+    }
+    strips.forEach(function (strip) {
+      var row = section.rows[strip.index];
+      if (!row) return;
+      if (section.filter) {
+        row.row.style.display = (showAllStrips || strip.active) ? "" : "none";
+        row.row.classList.toggle("inactive", !strip.active);
+      }
+      if (!section.dragging[strip.index]) {
+        var rounded = Math.round(strip.volume);
+        row.slider.value = String(rounded);
+        setSliderFill(row.slider);
+        row.value.textContent = String(rounded);
+      }
+      row.mute.classList.toggle("m-on", !!strip.mute);
+      row.mute.title = t("mute");
+      row.solo.classList.toggle("s-on", !!strip.solo);
+      row.solo.title = t("solo");
+    });
+  }
+  function renderMixer(s) {
+    renderMixerList(mixerSections.strips, s.mixer_strips || []);
+    renderMixerList(mixerSections.buses, s.mixer_buses || []);
+    renderMixerList(mixerSections.sends, s.mixer_sends || []);
+    $("btnAllStrips").textContent = showAllStrips ? t("allStripsOn") : t("showAllStrips");
+    $("btnAllStrips").classList.toggle("on", showAllStrips);
+  }
+
+  var sfxKey = "";
+  function renderSfx(s) {
+    var slots = s.sfx_slots || [];
+    var bySlot = {};
+    slots.forEach(function (item) { bySlot[item.slot] = item; });
+    var key = slots.map(function (item) {
+      return item.slot + ":" + (item.available ? (item.name || "") : "");
+    }).join("|");
+    var box = $("sfxButtons");
+    if (key !== sfxKey || box.children.length !== 8) {
+      sfxKey = key;
+      box.innerHTML = "";
+      for (var slot = 1; slot <= 8; slot++) {
+        (function (slotNumber) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sfx-btn";
+          btn.textContent = String(slotNumber);
+          var info = bySlot[slotNumber];
+          if (info && info.available) {
+            btn.addEventListener("click", function () {
+              api({ cmd: "play_sound_effect", slot: slotNumber }).then(function () {
+                setTimeout(refresh, 120);
+              });
+            });
+          }
+          box.appendChild(btn);
+        })(slot);
+      }
+    }
+    for (var slot = 1; slot <= 8; slot++) {
+      var btn = box.children[slot - 1];
+      var info = bySlot[slot] || { available: false, name: "", active: false };
+      var available = !!info.available;
+      btn.disabled = !available;
+      btn.classList.toggle("available", available);
+      btn.classList.toggle("active", !!info.active);
+      btn.title = available ? (info.name || String(slot)) : t("noSoundEffect");
+    }
+  }
+  function renderTools(s) {
+    var metronome = $("btnMetronome");
+    metronome.classList.toggle("on", !!s.metronome);
+    metronome.textContent = t("metronome") + ": " + (s.metronome ? t("on") : t("off"));
+    var presets = s.multi_soundfont_presets || [];
+    var pkey = JSON.stringify(presets) + "|" + lang;
+    if (pkey !== presetKey) {
+      presetKey = pkey;
+      var select = $("presetSelect");
+      select.innerHTML = "";
+      presets.forEach(function (preset) {
+        var opt = document.createElement("option");
+        opt.value = preset.key;
+        opt.textContent = preset.label;
+        select.appendChild(opt);
+      });
+    }
+    var presetSelect = $("presetSelect");
+    if (document.activeElement !== presetSelect) presetSelect.value = s.multi_soundfont_preset || "";
+    var input = $("messageInput");
+    if (!messageTouched && document.activeElement !== input) input.value = s.message_text || "";
+    $("btnStopMessage").disabled = !s.message_playing;
+    $("messageStatus").textContent = s.message_playing ? t("messageShowing") : "";
+  }
+
+  function renderChords(s) {
+    var device = detectDevice();
+    var count = device === "desktop" ? 5 : device === "tablet" ? 4 : 2;
+    var boxes = device === "desktop" ? (s.chord_boxes_5 || []) : device === "tablet" ? (s.chord_boxes_4 || []) : (s.chord_boxes_2 || []);
+    if (!boxes || boxes.length === 0) {
+      boxes = [];
+      for (var i = 0; i < count; i++) {
+        boxes.push({ bar: i + 1, label: "-", current: false });
+      }
+    }
+    var key = device + "|" + boxes.map(function (box) {
+      return box.bar + ":" + box.label + ":" + (box.current ? "1" : "0");
+    }).join("|");
+    if (key === chordKey) return;
+    chordKey = key;
+    var grid = $("chordGrid");
+    grid.innerHTML = "";
+    boxes.forEach(function (box) {
+      var el = document.createElement("div");
+      el.className = "chord-box" + (box.current ? " current" : "");
+      el.textContent = box.label || "-";
+      grid.appendChild(el);
+    });
+  }
+  function renderLyrics(s) {
+    var lines = s.lyric_lines || [];
+    var current = typeof s.lyric_line === "number" ? s.lyric_line : -1;
+    var style = s.lyric_cursor || "modern_upper";
+    var row0 = $("lyricRow0");
+    var row1 = $("lyricRow1");
+    var row0Text = "";
+    var row1Text = "";
+    var row0Class = "lyric-line";
+    var row1Class = "lyric-line next";
+    if (lines.length === 0) {
+      row0Text = s.has_song ? t("noLyrics") : t("noSong");
+      row0Class = "lyric-line empty";
+      row1.style.display = "none";
+    } else {
+      row1.style.display = "";
+      var finished = s.duration_ms > 0 && (s.position_ms || 0) >= s.duration_ms;
+      var hasCurrent = current >= 0 && current < lines.length;
+      var currentText = "";
+      var nextText = "";
+      if (hasCurrent) {
+        currentText = lines[current] || "♪";
+        if (current + 1 < lines.length) nextText = lines[current + 1] || "♪";
+      } else if (!finished) {
+        nextText = lines[0] || "♪";
+      }
+      if (hasCurrent && style === "legacy_cursor" && (current % 2) === 1) {
+        row0Text = nextText;
+        row0Class = "lyric-line next";
+        row1Text = currentText;
+        row1Class = "lyric-line current";
+      } else {
+        row0Text = currentText;
+        row0Class = hasCurrent ? "lyric-line current" : "lyric-line";
+        row1Text = nextText;
+        row1Class = "lyric-line next";
+      }
+    }
+    row0.className = row0Class;
+    row1.className = row1Class;
+    row0.textContent = row0Text;
+    row1.textContent = row1Text;
+  }
+  function render(s) {
+    if (!s) return;
+    if (s.lang !== lang) applyLanguage(s.lang);
+    var hasSong = !!s.has_song;
+    $("songCode").textContent = hasSong ? (s.code || "") : "";
+    $("songFormat").textContent = hasSong ? (s.format || "").toUpperCase() : "";
+    $("songTitle").textContent = hasSong ? (s.title || s.code || "—") : t("noSong");
+    $("songArtist").textContent = hasSong ? (s.artist || "") : "";
+    var next = s.next_track || null;
+    var nextTitle = $("nextSongTitle");
+    var nextMeta = $("nextSongMeta");
+    if (next) {
+      nextTitle.textContent = next.title || next.code || next.path;
+      nextTitle.className = "next-title";
+      var nextBits = [];
+      if (next.code && next.code !== nextTitle.textContent) nextBits.push(next.code);
+      if (next.format) nextBits.push(String(next.format).toUpperCase());
+      if (next.artist) nextBits.push(next.artist);
+      nextMeta.textContent = nextBits.join(" · ");
+    } else {
+      nextTitle.textContent = t("noNextSong");
+      nextTitle.className = "next-title empty";
+      nextMeta.textContent = "";
+    }
+    $("timeNow").textContent = fmtTime(s.position_ms || 0);
+    $("timeTotal").textContent = fmtTime(s.duration_ms || 0);
+    var seek = $("seek");
+    var duration = Math.max(1, s.duration_ms || 0);
+    seek.max = String(duration);
+    if (!seeking) {
+      seek.value = String(Math.min(duration, s.position_ms || 0));
+      setSliderFill(seek);
+    }
+    $("btnPlay").classList.toggle("playing", !!s.playing);
+    $("btnPlay").title = s.playing ? t("pause") : t("play");
+    var vol = $("volume");
+    if (!volumeDragging) {
+      vol.value = String(s.volume || 0);
+      setSliderFill(vol);
+    }
+    $("volumeValue").textContent = String(s.volume || 0);
+    var master = $("mixerMaster");
+    if (!masterDragging) {
+      master.value = String(s.volume || 0);
+      setSliderFill(master);
+    }
+    $("mixerMasterValue").textContent = String(s.volume || 0);
+    $("keyValue").textContent = (s.transpose > 0 ? "+" : "") + (s.transpose || 0);
+    $("bpmValue").textContent = String(s.bpm || 0);
+    var melody = $("btnMelody");
+    melody.classList.toggle("on", !!s.melody_on);
+    melody.textContent = t("melody") + ": " + (s.melody_on ? t("on") : t("off"));
+    var repeat = $("btnRepeat");
+    repeat.classList.toggle("on", !!s.repeat);
+    repeat.textContent = t("repeat") + ": " + (s.repeat ? t("on") : t("off"));
+    renderPlaylist(s.playlist || [], s.current_path || "");
+    renderSearch();
+    renderChords(s);
+    renderLyrics(s);
+    renderController(s);
+    renderMixer(s);
+    renderTools(s);
+    renderSfx(s);
+  }
+  function refresh() {
+    if (!token) {
+      showError(t("invalidToken"));
+      setStatus(false);
+      return Promise.resolve();
+    }
+    return fetch("/api/state?t=" + encodeURIComponent(token) + sessionQuery(), { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 403) { showError(t("invalidToken")); throw new Error("forbidden"); }
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function (s) {
+        showError(null);
+        setStatus(true);
+        state = s;
+        controller = !!s.controller;
+        controllerPinSet = !!s.controller_pin_set;
+        if (sessionToken && !controller) {
+          sessionToken = "";
+          try { window.localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        }
+        if (s.lang && s.lang !== lang) applyLanguage(s.lang);
+        updateAuthUi();
+        render(s);
+      })
+      .catch(function () { setStatus(false); });
+  }
+  function sendSearch(immediate) {
+    var query = ($("searchInput").value || "").trim();
+    var field = searchField;
+    if (lastSearchRequest.query === query && lastSearchRequest.field === field && !immediate) return;
+    lastSearchRequest = { query: query, field: field };
+    api({ cmd: "search", query: query, field: field }).then(function () {
+      setTimeout(refresh, 120);
+    });
+  }
+  function scheduleSearch() {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { searchTimer = null; sendSearch(false); }, 280);
+  }
+  function switchTab(tab) {
+    if ((tab === "midi" || tab === "mixer") && !controller) tab = "remote";
+    document.querySelectorAll(".tabs button").forEach(function (btn) {
+      btn.classList.toggle("on", btn.getAttribute("data-tab") === tab);
+    });
+    ["remote", "library", "midi", "mixer"].forEach(function (name) {
+      $("page-" + name).classList.toggle("hidden", name !== tab);
+    });
+    if (tab !== "midi") {
+      releaseAllNotes();
+      if (token) sendNoteCommand({ cmd: "stop_notes" });
+    }
+  }
+  function wireControllerSlider(inputId, valueId, field, cmdName) {
+    var input = $(inputId);
+    input.addEventListener("pointerdown", function () { controllerDragging[field] = true; });
+    input.addEventListener("input", function () {
+      controllerDragging[field] = true;
+      setSliderFill(input);
+      $(valueId).textContent = input.value;
+      if (controllerTimers[field]) return;
+      controllerTimers[field] = setTimeout(function () {
+        controllerTimers[field] = null;
+        api({ cmd: cmdName, channel: selectedChannel, value: Number(input.value) }).then(function () {
+          setTimeout(refresh, 120);
+        });
+        setTimeout(function () { controllerDragging[field] = false; }, 350);
+      }, 90);
+    });
+    input.addEventListener("change", function () {
+      setSliderFill(input);
+      $(valueId).textContent = input.value;
+      api({ cmd: cmdName, channel: selectedChannel, value: Number(input.value) }).then(function () {
+        setTimeout(refresh, 120);
+      });
+      setTimeout(function () { controllerDragging[field] = false; }, 350);
+    });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      input.addEventListener(name, function () {
+        setTimeout(function () { controllerDragging[field] = false; }, 350);
+      });
+    });
+  }
+  function changeChannelTranspose(delta) {
+    if (selectedChannel === 9) return;
+    var ch = state && state.controller_channels ? state.controller_channels[selectedChannel] : null;
+    var current = ch ? (ch.key_offset || 0) : 0;
+    var next = Math.max(-24, Math.min(24, current + delta));
+    api({ cmd: "controller_transpose", channel: selectedChannel, semitones: next }).then(function () {
+      setTimeout(refresh, 100);
+    });
+  }
+  function sendChannelBank(value) {
+    var bank = Math.max(0, Math.min(127, Number(value) || 0));
+    $("bankInput").value = String(bank);
+    api({ cmd: "controller_bank", channel: selectedChannel, bank: bank }).then(function () {
+      setTimeout(refresh, 120);
+    });
+  }
+  function sendMessage() {
+    var text = ($("messageInput").value || "").trim();
+    if (!text) return;
+    api({ cmd: "send_message", text: text }).then(function () { setTimeout(refresh, 120); });
+  }
+  function wire() {
+    document.querySelectorAll(".tabs button").forEach(function (btn) {
+      btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab")); });
+    });
+    $("btnPrev").addEventListener("click", function () { api({ cmd: "prev" }); });
+    $("btnNext").addEventListener("click", function () { api({ cmd: "next" }); });
+    $("btnPlay").addEventListener("click", function () { api({ cmd: "play_pause" }); });
+    $("btnStop").addEventListener("click", function () { api({ cmd: "stop" }); });
+    var seek = $("seek");
+    seek.addEventListener("pointerdown", function () { seeking = true; if (seekResetTimer) clearTimeout(seekResetTimer); });
+    seek.addEventListener("input", function () {
+      seeking = true;
+      setSliderFill(seek);
+      $("timeNow").textContent = fmtTime(Number(seek.value));
+      if (seekResetTimer) clearTimeout(seekResetTimer);
+      seekResetTimer = setTimeout(function () { seeking = false; }, 900);
+    });
+    seek.addEventListener("change", function () {
+      var pos = Number(seek.value);
+      setSliderFill(seek);
+      api({ cmd: "seek", position_ms: pos }).then(function () { setTimeout(refresh, 120); });
+      if (seekResetTimer) clearTimeout(seekResetTimer);
+      seekResetTimer = setTimeout(function () { seeking = false; }, 500);
+    });
+    var vol = $("volume");
+    vol.addEventListener("pointerdown", function () { volumeDragging = true; });
+    vol.addEventListener("input", function () {
+      volumeDragging = true;
+      setSliderFill(vol);
+      $("volumeValue").textContent = vol.value;
+      if (volumeTimer) return;
+      volumeTimer = setTimeout(function () {
+        volumeTimer = null;
+        api({ cmd: "volume", percent: Number(vol.value) }).then(function () { setTimeout(refresh, 120); });
+        setTimeout(function () { volumeDragging = false; }, 350);
+      }, 90);
+    });
+    vol.addEventListener("change", function () {
+      setSliderFill(vol);
+      $("volumeValue").textContent = vol.value;
+      api({ cmd: "volume", percent: Number(vol.value) }).then(function () { setTimeout(refresh, 120); });
+      setTimeout(function () { volumeDragging = false; }, 350);
+    });
+    var master = $("mixerMaster");
+    master.addEventListener("pointerdown", function () { masterDragging = true; });
+    master.addEventListener("input", function () {
+      masterDragging = true;
+      setSliderFill(master);
+      $("mixerMasterValue").textContent = master.value;
+      if (masterTimer) return;
+      masterTimer = setTimeout(function () {
+        masterTimer = null;
+        api({ cmd: "volume", percent: Number(master.value) }).then(function () { setTimeout(refresh, 120); });
+        setTimeout(function () { masterDragging = false; }, 350);
+      }, 90);
+    });
+    master.addEventListener("change", function () {
+      setSliderFill(master);
+      $("mixerMasterValue").textContent = master.value;
+      api({ cmd: "volume", percent: Number(master.value) }).then(function () { setTimeout(refresh, 120); });
+      setTimeout(function () { masterDragging = false; }, 350);
+    });
+    $("keyDown").addEventListener("click", function () { api({ cmd: "transpose", delta: -1 }); });
+    $("keyUp").addEventListener("click", function () { api({ cmd: "transpose", delta: 1 }); });
+    $("keyReset").addEventListener("click", function () { api({ cmd: "transpose_reset" }); });
+    $("bpmDown").addEventListener("click", function () { api({ cmd: "bpm", delta: -1 }); });
+    $("bpmUp").addEventListener("click", function () { api({ cmd: "bpm", delta: 1 }); });
+    $("bpmReset").addEventListener("click", function () { api({ cmd: "bpm_reset" }); });
+    $("btnMelody").addEventListener("click", function () { api({ cmd: "toggle_melody" }); });
+    $("btnRepeat").addEventListener("click", function () { api({ cmd: "toggle_repeat" }); });
+    $("searchInput").addEventListener("input", function () { scheduleSearch(); });
+    $("searchClear").addEventListener("click", function () {
+      $("searchInput").value = "";
+      scheduleSearch();
+      $("searchInput").focus();
+    });
+    document.querySelectorAll(".fields button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        searchField = btn.getAttribute("data-field");
+        document.querySelectorAll(".fields button").forEach(function (other) {
+          other.classList.toggle("on", other === btn);
+        });
+        lastSearchRequest = { query: "", field: "" };
+        sendSearch(true);
+      });
+    });
+    ["btnPrev", "btnNext", "btnPlay", "btnStop", "keyDown", "keyUp", "keyReset", "bpmDown", "bpmUp", "bpmReset", "btnMelody", "btnRepeat"].forEach(function (id) {
+      $(id).addEventListener("click", function () { setTimeout(refresh, 140); });
+    });
+
+    $("programSelect").addEventListener("change", function () {
+      api({ cmd: "controller_program", channel: selectedChannel, program: Number(this.value) }).then(function () {
+        setTimeout(refresh, 120);
+      });
+    });
+    $("bankInput").addEventListener("change", function () { sendChannelBank(this.value); });
+    $("bankDown").addEventListener("click", function () { sendChannelBank(Number($("bankInput").value) - 1); });
+    $("bankUp").addEventListener("click", function () { sendChannelBank(Number($("bankInput").value) + 1); });
+    $("btnMute").addEventListener("click", function () {
+      api({ cmd: "controller_mute", channel: selectedChannel }).then(function () { setTimeout(refresh, 120); });
+    });
+    $("btnSolo").addEventListener("click", function () {
+      api({ cmd: "controller_solo", channel: selectedChannel }).then(function () { setTimeout(refresh, 120); });
+    });
+    $("btnLock").addEventListener("click", function () {
+      var ch = state && state.controller_channels ? state.controller_channels[selectedChannel] : null;
+      var locked = !(ch && ch.locked);
+      api({ cmd: "controller_lock", channel: selectedChannel, locked: locked }).then(function () {
+        setTimeout(refresh, 120);
+      });
+    });
+    $("chTransDown").addEventListener("click", function () { changeChannelTranspose(-1); });
+    $("chTransUp").addEventListener("click", function () { changeChannelTranspose(1); });
+    $("chTransReset").addEventListener("click", function () {
+      if (selectedChannel === 9) return;
+      api({ cmd: "controller_transpose", channel: selectedChannel, semitones: 0 }).then(function () {
+        setTimeout(refresh, 100);
+      });
+    });
+    wireControllerSlider("chVolume", "chVolumeValue", "volume", "controller_volume");
+    wireControllerSlider("chPan", "chPanValue", "pan", "controller_pan");
+    wireControllerSlider("chReverb", "chReverbValue", "reverb", "controller_reverb");
+    wireControllerSlider("chChorus", "chChorusValue", "chorus", "controller_chorus");
+    $("octDown").addEventListener("click", function () {
+      if (pianoBase <= 24) return;
+      releaseAllNotes();
+      sendNoteCommand({ cmd: "stop_notes" });
+      pianoBase -= 12;
+      buildPiano();
+      if (state) renderPiano((state.controller_channels || [])[selectedChannel]);
+    });
+    $("octUp").addEventListener("click", function () {
+      if (pianoBase >= 96) return;
+      releaseAllNotes();
+      sendNoteCommand({ cmd: "stop_notes" });
+      pianoBase += 12;
+      buildPiano();
+      if (state) renderPiano((state.controller_channels || [])[selectedChannel]);
+    });
+    $("btnAllStrips").addEventListener("click", function () {
+      showAllStrips = !showAllStrips;
+      if (state) renderMixer(state);
+    });
+    $("btnMetronome").addEventListener("click", function () {
+      api({ cmd: "toggle_metronome" }).then(function () { setTimeout(refresh, 140); });
+    });
+    $("presetSelect").addEventListener("change", function () {
+      api({ cmd: "set_multi_soundfont_preset", preset: this.value }).then(function () {
+        setTimeout(refresh, 140);
+      });
+    });
+    $("messageInput").addEventListener("input", function () { messageTouched = true; });
+    $("btnSendMessage").addEventListener("click", sendMessage);
+    $("btnStopMessage").addEventListener("click", function () {
+      api({ cmd: "stop_message" }).then(function () { setTimeout(refresh, 120); });
+    });
+    $("btnStopSfx").addEventListener("click", function () {
+      api({ cmd: "stop_sound_effect" }).then(function () { setTimeout(refresh, 120); });
+    });
+    $("btnSettings").addEventListener("click", openSettings);
+    $("btnSettingsClose").addEventListener("click", closeSettings);
+    $("settingsBackdrop").addEventListener("click", closeSettings);
+    $("btnLogin").addEventListener("click", openLogin);
+    $("btnLoginClose").addEventListener("click", closeLogin);
+    $("loginBackdrop").addEventListener("click", closeLogin);
+    $("btnLoginSubmit").addEventListener("click", submitLogin);
+    $("btnLogout").addEventListener("click", logoutController);
+    $("loginPin").addEventListener("input", function () {
+      var value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+      if (this.value !== value) this.value = value;
+      $("loginError").textContent = "";
+    });
+    $("loginPin").addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.keyCode === 13) {
+        event.preventDefault();
+        submitLogin();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" || event.keyCode === 27) {
+        if (!$("loginModal").classList.contains("hidden")) closeLogin();
+        else if (!$("settingsModal").classList.contains("hidden")) closeSettings();
+      }
+    });
+    $("setLyricSize").addEventListener("change", function () {
+      displaySettings.lyricSize = this.value;
+      saveDisplaySettings();
+      applyDisplaySettings();
+    });
+    $("setChordSize").addEventListener("change", function () {
+      displaySettings.chordSize = this.value;
+      saveDisplaySettings();
+      applyDisplaySettings();
+    });
+    $("setShowChords").addEventListener("click", function () { toggleDisplaySetting("showChords"); });
+    $("setShowLyrics").addEventListener("click", function () { toggleDisplaySetting("showLyrics"); });
+    $("setShowNext").addEventListener("click", function () { toggleDisplaySetting("showNext"); });
+    $("setScrollbars").addEventListener("click", function () { toggleDisplaySetting("alwaysScrollbars"); });
+    $("btnSettingsReset").addEventListener("click", function () {
+      displaySettings = defaultDisplaySettings();
+      saveDisplaySettings();
+      applyDisplaySettings();
+      refreshSettingsUi();
+    });
+    window.addEventListener("blur", function () {
+      releaseAllNotes();
+      if (token) sendNoteCommand({ cmd: "stop_notes" });
+    });
+    window.addEventListener("beforeunload", function () {
+      releaseAllNotes();
+      if (token && navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon("/api/command?t=" + encodeURIComponent(token),
+            new Blob([JSON.stringify({ cmd: "stop_notes" })], { type: "application/json" }));
+        } catch (_) {}
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        releaseAllNotes();
+        if (token) sendNoteCommand({ cmd: "stop_notes" });
+      } else {
+        refresh();
+      }
+    });
+  }
+  applyDevice();
+  window.addEventListener("resize", applyDevice);
+  window.addEventListener("orientationchange", applyDevice);
+  applyLanguage("th");
+  buildChannels();
+  buildPiano();
+  wire();
+  if (!token) {
+    showError(t("invalidToken"));
+  } else {
+    $("statusText").textContent = t("connecting");
+    refresh();
+    setInterval(refresh, 400);
+  }
+})();
+</script>
+</body>
+</html>

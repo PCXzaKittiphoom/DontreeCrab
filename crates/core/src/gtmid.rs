@@ -356,6 +356,50 @@ pub fn pack_file(path: &Path, pack: &GtmidPack) -> Result<()> {
     crate::midi_write::write_atomic(path, &bytes)
 }
 
+/// Replace the embedded MIDI entry of an existing GTMID package.
+///
+/// The manifest, lyrics and guitar audio layers are preserved unchanged.
+pub fn rewrite_midi(source: &Path, target: &Path, midi: &[u8], overwrite: bool) -> Result<()> {
+    if target.exists() && target != source && !overwrite {
+        bail!("{} already exists", target.display());
+    }
+    if midi.len() < 14 || &midi[..4] != b"MThd" {
+        bail!("the MIDI entry is not a Standard MIDI File");
+    }
+    let package = read_package(source)?;
+    let manifest = package.manifest()?;
+    let mut entries = package.entries;
+    entries.insert(manifest.sections.midi.clone(), midi.to_vec());
+
+    let mut ordered = Vec::with_capacity(entries.len());
+    let names = [
+        ("mimetype", true),
+        (MANIFEST_ENTRY, false),
+        (manifest.sections.lyrics.as_str(), false),
+        (manifest.sections.lyrics_text.as_str(), false),
+        (manifest.sections.midi.as_str(), false),
+    ];
+    for (name, store) in names {
+        if let Some(data) = entries.remove(name) {
+            ordered.push(if store {
+                crate::mkg::Entry::stored(name, data)
+            } else {
+                crate::mkg::Entry::deflated(name, data)
+            });
+        }
+    }
+    for slot in &manifest.audio_slots {
+        if let Some(data) = entries.remove(&slot.entry) {
+            ordered.push(crate::mkg::Entry::stored(&slot.entry, data));
+        }
+    }
+    for (name, data) in entries {
+        ordered.push(crate::mkg::Entry::deflated(&name, data));
+    }
+    let bytes = crate::mkg::write_zip(&ordered)?;
+    crate::midi_write::write_atomic(target, &bytes)
+}
+
 /// Load a GTMID package into the normalised [`Song`] model.
 pub fn load_song(path: &Path, options: &crate::LoadOptions) -> Result<crate::model::Song> {
     let package = read_package(path)?;
@@ -370,12 +414,30 @@ pub fn load_song(path: &Path, options: &crate::LoadOptions) -> Result<crate::mod
     // The guitar audio is the playback clock, exactly like MKG: a package
     // whose MIDI timeline is shorter must not end before the audio does (and
     // a longer one must not keep the transport alive after the audio ends).
-    let audio_us = manifest
+    // Probe the Ogg entries themselves first so stale or missing
+    // `duration_ms` metadata from another writer cannot cut the song short.
+    let mut probed_us = 0u64;
+    for slot in &manifest.audio_slots {
+        if let Ok(bytes) = package.entry(&slot.entry)
+            && let Ok(info) = crate::mkg::probe_ogg(bytes)
+        {
+            probed_us = probed_us.max(info.duration_ms.saturating_mul(1_000));
+        }
+    }
+    let slot_us = manifest
         .audio_slots
         .iter()
         .map(|slot| slot.duration_ms.saturating_mul(1_000))
         .max()
         .unwrap_or(0);
+    let declared_us = manifest.duration_ms.saturating_mul(1_000);
+    let audio_us = if probed_us > 0 {
+        probed_us
+    } else if slot_us > 0 {
+        slot_us
+    } else {
+        declared_us
+    };
     if audio_us > 0 {
         song.duration_us = audio_us;
     }
@@ -474,7 +536,7 @@ pub fn pack_song_slots(
         .with_context(|| format!("reading karaoke song {}", source.display()))?;
     if matches!(
         song.format,
-        SourceFormat::Mp3 | SourceFormat::Mkg | SourceFormat::Gtmid
+        SourceFormat::Mp3 | SourceFormat::Mp4 | SourceFormat::Mkg | SourceFormat::Gtmid
     ) {
         bail!(
             "{} is an audio package; choose its MIDI/MKC/CBK source instead",
@@ -750,6 +812,40 @@ mod tests {
         let mut value = manifest();
         value.audio_slots[0].sample_rate = 48_000;
         assert!(value.validate().is_err());
+    }
+
+    #[test]
+    fn load_uses_probed_audio_duration_over_stale_manifest() {
+        let mut audio = synthetic_ogg();
+        let mut eos = b"OggS".to_vec();
+        eos.push(0); // version
+        eos.push(4); // EOS
+        eos.extend_from_slice(&441_000u64.to_le_bytes()); // 10 s at 44.1 kHz
+        eos.extend_from_slice(&0u32.to_le_bytes());
+        eos.extend_from_slice(&1u32.to_le_bytes());
+        eos.extend_from_slice(&0u32.to_le_bytes());
+        eos.push(0); // no segments
+        audio.extend_from_slice(&eos);
+
+        let mut manifest = manifest();
+        manifest.audio_slots.truncate(1);
+        manifest.audio_slots[0].duration_ms = 2_500;
+        manifest.duration_ms = 2_500;
+        let pack = GtmidPack {
+            manifest,
+            midi: minimal_midi(),
+            lyrics: None,
+            lyrics_text: None,
+            audio: vec![audio],
+        };
+        let path = std::env::temp_dir().join(format!(
+            "dontreecrab-gtmid-probe-duration-{}.gtmid",
+            std::process::id()
+        ));
+        pack_file(&path, &pack).unwrap();
+        let song = crate::load(&path, &crate::LoadOptions::default()).unwrap();
+        assert_eq!(song.duration_us, 10_000_000);
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]

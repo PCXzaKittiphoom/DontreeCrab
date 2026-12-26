@@ -187,6 +187,57 @@ impl ChordSheet {
         })
     }
 
+    /// Four-box variant of [`Self::window`], grouped in blocks of four bars.
+    ///
+    /// While playing bars 1..3 the boxes show 1..4; on bar 4 they preview the
+    /// next block and keep bar 4 at the end (`6,7,8,4` style -> for 4 boxes:
+    /// `5,6,7,4`), then bar 5 shows `5,6,7,8`, and so on. As in the five-box
+    /// window, the first box always shows a literal chord (never `%`) so the
+    /// user can always tell what chord is playing.
+    pub fn window4(&self, current_bar: u32, transpose: i32) -> [ChordBox; 4] {
+        let current = current_bar.clamp(1, self.last_bar.max(1));
+        let block = (current - 1) / 4;
+        let anchor = (block + 1) * 4;
+        let first = anchor.saturating_sub(3);
+        let bars = if current == anchor {
+            [anchor + 1, anchor + 2, anchor + 3, anchor]
+        } else {
+            [first, first + 1, first + 2, anchor]
+        };
+        std::array::from_fn(|index| {
+            let bar = bars[index];
+            ChordBox {
+                bar,
+                label: self.bar_label(bar, transpose, index == 0),
+            }
+        })
+    }
+
+    /// Two-box variant of [`Self::window`], grouped in blocks of two bars.
+    ///
+    /// While playing the first bar of a block the boxes show the pair; on the
+    /// second bar they preview the next block and keep the current bar at the
+    /// end (`3,2` style), then bar 3 shows `3,4`, and so on. The first box
+    /// always shows a literal chord (never `%`).
+    pub fn window2(&self, current_bar: u32, transpose: i32) -> [ChordBox; 2] {
+        let current = current_bar.clamp(1, self.last_bar.max(1));
+        let block = (current - 1) / 2;
+        let anchor = (block + 1) * 2;
+        let first = anchor.saturating_sub(1);
+        let bars = if current == anchor {
+            [anchor + 1, anchor]
+        } else {
+            [first, anchor]
+        };
+        std::array::from_fn(|index| {
+            let bar = bars[index];
+            ChordBox {
+                bar,
+                label: self.bar_label(bar, transpose, index == 0),
+            }
+        })
+    }
+
     /// Label for one bar. `first_box` forces the literal chord (never `%`) so
     /// the first box of the window always tells the user what is playing.
     fn bar_label(&self, bar: u32, transpose: i32, first_box: bool) -> String {
@@ -472,6 +523,7 @@ mod tests {
             bpm: 120.0,
             duration_us,
             track_count: 1,
+            has_video: false,
             events: Vec::new(),
             lyric_lines: Vec::new(),
             chords: chords
@@ -603,6 +655,67 @@ mod tests {
         assert_eq!(
             window.iter().map(|item| item.bar).collect::<Vec<_>>(),
             vec![6, 7, 8, 9, 10]
+        );
+    }
+
+    #[test]
+    fn the_four_box_window_previews_the_next_block_on_the_fourth_bar() {
+        let chords: Vec<(u64, &str)> = (0..20).map(|bar| (bar * 384, "C")).collect();
+        let sheet = ChordSheet::new(&song(96, 20 * 384 * 500_000 / 96, &chords));
+        let bars = |bar: u32| {
+            sheet
+                .window4(bar, 0)
+                .iter()
+                .map(|item| item.bar)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(bars(1), vec![1, 2, 3, 4]);
+        assert_eq!(bars(3), vec![1, 2, 3, 4]);
+        assert_eq!(bars(4), vec![5, 6, 7, 4]);
+        assert_eq!(bars(5), vec![5, 6, 7, 8]);
+        assert_eq!(bars(8), vec![9, 10, 11, 8]);
+        assert_eq!(bars(9), vec![9, 10, 11, 12]);
+
+        // At the block boundary the first box shows the literal chord, not
+        // `%`, so the user always sees which chord is playing.
+        let wrap = sheet.window4(4, 0);
+        assert_eq!(
+            wrap.iter()
+                .map(|item| item.label.as_str())
+                .collect::<Vec<_>>(),
+            vec!["C", "%", "%", "%"]
+        );
+        let next = sheet.window4(5, 0);
+        assert_eq!(
+            next.iter()
+                .map(|item| item.label.as_str())
+                .collect::<Vec<_>>(),
+            vec!["C", "%", "%", "%"]
+        );
+    }
+
+    #[test]
+    fn the_two_box_window_previews_the_next_block_on_the_second_bar() {
+        let chords: Vec<(u64, &str)> = (0..10).map(|bar| (bar * 384, "C")).collect();
+        let sheet = ChordSheet::new(&song(96, 10 * 384 * 500_000 / 96, &chords));
+        let bars = |bar: u32| {
+            sheet
+                .window2(bar, 0)
+                .iter()
+                .map(|item| item.bar)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(bars(1), vec![1, 2]);
+        assert_eq!(bars(2), vec![3, 2]);
+        assert_eq!(bars(3), vec![3, 4]);
+        assert_eq!(bars(4), vec![5, 4]);
+        assert_eq!(bars(5), vec![5, 6]);
+        let wrap = sheet.window2(2, 0);
+        assert_eq!(
+            wrap.iter()
+                .map(|item| item.label.as_str())
+                .collect::<Vec<_>>(),
+            vec!["C", "%"]
         );
     }
 

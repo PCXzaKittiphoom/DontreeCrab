@@ -1,38 +1,42 @@
-//! DontreeCrab Tools: one window for the MKC/CBK batch converter and the
-//! single-file MKG packer.
+//! DontreeCrab Tools: one window for the MKC/CBK batch converter, the
+//! single-file MKG packer, the GTMID packer and the KMID/MIDI info viewer.
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use eframe::egui::{self, Color32, RichText};
+use eframe::egui::{self, RichText};
 use karaoke_player::i18n::{self, tr};
 use mkc_gui::MkcWindow;
 
 mod gtmid_page;
+mod kmid_page;
+mod mkp_page;
 mod notice;
+mod theme;
 use gtmid_page::GtmidWindow;
+use kmid_page::KmidWindow;
+use mkp_page::MkpWindow;
 use notice::{StartupNotice, ToolsPrefs};
-
-const ACCENT: Color32 = Color32::from_rgb(64, 148, 255);
-const MKG_ACCENT: Color32 = Color32::from_rgb(245, 200, 66);
-const GTMID_ACCENT: Color32 = Color32::from_rgb(255, 150, 64);
-const BG: Color32 = Color32::from_rgb(8, 8, 9);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Tab {
     MkcCbk,
     Mkg,
     Gtmid,
+    Mkp,
+    KmidInfo,
 }
 
-/// Per-page accent so each converter tab has its own identity.
-fn tab_accent(tab: Tab) -> Color32 {
+/// Per-page palette so each converter tab has its own identity.
+fn tab_palette(tab: Tab) -> &'static theme::Palette {
     match tab {
-        Tab::MkcCbk => ACCENT,
-        Tab::Mkg => MKG_ACCENT,
-        Tab::Gtmid => GTMID_ACCENT,
+        Tab::MkcCbk => &theme::BLUE,
+        Tab::Mkg => &theme::YELLOW,
+        Tab::Gtmid => &theme::ORANGE,
+        Tab::Mkp => &theme::TEAL,
+        Tab::KmidInfo => &theme::PURPLE,
     }
 }
 
@@ -41,6 +45,8 @@ struct ToolsApp {
     mkc: MkcWindow,
     mkg: mkg_pack::MkgWindow,
     gtmid: GtmidWindow,
+    mkp: MkpWindow,
+    kmid: KmidWindow,
     prefs: ToolsPrefs,
     notice: StartupNotice,
 }
@@ -53,6 +59,8 @@ impl ToolsApp {
             mkc: MkcWindow::default(),
             mkg: mkg_pack::MkgWindow::new(None),
             gtmid: GtmidWindow::default(),
+            mkp: MkpWindow::default(),
+            kmid: KmidWindow::default(),
             notice: StartupNotice::new(prefs.show_startup_notice),
             prefs,
         };
@@ -71,48 +79,52 @@ impl ToolsApp {
     }
 
     fn tabs(&mut self, ui: &mut egui::Ui) {
+        theme::apply_theme(ui, &theme::TOOLS);
         ui.horizontal(|ui| {
-            ui.label(RichText::new("DontreeCrab Tools").size(22.0).strong());
-            ui.add_space(18.0);
+            ui.spacing_mut().item_spacing.x = 8.0;
+            ui.label(
+                RichText::new("DontreeCrab Tools")
+                    .size(19.0)
+                    .strong()
+                    .color(theme::TOOLS.text),
+            );
+            ui.add_space(14.0);
             for (tab, label) in [
                 (Tab::MkcCbk, tr("MKC / CBK")),
                 (Tab::Mkg, tr("MKG")),
                 (Tab::Gtmid, tr("GTMID")),
+                (Tab::Mkp, tr("MKP")),
+                (Tab::KmidInfo, tr("KMID Info")),
             ] {
-                let selected = self.tab == tab;
-                let accent = tab_accent(tab);
-                let button = egui::Button::new(RichText::new(label).size(13.5).strong().color(
-                    if selected {
-                        Color32::WHITE
-                    } else {
-                        Color32::from_gray(150)
-                    },
-                ))
-                .fill(if selected {
-                    Color32::from_rgba_unmultiplied(accent.r(), accent.g(), accent.b(), 54)
-                } else {
-                    Color32::TRANSPARENT
-                })
-                .stroke(if selected {
-                    egui::Stroke::new(1.0, accent)
-                } else {
-                    egui::Stroke::NONE
-                })
-                .corner_radius(7)
-                .min_size(egui::vec2(132.0, 30.0));
-                if ui.add(button).clicked() {
+                let palette = tab_palette(tab);
+                if theme::tab_button(ui, palette, &label, self.tab == tab).clicked() {
                     self.tab = tab;
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let defaults = egui::Button::new(RichText::new(tr("Defaults")).size(13.0))
-                    .fill(Color32::from_gray(24))
-                    .stroke(egui::Stroke::new(1.0, Color32::from_gray(70)))
-                    .corner_radius(7)
-                    .min_size(egui::vec2(108.0, 30.0));
-                if ui.add(defaults).clicked() {
-                    self.gtmid.reset_defaults();
-                }
+                let can_reset = match self.tab {
+                    Tab::Gtmid => self.gtmid.can_reset(),
+                    Tab::Mkp => self.mkp.can_reset(),
+                    Tab::KmidInfo => self.kmid.can_reset(),
+                    Tab::MkcCbk | Tab::Mkg => false,
+                };
+                ui.add_enabled_ui(can_reset, |ui| {
+                    if theme::dark_button(
+                        ui,
+                        &theme::TOOLS,
+                        &tr("Defaults"),
+                        egui::vec2(108.0, 32.0),
+                    )
+                    .clicked()
+                    {
+                        match self.tab {
+                            Tab::Gtmid => self.gtmid.reset_defaults(),
+                            Tab::Mkp => self.mkp.reset_defaults(),
+                            Tab::KmidInfo => self.kmid.reset_defaults(),
+                            Tab::MkcCbk | Tab::Mkg => {}
+                        }
+                    }
+                });
             });
         });
     }
@@ -174,6 +186,14 @@ impl ToolsApp {
                     }
                 }
             }
+            Tab::Mkp => {
+                self.mkp.add_dropped(dropped);
+            }
+            Tab::KmidInfo => {
+                if let Some(path) = dropped.into_iter().next() {
+                    self.kmid.set_source(path);
+                }
+            }
         }
     }
 }
@@ -182,18 +202,22 @@ impl eframe::App for ToolsApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         if self.notice.is_open() {
-            ui.painter().rect_filled(ui.max_rect(), 0.0, BG);
+            ui.painter()
+                .rect_filled(ui.max_rect(), 0.0, theme::TOOLS.bg);
             self.notice.show(&ctx, &mut self.prefs);
             return;
         }
         self.mkc.poll();
+        self.mkp.poll(&ctx);
         self.handle_drops(&ctx);
-        ui.painter().rect_filled(ui.max_rect(), 0.0, BG);
+        ui.painter()
+            .rect_filled(ui.max_rect(), 0.0, theme::TOOLS.bg);
+        theme::apply_theme(ui, &theme::TOOLS);
 
         egui::Panel::top("tools_tabs")
             .frame(
                 egui::Frame::NONE
-                    .fill(Color32::from_rgb(13, 13, 15))
+                    .fill(theme::TOOLS.sidebar)
                     .inner_margin(egui::Margin::symmetric(20, 10)),
             )
             .show(ui, |ui| self.tabs(ui));
@@ -201,7 +225,7 @@ impl eframe::App for ToolsApp {
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::NONE
-                    .fill(BG)
+                    .fill(theme::TOOLS.bg)
                     .inner_margin(egui::Margin::symmetric(20, 14)),
             )
             .show(ui, |ui| match self.tab {
@@ -220,6 +244,16 @@ impl eframe::App for ToolsApp {
                     egui::ScrollArea::vertical()
                         .auto_shrink([false, false])
                         .show(ui, |ui| self.gtmid.ui(ui));
+                }
+                Tab::Mkp => {
+                    egui::ScrollArea::vertical()
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| self.mkp.ui(ui));
+                }
+                Tab::KmidInfo => {
+                    egui::ScrollArea::vertical()
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| self.kmid.ui(ui));
                 }
             });
 
@@ -273,4 +307,149 @@ fn main() -> eframe::Result<()> {
             Ok(Box::new(ToolsApp::new(initial)))
         }),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn input() -> egui::RawInput {
+        let mut raw = egui::RawInput::default();
+        raw.screen_rect = Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO,
+            egui::vec2(880.0, 730.0),
+        ));
+        raw
+    }
+
+    fn assert_inside_width(output: &egui::FullOutput, width: f32, label: &str) {
+        for clipped in &output.shapes {
+            let rect = clipped.shape.visual_bounding_rect();
+            assert!(
+                !rect.is_finite() || (rect.left() >= -1.0 && rect.right() <= width + 1.0),
+                "{label} overflows horizontally: {rect:?}"
+            );
+        }
+    }
+
+    fn assert_inside(output: &egui::FullOutput, width: f32, height: f32, label: &str) {
+        for clipped in &output.shapes {
+            let rect = clipped.shape.visual_bounding_rect();
+            assert!(
+                !rect.is_finite()
+                    || (rect.left() >= -1.0
+                        && rect.right() <= width + 1.0
+                        && rect.bottom() <= height + 1.0),
+                "{label} overflows: {rect:?}"
+            );
+        }
+    }
+
+    fn render_page(
+        ctx: &egui::Context,
+        palette: &theme::Palette,
+        add: impl FnOnce(&mut egui::Ui),
+    ) -> egui::FullOutput {
+        let mut add = Some(add);
+        ctx.run_ui(input(), |ui| {
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(palette.bg)
+                        .inner_margin(egui::Margin::symmetric(20, 14)),
+                )
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| {
+                            if let Some(add) = add.take() {
+                                add(ui);
+                            }
+                        });
+                });
+        })
+    }
+
+    fn synthetic_midi() -> Vec<u8> {
+        let track: &[u8] = &[
+            0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20, 0x00, 0x90, 0x3C, 0x64, 0x83, 0x60, 0x80,
+            0x3C, 0x00, 0x00, 0xFF, 0x2F, 0x00,
+        ];
+        let mut midi = b"MThd\x00\x00\x00\x06\x00\x00\x00\x01\x00\x60".to_vec();
+        midi.extend_from_slice(b"MTrk");
+        midi.extend_from_slice(&(track.len() as u32).to_be_bytes());
+        midi.extend_from_slice(track);
+        midi
+    }
+
+    #[test]
+    fn tools_tabs_use_per_page_accents() {
+        assert_eq!(tab_palette(Tab::MkcCbk).accent, theme::BLUE.accent);
+        assert_eq!(tab_palette(Tab::Mkg).accent, theme::YELLOW.accent);
+        assert_eq!(tab_palette(Tab::Gtmid).accent, theme::ORANGE.accent);
+        assert_eq!(tab_palette(Tab::Mkp).accent, theme::TEAL.accent);
+        assert_eq!(tab_palette(Tab::KmidInfo).accent, theme::PURPLE.accent);
+        let ctx = egui::Context::default();
+        let mut app = ToolsApp::new(None);
+        let mut output = ctx.run_ui(input(), |ui| {
+            egui::CentralPanel::default()
+                .frame(egui::Frame::NONE.fill(theme::TOOLS.bg))
+                .show(ui, |ui| app.tabs(ui));
+        });
+        assert!(!output.shapes.is_empty());
+        assert_inside(&output, 880.0, 730.0, "Tools tabs");
+        output.textures_delta.clear();
+    }
+
+    #[test]
+    fn converter_pages_render_with_theme() {
+        let ctx = egui::Context::default();
+        let mut gtmid = GtmidWindow::default();
+        gtmid.set_source(PathBuf::from(r"C:\Songs\demo.mid"));
+        gtmid.set_audio(0, PathBuf::from(r"C:\Songs\guitar.ogg"));
+        let mut output = render_page(&ctx, &theme::ORANGE, |ui| gtmid.ui(ui));
+        assert!(!output.shapes.is_empty());
+        assert_inside_width(&output, 880.0, "GTMID page");
+        output.textures_delta.clear();
+
+        let path = std::env::temp_dir().join(format!(
+            "dontreecrab-tools-render-{}.mid",
+            std::process::id()
+        ));
+        std::fs::write(&path, synthetic_midi()).unwrap();
+        let ctx = egui::Context::default();
+        let mut kmid = KmidWindow::default();
+        kmid.set_source(path.clone());
+        let mut output = render_page(&ctx, &theme::PURPLE, |ui| kmid.ui(ui));
+        assert!(!output.shapes.is_empty());
+        assert_inside_width(&output, 880.0, "KMID page");
+        output.textures_delta.clear();
+        let _ = std::fs::remove_file(path);
+
+        let mut mkp = MkpWindow::default();
+        let mut output = render_page(&ctx, &theme::TEAL, |ui| mkp.ui(ui));
+        assert!(!output.shapes.is_empty());
+        assert_inside_width(&output, 880.0, "MKP page");
+        output.textures_delta.clear();
+    }
+
+    #[test]
+    fn startup_notice_renders_with_theme() {
+        let ctx = egui::Context::default();
+        let mut prefs = ToolsPrefs::default();
+        let mut notice = StartupNotice::new(true);
+        let mut output = ctx.run_ui(input(), |ui| {
+            let ctx = ui.ctx().clone();
+            egui::CentralPanel::default()
+                .frame(egui::Frame::NONE.fill(theme::TOOLS.bg))
+                .show(ui, |ui| {
+                    ui.painter()
+                        .rect_filled(ui.max_rect(), 0.0, theme::TOOLS.bg);
+                    notice.show(&ctx, &mut prefs);
+                });
+        });
+        assert!(!output.shapes.is_empty());
+        assert_inside(&output, 880.0, 730.0, "Startup notice");
+        output.textures_delta.clear();
+    }
 }

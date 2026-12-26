@@ -317,6 +317,9 @@ msgstr "BPM"
 msgid "Key"
 msgstr "คีย์"
 
+msgid "Gender"
+msgstr "เพศ"
+
 msgid "Karaoke"
 msgstr "คาราโอเกะ"
 
@@ -392,8 +395,17 @@ msgstr "สัญญาอนุญาต"
 msgid "Created"
 msgstr "เครดิต"
 
-msgid "Bundled fonts: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), and the egui default fonts. See THIRD_PARTY_NOTICES.md."
-msgstr "ฟอนต์ที่รวมมา: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1) และฟอนต์เริ่มต้นของ egui ดู THIRD_PARTY_NOTICES.md"
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "สิ่งที่รวมมากับ DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), ฟอนต์เริ่มต้นของ egui, SoundFont microGM (WTFPL 2.0) และ FFmpeg ในรูปแบบโปรแกรมแยก (LGPL-3.0-or-later) ดูรายการทั้งหมดได้ในประกาศบุคคลที่สาม"
+
+msgid "Third-party notices"
+msgstr "ประกาศบุคคลที่สาม"
+
+msgid "QR code generation"
+msgstr "สร้างคิวอาร์โค้ด"
+
+msgid "Background video / MP4 preview"
+msgstr "วิดีโอพื้นหลัง / พรีวิว MP4"
 
 msgid "Built with"
 msgstr "สร้างด้วย"
@@ -1299,7 +1311,7 @@ msgid "Whole bar"
 msgstr "ทั้งห้อง"
 
 msgid "Half bar"
-msgstr "ครึ่งห้อง"
+msgstr "ครึ่งบาร์"
 
 msgid "Each beat"
 msgstr "แต่ละบีต"
@@ -1692,7 +1704,7 @@ msgid "MP3  ·  {} BPM  ·  {} lines"
 msgstr "MP3  ·  {} BPM  ·  {} บรรทัด"
 
 msgid "MP3 Audio"
-msgstr "MP3 (เสียง)"
+msgstr "MP3 เสียง"
 
 msgid "MIDI [{}]"
 msgstr "MIDI [{}]"
@@ -1715,8 +1727,8 @@ msgstr "เพิ่ม VST3"
 msgid "Add a VST3 plugin"
 msgstr "เพิ่มปลั๊กอิน VST3"
 
-msgid "Plugin slot (VST2 / VST3)"
-msgstr "ช่องปลั๊กอิน (VST2 / VST3)"
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "ช่องปลั๊กอิน (VST2 / VST3 / Stock)"
 
 msgid "Sidechain: Off"
 msgstr "Sidechain: ปิด"
@@ -2184,7 +2196,7 @@ msgid "Audio"
 msgstr "เสียง"
 
 msgid "Output"
-msgstr "ปลายทาง"
+msgstr "เอาต์พุต"
 
 msgid "Channels 1–8"
 msgstr "ช่อง 1–8"
@@ -2242,6 +2254,27 @@ msgstr "กำลังโหลดปลั๊กอิน: {}"
 
 msgid "Starting the plug-in, please wait..."
 msgstr "กำลังเริ่มปลั๊กอิน กรุณารอสักครู่..."
+
+msgid "Reading plug-in: {}"
+msgstr "กำลังอ่านปลั๊กอิน: {}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "กำลังอ่านรายการคลาสของปลั๊กอิน กรุณารอสักครู่..."
+
+msgid "Reading cancelled"
+msgstr "ยกเลิกการอ่านแล้ว"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "การอ่านปลั๊กอินหมดเวลา อาจไม่เข้ากันหรือกำลังรอหน้าต่างตรวจสอบสิทธิ์"
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "ปลั๊กอินหยุดทำงานระหว่างการอ่านรายการคลาส"
+
+msgid "Loading cancelled"
+msgstr "ยกเลิกการโหลดแล้ว"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "การโหลดปลั๊กอินหมดเวลา อาจไม่เข้ากันหรือกำลังรอหน้าต่างตรวจสอบสิทธิ์"
 
 msgid "Please wait, the application is still working."
 msgstr "กรุณารอสักครู่ โปรแกรมยังทำงานอยู่"
@@ -2529,6 +2562,33 @@ msgstr "โมโน ซ้าย (FL)"
 
 msgid "Mono Front Right"
 msgstr "โมโน ขวา (FR)"
+
+msgid "Stereo Rear"
+msgstr "สเตอริโอ หลัง (RL+RR)"
+
+msgid "Mono Rear Left"
+msgstr "โมโน หลังซ้าย (RL)"
+
+msgid "Mono Rear Right"
+msgstr "โมโน หลังขวา (RR)"
+
+msgid "Stereo Center/Sub"
+msgstr "สเตอริโอ กลาง/ซับ (FC+SW)"
+
+msgid "Mono Center"
+msgstr "โมโน กลาง (FC)"
+
+msgid "Mono Subwoofer"
+msgstr "โมโน ซับวูฟเฟอร์ (SW)"
+
+msgid "Stereo Side"
+msgstr "สเตอริโอ ด้านข้าง (SL+SR)"
+
+msgid "Mono Side Left"
+msgstr "โมโน ด้านข้างซ้าย (SL)"
+
+msgid "Mono Side Right"
+msgstr "โมโน ด้านข้างขวา (SR)"
 
 msgid "{} output channels"
 msgstr "{} ช่องสัญญาณออก"
@@ -2826,3 +2886,5216 @@ msgstr "ตรวจสอบ checksum อัปเดต"
 
 msgid "Version comparison"
 msgstr "เปรียบเทียบเวอร์ชัน"
+
+msgid "Send message"
+msgstr "ส่งข้อความ"
+
+msgid "Message"
+msgstr "ข้อความ"
+
+msgid "Options"
+msgstr "ตัวเลือก"
+
+msgid "Type one message per line"
+msgstr "พิมพ์ข้อความบรรทัดละ 1 ข้อความ"
+
+msgid "Display mode"
+msgstr "รูปแบบ"
+
+msgid "Normal"
+msgstr "ปกติ"
+
+msgid "Blink"
+msgstr "กระพริบ"
+
+msgid "Scroll"
+msgstr "เลื่อน"
+
+msgid "Seconds before end"
+msgstr "วินาทีสุดท้าย"
+
+msgid "Message colors"
+msgstr "สีข้อความ"
+
+msgid "Normal time"
+msgstr "เวลาปกติ"
+
+msgid "Blink time"
+msgstr "เวลากระพริบ"
+
+msgid "Blink count"
+msgstr "จำนวนกระพริบ"
+
+msgid "Scroll time"
+msgstr "เวลาเลื่อน"
+
+msgid "Scroll count"
+msgstr "จำนวนการเลื่อน"
+
+msgid "No next song in playlist"
+msgstr "ไม่มีเพลงที่เล่นต่อใน Playlist"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "เพลงถัดไป : {} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "ไม่ทราบศิลปิน"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "Play (Space)"
+msgstr "เล่น (Space)"
+
+msgid "Pause (Space)"
+msgstr "หยุดชั่วคราว (Space)"
+
+msgid "Record (F5)"
+msgstr "บันทึก (F5)"
+
+
+msgid "Show next song"
+msgstr "แสดงเพลงถัดไป"
+
+msgid "Choose an external font"
+msgstr "เลือกฟอนต์ภายนอก"
+
+msgid "KMID Info"
+msgstr "ข้อมูล KMID"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "ดูข้อมูลเมตาเนื้อเพลง KMID และข้อมูลไฟล์ MIDI ทั่วไป"
+
+msgid "Open MIDI / KMID…"
+msgstr "เปิดไฟล์ MIDI / KMID…"
+
+msgid "No MIDI file selected"
+msgstr "ยังไม่ได้เลือกไฟล์ MIDI"
+
+msgid "Could not read file: {}"
+msgstr "อ่านไฟล์ไม่ได้: {}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr "เปิดไฟล์ .mid, .midi หรือ .kmid เพื่อดูข้อมูลเมตา"
+
+msgid "File size"
+msgstr "ขนาดไฟล์"
+
+msgid "SMF format"
+msgstr "รูปแบบ SMF"
+
+msgid "PPQN / division"
+msgstr "PPQN / หน่วยจังหวะ"
+
+msgid "Tracks"
+msgstr "แทร็ก"
+
+msgid "Duration"
+msgstr "ความยาว"
+
+msgid "KMID metadata"
+msgstr "ข้อมูลเมตา KMID"
+
+msgid "Title"
+msgstr "ชื่อเพลง"
+
+msgid "Creator"
+msgstr "ผู้สร้าง"
+
+msgid "Year"
+msgstr "ปี"
+
+msgid "Vocal channel"
+msgstr "แชนเนลเสียงร้อง"
+
+msgid "Time format"
+msgstr "รูปแบบเวลา"
+
+msgid "KMID version"
+msgstr "เวอร์ชัน KMID"
+
+msgid "Lyrics summary"
+msgstr "สรุปเนื้อเพลง"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} บรรทัด, {} คำ"
+
+msgid "First lyric"
+msgstr "เนื้อเพลงบรรทัดแรก"
+
+msgid "Last lyric"
+msgstr "เนื้อเพลงบรรทัดสุดท้าย"
+
+msgid "XML INFO fields (raw)"
+msgstr "ฟิลด์ INFO ใน XML (ดิบ)"
+
+msgid "No INFO fields"
+msgstr "ไม่มีฟิลด์ INFO"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "ไม่พบข้อมูล LyrHdr ของ KMID ในไฟล์ MIDI นี้ ด้านล่างแสดงข้อมูลเมตา MIDI ทั่วไป"
+
+msgid "Copy / save metadata"
+msgstr "คัดลอก / บันทึกข้อมูลเมตา"
+
+msgid "Copy JSON"
+msgstr "คัดลอก JSON"
+
+msgid "Save JSON…"
+msgstr "บันทึก JSON…"
+
+msgid "Copy XML"
+msgstr "คัดลอก XML"
+
+msgid "Save XML…"
+msgstr "บันทึก XML…"
+
+msgid "Copy lyrics"
+msgstr "คัดลอกเนื้อเพลง"
+
+msgid "Save lyrics…"
+msgstr "บันทึกเนื้อเพลง…"
+
+msgid "MIDI metadata"
+msgstr "ข้อมูลเมตา MIDI"
+
+msgid "Initial tempo"
+msgstr "ความเร็วเริ่มต้น"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM (เปลี่ยน {} ครั้ง)"
+
+msgid "Time signature"
+msgstr "เครื่องหมายจังหวะ"
+
+msgid "Note-ons"
+msgstr "โน้ตที่เริ่มเล่น"
+
+msgid "Control changes"
+msgstr "การเปลี่ยนคอนโทรล"
+
+msgid "Events"
+msgstr "อีเวนต์"
+
+msgid "Text events"
+msgstr "อีเวนต์ข้อความ"
+
+msgid "Chord symbols"
+msgstr "สัญลักษณ์คอร์ด"
+
+msgid "Channels"
+msgstr "แชนเนล"
+
+msgid "Programs"
+msgstr "โปรแกรมเสียง"
+
+msgid "Max tick"
+msgstr "tick สูงสุด"
+
+msgid "Text meta events ({})"
+msgstr "อีเวนต์ข้อความเมตา ({})"
+
+msgid "No text meta events"
+msgstr "ไม่มีอีเวนต์ข้อความเมตา"
+
+msgid "Raw KMID XML"
+msgstr "XML ของ KMID แบบดิบ"
+
+msgid "Copied JSON to clipboard"
+msgstr "คัดลอก JSON ไปยังคลิปบอร์ดแล้ว"
+
+msgid "Copied XML to clipboard"
+msgstr "คัดลอก XML ไปยังคลิปบอร์ดแล้ว"
+
+msgid "Copied lyrics to clipboard"
+msgstr "คัดลอกเนื้อเพลงไปยังคลิปบอร์ดแล้ว"
+
+msgid "Save JSON"
+msgstr "บันทึก JSON"
+
+msgid "Save XML"
+msgstr "บันทึก XML"
+
+msgid "Save lyrics"
+msgstr "บันทึกเนื้อเพลง"
+
+msgid "Saved {}"
+msgstr "บันทึกแล้ว {}"
+
+msgid "Could not save {}: {}"
+msgstr "บันทึก {} ไม่ได้: {}"
+
+msgid "Nothing to undo"
+msgstr "ไม่มีอะไรให้เลิกทำ"
+
+msgid "Undid the last edit"
+msgstr "เลิกทำรายการล่าสุดแล้ว"
+
+msgid "Nothing to redo"
+msgstr "ไม่มีอะไรให้ทำซ้ำ"
+
+msgid "Redid the edit"
+msgstr "ทำซ้ำรายการที่แก้แล้ว"
+
+msgid "Recording stopped"
+msgstr "หยุดบันทึกแล้ว"
+
+msgid "Open a KMID file first"
+msgstr "เปิดไฟล์ KMID ก่อน"
+
+msgid "Playback started"
+msgstr "เริ่มเล่นแล้ว"
+
+msgid "Playback paused"
+msgstr "หยุดชั่วคราวแล้ว"
+
+msgid "Playback resumed"
+msgstr "เล่นต่อแล้ว"
+
+msgid "Stopped"
+msgstr "หยุดแล้ว"
+
+msgid "No lyrics lines"
+msgstr "ไม่มีบรรทัดเนื้อเพลง"
+
+msgid "No words to record on the selected line"
+msgstr "ไม่มีคำให้บันทึกในบรรทัดที่เลือก"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "เริ่มบันทึกจากบรรทัด {} — กด > หรือลูกศรขวาเพื่อตอกเวลาแต่ละคำ"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "ตอกเวลาบรรทัด {} คำ {}: {}"
+
+msgid "All words stamped"
+msgstr "ตอกเวลาครบทุกคำแล้ว"
+
+msgid "Opened {}"
+msgstr "เปิดไฟล์ {} แล้ว"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "ไม่ใช่ไฟล์ KMID (ไม่พบข้อมูล LyrHdr)"
+
+msgid "Line deleted"
+msgstr "ลบบรรทัดแล้ว"
+
+msgid "Line added"
+msgstr "เพิ่มบรรทัดแล้ว"
+
+msgid "Line updated"
+msgstr "แก้ไขบรรทัดแล้ว"
+
+msgid "Unsaved lyrics changes"
+msgstr "การแก้ไขเนื้อเพลงที่ยังไม่บันทึก"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "เนื้อเพลงมีการแก้ไขที่ยังไม่บันทึก หากเปิดไฟล์อื่น การแก้ไขจะหายไป"
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "เนื้อเพลงมีการแก้ไขที่ยังไม่บันทึก ต้องการปิดโปรแกรมอยู่ดีหรือไม่?"
+
+msgid "Lyrics Editor"
+msgstr "โปรแกรมแก้ไขเนื้อเพลง"
+
+msgid "File"
+msgstr "ไฟล์"
+
+msgid "No lyrics lines yet"
+msgstr "ยังไม่มีบรรทัดเนื้อเพลง"
+
+msgid "Before selected"
+msgstr "ก่อนบรรทัดที่เลือก"
+
+msgid "After selected"
+msgstr "หลังบรรทัดที่เลือก"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "ปิดเสียงแชนเนลเมโลดี้ (แชนเนล 9)"
+
+msgid "Record"
+msgstr "บันทึก"
+
+msgid "Song data"
+msgstr "ข้อมูลเพลง"
+
+msgid "Lyric preview"
+msgstr "พรีวิวเนื้อเพลง"
+
+msgid "Melody muted"
+msgstr "ปิดเสียงเมโลดี้แล้ว"
+
+msgid "Melody unmuted"
+msgstr "เปิดเสียงเมโลดี้แล้ว"
+
+msgid "REC"
+msgstr "REC"
+
+msgid "Add lyrics"
+msgstr "เพิ่มเนื้อเพลง"
+
+msgid "Read file"
+msgstr "อ่านไฟล์"
+
+msgid "Import text"
+msgstr "นำเข้าข้อความ"
+
+msgid "Open lyrics text"
+msgstr "เปิดไฟล์เนื้อเพลง"
+
+msgid "No lyrics text to import"
+msgstr "ไม่มีข้อความเนื้อเพลงให้นำเข้า"
+
+msgid "Imported {} lines"
+msgstr "นำเข้าเนื้อเพลง {} บรรทัดแล้ว"
+
+msgid "Album"
+msgstr "อัลบั้ม"
+
+msgid "Author"
+msgstr "ผู้แต่ง"
+
+msgid "Genre"
+msgstr "แนวเพลง"
+
+msgid "Rhythm"
+msgstr "จังหวะเพลง"
+
+msgid "Company"
+msgstr "ค่ายเพลง"
+
+msgid "Year (AD)"
+msgstr "ปี ค.ศ."
+
+msgid "Melody channel"
+msgstr "เสียงเมโลดี้"
+
+msgid "Save file"
+msgstr "บันทึกไฟล์"
+
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgid "Encoding"
+msgstr "การเข้ารหัส"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr "สร้างโฟลเดอร์ใหม่พร้อมไฟล์ .mid, .lyr และ .cur"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "รวมเพลงที่แก้ไขเป็นไฟล์ .mkc ไฟล์เดียว"
+
+msgid "Save NCN"
+msgstr "บันทึก NCN"
+
+msgid "Save MKC"
+msgstr "บันทึก MKC"
+
+msgid "Saved NCN folder {}"
+msgstr "บันทึกโฟลเดอร์ NCN แล้ว {}"
+
+msgid "Save as KMID…"
+msgstr "บันทึกเป็น KMID…"
+
+msgid "Save as NCN…"
+msgstr "บันทึกเป็น NCN…"
+
+msgid "Save as MKC…"
+msgstr "บันทึกเป็น MKC…"
+
+msgid "Edit chords"
+msgstr "แก้ไขคอร์ด"
+
+msgid "Chord events"
+msgstr "อีเวนต์คอร์ด"
+
+msgid "No chords"
+msgstr "ไม่มีคอร์ด"
+
+msgid "Bar {}"
+msgstr "ห้อง {}"
+
+msgid "Clear all chords"
+msgstr "ล้างคอร์ดทั้งหมด"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "ล้างคอร์ดทั้งหมดในกริดหรือไม่? ลบเฉพาะสัญลักษณ์คอร์ด เนื้อเพลงและข้อความอื่นจะยังอยู่"
+
+msgid "Save as MP3…"
+msgstr "บันทึกเป็น MP3…"
+
+msgid "Save MP3"
+msgstr "บันทึก MP3"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "เปิดไฟล์ KMID หรือ MP3 ก่อน"
+
+msgid "Mono left"
+msgstr "โมโนซ้าย"
+
+msgid "Mono right"
+msgstr "โมโนขวา"
+
+msgid "Add audio"
+msgstr "ใส่ไฟล์ Audio"
+
+msgid "Add audio file first"
+msgstr "ต้องใส่ไฟล์ Audio ก่อน"
+
+msgid "Audio file"
+msgstr "ไฟล์เสียง"
+
+msgid "Choose OGG file…"
+msgstr "เลือกไฟล์ OGG…"
+
+msgid "Change OGG file…"
+msgstr "เปลี่ยนไฟล์ OGG…"
+
+msgid "Replaced channels"
+msgstr "แชนเนลที่เสียงแทน"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "ช่อง 10 (กลอง) ใช้เสียงจาก MIDI เสมอ"
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "ต้องเป็นไฟล์ Ogg Vorbis 44.1 kHz แบบสเตอริโอ"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "MIDI หนึ่งไฟล์พร้อมแทร็กกีตาร์ Ogg 1–3 แทร็ก โปรแกรม 25–32 จะถูกแทนที่อัตโนมัติ"
+
+msgid "{} channels selected"
+msgstr "เลือก {} แชนเนล"
+
+msgid "Use {} format?"
+msgstr "ใช้รูปแบบ {} หรือไม่?"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "เมื่อเลือกรูปแบบ {} แล้ว จะบันทึกได้เฉพาะ {} เท่านั้น โดย KMID, NCN และ MKC จะถูกล็อก"
+
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
+msgid "Save as MKG…"
+msgstr "บันทึกเป็น MKG…"
+
+msgid "Save as GTMID…"
+msgstr "บันทึกเป็น GTMID…"
+
+msgid "Save MKG"
+msgstr "บันทึก MKG"
+
+msgid "Save GTMID"
+msgstr "บันทึก GTMID"
+
+msgid "Playback mode"
+msgstr "โหมดการเล่น"
+
+msgid "Attached {} audio"
+msgstr "แนบเสียง {} แล้ว"
+
+msgid "Warnings before saving"
+msgstr "คำเตือนก่อนบันทึก"
+
+msgid "Line {} is empty"
+msgstr "บรรทัด {} ว่างเปล่า"
+
+msgid "Line {} has an empty word"
+msgstr "บรรทัด {} มีคำว่างเปล่า"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "บรรทัด {}: เวลาย้อนหลังที่คำ {}"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "บรรทัด {}: เวลาซ้ำที่คำ {}"
+
+msgid "Line {} starts before the previous line"
+msgstr "บรรทัด {} เริ่มก่อนบรรทัดก่อนหน้า"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "มีอักขระบางตัวที่ไม่สามารถบันทึกเป็น TIS-620 ได้ ควรเลือก UTF-8 เพื่อความครบถ้วน"
+
+msgid "Language & UI scale"
+msgstr "ภาษาและสเกล UI"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "ระยะเวลาที่ข้อความบนหน้าจอแต่ละแบบแสดงอยู่"
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "เลื่อนเนื้อเพลงให้ตรงกับเสียง MP3 ที่ถอดรหัส"
+
+msgid "Show or hide parts of the player window."
+msgstr "แสดงหรือซ่อนส่วนต่างๆ ของหน้าต่างโปรแกรม"
+
+msgid "Display options"
+msgstr "ตัวเลือกการแสดงผล"
+
+msgid "Active SoundFont and polyphony."
+msgstr "SoundFont ที่ใช้งานและจำนวนเสียงพร้อมกัน"
+
+msgid "SoundFont effects"
+msgstr "เอฟเฟกต์ SoundFont"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "ระดับส่ง Reverb และ Chorus สำหรับเครื่องดนตรีและกลอง"
+
+msgid "Output device used for the main stream."
+msgstr "อุปกรณ์ส่งเสียงที่ใช้สำหรับเสียงหลัก"
+
+msgid "Sample rate and buffer length."
+msgstr "อัตราสุ่มตัวอย่างและความยาวบัฟเฟอร์"
+
+msgid "Background playback"
+msgstr "การเล่นเบื้องหลัง"
+
+msgid "Font size and lyric layout."
+msgstr "ขนาดตัวอักษรและการจัดวางเนื้อเพลง"
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "ฟอนต์แยกสำหรับเนื้อเพลงคาราโอเกะ"
+
+msgid "Colours"
+msgstr "สี"
+
+msgid "Lyrics"
+msgstr "เนื้อเพลง"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "เอาต์พุต MIDI การล็อกเสียง และเมโทรนอม"
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "ตรึงโปรแกรมเสียงหรือโน้ตกลองที่เลือกไว้"
+
+msgid "Click on every beat."
+msgstr "เคาะทุกบีต"
+
+msgid "Playlist behaviour between songs."
+msgstr "พฤติกรรมเพลย์ลิสต์ระหว่างเพลง"
+
+msgid "Key & MIDI Reset"
+msgstr "คีย์และการรีเซ็ต MIDI"
+
+msgid "Colour or image behind the lyrics."
+msgstr "สีหรือรูปภาพด้านหลังเนื้อเพลง"
+
+msgid "Folders searched for each song format."
+msgstr "โฟลเดอร์ที่ค้นหาสำหรับเพลงแต่ละรูปแบบ"
+
+
+msgid "Adjust lyric smoothness…"
+msgstr "ปรับความลื่นไหลของเนื้อเพลง…"
+
+msgid "Adjust lyric smoothness"
+msgstr "ปรับความลื่นไหลของเนื้อเพลง"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "แบ่งคำเนื้อเพลงที่สกอร์แล้วเป็นชิ้นเล็กลงเพื่อให้ไฮไลต์เคลื่อนไหวลื่นไหลขึ้น 100% จะแบ่งทุกคำเป็นตัวอักษรเดี่ยว"
+
+msgid "Smoothness"
+msgstr "ความลื่นไหล"
+
+msgid "Preview"
+msgstr "ตัวอย่าง"
+
+msgid "Adjust lyric smoothness?"
+msgstr "ปรับความลื่นไหลของเนื้อเพลงหรือไม่?"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "คำที่สกอร์ไว้จะถูกแบ่งเป็นชิ้นเล็กลงและกระจายเวลาเริ่มต้นใหม่ สามารถย้อนกลับได้ด้วย Ctrl+Z"
+
+msgid "Score the lyrics first"
+msgstr "ต้องสกอร์เนื้อเพลงก่อน"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "ต้องสกอร์เนื้อเพลง (กำหนดเวลาแต่ละคำ) ก่อนจึงจะปรับความลื่นไหลได้"
+
+msgid "OK"
+msgstr "ตกลง"
+
+msgid "Lyrics are already smooth"
+msgstr "เนื้อเพลงมีความลื่นไหลอยู่แล้ว"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "ปรับความลื่นไหลของเนื้อเพลงแล้ว ({} → {} คำ)"
+
+msgid "Meter colours…"
+msgstr "สีมิเตอร์…"
+
+msgid "Meter colours"
+msgstr "สีมิเตอร์"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "เลือกสี LED ของมิเตอร์ใน Mixer และ MIDI Controller"
+
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgid "Live preview"
+msgstr "พรีวิวแบบเคลื่อนไหว"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "ตัวอย่างเคลื่อนไหวใช้ช่องแบบเดียวกับมิเตอร์ Mixer และ MIDI Controller โดยช่อง Peak ด้านบนยังคงเป็นสีแดง"
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "การเปลี่ยนแปลงมีผลทันทีกับมิเตอร์ของ Mixer และ MIDI Controller"
+
+msgid "Lime"
+msgstr "เขียวมะนาว"
+
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+msgid "Cyan"
+msgstr "ฟ้าอมเขียว"
+
+msgid "Green"
+msgstr "เขียว"
+
+msgid "Amber"
+msgstr "เหลืองอำพัน"
+
+msgid "Orange"
+msgstr "ส้ม"
+
+msgid "Pink"
+msgstr "ชมพู"
+
+msgid "Purple"
+msgstr "ม่วง"
+
+msgid "Red"
+msgstr "แดง"
+
+msgid "White"
+msgstr "ขาว"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Vendor"
+msgstr "ผู้พัฒนา"
+
+msgid "Choose icon"
+msgstr "เลือกไอคอน"
+
+msgid "Add icon..."
+msgstr "เพิ่มไอคอน..."
+
+msgid "Add an icon image from your computer"
+msgstr "เพิ่มไฟล์รูปไอคอนจากเครื่องของคุณ"
+
+msgid "Could not add the icon"
+msgstr "เพิ่มไอคอนไม่สำเร็จ"
+
+msgid "No icons"
+msgstr "ไม่มีไอคอน"
+
+msgid "Drum kit"
+msgstr "ชุดกลอง"
+
+msgid "SEARCH : ALL"
+msgstr "ค้นหา : ทั้งหมด"
+
+msgid "SEARCH : FILE"
+msgstr "ค้นหา : ชื่อไฟล์"
+
+msgid "SEARCH : TITLE"
+msgstr "ค้นหา : ชื่อเพลง"
+
+msgid "SEARCH : ARTIST"
+msgstr "ค้นหา : ศิลปิน"
+
+msgid "Installed"
+msgstr "ในเครื่อง"
+
+msgid "Installed fonts"
+msgstr "ฟอนต์ในเครื่อง"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "เลือกฟอนต์ที่ติดตั้งในเครื่องสำหรับเนื้อเพลง"
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "เลือกฟอนต์ที่ติดตั้งในเครื่องสำหรับข้อความ Send message"
+
+msgid "Search fonts"
+msgstr "ค้นหาฟอนต์"
+
+msgid "No fonts found"
+msgstr "ไม่พบฟอนต์"
+
+msgid "Select a font"
+msgstr "เลือกฟอนต์"
+
+msgid "Use font"
+msgstr "ใช้ฟอนต์นี้"
+
+msgid "No installed font"
+msgstr "ยังไม่ได้เลือกฟอนต์ในเครื่อง"
+
+msgid "Choose an installed font"
+msgstr "เลือกฟอนต์ที่ติดตั้งในเครื่อง"
+
+msgid "UI font"
+msgstr "ฟอนต์ UI"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "เลือกฟอนต์ที่ติดตั้งในเครื่องสำหรับอินเทอร์เฟซ"
+
+msgid "Remote control…"
+msgstr "รีโมทคอนโทรล…"
+
+msgid "Remote control"
+msgstr "รีโมทคอนโทรล"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "ควบคุมโปรแกรมจากโทรศัพท์หรือคอมพิวเตอร์ในวง Wi-Fi/LAN เดียวกัน โดยสแกน QR Code หรือเปิดที่อยู่ด้านล่าง"
+
+msgid "Enable remote control"
+msgstr "เปิดใช้งานรีโมทคอนโทรล"
+
+msgid "Port"
+msgstr "พอร์ต"
+
+msgid "Remote control error"
+msgstr "ข้อผิดพลาดรีโมทคอนโทรล"
+
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+msgid "Copy URL"
+msgstr "คัดลอก URL"
+
+msgid "Connected devices: {}"
+msgstr "อุปกรณ์ที่เชื่อมต่อ: {}"
+
+msgid "Regenerate token"
+msgstr "สร้าง token ใหม่"
+
+msgid "Old links stop working after changing the token"
+msgstr "ลิงก์เดิมจะใช้งานไม่ได้หลังจากเปลี่ยน token"
+
+msgid "Controller settings"
+msgstr "ตั้งค่าผู้ควบคุม"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "ตั้งรหัสผู้ควบคุมและจัดการอุปกรณ์ที่เข้าสู่ระบบ"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "เฉพาะอุปกรณ์ที่เข้าสู่ระบบผู้ควบคุมเท่านั้นที่ใช้ Tools และ Mixer ได้ อุปกรณ์อื่นใช้ได้เฉพาะ Playback และ Search/Playlist"
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "ตั้งรหัสผู้ควบคุมแล้ว อุปกรณ์รีโมทต้องเข้าสู่ระบบด้วยรหัสนี้เพื่อใช้ Tools และ Mixer"
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "ยังไม่ได้ตั้งรหัสผู้ควบคุม อุปกรณ์รีโมททุกเครื่องใช้ได้เฉพาะ Playback และ Search/Playlist"
+
+msgid "New controller PIN (6 digits)"
+msgstr "รหัสผู้ควบคุมใหม่ (6 หลัก)"
+
+msgid "Confirm new PIN"
+msgstr "ยืนยันรหัสใหม่"
+
+msgid "Save PIN"
+msgstr "บันทึกรหัส"
+
+msgid "Clear PIN"
+msgstr "ล้างรหัส"
+
+msgid "Confirm clear PIN"
+msgstr "ยืนยันล้างรหัส"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "รหัสต้องเป็นตัวเลข 6 หลักเท่านั้น"
+
+msgid "PIN confirmation does not match."
+msgstr "รหัสยืนยันไม่ตรงกัน"
+
+msgid "PIN saved."
+msgstr "บันทึกรหัสแล้ว"
+
+msgid "PIN cleared."
+msgstr "ล้างรหัสแล้ว"
+
+msgid "Logged-in controller devices"
+msgstr "อุปกรณ์ผู้ควบคุมที่เข้าสู่ระบบ"
+
+msgid "No controller devices are logged in."
+msgstr "ยังไม่มีอุปกรณ์ผู้ควบคุมที่เข้าสู่ระบบ"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Last active"
+msgstr "ใช้งานล่าสุด"
+
+msgid "Revoke"
+msgstr "เพิกถอน"
+
+msgid "Log out all"
+msgstr "ออกจากระบบทั้งหมด"
+
+msgid "Stock"
+msgstr "สต็อก"
+
+msgid "Stock FX Editor"
+msgstr "ตัวแก้ไข Stock FX"
+
+msgid "Unknown stock plug-in"
+msgstr "ไม่รู้จักปลั๊กอิน Stock นี้"
+
+msgid "Gain reduction"
+msgstr "การลดเกน"
+
+msgid "Preset name"
+msgstr "ชื่อพรีเซ็ต"
+
+msgid "Preset saved."
+msgstr "บันทึกพรีเซ็ตแล้ว"
+
+msgid "Enter a preset name."
+msgstr "กรุณาใส่ชื่อพรีเซ็ต"
+
+msgid "Could not save preset."
+msgstr "ไม่สามารถบันทึกพรีเซ็ตได้"
+
+msgid "Frequency response"
+msgstr "การตอบสนองความถี่"
+
+msgid "Slot"
+msgstr "ช่อง"
+
+msgid "Drag points to adjust"
+msgstr "ลากจุดเพื่อปรับค่า"
+
+msgid "Compare A/B"
+msgstr "เปรียบเทียบ A/B"
+
+msgid "Transfer curve"
+msgstr "เส้นถ่ายโอน"
+
+msgid "Decay"
+msgstr "การจางหาย"
+
+msgid "Echoes"
+msgstr "เสียงสะท้อน"
+
+msgid "LFO waveform"
+msgstr "รูปคลื่น LFO"
+
+msgid "Waveshaper"
+msgstr "รูปคลื่นบิดเบือน"
+
+msgid "Stereo image"
+msgstr "ภาพสเตอริโอ"
+
+msgid "Signal chain"
+msgstr "ลำดับสัญญาณ"
+
+msgid "Could not build QR code"
+msgstr "ไม่สามารถสร้าง QR Code ได้"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "หาก Windows ถาม ให้อนุญาต DontreeCrab ผ่านไฟร์วอลล์สำหรับเครือข่ายส่วนตัว"
+
+msgid "Remote control is off."
+msgstr "รีโมทคอนโทรลปิดอยู่"
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "เปิดใช้งานด้านบนเพื่อแสดงที่อยู่และ QR Code"
+
+msgid "1/16"
+msgstr "1/16"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4 จุด"
+
+msgid "1/8"
+msgstr "1/8"
+
+msgid "1/8 Dotted"
+msgstr "1/8 จุด"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "8-bit Retro"
+msgstr "8-bit เรโทร"
+
+msgid "Air Exciter"
+msgstr "เอียร์เอ็กไซเตอร์"
+
+msgid "Amount"
+msgstr "ปริมาณ"
+
+msgid "Band-pass"
+msgstr "แบนด์พาส"
+
+msgid "Bits"
+msgstr "บิต"
+
+msgid "Bright"
+msgstr "สว่าง"
+
+msgid "Bright Pop"
+msgstr "ป๊อปใส"
+
+msgid "Ceiling"
+msgstr "เพดานเสียง"
+
+msgid "Chopper"
+msgstr "ช็อปเปอร์"
+
+msgid "Classic Flanger"
+msgstr "แฟลนเจอร์คลาสสิก"
+
+msgid "Clean"
+msgstr "คลีน"
+
+msgid "Crunchy"
+msgstr "ครั้นช์"
+
+msgid "Cutoff"
+msgstr "ความถี่ตัด"
+
+msgid "Damping"
+msgstr "แดมปิง"
+
+msgid "Dark"
+msgstr "ทึบ"
+
+msgid "Deep Pulse"
+msgstr "พัลส์ลึก"
+
+msgid "Deep Sweep"
+msgstr "สวีปลึก"
+
+msgid "Depth"
+msgstr "ความลึก"
+
+msgid "Downsample"
+msgstr "ลดอัตราสุ่ม"
+
+msgid "Drive"
+msgstr "ไดรฟ์"
+
+msgid "Drum Bus"
+msgstr "ดรัมบัส"
+
+msgid "Dub"
+msgstr "ดั๊บ"
+
+msgid "Dynamics"
+msgstr "ไดนามิกส์"
+
+msgid "EQ"
+msgstr "อีควอไลเซอร์"
+
+msgid "Exciter"
+msgstr "เอ็กไซเตอร์"
+
+msgid "Fast Pan"
+msgstr "แพนเร็ว"
+
+msgid "Female Vocal"
+msgstr "เสียงร้องหญิง"
+
+msgid "Foldback"
+msgstr "โฟลด์แบ็ก"
+
+msgid "Foldback Lead"
+msgstr "โฟลด์แบ็ก ลีด"
+
+msgid "Frequency"
+msgstr "ความถี่"
+
+msgid "Full Mono"
+msgstr "โมโนเต็มรูปแบบ"
+
+msgid "Gentle"
+msgstr "นุ่มนวล"
+
+msgid "Gentle 80 Hz"
+msgstr "นุ่ม 80 Hz"
+
+msgid "Gentle Glue"
+msgstr "โกลว์เบา ๆ"
+
+msgid "Gentle Tremolo"
+msgstr "ทรีโมโลเบา ๆ"
+
+msgid "HPF"
+msgstr "ตัดเสียงต่ำ"
+
+msgid "Hall"
+msgstr "ฮอลล์"
+
+msgid "Hard Clip"
+msgstr "ฮาร์ดคลิป"
+
+msgid "Hard Crunch"
+msgstr "ครั้นช์แข็ง"
+
+msgid "Harsh Cymbals"
+msgstr "ฉาบแข็ง"
+
+msgid "High Freq"
+msgstr "ความถี่สูง"
+
+msgid "High Gain"
+msgstr "เกนสูง"
+
+msgid "High-pass"
+msgstr "ไฮพาส"
+
+msgid "High-pass Clean"
+msgstr "ไฮพาสคลีน"
+
+msgid "Hold"
+msgstr "ฮอลด์"
+
+msgid "IN"
+msgstr "เข้า"
+
+msgid "Input Gain"
+msgstr "เกนเข้า"
+
+msgid "Invert"
+msgstr "กลับเฟส"
+
+msgid "Invert Phase"
+msgstr "กลับเฟส"
+
+msgid "Jet"
+msgstr "เจ็ต"
+
+msgid "L"
+msgstr "ซ้าย"
+
+msgid "Lead Vocal"
+msgstr "เสียงร้องนำ"
+
+msgid "Left Focus"
+msgstr "เน้นซ้าย"
+
+msgid "Left Only"
+msgstr "ซ้ายอย่างเดียว"
+
+msgid "Lo-fi"
+msgstr "โลไฟ"
+
+msgid "Loud"
+msgstr "ดัง"
+
+msgid "Loud Master"
+msgstr "มาสเตอร์ดัง"
+
+msgid "Low Freq"
+msgstr "ความถี่ต่ำ"
+
+msgid "Low Gain"
+msgstr "เกนต่ำ"
+
+msgid "Low-pass"
+msgstr "โลว์พาส"
+
+msgid "Low-pass Warmth"
+msgstr "โลว์พาสอุ่น"
+
+msgid "Makeup"
+msgstr "เกนชดเชย"
+
+msgid "Male Vocal"
+msgstr "เสียงร้องชาย"
+
+msgid "Master Safe"
+msgstr "มาสเตอร์ปลอดภัย"
+
+msgid "Mid Freq"
+msgstr "ความถี่กลาง"
+
+msgid "Mid Gain"
+msgstr "เกนกลาง"
+
+msgid "Mid Only"
+msgstr "กลางอย่างเดียว"
+
+msgid "Mid Q"
+msgstr "ค่า Q กลาง"
+
+msgid "Mid only"
+msgstr "กลางอย่างเดียว"
+
+msgid "Mode"
+msgstr "โหมด"
+
+msgid "Modulation"
+msgstr "มอดูเลชัน"
+
+msgid "Mono"
+msgstr "โมโน"
+
+msgid "Mono Bass"
+msgstr "รวมเบสเป็นโมโน"
+
+msgid "Mono Bass 120 Hz"
+msgstr "รวมเบสโมโน 120 Hz"
+
+msgid "Mono Sum"
+msgstr "รวมเป็นโมโน"
+
+msgid "Narrow"
+msgstr "แคบ"
+
+msgid "Negative"
+msgstr "เนกาทีฟ"
+
+msgid "Noise Reducer"
+msgstr "ลดเสียงรบกวน"
+
+msgid "OUT"
+msgstr "ออก"
+
+msgid "On"
+msgstr "เปิด"
+
+msgid "Overdrive"
+msgstr "โอเวอร์ไดรฟ์"
+
+msgid "Oversampling"
+msgstr "โอเวอร์แซมพลิง"
+
+msgid "Parallel"
+msgstr "แบบขนาน"
+
+msgid "Phase"
+msgstr "เฟส"
+
+msgid "Ping-Pong"
+msgstr "ปิงปอง"
+
+msgid "Ping-Pong 1/8"
+msgstr "ปิงปอง 1/8"
+
+msgid "Pivot"
+msgstr "จุดหมุน"
+
+msgid "Plate"
+msgstr "เพลต"
+
+msgid "Podcast"
+msgstr "พอดแคสต์"
+
+msgid "Presence"
+msgstr "ความชัด"
+
+msgid "Presence Freq"
+msgstr "ความถี่ความชัด"
+
+msgid "Presence Gain"
+msgstr "เกนความชัด"
+
+msgid "Punchy"
+msgstr "กระชับ"
+
+msgid "Punchy Drums"
+msgstr "กลองกระชับ"
+
+msgid "R"
+msgstr "ขวา"
+
+msgid "Range"
+msgstr "ช่วง"
+
+msgid "Rate"
+msgstr "อัตรา"
+
+msgid "Resonance"
+msgstr "รีโซแนนซ์"
+
+msgid "Resonant Sweep"
+msgstr "รีโซแนนซ์สวีป"
+
+msgid "Room"
+msgstr "รูม"
+
+msgid "Safe Master"
+msgstr "มาสเตอร์ปลอดภัย"
+
+msgid "Shape"
+msgstr "รูปร่าง"
+
+msgid "Side Gain"
+msgstr "เกนไซด์"
+
+msgid "Side Only"
+msgstr "ไซด์อย่างเดียว"
+
+msgid "Side only"
+msgstr "ไซด์อย่างเดียว"
+
+msgid "Sidechain"
+msgstr "ไซด์เชน"
+
+msgid "Sidechain Duck"
+msgstr "ไซด์เชนดัก"
+
+msgid "Sidechain Mix"
+msgstr "มิกซ์ไซด์เชน"
+
+msgid "Sine"
+msgstr "ไซน์"
+
+msgid "Slapback"
+msgstr "สแลปแบ็ก"
+
+msgid "Slow Pan"
+msgstr "แพนช้า"
+
+msgid "Smile"
+msgstr "สไมล์"
+
+msgid "Soft Attack"
+msgstr "โจมตีนุ่ม"
+
+msgid "Soft Ballad"
+msgstr "บัลลาดนุ่ม"
+
+msgid "Soft Clip"
+msgstr "ซอฟต์คลิป"
+
+msgid "Soft Noise Floor"
+msgstr "ลดเสียงรบกวนเบา ๆ"
+
+msgid "Special"
+msgstr "พิเศษ"
+
+msgid "Speed"
+msgstr "ความเร็ว"
+
+msgid "Square"
+msgstr "สแควร์"
+
+msgid "Stereo 1/4"
+msgstr "สเตอริโอ 1/4"
+
+msgid "Stereo Phase"
+msgstr "เฟสสเตอริโอ"
+
+msgid "Stereo Wobble"
+msgstr "สเตอริโอวอบเบิล"
+
+msgid "Sub Boost"
+msgstr "เบสลึกบูสต์"
+
+msgid "Subtle"
+msgstr "เบา ๆ"
+
+msgid "Subtle Drive"
+msgstr "ไดรฟ์เบา ๆ"
+
+msgid "Subtle Grit"
+msgstr "กริตเบา ๆ"
+
+msgid "Sustain"
+msgstr "ซัสเทน"
+
+msgid "Sustain Boost"
+msgstr "เพิ่มซัสเทน"
+
+msgid "Swap L/R"
+msgstr "สลับซ้าย/ขวา"
+
+msgid "Sync"
+msgstr "ซิงก์"
+
+msgid "Tape"
+msgstr "เทป"
+
+msgid "Tape Glue"
+msgstr "เทปโกลว์"
+
+msgid "Telephone"
+msgstr "โทรศัพท์"
+
+msgid "Telephone Band"
+msgstr "แบนด์โทรศัพท์"
+
+msgid "Tight"
+msgstr "แน่น"
+
+msgid "Tight Drums"
+msgstr "กลองแน่น"
+
+msgid "Tight Kick"
+msgstr "กระเดื่องแน่น"
+
+msgid "Tight Low End"
+msgstr "เบสแน่น"
+
+msgid "Tight Pluck"
+msgstr "พลัคแน่น"
+
+msgid "Tilt"
+msgstr "ไทลต์"
+
+msgid "Time L"
+msgstr "เวลาซ้าย"
+
+msgid "Time R"
+msgstr "เวลาขวา"
+
+msgid "Tone"
+msgstr "โทน"
+
+msgid "Triangle"
+msgstr "สามเหลี่ยม"
+
+msgid "Triangle Sweep"
+msgstr "สวีปสามเหลี่ยม"
+
+msgid "Tube"
+msgstr "หลอด"
+
+msgid "Tube Drive"
+msgstr "ไดรฟ์หลอด"
+
+msgid "Unity"
+msgstr "ยูนิตี้"
+
+msgid "Utility"
+msgstr "ยูทิลิตี้"
+
+msgid "Vintage Phaser"
+msgstr "วินเทจเฟเซอร์"
+
+msgid "Vocal Chorus"
+msgstr "คอรัสเสียงร้อง"
+
+msgid "Vocal Clarity"
+msgstr "ความชัดเสียงร้อง"
+
+msgid "Vocal Gate"
+msgstr "เกตเสียงร้อง"
+
+msgid "Vocal Presence"
+msgstr "ความชัดเสียงร้อง"
+
+msgid "Vocal Punch"
+msgstr "เสียงร้องกระชับ"
+
+msgid "Vocal Sibilance"
+msgstr "เสียงเสียดสีเสียงร้อง"
+
+msgid "Vocal Space"
+msgstr "สเปซเสียงร้อง"
+
+msgid "Warm"
+msgstr "อุ่น"
+
+msgid "Warm Bass"
+msgstr "เบสอุ่น"
+
+msgid "Warm Low End"
+msgstr "เบสอุ่น"
+
+msgid "Warm Vocal"
+msgstr "เสียงร้องอุ่น"
+
+msgid "Wide"
+msgstr "กว้าง"
+
+msgid "Wide + Tight Bass"
+msgstr "กว้าง + เบสแน่น"
+
+msgid "Width"
+msgstr "ความกว้าง"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "ลิมิตเตอร์พีคโปร่งใส พร้อมเกนเข้าและมิเตอร์แสดงการลดเกน"
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "รีเวิร์บอัลกอริทึมสเตอริโอ พร้อมโหมด Hall, Room และ Plate"
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "ดีเลย์สเตอริโอและปิงปอง พร้อมโทนฟีดแบ็คและซิงก์ตามจังหวะเพลง"
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "คอรัสและเอนเซมเบิลสเตอริโอสำหรับเสียงร้อง กีตาร์ และแพด"
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "โหมดความอิ่มตัวแบบ Warm, Tape, Tube และ Exciter"
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "ปรับความกว้างสเตอริโอแบบ Mid/Side ควบคุมเบสโมโนและสมดุลเสียง"
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "คอมเพรสเซอร์แบบฟีดฟอร์เวิร์ด พร้อมเกนชดเชยและมิกซ์"
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "นอยซ์เกตพร้อมควบคุม Hold, Attack และ Range"
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "เอกซ์แพนเดอร์แบบดาวน์วอร์ดสำหรับกระชับช่วงเสียงเบา"
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "ลดเสียงเสียดสีเฉพาะความถี่สำหรับเสียงร้อง"
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "ปรับรูปโจมตีและซัสเทนของกลองและเสียงพลัค"
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "อีควอไลเซอร์พาราเมตริก 3 แบนด์ พร้อมโลว์เชลฟ์ มิดพีค และไฮเชลฟ์"
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "ฟิลเตอร์แบบเรโซแนนซ์ Low-pass, High-pass และ Band-pass"
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "ปรับโทนเสียงแบบ Tilt รอบความถี่จุดหมุน"
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "แฟลนเจอร์แบบมอดูเลตดีเลย์ พร้อม LFO สเตอริโอและฟีดแบ็ค"
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "เฟเซอร์แบบหลายขั้นออลพาสพร้อมฟีดแบ็ค"
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "ทรีโมโลแบบปรับแอมพลิจูด รูปร่างไซน์ สามเหลี่ยม และสแควร์"
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "ปรับแพนสเตอริโออัตโนมัติด้วย LFO ไซน์และสามเหลี่ยม"
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "ดิสทอร์ชันแบบ Overdrive, Hard Clip และ Foldback พร้อมโทน"
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "ลดความละเอียดบิตและอัตราสุ่มสำหรับโทนโลไฟ"
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "เพิ่มฮาร์โมนิกเสียงต่ำด้วยการอิ่มตัวของแถบความถี่ต่ำ"
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "ปรับเกน กลับเฟส สลับช่องสัญญาณ และเลือกโหมดโมโน/สเตอริโอ"
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "รวมความถี่ต่ำเป็นโมโนใต้ความถี่ตัด"
+
+msgid "Mid/side gain and solo controls."
+msgstr "ควบคุมเกน Mid/Side และเลือกฟังเฉพาะ Mid หรือ Side"
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "ชุดเสียงร้อง: ไฮพาสฟิลเตอร์ อีคิวความชัด และคอมเพรสเซอร์"
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "แม็กซิมไมเซอร์ความดังพร้อมซอฟต์คลิปและเพดานเสียงแบบบริกวอล"
+
+msgid "Mid"
+msgstr "กลาง"
+
+msgid "0.1 ms"
+msgstr "0.1 ms"
+
+msgid "0.1 s"
+msgstr "0.1 s"
+
+msgid "0.3 ms"
+msgstr "0.3 ms"
+
+msgid "0.3 s"
+msgstr "0.3 s"
+
+msgid "0.6 s"
+msgstr "0.6 s"
+
+msgid "1 ms"
+msgstr "1 ms"
+
+msgid "1.2 s"
+msgstr "1.2 s"
+
+msgid "10 ms"
+msgstr "10 ms"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2.4 s"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3 ms"
+
+msgid "30 ms"
+msgstr "30 ms"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "ออปโตเบส"
+
+msgid "Bass Punch"
+msgstr "เบสกระชับ"
+
+msgid "Bias"
+msgstr "ไบอัส"
+
+msgid "Bright Spring"
+msgstr "สปริงใส"
+
+msgid "Bus Glue"
+msgstr "บัสโกลว์"
+
+msgid "Classic Spring"
+msgstr "สปริงคลาสสิก"
+
+msgid "Clean Valve"
+msgstr "หลอดคลีน"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "ถังรีเวิร์บสปริงแบบกระจายเสียง พร้อมดเวลล์ การจางหาย และโทน"
+
+msgid "Driven Tube"
+msgstr "หลอดไดรฟ์"
+
+msgid "Drum Smash"
+msgstr "กลองกระแทก"
+
+msgid "Dub Spring"
+msgstr "ดั๊บสปริง"
+
+msgid "Dwell"
+msgstr "ดเวลล์"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "คอมเพรสเซอร์แบบ FET เร็ว เลือกอัตราส่วนได้ และมีมิกซ์แบบขนาน"
+
+msgid "Head Bump"
+msgstr "หัวอ่านเบส"
+
+msgid "Heavy Squash"
+msgstr "บีบหนัก"
+
+msgid "Hiss"
+msgstr "เสียงซู่"
+
+msgid "Hot Tape"
+msgstr "เทปร้อน"
+
+msgid "Input"
+msgstr "อินพุต"
+
+msgid "Lo-fi Wobble"
+msgstr "โลไฟวอบเบิล"
+
+msgid "Long Tank"
+msgstr "ถังยาว"
+
+msgid "Master Punch"
+msgstr "มาสเตอร์กระชับ"
+
+msgid "Mix Bus"
+msgstr "มิกซ์บัส"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "คอมเพรสเซอร์แบบออปติคัล รีลีสขึ้นกับโปรแกรม และไฮพาสไซด์เชน"
+
+msgid "Parallel Bus"
+msgstr "บัสแบบขนาน"
+
+msgid "Parallel Crush"
+msgstr "ขนานแบบบีบหนัก"
+
+msgid "Peak Reduction"
+msgstr "ลดพีค"
+
+msgid "Sidechain HPF"
+msgstr "ไฮพาสไซด์เชน"
+
+msgid "Smooth Bass"
+msgstr "เบสนุ่ม"
+
+msgid "Studio Tape"
+msgstr "สตูดิโอเทป"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "ปรีหลอดสุญญากาศ พร้อมไบอัส ความอุ่น และความชัด"
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "คอมเพรสเซอร์บัสแบบ VCA เลือกแอทแทค รีลีส และออโต้รีลีสได้"
+
+msgid "Vintage"
+msgstr "วินเทจ"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "ความอิ่มตัวแบบเทปวินเทจ พร้อมไบอัส หัวอ่านเบส และว้าว/ฟลัตเตอร์"
+
+msgid "Vocal Control"
+msgstr "ควบคุมเสียงร้อง"
+
+msgid "Vocal Leveler"
+msgstr "ปรับระดับเสียงร้อง"
+
+msgid "Warm Cassette"
+msgstr "เทปคาสเซ็ตอุ่น"
+
+msgid "Warm Console"
+msgstr "คอนโซลอุ่น"
+
+msgid "Warmth"
+msgstr "ความอุ่น"
+
+msgid "Wow & Flutter"
+msgstr "ว้าวและฟลัตเตอร์"
+
+msgid "Compress"
+msgstr "บีบอัด"
+
+msgid "Emphasis"
+msgstr "เน้นเสียงแหลม"
+
+msgid "Flat"
+msgstr "ไม่เน้น"
+
+msgid "Limit"
+msgstr "ลิมิต"
+
+msgid "Power"
+msgstr "เปิด/ปิด"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "มิเตอร์"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "FET peak limiter แบบเร็ว เลือกอัตราส่วนได้ และสวิตช์มิเตอร์ GR/+8/+4/OFF"
+
+msgid "Auto Fade"
+msgstr "เฟดอัตโนมัติ"
+
+msgid "Headroom"
+msgstr "เฮดรูม"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "เทปเอคโค่วินเทจพร้อมดีเลย์หลายหัวอ่าน รีเวิร์บสปริง วาวและฟลัตเตอร์ และการปรับโทน"
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "ตู้ลำโพงหมุนแบบ Leslie มีความเร็วช้า เร็ว และเบรก พร้อมโรเตอร์ฮอร์นและดรัม"
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "รีเวิร์บแผ่นเหล็กวินเทจ พร้อมแดมปิง พรีดีเลย์ ปรับโทน และความกว้างสเตอริโอ"
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "คอมเพรสเซอร์หลอดแบบ Vari-mu เลือกค่าคงที่เวลาได้ ลิงก์สเตอริโอ และไดรฟ์หลอด"
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "อีควอไลเซอร์หลอดพาสซีฟแบบ Program EQ ปรับบูสต์/ลดทุ้มแหลม แบนด์วิดท์ และเลือกช่วงลด"
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "คอรัสสเตอริโอและตัวขยายมิติเสียงสไตล์ Dimension D พร้อม 4 โหมด"
+
+msgid "Echo Volume"
+msgstr "ระดับเอคโค่"
+
+msgid "Reverb Volume"
+msgstr "ระดับรีเวิร์บ"
+
+msgid "Repeat Rate"
+msgstr "อัตราการซ้ำ"
+
+msgid "Intensity"
+msgstr "ความเข้มเอคโค่"
+
+msgid "Treble"
+msgstr "แหลม"
+
+msgid "Tape Age"
+msgstr "อายุเทป"
+
+msgid "Head 1"
+msgstr "หัว 1"
+
+msgid "Head 2"
+msgstr "หัว 2"
+
+msgid "Head 3"
+msgstr "หัว 3"
+
+msgid "Reverb Only"
+msgstr "รีเวิร์บเท่านั้น"
+
+msgid "Classic Echo"
+msgstr "เอคโค่คลาสสิก"
+
+msgid "Dub Tape"
+msgstr "เทปดับ"
+
+msgid "Cosmic Space"
+msgstr "คอสมิกสเปซ"
+
+msgid "Ramp"
+msgstr "การไล่ความเร็ว"
+
+msgid "Horn / Drum"
+msgstr "ฮอร์น / ดรัม"
+
+msgid "Mic Distance"
+msgstr "ระยะไมค์"
+
+msgid "Slow"
+msgstr "ช้า"
+
+msgid "Fast"
+msgstr "เร็ว"
+
+msgid "Brake"
+msgstr "เบรก"
+
+msgid "Slow Gospel"
+msgstr "กอสเปลช้า"
+
+msgid "Fast Rock"
+msgstr "ร็อกเร็ว"
+
+msgid "Brake Ballad"
+msgstr "บัลลาดเบรก"
+
+msgid "Overdriven Cab"
+msgstr "ตู้โอเวอร์ไดรฟ์"
+
+msgid "Pre-Delay"
+msgstr "พรีดีเลย์"
+
+msgid "Classic Plate"
+msgstr "เพลตคลาสสิก"
+
+msgid "Vocal Plate"
+msgstr "เพลตเสียงร้อง"
+
+msgid "Drum Plate"
+msgstr "เพลตกลอง"
+
+msgid "Dark Steel"
+msgstr "เหล็กโทนมืด"
+
+msgid "Time Constant"
+msgstr "ค่าคงที่เวลา"
+
+msgid "Stereo Link"
+msgstr "ลิงก์สเตอริโอ"
+
+msgid "Balance"
+msgstr "บาลานซ์"
+
+msgid "TC 1"
+msgstr "TC 1"
+
+msgid "TC 2"
+msgstr "TC 2"
+
+msgid "TC 3"
+msgstr "TC 3"
+
+msgid "TC 4"
+msgstr "TC 4"
+
+msgid "TC 5"
+msgstr "TC 5"
+
+msgid "TC 6"
+msgstr "TC 6"
+
+msgid "Independent"
+msgstr "แยกอิสระ"
+
+msgid "Linked"
+msgstr "ลิงก์กัน"
+
+msgid "Glow Glue"
+msgstr "กลูเรืองแสง"
+
+msgid "Vocal Level"
+msgstr "เลเวลเสียงร้อง"
+
+msgid "Drum Room"
+msgstr "ห้องกลอง"
+
+msgid "Dual Mono"
+msgstr "ดูอัลโมโน"
+
+msgid "Low Boost"
+msgstr "บูสต์ทุ้ม"
+
+msgid "Low Atten"
+msgstr "ลดทุ้ม"
+
+msgid "Low Frequency"
+msgstr "ความถี่ทุ้ม"
+
+msgid "High Boost"
+msgstr "บูสต์แหลม"
+
+msgid "High Atten"
+msgstr "ลดแหลม"
+
+msgid "High Frequency"
+msgstr "ความถี่แหลม"
+
+msgid "Bandwidth"
+msgstr "แบนด์วิดท์"
+
+msgid "Atten Select"
+msgstr "เลือกช่วงลด"
+
+msgid "20 Hz"
+msgstr "20 Hz"
+
+msgid "30 Hz"
+msgstr "30 Hz"
+
+msgid "60 Hz"
+msgstr "60 Hz"
+
+msgid "100 Hz"
+msgstr "100 Hz"
+
+msgid "3 kHz"
+msgstr "3 kHz"
+
+msgid "4 kHz"
+msgstr "4 kHz"
+
+msgid "5 kHz"
+msgstr "5 kHz"
+
+msgid "8 kHz"
+msgstr "8 kHz"
+
+msgid "10 kHz"
+msgstr "10 kHz"
+
+msgid "12 kHz"
+msgstr "12 kHz"
+
+msgid "16 kHz"
+msgstr "16 kHz"
+
+msgid "5 dB"
+msgstr "5 dB"
+
+msgid "10 dB"
+msgstr "10 dB"
+
+msgid "20 dB"
+msgstr "20 dB"
+
+msgid "Vocal Air"
+msgstr "โวคัลแอร์"
+
+msgid "Bass Warmth"
+msgstr "ความอบอุ่นเบส"
+
+msgid "Kick Punch"
+msgstr "คิกพันช์"
+
+msgid "Flat Tube"
+msgstr "หลอดแบน"
+
+msgid "Boost"
+msgstr "บูสต์"
+
+msgid "Atten"
+msgstr "ลด"
+
+msgid "Atten Sel"
+msgstr "เลือกช่วงลด"
+
+msgid "Dimension Mode"
+msgstr "โหมดมิติ"
+
+msgid "Bypass"
+msgstr "บายพาส"
+
+msgid "Mode 1 Subtle"
+msgstr "โหมด 1 แผ่วเบา"
+
+msgid "Mode 2 Wide"
+msgstr "โหมด 2 กว้าง"
+
+msgid "Mode 3 Chorus"
+msgstr "โหมด 3 คอรัส"
+
+msgid "Mode 4 Lush"
+msgstr "โหมด 4 เข้มข้น"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "อีควอไลเซอร์มาสเตอร์ริงแบบ 3 แบนด์ ปรับทุ้ม กลาง แหลม ค่า Q ของกลาง และเอาต์พุต"
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "รีเวิร์บดิจิทัลยุค 1980 พร้อม 8 โปรแกรม ดีเคย์ พรีดีเลย์ และปรับโทน"
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "พิตช์ชิฟเตอร์และฮาร์โมไนเซอร์วินเทจ พร้อมดีเลย์ ฟีดแบ็ก และแอนตีฟีดแบ็ก"
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "ดิจิทัลดิเลย์แบบไดนามิก พร้อมมอดูเลชัน โหมดสเตอริโอ และปรับโทน"
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "ปรีแอมป์คอนโซลพร้อมไฮพาสฟิลเตอร์ อีควอไลเซอร์ 3 แบนด์ และเฟดเดอร์เอาต์พุต"
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "คอมเพรสเซอร์ VCA พร้อม Threshold, Compression, Output Gain และเลือกมิเตอร์ได้"
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "BBD Flanger และ Doubler พร้อม Manual, Sweep, Speed, Mix และ Regen"
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "เกตและดักเกอร์พร้อมคีย์ฟิลเตอร์ แอทแทก โฮลด์ ดีเคย์ และเรนจ์"
+
+msgid "Low Boost / Cut"
+msgstr "บูสต์/ลดทุ้ม"
+
+msgid "Mid Boost / Cut"
+msgstr "บูสต์/ลดกลาง"
+
+msgid "Mid Frequency"
+msgstr "ความถี่กลาง"
+
+msgid "High Boost / Cut"
+msgstr "บูสต์/ลดแหลม"
+
+msgid "40 Hz"
+msgstr "40 Hz"
+
+msgid "70 Hz"
+msgstr "70 Hz"
+
+msgid "150 Hz"
+msgstr "150 Hz"
+
+msgid "250 Hz"
+msgstr "250 Hz"
+
+msgid "500 Hz"
+msgstr "500 Hz"
+
+msgid "1 kHz"
+msgstr "1 kHz"
+
+msgid "2 kHz"
+msgstr "2 kHz"
+
+msgid "Master Flat"
+msgstr "มาสเตอร์แฟลต"
+
+msgid "Low Warmth"
+msgstr "ความอบอุ่นทุ้ม"
+
+msgid "Master Polish"
+msgstr "มาสเตอร์โพลิช"
+
+msgid "Low Hz"
+msgstr "ความถี่ทุ้ม"
+
+msgid "Mid Hz"
+msgstr "ความถี่กลาง"
+
+msgid "High Hz"
+msgstr "ความถี่แหลม"
+
+msgid "Program"
+msgstr "โปรแกรม"
+
+msgid "Cross Over"
+msgstr "ครอสโอเวอร์"
+
+msgid "Treble Decay"
+msgstr "ดีเคย์แหลม"
+
+msgid "Reverb Diffusion"
+msgstr "การกระจายรีเวิร์บ"
+
+msgid "Mode Enhancement"
+msgstr "เสริมโหมด"
+
+msgid "Decay Optimization"
+msgstr "ปรับดีเคย์ให้เหมาะ"
+
+msgid "Small Hall"
+msgstr "ฮอลล์เล็ก"
+
+msgid "Large Hall"
+msgstr "ฮอลล์ใหญ่"
+
+msgid "Chamber"
+msgstr "แชมเบอร์"
+
+msgid "Perc Plate"
+msgstr "เพอร์คเพลต"
+
+msgid "Rich Hall"
+msgstr "ริชฮอลล์"
+
+msgid "Bright Plate"
+msgstr "ไบรต์เพลต"
+
+msgid "Hall A"
+msgstr "ฮอลล์ A"
+
+msgid "Chorus Space"
+msgstr "คอรัสสเปซ"
+
+msgid "X-Over"
+msgstr "ครอสโอเวอร์"
+
+msgid "Pre-Dly"
+msgstr "พรีดีเลย์"
+
+msgid "Pitch"
+msgstr "พิตช์"
+
+msgid "Anti-Feedback"
+msgstr "แอนตีฟีดแบ็ก"
+
+msgid "Input Level"
+msgstr "ระดับอินพุต"
+
+msgid "Delay Only"
+msgstr "ดีเลย์เท่านั้น"
+
+msgid "Additional Delay"
+msgstr "ดีเลย์เพิ่มเติม"
+
+msgid "7.5 ms"
+msgstr "7.5 ms"
+
+msgid "15 ms"
+msgstr "15 ms"
+
+msgid "60 ms"
+msgstr "60 ms"
+
+msgid "Octave Up"
+msgstr "ออคเทฟขึ้น"
+
+msgid "Fifth Up"
+msgstr "คู่ห้าขึ้น"
+
+msgid "Octave Down"
+msgstr "ออคเทฟลง"
+
+msgid "Anti-Fb"
+msgstr "แอนตีฟีดแบ็ก"
+
+msgid "Delay Time"
+msgstr "เวลาดีเลย์"
+
+msgid "Clean Digital"
+msgstr "คลีนดิจิทัล"
+
+msgid "Ping Pong"
+msgstr "ปิงปอง"
+
+msgid "Short Slap"
+msgstr "ชอร์ตสแลป"
+
+msgid "Long Mod"
+msgstr "ลองมอด"
+
+msgid "High Pass"
+msgstr "ไฮพาส"
+
+msgid "360 Hz"
+msgstr "360 Hz"
+
+msgid "700 Hz"
+msgstr "700 Hz"
+
+msgid "1.6 kHz"
+msgstr "1.6 kHz"
+
+msgid "3.2 kHz"
+msgstr "3.2 kHz"
+
+msgid "4.8 kHz"
+msgstr "4.8 kHz"
+
+msgid "7.2 kHz"
+msgstr "7.2 kHz"
+
+msgid "35 Hz"
+msgstr "35 Hz"
+
+msgid "110 Hz"
+msgstr "110 Hz"
+
+msgid "220 Hz"
+msgstr "220 Hz"
+
+msgid "80 Hz"
+msgstr "80 Hz"
+
+msgid "160 Hz"
+msgstr "160 Hz"
+
+msgid "300 Hz"
+msgstr "300 Hz"
+
+msgid "Console Flat"
+msgstr "คอนโซลแฟลต"
+
+msgid "Bass DI"
+msgstr "เบส DI"
+
+msgid "Driven Pre"
+msgstr "ไดรฟ์เวนปรี"
+
+msgid "Compression"
+msgstr "การบีบอัด"
+
+msgid "Output Gain"
+msgstr "เกนเอาต์พุต"
+
+msgid "Gain Change"
+msgstr "เปลี่ยนเกน"
+
+msgid "Bass Level"
+msgstr "เบสเลเวล"
+
+msgid "BELOW"
+msgstr "ต่ำกว่า"
+
+msgid "ABOVE"
+msgstr "สูงกว่า"
+
+msgid "GAIN CHG"
+msgstr "เปลี่ยนเกน"
+
+msgid "Manual"
+msgstr "แมนนวล"
+
+msgid "Sweep"
+msgstr "กวาด"
+
+msgid "Regen"
+msgstr "รีเจน"
+
+msgid "Flanger"
+msgstr "ฟลานเจอร์"
+
+msgid "Doubler"
+msgstr "ดับเบลอร์"
+
+msgid "Classic Flange"
+msgstr "คลาสสิกฟลานจ์"
+
+msgid "Jet Sweep"
+msgstr "เจ็ตสวีป"
+
+msgid "Subtle Doubler"
+msgstr "ซับเทิลดับเบลอร์"
+
+msgid "Metallic"
+msgstr "เมทัลลิก"
+
+msgid "Key Low"
+msgstr "คีย์ทุ้ม"
+
+msgid "Key High"
+msgstr "คีย์แหลม"
+
+msgid "Key Listen"
+msgstr "ฟังคีย์"
+
+msgid "Gate"
+msgstr "เกต"
+
+msgid "Duck"
+msgstr "ดัก"
+
+msgid "Drum Gate"
+msgstr "ดรัมเกต"
+
+msgid "Vocal Clean"
+msgstr "โวคัลคลีน"
+
+msgid "Duck Music"
+msgstr "ดักเพลง"
+
+msgid "Tight Snare"
+msgstr "ไทต์สแนร์"
+
+msgid "KEY LISTEN"
+msgstr "ฟังคีย์"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "เอคโค่ดรัมแม่เหล็ก 4 หัวอ่าน พร้อมปุ่ม swell โทน และรีเวิร์บ"
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "เครื่องเล่นเทปคาสเซ็ตต์วินเทจ รองรับเทปหลายชนิด ระบบลดเสียงรบกวน ไบแอส และ VU คู่"
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "อีควอไลเซอร์กราฟิก 10 แบนด์ พร้อมปุ่มปรับเอาต์พุตและสวิตช์ IN/Power"
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "คอมเพรสเซอร์และลิมิตเตอร์แบบไดโอดบริดจ์ พร้อม Threshold, Ratio และเวลา Recovery"
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "ออรอลเอ็กไซเตอร์วินเทจ พร้อมโหมด ไดรฟ์ จูน และมิกซ์"
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "ซับฮาร์โมนิกซินธิไซเซอร์ 2 แบนด์ พร้อมไดรฟ์และโลว์พาส"
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "ทรานเซียนต์ดีไซเนอร์ พร้อม Attack, Sustain, Output และ Link"
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "ไดนามิกเอฟเฟกต์โปรเซสเซอร์ รองรับคอมเพรสชัน เอ็กแพนชัน และลิมิตติง"
+
+msgid "Length of Swell"
+msgstr "ความยาวสเวลล์"
+
+msgid "Drum Speed"
+msgstr "ความเร็วดรัม"
+
+msgid "Head Selector"
+msgstr "เลือกหัวอ่าน"
+
+msgid "Head 4"
+msgstr "หัว 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "ทุกหัว"
+
+msgid "Classic Drum Echo"
+msgstr "คลาสสิกดรัมเอคโค่"
+
+msgid "Long Swell"
+msgstr "ลองสเวลล์"
+
+msgid "Short Heads"
+msgstr "ชอร์ตเฮดส์"
+
+msgid "Space Reverb"
+msgstr "สเปซรีเวิร์บ"
+
+msgid "Tape Type"
+msgstr "ชนิดเทป"
+
+msgid "Type I"
+msgstr "Type I"
+
+msgid "Type II"
+msgstr "Type II"
+
+msgid "Type IV"
+msgstr "Type IV"
+
+msgid "Noise Reduction"
+msgstr "ลดเสียงรบกวน"
+
+msgid "Type II Clean"
+msgstr "Type II คลีน"
+
+msgid "Metal Studio"
+msgstr "เมทัลสตูดิโอ"
+
+msgid "DCVA Graphic 560"
+msgstr "DCVA Graphic 560"
+
+msgid "31 Hz"
+msgstr "31 Hz"
+
+msgid "63 Hz"
+msgstr "63 Hz"
+
+msgid "125 Hz"
+msgstr "125 Hz"
+
+msgid "Bass Boost"
+msgstr "บูสต์เบส"
+
+msgid "Smile Curve"
+msgstr "สไมล์เคิร์ฟ"
+
+msgid "Compress Ratio"
+msgstr "อัตราบีบอัด"
+
+msgid "Limit Level"
+msgstr "ระดับลิมิต"
+
+msgid "Limit Recovery"
+msgstr "เวลาคืนตัวลิมิต"
+
+msgid "Compress Recovery"
+msgstr "เวลาคืนตัวคอมเพรส"
+
+msgid "Gain Make Up"
+msgstr "เกนชดเชย"
+
+msgid "Bus Compress"
+msgstr "บัสคอมเพรส"
+
+msgid "Limit Peaks"
+msgstr "ลิมิตพีค"
+
+msgid "Both Gentle"
+msgstr "ทั้งคู่แบบนุ่ม"
+
+msgid "Makeup Push"
+msgstr "เมกอัปพุช"
+
+msgid "BP"
+msgstr "BP"
+
+msgid "MIX1"
+msgstr "MIX1"
+
+msgid "MIX2"
+msgstr "MIX2"
+
+msgid "AX"
+msgstr "AX"
+
+msgid "AX Mix"
+msgstr "AX Mix"
+
+msgid "Tune"
+msgstr "จูน"
+
+msgid "Bright Master"
+msgstr "ไบรต์มาสเตอร์"
+
+msgid "Subtle Exciter"
+msgstr "ซับเทิลเอ็กไซเตอร์"
+
+msgid "Aggressive"
+msgstr "แอกเกรสซีฟ"
+
+msgid "Subwoofer"
+msgstr "ซับวูฟเฟอร์"
+
+msgid "LF Boost"
+msgstr "บูสต์โลว์"
+
+msgid "Subharmonics"
+msgstr "ซับฮาร์โมนิกส์"
+
+msgid "Crossover"
+msgstr "ครอสโอเวอร์"
+
+msgid "Deep Sub"
+msgstr "ดีพซับ"
+
+msgid "Tight Bass"
+msgstr "ไทต์เบส"
+
+msgid "Heavy Woofer"
+msgstr "เฮฟวีวูฟเฟอร์"
+
+msgid "Punch Drums"
+msgstr "พันช์ดรัมส์"
+
+msgid "Soft Keys"
+msgstr "ซอฟต์คีย์"
+
+msgid "Room Control"
+msgstr "รูมคอนโทรล"
+
+msgid "Attack Time"
+msgstr "เวลา Attack"
+
+msgid "Release Time"
+msgstr "เวลา Release"
+
+msgid "Function"
+msgstr "ฟังก์ชัน"
+
+msgid "Atten Limit"
+msgstr "ขีดจำกัดลด"
+
+msgid "Gain Limit"
+msgstr "ขีดจำกัดเพิ่ม"
+
+msgid "Bass Cut"
+msgstr "ตัดเบส"
+
+msgid "Glue Comp"
+msgstr "กลูคอมป์"
+
+msgid "Expand Drums"
+msgstr "เอ็กแพนด์ดรัมส์"
+
+msgid "Gate Chop"
+msgstr "เกตช็อป"
+
+msgid "Swell"
+msgstr "สเวลล์"
+
+msgid "Output Level"
+msgstr "ระดับเอาต์พุต"
+
+msgid "Pitch Control"
+msgstr "ปรับระดับเสียง"
+
+msgid "Link"
+msgstr "ลิงก์"
+
+msgid "Line"
+msgstr "ไลน์"
+
+msgid "Input Trim"
+msgstr "Trim อินพุต"
+
+msgid "Output Trim"
+msgstr "Trim เอาต์พุต"
+
+msgid "DCS MultiBand Comp"
+msgstr "DCS MultiBand Comp"
+
+msgid "DCS Dynamic EQ"
+msgstr "DCS Dynamic EQ"
+
+msgid "DCS TruePeak Limiter"
+msgstr "DCS TruePeak Limiter"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS DeEsser Pro"
+
+msgid "DCS Channel Strip"
+msgstr "DCS Channel Strip"
+
+msgid "DCS MultiBand Drive"
+msgstr "DCS MultiBand Drive"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "คอมเพรสเซอร์ 4 แบนด์ ปรับครอสโอเวอร์ได้ พร้อมโซโลและบายพาสแยกแต่ละแบนด์"
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "อีควอไลเซอร์ไดนามิก 4 แบนด์ ที่ปรับเกนตามระดับสัญญาณเมื่อเกินธรেশโฮลด์"
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "ลิมิตเตอร์ True Peak แบบลุคอาเฮด ตรวจจับพีคระหว่าง-sample พร้อมควบคุมเวลาคืนตัว"
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "ดีเอสเซอร์แบบแยกแบนด์ เลือกความถี่ Q ช่วงลด และเวลาได้"
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "ปรีแอมป์ อีคิว 3 แบนด์ คอมเพรสเซอร์ และเกต ในช่องสัญญาณเดียว"
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "ความอิ่มตัวแบบเทป หลอด และเอ็กไซเตอร์ 3 แบนด์ ปรับไดรฟ์และมิกซ์แยกแบนด์"
+
+msgid "X-Over 1"
+msgstr "ครอสโอเวอร์ 1"
+
+msgid "X-Over 2"
+msgstr "ครอสโอเวอร์ 2"
+
+msgid "X-Over 3"
+msgstr "ครอสโอเวอร์ 3"
+
+msgid "Low Threshold"
+msgstr "ธรেশโฮลด์โลว์"
+
+msgid "Low Ratio"
+msgstr "อัตราส่วนโลว์"
+
+msgid "Low Makeup"
+msgstr "เมกอัปโลว์"
+
+msgid "Low Solo"
+msgstr "โซโลโลว์"
+
+msgid "Low Bypass"
+msgstr "บายพาสโลว์"
+
+msgid "Low-Mid Threshold"
+msgstr "ธรেশโฮลด์โลว์-มิด"
+
+msgid "Low-Mid Ratio"
+msgstr "อัตราส่วนโลว์-มิด"
+
+msgid "Low-Mid Makeup"
+msgstr "เมกอัปโลว์-มิด"
+
+msgid "Low-Mid Solo"
+msgstr "โซโลโลว์-มิด"
+
+msgid "Low-Mid Bypass"
+msgstr "บายพาสโลว์-มิด"
+
+msgid "High-Mid Threshold"
+msgstr "ธรেশโฮลด์ไฮ-มิด"
+
+msgid "High-Mid Ratio"
+msgstr "อัตราส่วนไฮ-มิด"
+
+msgid "High-Mid Makeup"
+msgstr "เมกอัปไฮ-มิด"
+
+msgid "High-Mid Solo"
+msgstr "โซโลไฮ-มิด"
+
+msgid "High-Mid Bypass"
+msgstr "บายพาสไฮ-มิด"
+
+msgid "High Threshold"
+msgstr "ธรেশโฮลด์ไฮ"
+
+msgid "High Ratio"
+msgstr "อัตราส่วนไฮ"
+
+msgid "High Makeup"
+msgstr "เมกอัปไฮ"
+
+msgid "High Solo"
+msgstr "โซโลไฮ"
+
+msgid "High Bypass"
+msgstr "บายพาสไฮ"
+
+msgid "Low Q"
+msgstr "Q โลว์"
+
+msgid "Low-Mid Freq"
+msgstr "ความถี่โลว์-มิด"
+
+msgid "Low-Mid Gain"
+msgstr "เกนโลว์-มิด"
+
+msgid "Low-Mid Q"
+msgstr "Q โลว์-มิด"
+
+msgid "High-Mid Freq"
+msgstr "ความถี่ไฮ-มิด"
+
+msgid "High-Mid Gain"
+msgstr "เกนไฮ-มิด"
+
+msgid "High-Mid Q"
+msgstr "Q ไฮ-มิด"
+
+msgid "High Q"
+msgstr "Q ไฮ"
+
+msgid "Lookahead"
+msgstr "ลุคอาเฮด"
+
+msgid "Preamp"
+msgstr "ปรีแอมป์"
+
+msgid "Comp Threshold"
+msgstr "ธรেশโฮลด์คอมป์"
+
+msgid "Comp Ratio"
+msgstr "อัตราส่วนคอมป์"
+
+msgid "Comp Attack"
+msgstr "แอตแท็กคอมป์"
+
+msgid "Comp Release"
+msgstr "รีลีสคอมป์"
+
+msgid "Comp Makeup"
+msgstr "เมกอัปคอมป์"
+
+msgid "Gate Threshold"
+msgstr "ธรেশโฮลด์เกต"
+
+msgid "Gate Range"
+msgstr "ช่วงเกต"
+
+msgid "Gate Attack"
+msgstr "แอตแท็กเกต"
+
+msgid "Gate Release"
+msgstr "รีลีสเกต"
+
+msgid "X-Over Low"
+msgstr "ครอสโอเวอร์โลว์"
+
+msgid "X-Over High"
+msgstr "ครอสโอเวอร์ไฮ"
+
+msgid "Low Drive"
+msgstr "ไดรฟ์โลว์"
+
+msgid "Low Mix"
+msgstr "มิกซ์โลว์"
+
+msgid "Mid Drive"
+msgstr "ไดรฟ์มิด"
+
+msgid "Mid Mix"
+msgstr "มิกซ์มิด"
+
+msgid "High Drive"
+msgstr "ไดรฟ์ไฮ"
+
+msgid "High Mix"
+msgstr "มิกซ์ไฮ"
+
+msgid "Solo Low"
+msgstr "โซโลโลว์"
+
+msgid "Vocal De-Mud"
+msgstr "โวคัลดี-มัด"
+
+msgid "Bass Control"
+msgstr "เบสคอนโทรล"
+
+msgid "Air Lift"
+msgstr "แอร์ลิฟต์"
+
+msgid "Gentle Tame"
+msgstr "เจนเทิลเทม"
+
+msgid "Streaming Safe"
+msgstr "สตรีมมิ่งเซฟ"
+
+msgid "Gentle Peak"
+msgstr "เจนเทิลพีค"
+
+msgid "Hot Push"
+msgstr "ฮอตพุช"
+
+msgid "Harsh 5k"
+msgstr "ฮาร์ช 5k"
+
+msgid "Cymbal Tame"
+msgstr "ซิมบัลเทม"
+
+msgid "Heavy De-Ess"
+msgstr "เฮฟวีดีเอส"
+
+msgid "Vocal Channel"
+msgstr "โวคัลแชนแนล"
+
+msgid "Kick Channel"
+msgstr "คิกแชนแนล"
+
+msgid "Snare Channel"
+msgstr "สแนร์แชนแนล"
+
+msgid "Gentle Bus"
+msgstr "เจนเทิลบัส"
+
+msgid "Tape Warmth"
+msgstr "เทปวอร์มธ์"
+
+msgid "Exciter Air"
+msgstr "เอ็กไซเตอร์แอร์"
+
+msgid "Full Spectrum"
+msgstr "ฟูลสเปกตรัม"
+
+msgid "Studio"
+msgstr "สตูดิโอ"
+
+msgid "DCS DeNoise"
+msgstr "DCS DeNoise"
+
+msgid "DCS DeHum"
+msgstr "DCS DeHum"
+
+msgid "DCS DeClick"
+msgstr "DCS DeClick"
+
+msgid "DCS DeReverb"
+msgstr "DCS DeReverb"
+
+msgid "DCS PhaseScope"
+msgstr "DCS PhaseScope"
+
+msgid "DCS Spectrum"
+msgstr "DCS Spectrum"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "ลดเสียงรบกวนเชิงสเปกตรัม พร้อมโหมด Learn noise profile และปรับความเนียนได้"
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "กำจัดเสียงฮัมไฟ 50 Hz หรือ 60 Hz พร้อมฮาร์โมนิกส์ที่เลือกได้และปรับความลึก"
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "ลบเสียงคลิกและแครกเกิลด้วยมัธยฐาน รองรับโหมด Clicks และ Crackle"
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "ลดหางรีเวิร์บและเสียงห้องในไฟล์บันทึกและไฟล์คาราโอเกะ"
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "กอนิโอมิเตอร์สเตอริโอแบบ pass-through พร้อมค่าเฟสและซูมจอ"
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "เครื่องวิเคราะห์สเปกตรัม 48 แบนด์แบบลอการิทึม pass-through พร้อม decay และ gain"
+
+msgid "Learn Noise"
+msgstr "เรียน Noise"
+
+msgid "Reduction"
+msgstr "การลด"
+
+msgid "Sensitivity"
+msgstr "ความไว"
+
+msgid "Smoothing"
+msgstr "ความเนียน"
+
+msgid "Hum Frequency"
+msgstr "ความถี่ฮัม"
+
+msgid "Harmonics"
+msgstr "ฮาร์โมนิกส์"
+
+msgid "Clicks"
+msgstr "คลิก"
+
+msgid "Crackle"
+msgstr "แครกเกิล"
+
+msgid "Zoom"
+msgstr "ซูม"
+
+msgid "50 Hz"
+msgstr "50 Hz"
+
+msgid "Light Cleanup"
+msgstr "คลีนอัปไลต์"
+
+msgid "Medium Denoise"
+msgstr "ดีนอยซ์ปานกลาง"
+
+msgid "Heavy Denoise"
+msgstr "ดีนอยซ์หนัก"
+
+msgid "50 Hz Hum"
+msgstr "ฮัม 50 Hz"
+
+msgid "60 Hz Hum"
+msgstr "ฮัม 60 Hz"
+
+msgid "Light Hum"
+msgstr "ฮัมเบา"
+
+msgid "Deep Hum"
+msgstr "ฮัมลึก"
+
+msgid "Light Clicks"
+msgstr "คลิกเบา"
+
+msgid "Vinyl Crackle"
+msgstr "ไวนิลแครกเกิล"
+
+msgid "Heavy Restoration"
+msgstr "รีสโตร์หนัก"
+
+msgid "Tape Drops"
+msgstr "เทปดรอป"
+
+msgid "Gentle De-Reverb"
+msgstr "ดีรีเวิร์บเบา"
+
+msgid "Vocal Dry"
+msgstr "โวคัลแห้ง"
+
+msgid "Karaoke Room"
+msgstr "คาราโอเกะรูม"
+
+msgid "Heavy Dry"
+msgstr "แห้งหนัก"
+
+msgid "Normal Stereo"
+msgstr "สเตอริโอปกติ"
+
+msgid "Mono Check"
+msgstr "เช็กโมโน"
+
+msgid "Full Range"
+msgstr "ฟูลเรนจ์"
+
+msgid "Low Focus"
+msgstr "โลว์โฟกัส"
+
+msgid "High Focus"
+msgstr "ไฮโฟกัส"
+
+msgid "Slow Decay"
+msgstr "สโลว์ดีเลย์"
+
+msgid "DCS Convolution"
+msgstr "DCS Convolution"
+
+msgid "DCS PitchFix"
+msgstr "DCS PitchFix"
+
+msgid "DCS Shimmer"
+msgstr "DCS Shimmer"
+
+msgid "DCS Vocoder"
+msgstr "DCS Vocoder"
+
+msgid "DCS RingMod"
+msgstr "DCS RingMod"
+
+msgid "DCS Loudness"
+msgstr "DCS Loudness"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "รีเวิร์บคอนโวลูชันพร้อม IR ในตัวสำหรับ Room, Plate, Hall, Cathedral, Chamber และ Spring"
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "ปรับเสียงร้องเพี้ยนแบบโมโนโฟนิก เลือกคีย์ สเกล ความเร็ว Retune และ Formant ได้"
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "รีเวิร์บแบบ Shimmer และ Freeze พร้อมฟีดแบ็กเสียงสูงอ็อกเทฟ คู่ห้า และซ้อนกัน"
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "Vocoder หลายแบนด์ พร้อมตัวพาแบบ Internal Saw, Noise, Stereo R และ Sidechain"
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "Ring Modulator พร้อมคลื่นพา Sine, Square และ Triangle และปุ่มผสมเสียงแห้ง/เปียก"
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "เครื่องวัด Loudness และ True Peak แบบ pass-through พร้อมค่า LUFS ระยะสั้นและสะสม"
+
+msgid "Space"
+msgstr "สเปซ"
+
+msgid "Scale"
+msgstr "สเกล"
+
+msgid "Retune Speed"
+msgstr "ความเร็ว Retune"
+
+msgid "Formant"
+msgstr "ฟอร์แมนต์"
+
+msgid "Interval"
+msgstr "ช่วงเสียง"
+
+msgid "Shimmer"
+msgstr "ชิมเมอร์"
+
+msgid "Freeze"
+msgstr "ฟรีซ"
+
+msgid "Carrier"
+msgstr "ตัวพา"
+
+msgid "Bands"
+msgstr "จำนวนแบนด์"
+
+msgid "Waveform"
+msgstr "รูปคลื่น"
+
+msgid "Target"
+msgstr "เป้าหมาย"
+
+msgid "Cathedral"
+msgstr "มหาวิหาร"
+
+msgid "Spring"
+msgstr "สปริง"
+
+msgid "Major"
+msgstr "เมเจอร์"
+
+msgid "Minor"
+msgstr "ไมเนอร์"
+
+msgid "Chromatic"
+msgstr "โครมาติก"
+
+msgid "Octave"
+msgstr "อ็อกเทฟ"
+
+msgid "Fifth"
+msgstr "คู่ห้า"
+
+msgid "Octave+5th"
+msgstr "อ็อกเทฟ+คู่ห้า"
+
+msgid "Two Octaves"
+msgstr "สองอ็อกเทฟ"
+
+msgid "Internal Saw"
+msgstr "Internal Saw"
+
+msgid "Internal Noise"
+msgstr "Internal Noise"
+
+msgid "Stereo R"
+msgstr "Stereo R"
+
+msgid "Concert Hall"
+msgstr "คอนเสิร์ตฮอลล์"
+
+msgid "Small Room"
+msgstr "รูมเล็ก"
+
+msgid "Natural Vocal"
+msgstr "โวคัลธรรมชาติ"
+
+msgid "Pop Tune"
+msgstr "ป็อปทูน"
+
+msgid "Hard Tune"
+msgstr "ฮาร์ดทูน"
+
+msgid "Minor Ballad"
+msgstr "ไมเนอร์บัลลาด"
+
+msgid "Shimmer Hall"
+msgstr "ชิมเมอร์ฮอลล์"
+
+msgid "Freeze Pad"
+msgstr "ฟรีซแพด"
+
+msgid "Angel Choir"
+msgstr "แองเจิลคอยร์"
+
+msgid "Subtle Shimmer"
+msgstr "ซับเทิลชิมเมอร์"
+
+msgid "Classic Vocoder"
+msgstr "คลาสสิก Vocoder"
+
+msgid "Robot Voice"
+msgstr "หุ่นยนต์"
+
+msgid "Whisper Noise"
+msgstr "กระซิบ"
+
+msgid "Stereo Carrier"
+msgstr "สเตอริโอตัวพา"
+
+msgid "Vintage Ring"
+msgstr "วินเทจริง"
+
+msgid "Robot"
+msgstr "หุ่นยนต์"
+
+msgid "Bell Tone"
+msgstr "กระดิ่ง"
+
+msgid "Subtle Mod"
+msgstr "ซับเทิลมอด"
+
+msgid "Streaming -14"
+msgstr "สตรีมมิ่ง -14"
+
+msgid "Broadcast -23"
+msgstr "บรอดแคสต์ -23"
+
+msgid "Club -9"
+msgstr "คลับ -9"
+
+msgid "Cinema -27"
+msgstr "โรงหนัง -27"
+
+msgid "DCS Harmonizer"
+msgstr "DCS Harmonizer"
+
+msgid "DCS Vocal Rider"
+msgstr "DCS Vocal Rider"
+
+msgid "DCS DePlosive"
+msgstr "DCS DePlosive"
+
+msgid "DCS Ensemble"
+msgstr "DCS Ensemble"
+
+msgid "DCS Stereo Delay"
+msgstr "DCS Stereo Delay"
+
+msgid "DCS Stereo Imager"
+msgstr "DCS Stereo Imager"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "ฮาร์โมนีเสียงร้องแบบทราบคีย์และสเกล พร้อมเสียงประสาน 2 แนว Formant และการกระจายสเตอริโอ"
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "ตัวปรับระดับเสียงร้องอัตโนมัติ พร้อมระดับเป้าหมาย ความเร็ว อัตราขยายสูงสุด และเกต"
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "ลดเสียงระเบิดลมและเสียงลมความถี่ต่ำแบบไดนามิกสำหรับเสียงร้อง"
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "Chorus Ensemble แบบหลายเสียงสเตอริโอ 2-8 เสียง พร้อมความกว้าง โทน และ Mix"
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "ดีเลย์สเตอริโอสองช่องสัญญาณ พร้อม Cross Feedback ตัวกรอง และมอดูเลชัน"
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "ปรับความกว้างสเตอริโอ 3 แบนด์และ Mono Bass พร้อมอัตราขยายขาออก"
+
+msgid "Voice 1"
+msgstr "เสียงที่ 1"
+
+msgid "Voice 2"
+msgstr "เสียงที่ 2"
+
+msgid "3rd Below"
+msgstr "คู่สามต่ำกว่า"
+
+msgid "3rd Above"
+msgstr "คู่สามสูงกว่า"
+
+msgid "5th Below"
+msgstr "คู่ห้าต่ำกว่า"
+
+msgid "5th Above"
+msgstr "คู่ห้าสูงกว่า"
+
+msgid "Octave Above"
+msgstr "อ็อกเทฟสูงกว่า"
+
+msgid "Max Gain"
+msgstr "อัตราขยายสูงสุด"
+
+msgid "Voices"
+msgstr "จำนวนเสียง"
+
+msgid "2 Voices"
+msgstr "2 เสียง"
+
+msgid "4 Voices"
+msgstr "4 เสียง"
+
+msgid "6 Voices"
+msgstr "6 เสียง"
+
+msgid "8 Voices"
+msgstr "8 เสียง"
+
+msgid "Cross"
+msgstr "ครอส"
+
+msgid "Mod"
+msgstr "มอดูเลต"
+
+msgid "Low Width"
+msgstr "ความกว้างต่ำ"
+
+msgid "Mid Width"
+msgstr "ความกว้างกลาง"
+
+msgid "High Width"
+msgstr "ความกว้างสูง"
+
+msgid "Vocal Thirds"
+msgstr "โวคัลคู่สาม"
+
+msgid "Country Fifth"
+msgstr "คันทรีคู่ห้า"
+
+msgid "Choir Stack"
+msgstr "คอยร์สแต็ก"
+
+msgid "Minor Harmony"
+msgstr "ไมเนอร์ฮาร์โมนี"
+
+msgid "Vocal Smooth"
+msgstr "โวคัลสมูท"
+
+msgid "Podcast Level"
+msgstr "พอดแคสต์เลเวล"
+
+msgid "Loud Lead"
+msgstr "ลาวด์ลีด"
+
+msgid "Gentle Ride"
+msgstr "เจนเทิลไรด์"
+
+msgid "Vocal Plosive"
+msgstr "โวคัลพลอสีฟ"
+
+msgid "Heavy Pop"
+msgstr "เฮฟวี่ป็อป"
+
+msgid "Breath Control"
+msgstr "เบรธคอนโทรล"
+
+msgid "Subtle Clean"
+msgstr "ซับเทิลคลีน"
+
+msgid "Lush Ensemble"
+msgstr "ลัชเอ็นเซมเบิล"
+
+msgid "Subtle Chorus"
+msgstr "ซับเทิลคอรัส"
+
+msgid "Wide Strings"
+msgstr "ไวด์สตริงส์"
+
+msgid "Vintage 4-Voice"
+msgstr "วินเทจ 4 เสียง"
+
+msgid "Stereo Echo"
+msgstr "สเตอริโอเอคโค่"
+
+msgid "Wide Dream"
+msgstr "ไวด์ดรีม"
+
+msgid "Master Wide"
+msgstr "มาสเตอร์ไวด์"
+
+msgid "Natural Stereo"
+msgstr "เนเชอรัลสเตอริโอ"
+
+msgid "Extra Wide"
+msgstr "เอ็กซ์ตร้าไวด์"
+
+msgid "Pedal"
+msgstr "เอฟเฟคกีต้าร์"
+
+msgid "DCGP Overdrive"
+msgstr "DCGP Overdrive"
+
+msgid "DCGP Distortion"
+msgstr "DCGP Distortion"
+
+msgid "DCGP Fuzz"
+msgstr "DCGP Fuzz"
+
+msgid "DCGP Boost"
+msgstr "DCGP Boost"
+
+msgid "DCGP Compressor"
+msgstr "DCGP Compressor"
+
+msgid "DCGP Noise Gate"
+msgstr "DCGP Noise Gate"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "เพดัลโอเวอร์ไดรฟ์สไตล์ Tube Screamer พร้อมการคลิปโทนกลาง โทน และเลเวล"
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "เพดัลดิสทอร์ชันสไตล์ Rat พร้อมการคลิปแบบแข็ง ตัวกรองโทน และเลเวล"
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "เพดัลฟัซซ์สองสเตจ พร้อมซัสเทน โทนสแต็กแบบลดกลาง และเลเวล"
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "เพดัลบูสต์คลีนและเทรเบิลบูสต์ พร้อมระดับบูสต์ โทน และเลเวลขาออก"
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "เพดัลคอมเพรสเซอร์กีต้าร์ พร้อมซัสเทน แอทแทก โทน และเลเวล"
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "เพดัลเกตตัดเสียงรบกวนกีต้าร์ พร้อมระดับเกต เวลาปิด และช่วงลดเสียง"
+
+msgid "Filter"
+msgstr "ตัวกรอง"
+
+msgid "Level"
+msgstr "เลเวล"
+
+msgid "Distortion"
+msgstr "ดิสทอร์ชัน"
+
+msgid "Blues Drive"
+msgstr "บลูส์ไดรฟ์"
+
+msgid "Classic Rock"
+msgstr "คลาสสิกร็อก"
+
+msgid "Warm Boost"
+msgstr "วอร์มบูสต์"
+
+msgid "Lead Scream"
+msgstr "ลีดสกรีม"
+
+msgid "Classic Dist"
+msgstr "คลาสสิกดิสต์"
+
+msgid "Punk Crunch"
+msgstr "พังก์ครันช์"
+
+msgid "Fuzz-ish"
+msgstr "ฟัซซ์อิช"
+
+msgid "Boost Dist"
+msgstr "บูสต์ดิสต์"
+
+msgid "Muff Wall"
+msgstr "มัฟวอลล์"
+
+msgid "Fuzz Face"
+msgstr "ฟัซเฟซ"
+
+msgid "Velcro"
+msgstr "เวลโคร"
+
+msgid "Doom"
+msgstr "ดูม"
+
+msgid "Clean Lift"
+msgstr "คลีนลิฟต์"
+
+msgid "Treble Booster"
+msgstr "เทรเบิลบูสเตอร์"
+
+msgid "Solo Boost"
+msgstr "โซโลบูสต์"
+
+msgid "Warm Push"
+msgstr "วอร์มพุช"
+
+msgid "Squash Country"
+msgstr "สควอชคันทรี"
+
+msgid "Chicken Pickin"
+msgstr "ชิกเกนพิกกิน"
+
+msgid "Sustain Lead"
+msgstr "ซัสเทนลีด"
+
+msgid "Pedal Glue"
+msgstr "เพดัลกลู"
+
+msgid "Tight Gate"
+msgstr "ไทต์เกต"
+
+msgid "Ambient Cut"
+msgstr "แอมเบียนต์คัต"
+
+msgid "Subtle Hiss"
+msgstr "ซับเทิลฮิส"
+
+msgid "Hard Mute"
+msgstr "ฮาร์ดมิวต์"
+
+msgid "DCGP Chorus"
+msgstr "DCGP Chorus"
+
+msgid "DCGP Flanger"
+msgstr "DCGP Flanger"
+
+msgid "DCGP Phaser"
+msgstr "DCGP Phaser"
+
+msgid "DCGP Tremolo"
+msgstr "DCGP Tremolo"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP Uni-Vibe"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGP Auto-Wah"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "เพดัลคอรัสสเตอริโอสไตล์อนาล็อก พร้อมเรต เดปท์ มิกซ์ และเลเวล"
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "เพดัลเฟลนเจอร์คลาสสิก พร้อมเรต เดปท์ ฟีดแบ็กแบบมีเครื่องหมาย มิกซ์ และเลเวล"
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "เพดัลเฟเซอร์ 4 สเตจสไตล์อนาล็อก พร้อมเรต เดปท์ ฟีดแบ็ก มิกซ์ และเลเวล"
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "เพดัลทรีโมโลสไตล์ไบแอส พร้อมเรต เดปท์ รูปคลื่น และเลเวล"
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "เพดัลยูนิไวบ์แบบคอรัส/วิบราโต พร้อมเรต เดปท์ โทน โหมด และเลเวล"
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "เพดัลออโต้วาห์ฟิลเตอร์ควบคุมด้วยเอนเวโลป พร้อมความไว รีโซแนนซ์ โหมด มิกซ์ และเลเวล"
+
+msgid "Vibrato"
+msgstr "วิบราโต"
+
+msgid "Low Pass"
+msgstr "โลว์พาส"
+
+msgid "Band Pass"
+msgstr "แบนด์พาส"
+
+msgid "Vintage Chorus"
+msgstr "วินเทจคอรัส"
+
+msgid "Lush Wide"
+msgstr "ลัชไวด์"
+
+msgid "Fast Shimmer"
+msgstr "ฟาสต์ชิมเมอร์"
+
+msgid "Jet Plane"
+msgstr "เจ็ตเพลน"
+
+msgid "Negative Sweep"
+msgstr "เนกาทีฟสวีป"
+
+msgid "Phase 90"
+msgstr "เฟส 90"
+
+msgid "Slow Sweep"
+msgstr "สโลว์สวีป"
+
+msgid "Deep"
+msgstr "ดีป"
+
+msgid "Vintage Trem"
+msgstr "วินเทจทรีม"
+
+msgid "Hard Chop"
+msgstr "ฮาร์ดช็อป"
+
+msgid "Slow Surf"
+msgstr "สโลว์เซิร์ฟ"
+
+msgid "Classic Vibe"
+msgstr "คลาสสิกไวบ์"
+
+msgid "Chorus Vibe"
+msgstr "คอรัสไวบ์"
+
+msgid "Slow Swirl"
+msgstr "สโลว์สเวิร์ล"
+
+msgid "Funk Wah"
+msgstr "ฟังก์วาห์"
+
+msgid "Deep Low"
+msgstr "ดีปโลว์"
+
+msgid "Touch Wah"
+msgstr "ทัชวาห์"
+
+msgid "Synth Sweep"
+msgstr "ซินธ์สวีป"
+
+msgid "DCGP Analog Delay"
+msgstr "DCGP Analog Delay"
+
+msgid "DCGP Digital Delay"
+msgstr "DCGP Digital Delay"
+
+msgid "DCGP Spring Reverb"
+msgstr "DCGP Spring Reverb"
+
+msgid "DCGP Plate Reverb"
+msgstr "DCGP Plate Reverb"
+
+msgid "DCGP Octave"
+msgstr "DCGP Octave"
+
+msgid "DCGP Graphic EQ"
+msgstr "DCGP Graphic EQ"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "เพดัลดีเลย์สไตล์อนาล็อกเสียงอุ่น พร้อมเวลา ฟีดแบ็ก มอดูเลชัน มิกซ์ และเลเวล"
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "เพดัลดีเลย์ดิจิทัลเสียงใส พร้อมเวลา ฟีดแบ็ก โทน มิกซ์ เลเวล และซิงก์จังหวะเพลง"
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "เพดัลรีเวิร์บสปริงแทงก์ พร้อมดเวลล์ เดย์ โทน มิกซ์ และเลเวล"
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "เพดัลรีเวิร์บเพลต พร้อมเดย์ โทน พรีดีเลย์ มิกซ์ และเลเวล"
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "เพดัลอ็อกเทฟแบบโพลีโฟนิก พร้อมเสียงแห้ง ซับอ็อกเทฟ อ็อกเทฟบน สองอ็อกเทฟบน และโทน"
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "เพดัลอีควอไลเซอร์กราฟิก 7 แบนด์สำหรับกีต้าร์ พร้อมระดับเสียงขาออก"
+
+msgid "Dry"
+msgstr "เสียงแห้ง"
+
+msgid "Sub"
+msgstr "ซับ"
+
+msgid "Up"
+msgstr "อัป"
+
+msgid "Up 2"
+msgstr "อัป 2"
+
+msgid "Warm Slap"
+msgstr "วอร์มสแลป"
+
+msgid "Analog Echo"
+msgstr "อนาล็อกเอคโค่"
+
+msgid "Long Trail"
+msgstr "ลองเทรล"
+
+msgid "Dub Delay"
+msgstr "ดับดีเลย์"
+
+msgid "Clean Delay"
+msgstr "คลีนดีเลย์"
+
+msgid "Tempo 1/8"
+msgstr "เทมโป 1/8"
+
+msgid "Long Digital"
+msgstr "ลองดิจิทัล"
+
+msgid "Bright Echo"
+msgstr "ไบรต์เอคโค่"
+
+msgid "Surf Tank"
+msgstr "เซิร์ฟแทงก์"
+
+msgid "Short Spring"
+msgstr "ชอร์ตสปริง"
+
+msgid "Drip"
+msgstr "ดริป"
+
+msgid "Studio Plate"
+msgstr "สตูดิโอเพลต"
+
+msgid "Long Plate"
+msgstr "ลองเพลต"
+
+msgid "Classic POG"
+msgstr "คลาสสิก POG"
+
+msgid "Sub Bass"
+msgstr "ซับเบส"
+
+msgid "12 String"
+msgstr "12 สาย"
+
+msgid "Synth Octave"
+msgstr "ซินธ์อ็อกเทฟ"
+
+msgid "V Shape"
+msgstr "วีเชป"
+
+msgid "Mid Boost"
+msgstr "มิดบูสต์"
+
+msgid "Loudness"
+msgstr "ลาวด์เนส"
+
+msgid "DCGP Synth"
+msgstr "DCGP Synth"
+
+msgid "DCGP Harmonizer"
+msgstr "DCGP Harmonizer"
+
+msgid "DCGP RingMod"
+msgstr "DCGP RingMod"
+
+msgid "DCGP Bitcrusher"
+msgstr "DCGP Bitcrusher"
+
+msgid "DCGP Formant"
+msgstr "DCGP Formant"
+
+msgid "DCGP Freeze"
+msgstr "DCGP Freeze"
+
+msgid "DCGP Tuner"
+msgstr "DCGP Tuner"
+
+msgid "DCGP Buffer"
+msgstr "DCGP Buffer"
+
+msgid "DCGP Volume"
+msgstr "DCGP Volume"
+
+msgid "DCGP Acoustic Sim"
+msgstr "DCGP Acoustic Sim"
+
+msgid "DCGP Bass Driver"
+msgstr "DCGP Bass Driver"
+
+msgid "DCGP Bass Preamp"
+msgstr "DCGP Bass Preamp"
+
+msgid "DCGP Tweed Box"
+msgstr "DCGP Tweed Box"
+
+msgid "DCGP British Box"
+msgstr "DCGP British Box"
+
+msgid "DCGP Clean Box"
+msgstr "DCGP Clean Box"
+
+msgid "DCGP Lead Box"
+msgstr "DCGP Lead Box"
+
+msgid "DCGP Modern Box"
+msgstr "DCGP Modern Box"
+
+msgid "DCGP Cab Sim"
+msgstr "DCGP Cab Sim"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "เพดัลซินธ์กีต้าร์โมโนโฟนิก พร้อมออสซิลเลเตอร์ Saw/Square ตามความสูงเสียง ตัวกรอง รีโซแนนซ์ มิกซ์ และเลเวล"
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "เพดัลฮาร์โมนีแบบทราบคีย์และสเกล พร้อมเสียงประสาน 1 แนว มิกซ์ และเลเวล"
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "เพดัลริงมอดูเลเตอร์ พร้อมความถี่ ตัวพา Sine/Square/Triangle มิกซ์ และเลเวล"
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "เพดัลบิตครัชเชอร์แบบ Lo-Fi พร้อมบิต ดาวน์แซมปลิง โทน มิกซ์ และเลเวล"
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "เพดัลตัวกรองฟอร์แมนต์เสียงสระแบบ Talkbox พร้อมสระ A/E/I/O/U สวีป เรต รีโซแนนซ์ มิกซ์ และเลเวล"
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "เพดัลรีเวิร์บแบบ Freeze/Drone พร้อมสวิตช์ Freeze ขนาด โทน มิกซ์ และเลเวล"
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "เพดัลเครื่องตั้งสายโครมาติก พร้อมปิดเสียงและปรับค่าอ้างอิง A4"
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "เพดัลบัฟเฟอร์และไลน์ไดรเวอร์เสียงใส พร้อมเลเวล โทน ตัดต่ำ และเพรสเซนซ์"
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "เพดัลโวลุ่ม พร้อมระดับเสียง ค่าต่ำสุด โทน และเส้นโค้ง Linear/Log"
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "เพดัลจำลองเสียงกีต้าร์อะคูสติก พร้อมตัวสั่นตัวกีต้าร์ แอร์ โทน และเลเวล"
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "เพดัลโอเวอร์ไดรฟ์เบส พร้อมผสมเสียงคลีน บูสต์เสียงต่ำ โทน และเลเวล"
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "เพดัลพรีแอมป์และ DI สำหรับเบส พร้อมไดรฟ์ อีคิว 3 แบนด์ และเลเวล"
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "เพดัลแอมป์อินอะบ็อกซ์สไตล์ Tweed พร้อมไดรฟ์ เบส กลาง แหลม และเลเวล"
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "เพดัลแอมป์อินอะบ็อกซ์สไตล์บริติชครันช์ พร้อมไดรฟ์ เบส กลาง แหลม และเลเวล"
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "เพดัลแอมป์อินอะบ็อกซ์แบบคลีนถึงเริ่มแตก พร้อมไดรฟ์ เบส กลาง แหลม และเลเวล"
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "เพดัลแอมป์อินอะบ็อกซ์ไฮเกนสำหรับลีด พร้อมไดรฟ์ เบส กลาง แหลม และเลเวล"
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "เพดัลแอมป์อินอะบ็อกซ์ไฮเกนสมัยใหม่ พร้อมไดรฟ์ เบส กลาง แหลม และเลเวล"
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "เพดัลจำลองตู้ลำโพงในตัว พร้อมโวอิซิงตู้ 5 แบบ ไมค์ 3 แบบ โทน มิกซ์ และเลเวล"
+
+msgid "Wave"
+msgstr "คลื่น"
+
+msgid "Saw"
+msgstr "ซอว์"
+
+msgid "Saw+Square"
+msgstr "ซอว์+สแควร์"
+
+msgid "Voice"
+msgstr "เสียง"
+
+msgid "Vowel"
+msgstr "สระ"
+
+msgid "Reference"
+msgstr "อ้างอิง"
+
+msgid "Minimum"
+msgstr "ค่าต่ำสุด"
+
+msgid "Curve"
+msgstr "เส้นโค้ง"
+
+msgid "Linear"
+msgstr "ลิเนียร์"
+
+msgid "Body"
+msgstr "ตัวกีต้าร์"
+
+msgid "Air"
+msgstr "แอร์"
+
+msgid "Blend"
+msgstr "เบลนด์"
+
+msgid "Cab"
+msgstr "ตู้"
+
+msgid "Mic"
+msgstr "ไมค์"
+
+msgid "1x12 Open"
+msgstr "1x12 เปิด"
+
+msgid "1x12 Closed"
+msgstr "1x12 ปิด"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 บริติช"
+
+msgid "4x10 Bass"
+msgstr "4x10 เบส"
+
+msgid "Dynamic"
+msgstr "ไดนามิก"
+
+msgid "Ribbon"
+msgstr "ริบบอน"
+
+msgid "Condenser"
+msgstr "คอนเดนเซอร์"
+
+msgid "Square Bass"
+msgstr "สแควร์เบส"
+
+msgid "Saw Stack"
+msgstr "ซอว์สแต็ก"
+
+msgid "Acid Sweep"
+msgstr "แอซิดสวีป"
+
+msgid "Thirds"
+msgstr "คู่สาม"
+
+msgid "Fifths"
+msgstr "คู่ห้า"
+
+msgid "Minor Thirds"
+msgstr "ไมเนอร์คู่สาม"
+
+msgid "Lo-Fi Crush"
+msgstr "โลไฟครัช"
+
+msgid "Radio Static"
+msgstr "เรดิโอสแตติก"
+
+msgid "Synth Fizz"
+msgstr "ซินธ์ฟิซซ์"
+
+msgid "Bit Solo"
+msgstr "บิตโซโล"
+
+msgid "Talkbox A"
+msgstr "ทอล์กบ็อกซ์ A"
+
+msgid "Vowel Wah"
+msgstr "สระวาห์"
+
+msgid "Robot E"
+msgstr "หุ่นยนต์ E"
+
+msgid "Deep O"
+msgstr "ดีป O"
+
+msgid "Drone Cloud"
+msgstr "โดรนคลาวด์"
+
+msgid "Glass Halo"
+msgstr "กลาสฮาโล"
+
+msgid "Short Freeze"
+msgstr "ชอร์ตฟรีซ"
+
+msgid "Standard 440"
+msgstr "มาตรฐาน 440"
+
+msgid "Mute Off"
+msgstr "ปิดเสียงปิด"
+
+msgid "Flat 432"
+msgstr "แฟลต 432"
+
+msgid "Stage Tuner"
+msgstr "เวทีจูนเนอร์"
+
+msgid "Clean Buffer"
+msgstr "คลีนบัฟเฟอร์"
+
+msgid "Line Driver"
+msgstr "ไลน์ไดรเวอร์"
+
+msgid "Bright Boost"
+msgstr "ไบรต์บูสต์"
+
+msgid "Warm Cable"
+msgstr "วอร์มเคเบิล"
+
+msgid "Full On"
+msgstr "เต็มที่"
+
+msgid "Stage Level"
+msgstr "เวทีเลเวล"
+
+msgid "Cut Off"
+msgstr "คัตออฟ"
+
+msgid "Steel String"
+msgstr "สายเหล็ก"
+
+msgid "Nylon"
+msgstr "ไนลอน"
+
+msgid "Bright Acoustic"
+msgstr "ไบรต์อะคูสติก"
+
+msgid "Warm Acoustic"
+msgstr "วอร์มอะคูสติก"
+
+msgid "Warm Bass Drive"
+msgstr "วอร์มเบสไดรฟ์"
+
+msgid "Growl"
+msgstr "กราวล์"
+
+msgid "Fuzz Bass"
+msgstr "ฟัซซ์เบส"
+
+msgid "Clean Low Boost"
+msgstr "คลีนโลว์บูสต์"
+
+msgid "Clean DI"
+msgstr "คลีน DI"
+
+msgid "Warm Tube"
+msgstr "วอร์มทูบ"
+
+msgid "Rock Bass"
+msgstr "ร็อกเบส"
+
+msgid "Scoop"
+msgstr "สกู๊ป"
+
+msgid "Tweed Clean"
+msgstr "ทวีดคลีน"
+
+msgid "Tweed Blues"
+msgstr "ทวีดบลูส์"
+
+msgid "Tweed Breakup"
+msgstr "ทวีดเบรกอัพ"
+
+msgid "Tweed Lead"
+msgstr "ทวีดลีด"
+
+msgid "Plexi Crunch"
+msgstr "เพล็กซี่ครันช์"
+
+msgid "Heavy Crunch"
+msgstr "เฮฟวี่ครันช์"
+
+msgid "Scooped Rock"
+msgstr "สกู๊ปต์ร็อก"
+
+msgid "Clean Headroom"
+msgstr "คลีนเฮดรูม"
+
+msgid "Chime"
+msgstr "ไชม์"
+
+msgid "Edge Of Breakup"
+msgstr "เอดจ์ออฟเบรกอัพ"
+
+msgid "Jangly Clean"
+msgstr "แจงกลีคลีน"
+
+msgid "Lead Crunch"
+msgstr "ลีดครันช์"
+
+msgid "Lead Sustain"
+msgstr "ลีดซัสเทน"
+
+msgid "Lead Scoop"
+msgstr "ลีดสกู๊ป"
+
+msgid "Lead Metal"
+msgstr "ลีดเมทัล"
+
+msgid "Modern High Gain"
+msgstr "โมเดิร์นไฮเกน"
+
+msgid "Djent Tight"
+msgstr "เจ็นท์ไทต์"
+
+msgid "Metal Rhythm"
+msgstr "เมทัลริธึม"
+
+msgid "Modern Lead"
+msgstr "โมเดิร์นลีด"
+
+msgid "4x12 Rock"
+msgstr "4x12 ร็อก"
+
+msgid "1x12 Clean"
+msgstr "1x12 คลีน"
+
+msgid "Bass 4x10"
+msgstr "เบส 4x10"
+
+msgid "Ribbon Warm"
+msgstr "ริบบอนวอร์ม"
+
+msgid "Amp"
+msgstr "แอมป์"
+
+msgid "DCAMP Tweed"
+msgstr "DCAMP Tweed"
+
+msgid "DCAMP Blackface"
+msgstr "DCAMP Blackface"
+
+msgid "DCAMP Chime"
+msgstr "DCAMP Chime"
+
+msgid "DCAMP Plexi"
+msgstr "DCAMP Plexi"
+
+msgid "DCAMP JCM Lead"
+msgstr "DCAMP JCM Lead"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP Modern"
+
+msgid "DCAMP Bass"
+msgstr "DCAMP Bass"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 Tweed Open"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "DCAMP 1x12 Blackface Open"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 British Closed"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "DCAMP 4x12 Greenback"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "DCAMP 4x10 Bass"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "หัวแอมป์กีต้าร์สไตล์ Tweed แตกไว คลีนอุ่น และไดรฟ์บลูส์"
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "หัวแอมป์กีต้าร์คลีนสไตล์ Blackface เฮดรูมสูงและเสียงใส"
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "หัวแอมป์กีต้าร์สไตล์บริติชไชม์ คลีนใสและครันช์เบา"
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "หัวแอมป์กีต้าร์สไตล์ British Plexi ครันช์คลาสสิกร็อก"
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "หัวแอมป์กีต้าร์สไตล์ British JCM โทนร็อกและลีด"
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "หัวแอมป์กีต้าร์ไฮเกนสมัยใหม่ เบสแน่นและโทนลีดดุดัน"
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "หัวแอมป์เบส พร้อมโทนคลีน อุ่น และกราวล์"
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "ตู้กีต้าร์ 1x12 เปิดหลังสไตล์ Tweed พร้อมเรโซแนนซ์ดอกลำโพงและรูม"
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "ตู้กีต้าร์ 1x12 เปิดหลังสไตล์ Blackface ตอบสนองคลีนใส"
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "ตู้กีต้าร์ 2x12 ปิดหลังสไตล์ British เบสแน่นและครันช์"
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "ตู้กีต้าร์ 4x12 ดอกสไตล์ British Greenback วินเทจ"
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "ตู้กีต้าร์ 4x12 สมัยใหม่ ดอกสไตล์ V30 เพรสเซนซ์ชัด"
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "ตู้เบส 4x10 เบสลึกและไฮคุมอยู่"
+
+msgid "Bright Clean"
+msgstr "ไบรต์คลีน"
+
+msgid "Pedal Platform"
+msgstr "แพลตฟอร์มเพดัล"
+
+msgid "Chime Clean"
+msgstr "ไชม์คลีน"
+
+msgid "British Invasion"
+msgstr "บริติชอินเวชัน"
+
+msgid "Top Boost"
+msgstr "ท็อปบูสต์"
+
+msgid "Jangly Lead"
+msgstr "แจงกลีลีด"
+
+msgid "Plexi Clean"
+msgstr "เพล็กซี่คลีน"
+
+msgid "Plexi Lead"
+msgstr "เพล็กซี่ลีด"
+
+msgid "JCM Crunch"
+msgstr "JCM ครันช์"
+
+msgid "Hard Rock"
+msgstr "ฮาร์ดร็อก"
+
+msgid "JCM Lead"
+msgstr "JCM ลีด"
+
+msgid "Thrash Rhythm"
+msgstr "แธรชริธึม"
+
+msgid "Modern Clean"
+msgstr "โมเดิร์นคลีน"
+
+msgid "Modern Rhythm"
+msgstr "โมเดิร์นริธึม"
+
+msgid "Bass Clean"
+msgstr "เบสคลีน"
+
+msgid "Bass Warm"
+msgstr "เบสวอร์ม"
+
+msgid "Bass Rock"
+msgstr "เบสร็อก"
+
+msgid "Bass Growl"
+msgstr "เบสกราวล์"
+
+msgid "Dynamic Center"
+msgstr "ไดนามิกเซ็นเตอร์"
+
+msgid "Room Blend"
+msgstr "รูมเบลนด์"
+
+msgid "Close Edge"
+msgstr "โคลสเอจ"
+
+msgid "DCAMP Dumble"
+msgstr "DCAMP Dumble"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP Orange"
+
+msgid "DCAMP Mark"
+msgstr "DCAMP Mark"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP HiWatt"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP Supro"
+
+msgid "DCAMP Bassman"
+msgstr "DCAMP Bassman"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 Small"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 Open"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "DCAMP 1x15 Bass"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "DCAMP 2x10 Bass"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 Open British"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 Alnico"
+
+msgid "DCGP Looper"
+msgstr "DCGP Looper"
+
+msgid "DCS Spectrogram"
+msgstr "DCS Spectrogram"
+
+msgid "DCS Oscilloscope"
+msgstr "DCS Oscilloscope"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "หัวแอมป์กีต้าร์บูทีคโทนเนียน ซัสเทนร้องยาว"
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "หัวแอมป์กีต้าร์สไตล์บริติช ครันช์ฟัซซี่"
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "หัวแอมป์กีต้าร์ลีดสไตล์ Mesa Mark"
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "หัวแอมป์กีต้าร์บริติชคลีนใหญ่และพั้นช์"
+
+msgid "Small vintage American guitar amp head."
+msgstr "หัวแอมป์กีต้าร์อเมริกันวินเทจตัวเล็ก"
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "หัวแอมป์กีต้าร์และเบสสไตล์ Tweed Bassman"
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "ตู้กีต้าร์ 1x8 เปิดหลังตัวเล็ก"
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "ตู้กีต้าร์ 1x10 เปิดหลัง"
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "ตู้เบส 1x15 เบสลึก"
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "ตู้เบส 2x10 พั้นช์กระชับ"
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "ตู้กีต้าร์ 2x12 เปิดหลังสไตล์บริติช"
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "ตู้กีต้าร์ 4x12 ดอกอัลนิโก้"
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "เพดัลลูปเปอร์สเตอริโอ 25 วินาที พร้อมอัด เล่น โอเวอร์ดับ และล้าง"
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "ตัววิเคราะห์สเปกโตรแกรมเลื่อน 48 แบนด์ แบบผ่านสัญญาณ"
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "ตัววิเคราะห์รูปคลื่นออสซิลโลสโคป แบบผ่านสัญญาณ"
+
+msgid "Dynamic 421"
+msgstr "Dynamic 421"
+
+msgid "Ribbon 121"
+msgstr "Ribbon 121"
+
+msgid "Built-in"
+msgstr "ในตัว"
+
+msgid "External IR"
+msgstr "IR ภายนอก"
+
+msgid "IR Mode"
+msgstr "โหมด IR"
+
+msgid "Load IR..."
+msgstr "โหลด IR..."
+
+msgid "Load impulse response"
+msgstr "โหลดอิมพัลส์รีสปอนส์"
+
+msgid "WAV audio"
+msgstr "ไฟล์เสียง WAV"
+
+msgid "IR loaded"
+msgstr "โหลด IR แล้ว"
+
+msgid "Could not load IR"
+msgstr "โหลด IR ไม่สำเร็จ"
+
+msgid "Load an external WAV impulse response"
+msgstr "โหลดอิมพัลส์รีสปอนส์ WAV ภายนอก"
+
+msgid "No external IR loaded"
+msgstr "ยังไม่ได้โหลด IR ภายนอก"
+
+msgid "Loop Level"
+msgstr "ระดับลูป"
+
+msgid "Dry Level"
+msgstr "ระดับเสียงดราย"
+
+msgid "CLEAR"
+msgstr "ล้าง"
+
+msgid "Loop Ready"
+msgstr "ลูปพร้อม"
+
+msgid "Loop Play"
+msgstr "เล่นลูป"
+
+msgid "Overdub"
+msgstr "โอเวอร์ดับ"
+
+msgid "Loop Only"
+msgstr "เฉพาะลูป"
+
+msgid "Music"
+msgstr "ดนตรี"
+
+msgid "Vocal"
+msgstr "เสียงร้อง"
+
+msgid "Dumble Clean"
+msgstr "Dumble คลีน"
+
+msgid "Dumble Lead"
+msgstr "Dumble ลีด"
+
+msgid "Orange Crunch"
+msgstr "Orange ครันช์"
+
+msgid "Orange Fuzz"
+msgstr "Orange ฟัซซ์"
+
+msgid "Mark Clean"
+msgstr "Mark คลีน"
+
+msgid "Mark Lead"
+msgstr "Mark ลีด"
+
+msgid "HiWatt Clean"
+msgstr "HiWatt คลีน"
+
+msgid "HiWatt Punch"
+msgstr "HiWatt พั้นช์"
+
+msgid "Supro Clean"
+msgstr "Supro คลีน"
+
+msgid "Supro Drive"
+msgstr "Supro ไดรฟ์"
+
+msgid "Bassman Clean"
+msgstr "Bassman คลีน"
+
+msgid "Bassman Drive"
+msgstr "Bassman ไดรฟ์"
+
+msgid "Balanced"
+msgstr "สมดุล"
+
+msgid "Karaoke / Vocal"
+msgstr "คาราโอเกะ / เสียงร้อง"
+
+msgid "Acoustic / Warm"
+msgstr "อะคูสติก / อุ่น"
+
+msgid "Loudness / Master"
+msgstr "ความดัง / มาสเตอร์"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "ปรับสมดุลทุกช่องเครื่องดนตรีและกลองให้เท่ากัน"
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "ยกแนวทำนองและกลุ่มเสียงร้อง ควบคุมเบสและกลอง"
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "ลดความคมของไฮและเพิ่มโทนอุ่นมีมิติ"
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "มิกซ์แน่นขึ้นด้วยคอมเพรสเซอร์มาสเตอร์และลิมิตเตอร์เสียงดัง"
+
+msgid "Auto Mix…"
+msgstr "ผสมเสียงอัตโนมัติ…"
+
+msgid "Auto Mix"
+msgstr "Auto Mix"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "วิเคราะห์ SoundFont ที่ใช้งานอยู่และปรับสมดุลมิกเซอร์อัตโนมัติ"
+
+msgid "Analyze SoundFont"
+msgstr "วิเคราะห์ SoundFont"
+
+msgid "Analyzing SoundFont…"
+msgstr "กำลังวิเคราะห์ SoundFont…"
+
+msgid "Analyzed"
+msgstr "วิเคราะห์แล้ว"
+
+msgid "Vol"
+msgstr "ระดับ"
+
+msgid "Comp"
+msgstr "คอมป์"
+
+msgid "Inserts"
+msgstr "อินเสิร์ต"
+
+msgid "Apply Auto Mix?"
+msgstr "ใช้งาน Auto Mix?"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "Auto Mix จะเปลี่ยนค่ามิกเซอร์ปัจจุบัน อินเสิร์ตเอฟเฟกต์เดิมในช่อง SoundFont และมาสเตอร์สามารถล้างและแทนที่ด้วยสต็อกเอฟเฟกต์ที่แนะนำ หรือข้ามและคงไว้ได้"
+
+msgid "Clear insert slots & auto-insert"
+msgstr "ล้างช่องอินเสิร์ตและใส่เอฟเฟกต์อัตโนมัติ"
+
+msgid "Skip insert slots"
+msgstr "ข้ามช่องอินเสิร์ต"
+
+msgid "Auto Mix applied."
+msgstr "ใช้ Auto Mix แล้ว"
+
+msgid "No SoundFont is loaded."
+msgstr "ยังไม่ได้โหลด SoundFont"
+
+msgid "Analysis stopped unexpectedly."
+msgstr "การวิเคราะห์หยุดลงกะทันหัน"
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFont เปลี่ยนแล้ว กรุณาวิเคราะห์ใหม่"
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "เลือกโหมด แล้วกดวิเคราะห์ SoundFont ที่ใช้งานอยู่"
+
+msgid "{} strips"
+msgstr "{} ช่อง"
+
+msgid "Strip"
+msgstr "ช่อง"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "แทนที่อินเสิร์ตเดิมด้วยสต็อกเอฟเฟกต์ที่แนะนำ"
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "เก็บอินเสิร์ตเดิมไว้ และปรับเฉพาะระดับเสียง EQ และคอมเพรสเซอร์"
+
+msgid "Slideshow"
+msgstr "สไลด์รูปภาพ"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "สี รูปภาพ หรือสไลด์รูปภาพด้านหลังเนื้อเพลง"
+
+msgid "Slideshow images"
+msgstr "รูปในสไลด์"
+
+msgid "Add images…"
+msgstr "เพิ่มรูปภาพ…"
+
+msgid "No images added yet."
+msgstr "ยังไม่ได้เพิ่มรูปภาพ"
+
+msgid "missing"
+msgstr "ไม่พบไฟล์"
+
+msgid "Move up"
+msgstr "เลื่อนขึ้น"
+
+msgid "Move down"
+msgstr "เลื่อนลง"
+
+msgid "Shuffle"
+msgstr "สุ่มลำดับ"
+
+msgid "Crossfade"
+msgstr "ครอสเฟด"
+
+msgid "Crossfade time"
+msgstr "เวลาครอสเฟด"
+
+msgid "Current"
+msgstr "ปัจจุบัน"
+
+msgid "Add slideshow images"
+msgstr "เพิ่มรูปสไลด์"
+
+msgid "Add slideshow folder"
+msgstr "เพิ่มโฟลเดอร์สไลด์"
+
+msgid "Images"
+msgstr "รูปภาพ"
+
+msgid "No supported images were found in that folder."
+msgstr "ไม่พบรูปภาพที่รองรับในโฟลเดอร์นี้"
+
+msgid "Could not load the slideshow image: {}"
+msgstr "โหลดรูปสไลด์ไม่สำเร็จ: {}"
+
+msgid "The slideshow image loader stopped."
+msgstr "ตัวโหลดรูปสไลด์หยุดทำงาน"
+
+msgid "No slideshow images were found."
+msgstr "ไม่พบรูปสำหรับสไลด์"
+
+msgid "Video"
+msgstr "วิดีโอ"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "สี รูปภาพ สไลด์รูปภาพ หรือวิดีโอด้านหลังเนื้อเพลง"
+
+msgid "Background video"
+msgstr "วิดีโอพื้นหลัง"
+
+msgid "Choose video…"
+msgstr "เลือกวิดีโอ…"
+
+msgid "No video selected"
+msgstr "ยังไม่ได้เลือกวิดีโอ"
+
+msgid "Loop"
+msgstr "วนลูป"
+
+msgid "Choose background video"
+msgstr "เลือกวิดีโอพื้นหลัง"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "เริ่ม FFmpeg ไม่สำเร็จ: {}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg ไม่ได้ส่งข้อมูลภาพออกมา"
+
+msgid "Could not decode the video file."
+msgstr "ถอดรหัสไฟล์วิดีโอไม่สำเร็จ"
+
+msgid "Video playback stopped: {}"
+msgstr "การเล่นวิดีโอหยุดลง: {}"
+
+msgid "The selected file has no video stream."
+msgstr "ไฟล์ที่เลือกไม่มีแทร็กวิดีโอ"
+
+msgid "Could not read the video resolution."
+msgstr "อ่านความละเอียดวิดีโอไม่สำเร็จ"
+
+msgid "Video aspect ratio"
+msgstr "อัตราส่วนวิดีโอ"
+
+msgid "Auto (Cover)"
+msgstr "อัตโนมัติ (Cover)"
+
+msgid "Fit / Original"
+msgstr "พอดี / ต้นฉบับ"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "ยืดเต็มพื้นที่"
+
+msgid "MP4 Metadata Editor"
+msgstr "ตัวแก้ไข Metadata MP4"
+
+msgid "BPM must be a number"
+msgstr "BPM ต้องเป็นตัวเลข"
+
+msgid "Year must be a number"
+msgstr "ปีต้องเป็นตัวเลข"
+
+msgid "MP4 video/audio"
+msgstr "ไฟล์วิดีโอ/เสียง MP4"
+
+msgid "Open an MP4 file first"
+msgstr "เปิดไฟล์ MP4 ก่อน"
+
+msgid "Metadata saved"
+msgstr "บันทึก Metadata แล้ว"
+
+msgid "Preview channel mode"
+msgstr "โหมดช่องฟังตัวอย่าง"
+
+msgid "Video preview"
+msgstr "ตัวอย่างวิดีโอ"
+
+msgid "Audio-only file"
+msgstr "ไฟล์เสียงอย่างเดียว"
+
+msgid "Video metadata"
+msgstr "ข้อมูลวิดีโอ Metadata"
+
+msgid "(same as KMID and MP3)"
+msgstr "(เหมือนกับตัว KMID และ MP3)"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "เปิดไฟล์ MP4 เพื่อแก้ไข Metadata"
+
+msgid "Audio mode"
+msgstr "โหมดเสียง"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "เสียง {} แทร็ก, วิดีโอ {} แทร็ก · ไม่มีเนื้อเพลง"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "เสียง {} แทร็ก · เสียงอย่างเดียว · ไม่มีเนื้อเพลง"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4  ·  {} BPM  ·  {} บรรทัด"
+
+msgid "MP4 Video"
+msgstr "MP4 วิดีโอ"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "สเตอริโอ (LR)"
+
+msgid "Dual mono - vocal left"
+msgstr "สองช่องแยก - เสียงร้องฝั่งซ้าย"
+
+msgid "Dual mono - vocal right"
+msgstr "สองช่องแยก - เสียงร้องฝั่งขวา"
+
+msgid "Video on both screens"
+msgstr "วิดีโอเพลงบน 2 จอ"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Humanize"
+msgstr "Humanize"
+
+msgid "Drum note humanize"
+msgstr "Humanize โน้ตกลอง"
+
+msgid "Drum Humanize"
+msgstr "Humanize โน้ตกลอง"
+
+msgid "Enable Humanize"
+msgstr "เปิดใช้งาน Humanize"
+
+msgid "Adjust drum note weight and timing."
+msgstr "ปรับน้ำหนักและไทม์มิ่งของโน้ตกลอง"
+
+msgid "Drums"
+msgstr "กลองชุด"
+
+msgid "Percussion"
+msgstr "เพอร์คัชชัน"
+
+msgid "Weight"
+msgstr "น้ำหนัก"
+
+msgid "Timing"
+msgstr "ไทม์มิ่ง"
+
+msgid "Locks"
+msgstr "ล็อค"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "ล็อค Cowbell (โน้ต 56)"
+
+msgid "Lock first-bar kick"
+msgstr "ล็อคกระเดื่องบาร์แรก"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "มีผลกับโน้ตกลองตอนเล่นเท่านั้น ไม่แก้ไขไฟล์เพลง"
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "สไลเดอร์ แพน เส้นทางเสียง เอฟเฟกต์ และปลั๊กอินทั้งหมดจะถูกคืนค่าเริ่มต้น การดำเนินการนี้ย้อนกลับไม่ได้"
+
+msgid "Bus Group"
+msgstr "กลุ่มบัส (Bus Group)"
+
+msgid "Channel presets"
+msgstr "พรีเซ็ตแชนแนล"
+
+msgid "Built-in presets"
+msgstr "พรีเซ็ตสำเร็จรูป"
+
+msgid "My presets"
+msgstr "พรีเซ็ตของฉัน"
+
+msgid "No saved presets"
+msgstr "ยังไม่มีพรีเซ็ตที่บันทึกไว้"
+
+msgid "Import preset…"
+msgstr "นำเข้าพรีเซ็ต…"
+
+msgid "Export current preset…"
+msgstr "ส่งออกพรีเซ็ตปัจจุบัน…"
+
+msgid "Delete preset"
+msgstr "ลบพรีเซ็ต"
+
+msgid "Preset: Neutral"
+msgstr "พรีเซ็ต: เป็นกลาง"
+
+msgid "Preset: Warm"
+msgstr "พรีเซ็ต: อบอุ่น"
+
+msgid "Preset: Bright"
+msgstr "พรีเซ็ต: สว่างใส"
+
+msgid "Preset: Soft"
+msgstr "พรีเซ็ต: นุ่มนวล"
+
+msgid "Preset: Punchy"
+msgstr "พรีเซ็ต: กระชับ"
+
+msgid "Preset: Wide"
+msgstr "พรีเซ็ต: กว้าง"
+
+msgid "Preset: Live"
+msgstr "พรีเซ็ต: สด"
+
+msgid "Preset: Clear"
+msgstr "พรีเซ็ต: ใสเคลียร์"
+
+msgid "Channel preset applied"
+msgstr "ใช้พรีเซ็ตแชนแนลแล้ว"
+
+msgid "Preset not found"
+msgstr "ไม่พบพรีเซ็ต"
+
+msgid "Import channel preset"
+msgstr "นำเข้าพรีเซ็ตแชนแนล"
+
+msgid "Channel preset file"
+msgstr "ไฟล์พรีเซ็ตแชนแนล"
+
+msgid "Channel preset imported"
+msgstr "นำเข้าพรีเซ็ตแชนแนลแล้ว"
+
+msgid "Could not import preset"
+msgstr "นำเข้าพรีเซ็ตไม่สำเร็จ"
+
+msgid "Export channel preset"
+msgstr "ส่งออกพรีเซ็ตแชนแนล"
+
+msgid "Channel preset exported"
+msgstr "ส่งออกพรีเซ็ตแชนแนลแล้ว"
+
+msgid "Could not export preset"
+msgstr "ส่งออกพรีเซ็ตไม่สำเร็จ"
+
+msgid "Preset deleted"
+msgstr "ลบพรีเซ็ตแล้ว"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "ดูข้อมูลเมตาเนื้อเพลง KMID และข้อมูลไฟล์ MIDI, MP3 และ MP4 ทั่วไป"
+
+msgid "Open file…"
+msgstr "เปิดไฟล์…"
+
+msgid "No file selected"
+msgstr "ยังไม่ได้เลือกไฟล์"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr "เปิดไฟล์ .mid, .midi, .kmid, .mp3 หรือ .mp4 เพื่อดูข้อมูลเมตา"
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI / KMID / MP3 / MP4"
+
+msgid "MP3 metadata"
+msgstr "ข้อมูลเมตา MP3"
+
+msgid "MP4 metadata"
+msgstr "ข้อมูลเมตา MP4"
+
+msgid "Audio tracks"
+msgstr "แทร็กเสียง"
+
+msgid "Video tracks"
+msgstr "แทร็กวิดีโอ"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "ไม่พบข้อมูล LyrHdr ของ KMID ในไฟล์ MP3 นี้ ด้านล่างแสดงข้อมูลเมตา MP3 ทั่วไป"
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "ไฟล์ MP4 มีเฉพาะข้อมูลเมตา ไม่มีข้อมูลเนื้อเพลง KMID LyrHdr ฝังอยู่ ด้านล่างแสดงข้อมูลเมตา MP4 ทั่วไป"
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "แพ็กมีดีคาราโอเกะ"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "แพ็กเพลงคาราโอเกะแบบ MIDI หลายเพลงไว้ในไฟล์ .mkp เดียว"
+
+msgid "Songs to pack"
+msgstr "เพลงที่จะแพ็ก"
+
+msgid "Choose folder…"
+msgstr "เลือกโฟลเดอร์…"
+
+msgid "Add files…"
+msgstr "เพิ่มไฟล์…"
+
+msgid "{} selected / {} song(s)"
+msgstr "เลือก {} จาก {} เพลง"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "เลือกโฟลเดอร์เพลงหรือเพิ่มไฟล์ รองรับ NCN, KMID, MIDI, KAR, MKC, CBK, MKG และ GTMID"
+
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
+
+msgid "Karaoke songs"
+msgstr "ไฟล์เพลงคาราโอเกะ"
+
+msgid "Pack .mkp"
+msgstr "แพ็ก .mkp"
+
+msgid "Packing…"
+msgstr "กำลังแพ็ก…"
+
+msgid "Scanning…"
+msgstr "กำลังสแกน…"
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "สแกนได้ {} เพลง (เพิ่ม {} เพลง)"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "เขียน {} แล้ว ({} เพลง, {} ไบต์)"
+
+msgid "Open MKP pack"
+msgstr "เปิดไฟล์ MKP"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr "เปิดไฟล์ .mkp เพื่อดูรายการเพลงในแพ็ก"
+
+msgid "Loading MKP pack…"
+msgstr "กำลังโหลดแพ็ก MKP…"
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "การโหลด MKP หยุดลงอย่างไม่คาดคิด"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "ไฟ DMX"
+
+msgid "Fixture"
+msgstr "โคมไฟ"
+
+msgid "Moving head"
+msgstr "มูฟวิ่งเฮด"
+
+msgid "Par can"
+msgstr "พาร์แคน"
+
+msgid "Color mode"
+msgstr "โหมดสี"
+
+msgid "Single color"
+msgstr "สีเดียว"
+
+msgid "Per bar"
+msgstr "ต่อบาร์"
+
+msgid "Gradient"
+msgstr "ไล่สี"
+
+msgid "Primary color"
+msgstr "สีหลัก"
+
+msgid "Secondary color"
+msgstr "สีรอง"
+
+msgid "Brightness step"
+msgstr "ขั้นความสว่าง"
+
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+msgid "Base glow"
+msgstr "แสงพื้นฐาน"
+
+msgid "Song response"
+msgstr "การตอบสนองต่อเพลง"
+
+msgid "Fade"
+msgstr "เฟด"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "สีพื้นหลัง รูปภาพ สไลด์โชว์ วิดีโอ ไฟ DMX หรือกลองชุดด้านหลังเนื้อเพลง"
+
+msgid "Drum Kit"
+msgstr "กลองชุด"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "กลองชุดจะเล่นตามโน้ตกลองของเพลง ยังไม่มีค่าตั้งค่าสำหรับโหมดนี้"
+
+msgid "Bass visualizer"
+msgstr "ตัวแสดงเบส"
+
+msgid "BASS [{}]"
+msgstr "เบส [{}]"
+
+msgid "Rhythms"
+msgstr "จังหวะกลอง"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "เลือกจังหวะกลองสำหรับเพลงหรือโหมดกลองเดี่ยว"
+
+msgid "Active rhythm"
+msgstr "จังหวะที่ใช้อยู่"
+
+msgid "Own drums"
+msgstr "กลองของเพลง"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Locked to song BPM"
+msgstr "ล็อกตาม BPM ของเพลง"
+
+msgid "Follows the loaded song's tempo."
+msgstr "ใช้จังหวะตามเพลงที่กำลังเล่น"
+
+msgid "Follows the song tempo: {}"
+msgstr "ใช้จังหวะตามเพลง: {}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "BPM กลองเดี่ยว (ใช้ตอนไม่มีเพลงเล่น)"
+
+msgid "Rhythm list"
+msgstr "รายการจังหวะ"
+
+msgid "No rhythms found"
+msgstr "ไม่พบไฟล์จังหวะ"
+
+msgid "Rhythms folder: {}"
+msgstr "โฟลเดอร์จังหวะ: {}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1: กลองของเพลง / ปิด   F2: Fill In   F3: ปิดหน้าต่าง"
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+msgid "Could not load rhythm: {}"
+msgstr "โหลดจังหวะไม่ได้: {}"
+
+msgid "RHYTHM [{}]"
+msgstr "จังหวะ [{}]"
+
+msgid "FILL IN"
+msgstr "Fill In"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "ใช้จังหวะกับเพลง MP3/MP4 ไม่ได้"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "ต้องใช้กับเพลง 4/4 เท่านั้น"
+
+msgid "Lock BPM"
+msgstr "ล็อก BPM"
+
+msgid "BPM is locked to this value."
+msgstr "ล็อก BPM ตามค่าที่กรอกไว้"
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓: เลือก   Enter: ใช้จังหวะ   F1: กลองของเพลง / ปิด   F2: Fill In   F3: ปิดหน้าต่าง"
+
+msgid "Shortcuts…"
+msgstr "คีย์ลัด…"
+
+msgid "Shortcuts"
+msgstr "คีย์ลัด"
+
+msgid "Keyboard shortcuts"
+msgstr "คีย์ลัด"
+
+msgid "What each key does in the player."
+msgstr "หน้าที่การทำงานของแต่ละคีย์ในโปรแกรม"
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "ช่องข้อความใช้คีย์ Ctrl/Alt ตามปกติ ส่วน F1–F9 ยังใช้ได้ขณะพิมพ์"
+
+msgid "Playback"
+msgstr "การเล่นเพลง"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "เล่น / หยุดชั่วคราว (ถ้ายังไม่มีเพลง จะเริ่มเล่นรายการในเพลย์ลิสต์)"
+
+msgid "Stop and clear the current song"
+msgstr "หยุดและล้างเพลงปัจจุบัน"
+
+msgid "Previous bar / next bar"
+msgstr "ย้อนไปห้องก่อนหน้า / ไปห้องถัดไป"
+
+msgid "Reset the MIDI device"
+msgstr "รีเซ็ตอุปกรณ์ MIDI"
+
+msgid "Mouse wheel"
+msgstr "ล้อเมาส์"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "ปรับความดังหลัก (ยกเว้นเมื่อชี้อยู่เหนือเพลย์ลิสต์หรือป๊อปอัป)"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "กลับไปใช้กลองของเพลงและปิดโหมดจังหวะ"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "เล่น Fill In ของจังหวะตามตำแหน่งบีทปัจจุบัน"
+
+msgid "Open or close the Rhythms window"
+msgstr "เปิด / ปิดหน้าต่างจังหวะ"
+
+msgid "Search and playlist"
+msgstr "ค้นหาและเพลย์ลิสต์"
+
+msgid "Open song search"
+msgstr "เปิดการค้นหาเพลง"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "แสดงเพลย์ลิสต์ แล้วเลื่อนรายการที่เลือกขึ้น / ลง"
+
+msgid "Play the highlighted playlist entry"
+msgstr "เล่นรายการเพลย์ลิสต์ที่ไฮไลต์ไว้"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "ลบรายการที่ไฮไลต์หรือรายการที่กำลังเล่นออกจากเพลย์ลิสต์"
+
+msgid "Browse song search results"
+msgstr "เลื่อนดูผลลัพธ์การค้นหาเพลง"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "เล่นผลการค้นหาที่ไฮไลต์ไว้ (ถ้ากำลังเล่นเพลงอยู่ จะเพิ่มเข้าเพลย์ลิสต์)"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "เปลี่ยนช่องค้นหา: ทั้งหมด / ไฟล์ / ชื่อเพลง / ศิลปิน"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "ปิดการค้นหาหรือเมนูที่เปิดอยู่ ซ่อนการ์ดข้อมูลเพลง และปิดเพลย์ลิสต์"
+
+msgid "Key and tempo"
+msgstr "คีย์เสียงและจังหวะเพลง"
+
+msgid "Transpose down / up one semitone"
+msgstr "ลด / เพิ่มคีย์ลงครึ่งเสียง (1 เซมิโทน)"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "ลด / เพิ่ม BPM ครั้งละ 1 (20–200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "ปิด / เปิดเสียงเมโลดี้ (MIDI แชนเนล 9)"
+
+msgid "View and panels"
+msgstr "มุมมองและแผงควบคุม"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "แสดง / ซ่อนแผง MIDI Controller"
+
+msgid "Show / hide the chord display"
+msgstr "แสดง / ซ่อนแผงแสดงคอร์ด"
+
+msgid "Show / hide the transport bar"
+msgstr "แสดง / ซ่อนแถบควบคุมการเล่น"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "แสดง / ซ่อนแถบด้านบน (เมื่อซ่อน เพลงจะแสดงในการ์ดข้อมูลแทน)"
+
+msgid "Turn the metronome on / off"
+msgstr "เปิด / ปิดเสียงเมโทรนอม"
+
+msgid "Toggle playlist repeat"
+msgstr "เปิด / ปิดการเล่นเพลย์ลิสต์ซ้ำ"
+
+msgid "Show / hide the bass visualizer"
+msgstr "แสดง / ซ่อนภาพเคลื่อนไหวกีตาร์เบส"
+
+msgid "Smaller / larger lyric text"
+msgstr "ลด / เพิ่มขนาดตัวอักษรเนื้อเพลง"
+
+msgid "Zoom the interface out / in"
+msgstr "ซูมอินเทอร์เฟซออก / เข้า"
+
+msgid "Reset interface zoom to 100%"
+msgstr "รีเซ็ตการซูมอินเทอร์เฟซเป็น 100%"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "แสดงการ์ดข้อมูลเพลงเมื่อแถบด้านบนถูกซ่อนหรือปิดข้อมูลเพลง"
+
+msgid "Files"
+msgstr "ไฟล์"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "เปิดไฟล์เพลงหรือนำเข้าเพลย์ลิสต์ JSON"
+
+msgid "Low-poly cube"
+msgstr "กล่องโพลีกอนต่ำ"
+
+msgid "Flat-shaded icosahedron"
+msgstr "ทรงยีเอโซฮีดรอนแบบ Flat Shading"
+
+msgid "Low-poly terrain flyover"
+msgstr "บินผ่านภูมิประเทศโพลีกอนต่ำ"
+
+msgid "Textured low-poly village"
+msgstr "หมู่บ้านโพลีกอนต่ำแบบมีเท็กซ์เจอร์"
+
+msgid "Triangle stress test"
+msgstr "ทดสอบสามเหลี่ยมจำนวนมาก"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "กล่องเท็กซ์เจอร์เล็ก พื้นตาราง และกล้อง Perspective"
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "20 หน้าแบบ Flat Shading พร้อมแสงทิศทาง"
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "ภูมิประเทศ Height-field โพลีกอนต่ำพร้อมกล้องโคจร"
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "พื้นดิน บ้านเท็กซ์เจอร์เล็ก 3 หลัง และกล่องไม้"
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "ลูกบาศก์โพลีกอนต่ำ 128 ลูก (1,536 สามเหลี่ยม) สำหรับทดสอบ FPS"
+
+msgid "3D test mode"
+msgstr "โหมดทดสอบ 3D"
+
+msgid "No 3D tests match"
+msgstr "ไม่พบการทดสอบ 3D ที่ตรงกัน"
+
+msgid "3D TEST MODE"
+msgstr "โหมดทดสอบ 3D"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "สามเหลี่ยม {} · เท็กซ์ {} · {} FPS ({} ms) · Esc เพื่อออก"
+
+msgid "Windmill valley"
+msgstr "หุบเขากังหันลม"
+
+msgid "Low-poly night city"
+msgstr "เมืองกลางคืนโพลีกอนต่ำ"
+
+msgid "Floating island campfire"
+msgstr "เกาะลอยฟ้ากองไฟ"
+
+msgid "Alpha-cutout forest"
+msgstr "ป่าโพลีกอนต่ำแบบ Alpha Cutout"
+
+msgid "2,000-triangle asteroid field"
+msgstr "ทุ่งอุกกาบาต 2,000 สามเหลี่ยม"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "กังหันลมหมุน ผืนน้ำเคลื่อนไหว ต้นไม้แบบ Cutout และหมอกเบา ๆ"
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "เส้นขอบฟ้ายามค่ำคืน หน้าต่างและป้ายเรืองแสง พร้อมหมอกระยะไกล"
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "เกาะลอยขึ้นลง ต้นไม้แบบ Cutout และประกายไฟ Additive"
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "ต้นไม้ Cutout หนาแน่นสำหรับทดสอบ Alpha และ Overdraw"
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "หินโพลีกอนต่ำหมุน 99 ก้อน ใกล้เพดาน 2,000 สามเหลี่ยม"
+
+msgid "Song pre-set"
+msgstr "ตั้งค่าเพลงล่วงหน้า"
+
+msgid "Start bar"
+msgstr "บาร์เริ่ม"
+
+msgid "End bar"
+msgstr "บาร์จบ"
+
+msgid "End"
+msgstr "จบ"
+
+msgid "Applied when the song starts"
+msgstr "มีผลเมื่อเริ่มเล่นเพลง"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "เปิด / ปิดกล่องตั้งค่าเพลงล่วงหน้า (คีย์, BPM, บาร์เริ่มและบาร์จบ)"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓ เลือกช่อง · ←→ ปรับค่า"
+
+msgid "Material & shading lab"
+msgstr "ห้องทดลองวัสดุและการลงแสง"
+
+msgid "Blend, cutout & fog order"
+msgstr "ทดสอบการผสม Cutout และลำดับหมอก"
+
+msgid "Transform hierarchy arm"
+msgstr "แขนต่อชั้นการแปลงพิกัด"
+
+msgid "Near-plane clip corridor"
+msgstr "ทางเดินทดสอบ Near-Plane Clipping"
+
+msgid "Geometry edge-case torture"
+msgstr "ทดสอบขอบสุดของเรขาคณิต"
+
+msgid "UV & precision stress"
+msgstr "ทดสอบ UV และความแม่นยำ"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "วัสดุแบบมีแสง ไม่มีแสง ใส่ texture tint และ two-sided พร้อมหมอก"
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "แผ่นโปร่งแสงซ้อนกัน ต้นไม้ Cutout แสง Additive และหมอก"
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "แขนหุ่นยนต์ต่อกันหลายชั้น ย่อขยายไม่เท่ากัน และดาวเทียมโคจร"
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "บินผ่านอุโมงค์ที่มีสามเหลี่ยมขนาดใหญ่ตัดผ่านระนาบใกล้กล้อง"
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "สามเหลี่ยมพื้นที่ศูนย์ เล็กมาก ใหญ่เต็มจอ นอกจอ และซ้อนทับกัน"
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "UV ติดลบ/วนหลายรอบ texture 16–64 px แถบ alpha และขอบเขตหมอก"
+
+msgid "Theme colours…"
+msgstr "สีธีม…"
+
+msgid "Theme colours"
+msgstr "สีธีม"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "เลือกพรีเซ็ตหรือปรับชุดสีของอินเทอร์เฟซ สีพื้นหลัง เนื้อเพลง และคาราโอเกะยังตั้งค่าแยกใน Settings → Colours"
+
+msgid "Reset to default"
+msgstr "คืนค่าเริ่มต้น"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "ยังไม่มีพรีเซ็ตที่บันทึกไว้ ปรับธีมด้านล่างแล้วบันทึกไว้ที่นี่"
+
+msgid "Theme values"
+msgstr "ค่าธีม"
+
+msgid "Corner radius"
+msgstr "ความมนของมุม"
+
+msgid "Panel opacity"
+msgstr "ความทึบของพื้นหลัง"
+
+msgid "Active theme: {}"
+msgstr "ธีมที่ใช้: {}"
+
+msgid "Interface colours"
+msgstr "สีอินเทอร์เฟซ"
+
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+msgid "Card"
+msgstr "การ์ด"
+
+msgid "Control"
+msgstr "ปุ่มควบคุม"
+
+msgid "Control hover"
+msgstr "ปุ่มควบคุม (ชี้)"
+
+msgid "Border"
+msgstr "ขอบ"
+
+msgid "Strong border"
+msgstr "ขอบเด่น"
+
+msgid "Muted text"
+msgstr "ข้อความรอง"
+
+msgid "Accent"
+msgstr "สีเน้น"
+
+msgid "Accent soft"
+msgstr "สีเน้นนุ่ม"
+
+msgid "Accent ink"
+msgstr "ตัวอักษรบนสีเน้น"
+
+msgid "Info blue"
+msgstr "สีฟ้าข้อมูล"
+
+msgid "Table header"
+msgstr "หัวตาราง"
+
+msgid "Alternate row"
+msgstr "แถวสลับสี"
+
+msgid "Selected"
+msgstr "รายการที่เลือก"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "การเปลี่ยนแปลงมีผลทันทีและบันทึกอัตโนมัติ"
+
+msgid "Default theme restored"
+msgstr "คืนค่าธีมเริ่มต้นแล้ว"
+
+msgid "Enter a preset name"
+msgstr "กรุณาใส่ชื่อพรีเซ็ต"
+
+msgid "Preset limit reached (30)."
+msgstr "ถึงขีดจำกัดพรีเซ็ตแล้ว (30)"
+
+msgid "Saved preset {}"
+msgstr "บันทึกพรีเซ็ต {} แล้ว"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab Tech Demo"
+
+msgid "3D demo mode"
+msgstr "โหมดเดโม 3D"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "ขับรถมุมมองบุคคลที่สามวนผ่านป่าเขา หมู่บ้าน แม่น้ำและน้ำตก"
+
+msgid "No 3D demo matches"
+msgstr "ไม่พบเดโม 3D ที่ตรงกัน"
+
+msgid "3D DEMO MODE"
+msgstr "โหมดเดโม 3D"
+
+msgid "Mountain forest"
+msgstr "ป่าและภูเขา"
+
+msgid "Village"
+msgstr "หมู่บ้าน"
+
+msgid "River & waterfall"
+msgstr "แม่น้ำและน้ำตก"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "แสดงคองก้า บองโก ทิมบาเล บาร์ไชมส์ และแทมบูรินทางด้านขวาของกลองชุด"
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "ฉิ่งและฉาบไทย"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "แสดงฉิ่งและฉาบไทยวางบนโต๊ะเตี้ย ๆ ทางด้านซ้ายของกลองชุด"

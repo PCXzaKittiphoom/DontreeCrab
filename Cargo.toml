@@ -7,8 +7,11 @@ members = [
     "crates/tools/converter",
     "crates/tools/mkg-pack",
     "crates/tools/chord-editor",
+    "crates/tools/lyrics-editor",
+    "crates/tools/mp4-metadata",
     "crates/tools/vst-host32",
     "crates/tools/vst-test-plugin",
+    "decoder",
 ]
 exclude = ["third_party/rustysynth"]
 # Building at the root only builds the main player, so future tools do not
@@ -17,7 +20,7 @@ default-members = ["crates/player"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.2"
+version = "0.3.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/PCXzaKittiphoom/DontreeCrab"
@@ -35,9 +38,10 @@ eframe = { version = "0.37.0", features = ["glow"] }
 encoding_rs = "0.8"
 flate2 = "1"
 hound = "3.5.1"
-image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp"] }
 midir = "0.11"
 midly = "0.5"
+qrcodegen = "1.8"
 rfd = "0.17.2"
 roxmltree = "0.21"
 rtrb = "0.3"
@@ -47,12 +51,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 semver = "1"
 sha2 = "0.10"
-symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm"] }
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm", "isomp4", "aac"] }
 unicode-normalization = "0.1"
 unicode-segmentation = "1"
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 vst3-host = { version = "0.11.1", default-features = false, features = ["process-isolation"] }
-windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi"] }
+windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm"] }
 winreg = "0.56.0"
 wsola = "0.3"
 zip = { version = "2", default-features = false, features = ["deflate"] }

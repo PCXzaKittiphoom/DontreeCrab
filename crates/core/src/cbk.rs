@@ -347,8 +347,8 @@ pub fn pack_supported(
     match song.format {
         crate::model::SourceFormat::Ncn => pack_ncn(source, output, overwrite, options),
         crate::model::SourceFormat::Cbk => repack_cbk(source, output, overwrite),
-        crate::model::SourceFormat::Mp3 => bail!(
-            "MP3 sources have no MIDI timeline and cannot become CBK: {}",
+        crate::model::SourceFormat::Mp3 | crate::model::SourceFormat::Mp4 => bail!(
+            "MP3/MP4 sources have no MIDI timeline and cannot become CBK: {}",
             source.display()
         ),
         _ => pack_generated(source, output, overwrite, &song),
@@ -410,8 +410,8 @@ fn midi_bytes_for(source: &Path, song: &crate::model::Song) -> Result<Vec<u8>> {
             let bundle = unpack(source).with_context(|| format!("reading {}", source.display()))?;
             Ok(bundle.mid)
         }
-        crate::model::SourceFormat::Mp3 => {
-            bail!("MP3 sources have no MIDI timeline and cannot become CBK")
+        crate::model::SourceFormat::Mp3 | crate::model::SourceFormat::Mp4 => {
+            bail!("Audio-only sources have no MIDI timeline and cannot become CBK")
         }
     }
 }

@@ -188,7 +188,8 @@ pub fn rewrite_midi(
         }
     }
 
-    entries.insert(MIDI_ENTRY.to_owned(), midi.to_vec());
+    let midi_entry = manifest.sections.midi.clone();
+    entries.insert(midi_entry, midi.to_vec());
     entries.insert(
         MANIFEST_ENTRY.to_owned(),
         serde_json::to_vec_pretty(&manifest)?,
@@ -296,6 +297,7 @@ pub fn format_prefix(format: SourceFormat) -> &'static str {
         SourceFormat::Mkg => "MKG",
         SourceFormat::Gtmid => "GTMID",
         SourceFormat::Mp3 => "MP3",
+        SourceFormat::Mp4 => "MP4",
     }
 }
 
@@ -311,6 +313,7 @@ pub fn format_name(format: SourceFormat) -> &'static str {
         SourceFormat::Mkg => "mkg",
         SourceFormat::Gtmid => "gtmid",
         SourceFormat::Mp3 => "mp3",
+        SourceFormat::Mp4 => "mp4",
     }
 }
 
@@ -331,6 +334,8 @@ pub fn format_root(path: &Path) -> Option<(PathBuf, SourceFormat)> {
             "CBK" => SourceFormat::Cbk,
             "MKG" => SourceFormat::Mkg,
             "GTMID" => SourceFormat::Gtmid,
+            "MP3" => SourceFormat::Mp3,
+            "MP4" => SourceFormat::Mp4,
             _ => continue,
         };
         return Some((ancestor.to_path_buf(), format));

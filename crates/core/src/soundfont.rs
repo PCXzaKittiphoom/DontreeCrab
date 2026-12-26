@@ -29,16 +29,26 @@ pub fn resolve(explicit: Option<&Path>) -> Result<PathBuf> {
     // The release ships `soundfonts/` next to `DontreeCrab.exe`; a shortcut
     // may point the working directory elsewhere, so check the program folder
     // first.
-    let mut dirs: Vec<PathBuf> = Vec::new();
+    let mut dirs: Vec<(PathBuf, bool)> = Vec::new();
     if let Ok(exe) = std::env::current_exe()
         && let Some(parent) = exe.parent()
     {
-        dirs.push(parent.join("soundfonts"));
+        dirs.push((parent.join("soundfonts"), false));
     }
-    dirs.push(PathBuf::from("soundfonts"));
-    dirs.push(PathBuf::from("."));
+    // A debug build lives in `target/debug`, away from the workspace's
+    // `soundfonts/` folder. Check the source tree too so double-clicking the
+    // debug executable does not report a missing SoundFont.
+    #[cfg(debug_assertions)]
+    if let Some(root) = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(Path::parent)
+    {
+        dirs.push((root.join("soundfonts"), true));
+    }
+    dirs.push((PathBuf::from("soundfonts"), false));
+    dirs.push((PathBuf::from("."), false));
 
-    for dir in dirs {
+    for (dir, prefer_microgm) in dirs {
         let Ok(entries) = std::fs::read_dir(&dir) else {
             continue;
         };
@@ -54,7 +64,13 @@ pub fn resolve(explicit: Option<&Path>) -> Result<PathBuf> {
                 found.push(path);
             }
         }
-        found.sort();
+        found.sort_by_key(|path| {
+            let name = path
+                .file_name()
+                .map(|name| name.to_string_lossy().to_lowercase())
+                .unwrap_or_default();
+            (!prefer_microgm || name != "microgm.sf2", name)
+        });
         if let Some(path) = found.into_iter().next() {
             return Ok(path);
         }
@@ -88,4 +104,23 @@ pub fn load(path: &Path) -> Result<Arc<SoundFont>> {
     let sound_font = SoundFont::new(&mut reader)
         .map_err(|e| anyhow!("reading soundfont {}: {e}", path.display()))?;
     Ok(Arc::new(sound_font))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn debug_resolve_falls_back_to_the_workspace_soundfonts_folder() {
+        assert!(!std::path::Path::new("soundfonts").exists());
+        let path = resolve(None).expect("workspace soundfonts should be found in debug builds");
+        assert!(path.is_file());
+        if cfg!(debug_assertions) {
+            assert!(
+                path.to_string_lossy()
+                    .replace('\\', "/")
+                    .contains("/soundfonts/")
+            );
+        }
+    }
 }

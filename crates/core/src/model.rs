@@ -23,6 +23,15 @@ pub enum SourceFormat {
     Midi,
     /// An MP3 whose ID3 `TEXT` frame carries the KMID lyric payload.
     Mp3,
+    /// An MP4 audio song with metadata and no lyrics.
+    Mp4,
+}
+
+impl SourceFormat {
+    /// True for decoded audio-only songs (MP3 and MP4).
+    pub fn is_decoded_audio(self) -> bool {
+        matches!(self, Self::Mp3 | Self::Mp4)
+    }
 }
 
 /// A time-signature change (MIDI meta event 0x58).
@@ -50,6 +59,9 @@ pub struct Song {
     pub bpm: f64,
     pub duration_us: u64,
     pub track_count: usize,
+    /// True for an MP4 song that also carries a video stream.
+    #[serde(default)]
+    pub has_video: bool,
     /// Musical events, sorted by time.
     pub events: Vec<TimedEvent>,
     /// Lyric lines, sorted by time, each with syllable-level timing.

@@ -3,6 +3,9 @@
 //! Started by the 64-bit player with the names of a shared-memory mapping and
 //! four events. The process loads one 32-bit VST2 DLL, processes the audio
 //! blocks the player sends and hosts the plug-in editor in its own window.
+
+// Hidden helper process: release builds never create a console window.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 #![cfg_attr(not(windows), allow(dead_code))]
 
 #[cfg(windows)]

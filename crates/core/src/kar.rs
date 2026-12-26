@@ -73,6 +73,7 @@ pub fn from_doc(doc: MidiDoc, enc: EncodingChoice) -> Song {
         bpm,
         duration_us,
         track_count,
+        has_video: false,
         events: doc.events,
         lyric_lines,
         chords,

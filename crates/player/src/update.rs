@@ -16,6 +16,9 @@ use sha2::{Digest, Sha256};
 pub const UPDATE_REPO: &str = "PCXzaKittiphoom/DontreeCrab";
 const USER_AGENT: &str = "DontreeCrab";
 pub const CHECK_INTERVAL_SECS: u64 = 86_400;
+// Note: the player no longer throttles startup checks with this interval;
+// it checks on every launch. The constant and last_update_check field remain
+// for compatibility with older settings files.
 
 /// Debug-only demo folder used by `scripts\update-demo.ps1`.
 ///

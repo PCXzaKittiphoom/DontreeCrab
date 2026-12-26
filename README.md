@@ -1,12 +1,12 @@
 # DontreeCrab
 
 A MIDI/MP3 karaoke player for **KAR**, **NCN**, **KMID**, **MKC**, **CBK**,
-**MKG**, **GTMID**, **MP3** and plain MIDI files, written in Rust with
-`eframe`/`egui` and `rustysynth`.
+**MKG**, **GTMID**, **MKP**, **MP4**, **MP3** and plain MIDI files, written in
+Rust with `eframe`/`egui` and `rustysynth`.
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.2.2
+> **Status:** 0.3.0
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -33,7 +33,20 @@ only uses the network when you ask it to check for updates.
 - **Dual-screen display** with lyrics/chords routed to either monitor and an
   optional read-only playlist on the second screen.
 - **Chord display** (five boxes per bar) and a standalone **chord editor** for
-  the chord symbols stored in MIDI text events.
+  the chord symbols stored in MIDI text events, including Live/MIDI mode and
+  editing inside MKC/CBK/MKG/GTMID containers.
+- **Lyrics Editor** (`lyrics-editor`): open KMID, NCN, MKC, MKG, GTMID, MP3 and
+  MP4 songs, edit timed lyrics and word timing in Record mode with karaoke
+  preview, edit chords in a chord grid with automatic analysis, metadata,
+  melody channel and language, and save back to KMID, NCN, MKC, MP3, MKG or
+  GTMID.
+- **MP4 Metadata Editor** (`mp4-metadata`): edit title, artist, key, BPM,
+  language, year, creator and audio mode for MP4 files with video preview and
+  synchronised preview audio through the bundled FFmpeg.
+- **Remote control** from a phone or computer browser on the local network:
+  Playback (chords and lyrics), Search/Playlist, MIDI Controller, Tools and
+  Mixer, with a copyable URL, QR code and optional PIN-protected controller
+  login.
 - Bar/beat display that follows the MIDI time-signature map.
 - Tempo map support: the BPM readout and speed follow tempo changes, with a
   constant user BPM offset.
@@ -60,8 +73,17 @@ only uses the network when you ask it to check for updates.
 - A one-time **Things to know** notice on first launch.
 - About page with version, credits, GitHub link, MIT licence and a build/credits
   popup.
-- Background behind the lyrics: the artwork shipped with the player, a flat
-  colour, or an external `.png`/`.jpg` scaled to the window.
+- **Backgrounds**: the artwork shipped with the player, a flat colour, an
+  image, an image **Slideshow**, a looping **Video** (MP4/WebM), the **DMX**
+  stage-light visualizer and the **Drum Kit** vector visualizer that follows
+  MIDI drum notes (with optional right-side Percussion and left-side Thai
+  chab/ching table). MP4 songs with a video track automatically play their
+  video as the background.
+- **Theme colours** window: 12 built-in dark/light themes, up to 30 saved user
+  presets, 18 semantic interface colours, corner radius and panel opacity.
+  Light themes style the whole interface including native title bars.
+- Hidden low-poly **3D test scenes** (`3dtest`) and tech demo (`3d_demo`)
+  available from the song search popup.
 
 ## Requirements
 
@@ -79,10 +101,11 @@ only uses the network when you ask it to check for updates.
 cargo build --release
 ```
 
-The workspace has the `karaoke_player` library, the `dontreecrab` desktop app
-and the tools under `crates/tools` (`mkc`, `mkc-gui`, `converter`/DontreeCrabTools,
-`mkg-pack`, `chord-editor`, `vst-host32`, `vst-test-plugin`). The default member
-is the app, so the command above builds the player. The executable is
+The workspace has the `karaoke_player` library, the `dontreecrab` desktop app,
+the standalone `dontreecrab-decoder` crate and the tools under `crates/tools`
+(`mkc`, `mkc-gui`, `converter`/DontreeCrabTools, `mkg-pack`, `chord-editor`,
+`lyrics-editor`, `mp4-metadata`, `vst-host32`, `vst-test-plugin`). The default
+member is the app, so the command above builds the player. The executable is
 `target/release/DontreeCrab` (`.exe` on Windows).
 
 ## SoundFont
@@ -148,12 +171,14 @@ created for the test suite. They are not real songs.
 
 Right-click anywhere for the shared context menu: **Song Player** (open/add
 files, add folder, import/export playlist), playback (Prev, Next, Repeat),
-**Song Data**, **Song editing**, **Split MIDI**, **Mixer**, **Multi SoundFont**,
-**MIDI Out**, **View** (playlist, chord display, metronome, MIDI Controller,
-background, cursor, transport bar), **Window** (fullscreen, minimize,
-dual/single screen, swap screens, lyrics/chords display, secondary panel),
-Setting, About and Exit. Right-clicking a playlist row adds **Remove from
-playlist** on top.
+**Song Data**, **Song editing** (MIDI editor, song settings), **Split MIDI**,
+**Mixer**, **Multi SoundFont**, **MIDI Out**, **View** (playlist, chord
+display, bass visualizer, metronome, MIDI Controller, Send message,
+**Theme colours…**, background image/colour/slideshow/video/DMX/Drum Kit,
+cursor, transport bar), **Window** (fullscreen, minimize, dual/single screen,
+swap screens, video on both screens, lyrics/chords display, secondary panel),
+**Remote control…**, Setting, **Shortcuts…**, About and Exit. Right-clicking a
+playlist row adds **Remove from playlist** on top.
 
 The playlist is also a drop target for `.kar`, `.mid` and `.midi` files.
 
@@ -161,8 +186,8 @@ The playlist is also a drop target for `.kar`, `.mid` and `.midi` files.
 
 Open Settings from the right-click menu. The pages are:
 
-- **General** — readout/playlist display durations, top-bar visibility, language
-  and the MP3 lyric delay.
+- **General** — readout/playlist display durations, top-bar visibility,
+  language, UI scale/font and the MP3 lyric delay.
 - **Text** — lyric font size, outline, distance, visibility, style and colours.
 - **MIDI** — output port, SysEx, MIDI reset, voice locks, metronome and the
   Split MIDI window.
@@ -170,10 +195,11 @@ Open Settings from the right-click menu. The pages are:
   default, or 10–100 ms), equalizer and MIDI effect sends.
 - **Player** — delete played songs, play immediately, auto-play and musical
   interval (all on by default).
-- **Background** — the shipped artwork, a colour, or an image file, with a
-  4:3 / 16:9 preview.
+- **Background** — the shipped artwork, a colour, an image, Slideshow, Video,
+  DMX lights or Drum Kit (with **Percussion** and **Thai Cymbals (Chab / Ching)**
+  options), with a 4:3 / 16:9 preview monitor.
 - **Song Data** — the SQLite song database, folder list, scanning, missing-file
-  checks and backups.
+  checks, backups and MKP import.
 - **About** — version, credits, licence, third-party notices and the program
   update row.
 
@@ -193,10 +219,11 @@ by Windows shared-mode drivers and fall back to the driver default.
 
 ## Updates
 
-The player asks GitHub for the latest stable release once a day and shows a
-small notice when a newer build exists; the notice lists the first lines of the
-release notes and can open the release page. The **About → Program update** row
-checks on demand and shows download progress.
+The player asks GitHub for the latest stable release every time it starts and
+shows a small notice when a newer build exists; the notice lists the first
+lines of the release notes and can open the release page. The
+**About → Program update** row checks on demand, shows download progress and
+reports errors when a check or download fails.
 
 An update is installed only when the release publishes both
 `DontreeCrab-<version>.zip` and its `.sha256`. The ZIP is downloaded to `%TEMP%`,
@@ -290,6 +317,22 @@ to three Ogg guitar layers that replace the fixed General MIDI programs 25–32
 (nylon/steel/electric guitars and harmonics). Each filled layer has its own
 mixer strip (`GTMID 1`–`GTMID 3`). See [`docs/GTMID-v1.md`](docs/GTMID-v1.md).
 
+### MP4
+
+MP4 (and audio-only MP4) plays as a song with its own **MP4** mixer strip and
+automatic background video when a video track is present (the video follows
+key/tempo speed changes and pauses/seeks with playback). The **MP4 Metadata
+Editor** edits title, artist, key, BPM, language, year, creator and audio mode
+(stereo, or dual-mono with the vocal on the left or right).
+
+### MKP (Midi Karaoke Pack)
+
+MKP is an open ZIP archive holding many MIDI-based karaoke songs (NCN, KMID,
+MIDI, KAR, MKC, CBK, MKG, GTMID) with a UTF-8 `manifest.json`. The **MKP** tab
+of DontreeCrabTools creates packs; **Song Data → Add a song** (or dropping a
+`.mkp` file) lists the songs inside and extracts selected songs into their
+format folders. See [`docs/MKP-v1.md`](docs/MKP-v1.md).
+
 ### MP3
 
 Karaoke MP3s keep the KMID lyric document in the ID3 `TEXT` frame (`LyrHdr` +
@@ -328,7 +371,12 @@ The mixer opens as its own always-on-top window:
   preset.
 - Automation can be written and read against the song timeline; curves are
   stored per song path in `settings.json`.
-- The master strip shows a 4x oversampled true-peak read-out.
+- Pan controls on strips and insert/send buses, direct SoundFont selection per
+  channel, per-strip custom icons, channel FX presets and a Drum Humanize
+  system (weight and timing for drums and percussion, with Cowbell and
+  first-bar kick locks).
+- The master strip shows a 4x oversampled true-peak read-out and 7.1 output
+  channel placements are configurable.
 
 ## MIDI Controller sound effects
 
@@ -382,6 +430,14 @@ and releases the caches when it closes.
 - **MKC / CBK** — build `.mkc` or `.cbk` from NCN, KMID, KAR, MIDI, MKC or MKG.
 - **MKG** — pack a MIDI/MKC/CBK source with an Ogg full mix.
 - **GTMID** — pack a source with one to three guitar Ogg layers.
+- **MKP** — pack many songs into one MKP archive.
+- **KMID Info** — inspect KMID metadata, lyrics and embedded audio, including
+  MP3 and MP4 files.
+
+Standalone applications in the package: `lyrics-editor` (lyrics, timing and
+chords), `chord-editor`, `mp4-metadata` (MP4 tags and preview), the `mkc`
+CLI, `mkg-pack` and the `dontreecrab-decoder` library crate for reading MKC,
+MKG, GTMID and MKP packages.
 
 The `mkg-pack` CLI shares the same packer:
 
@@ -414,9 +470,11 @@ powershell -ExecutionPolicy Bypass -File scripts/build-release.ps1
 ```
 
 This creates `dist/DontreeCrab-<version>.zip` with the player, DontreeCrabTools,
-the `mkc` CLI, `mkg-pack`, the chord editor, `vst-host32.exe`, README, format
-specifications, translation catalogs, font licenses, `THIRD_PARTY_NOTICES.md`,
-`licenses/` and `soundfonts/microgm.sf2` with its WTFPL text.
+the `mkc` CLI, `mkg-pack`, the chord editor, lyrics editor, MP4 Metadata
+Editor, `vst-host32.exe`, `ffmpeg.exe` (fetched with `scripts/fetch-ffmpeg.ps1`
+when missing), rhythm files, README, format specifications, translation
+catalogs, font licenses, `THIRD_PARTY_NOTICES.md`, `licenses/` and
+`soundfonts/microgm.sf2` with its WTFPL text.
 
 ## Project layout
 
@@ -437,6 +495,8 @@ crates/
 │  │  ├─ mkg.rs        MKG package read/write
 │  │  ├─ gtmid.rs      GTMID package read/write
 │  │  ├─ mp3.rs        ID3 LyrHdr lyrics for MP3
+│  │  ├─ mp4.rs        MP4 metadata and video detection
+│  │  ├─ mkp.rs        MKP song pack read/write
 │  │  ├─ loader.rs     format sniffing
 │  │  ├─ soundfont.rs  .sf2 discovery
 │  │  ├─ library.rs    SQLite song database
@@ -460,12 +520,15 @@ crates/
 │     ├─ displays.rs   dual-screen windows
 │     ├─ icons.rs      embedded Lucide icon font
 │     └─ assoc.rs      Windows file associations
+├─ decoder/            standalone package decoder library (dontreecrab-decoder)
 └─ tools/
    ├─ mkc/             mkc CLI
    ├─ mkc-gui/         MKC converter GUI
-   ├─ converter/       DontreeCrabTools (MKC / CBK / MKG / GTMID)
+   ├─ converter/       DontreeCrabTools (MKC / CBK / MKG / GTMID / MKP / KMID Info)
    ├─ mkg-pack/        MKG pack/validate/inspect CLI
    ├─ chord-editor/    chord symbol editor
+   ├─ lyrics-editor/   lyrics, timing and chord editor
+   ├─ mp4-metadata/    MP4 Metadata Editor
    ├─ vst-host32/      32-bit VST2 host process
    └─ vst-test-plugin/ test plug-in
 

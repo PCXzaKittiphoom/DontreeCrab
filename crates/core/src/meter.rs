@@ -145,6 +145,33 @@ impl MeterMap {
         }
     }
 
+    /// Tick at which the given 1-based bar starts.
+    ///
+    /// This is the inverse of [`Self::position_at_tick`] when time signatures
+    /// do not change inside a bar: bar 1 starts at tick 0 and bar 2 at the next
+    /// bar line. A signature change inside a bar follows the same bar count as
+    /// `position_at_tick`, so the first tick of the new bar is returned.
+    pub fn bar_start_tick_for_bar(&self, bar: u32) -> u64 {
+        let target = u64::from(bar.max(1).min(1_000_000));
+        let mut low = 0u64;
+        let mut high = 1u64;
+        while (self.position_at_tick(high).bar as u64) < target {
+            high = high.saturating_mul(2);
+            if high == 0 {
+                return u64::MAX;
+            }
+        }
+        while low < high {
+            let mid = low + (high - low) / 2;
+            if (self.position_at_tick(mid).bar as u64) < target {
+                low = mid + 1;
+            } else {
+                high = mid;
+            }
+        }
+        low
+    }
+
     /// Tick of the start of the previous bar. At the start of the song this
     /// is 0, so the bar number decreases by one per call.
     pub fn previous_bar_tick(&self, tick: u64) -> u64 {
@@ -287,6 +314,19 @@ mod tests {
         assert_eq!(map.previous_bar_tick(1001), 0);
         assert_eq!(map.previous_bar_tick(1000), 0);
         assert_eq!(map.previous_bar_tick(2441), 1000);
+    }
+
+    #[test]
+    fn bar_start_ticks_match_the_bar_numbering() {
+        let map = MeterMap::new(480, Vec::new());
+        assert_eq!(map.bar_start_tick_for_bar(1), 0);
+        assert_eq!(map.bar_start_tick_for_bar(2), 1920);
+        assert_eq!(map.bar_start_tick_for_bar(5), 4 * 1920);
+        let three_four = MeterMap::new(480, vec![change(0, 3, 4)]);
+        assert_eq!(three_four.bar_start_tick_for_bar(3), 2 * 1440);
+        let changed = MeterMap::new(480, vec![change(0, 4, 4), change(1920, 3, 4)]);
+        assert_eq!(changed.bar_start_tick_for_bar(2), 1920);
+        assert_eq!(changed.bar_start_tick_for_bar(3), 1920 + 1440);
     }
 
     #[test]

@@ -735,6 +735,47 @@ pub fn pack(path: &Path, pack: &MkgPack) -> Result<()> {
     crate::midi_write::write_atomic(path, &bytes)
 }
 
+/// Replace the embedded MIDI entry of an existing MKG package.
+///
+/// The manifest, lyrics, full-mix audio and any extra entries are copied
+/// unchanged, so saving chords from the Chord Editor keeps the package valid.
+pub fn rewrite_midi(source: &Path, target: &Path, midi: &[u8], overwrite: bool) -> Result<()> {
+    if target.exists() && target != source && !overwrite {
+        bail!("{} already exists", target.display());
+    }
+    if midi.len() < 14 || &midi[..4] != b"MThd" {
+        bail!("the MIDI entry is not a Standard MIDI File");
+    }
+    let package = read_package(source)?;
+    let manifest = package.manifest()?;
+    let mut entries = package.entries;
+    entries.insert(manifest.sections.midi.clone(), midi.to_vec());
+
+    let mut ordered = Vec::with_capacity(entries.len());
+    let names = [
+        ("mimetype", true),
+        (MANIFEST_ENTRY, false),
+        (manifest.sections.lyrics.as_str(), false),
+        (manifest.sections.lyrics_text.as_str(), false),
+        (manifest.sections.midi.as_str(), false),
+        (manifest.sections.audio.as_str(), true),
+    ];
+    for (name, store) in names {
+        if let Some(data) = entries.remove(name) {
+            ordered.push(if store {
+                Entry::stored(name, data)
+            } else {
+                Entry::deflated(name, data)
+            });
+        }
+    }
+    for (name, data) in entries {
+        ordered.push(Entry::deflated(&name, data));
+    }
+    let bytes = write_zip(&ordered)?;
+    crate::midi_write::write_atomic(target, &bytes)
+}
+
 /// Convert a source song (MIDI/MKC/CBK/...) plus an Ogg file into `.mkg`.
 ///
 /// `replaced` uses 1-based MIDI channels. `None` means "every channel except
@@ -752,7 +793,10 @@ pub fn pack_song(
     }
     let song = load(source, options)
         .with_context(|| format!("reading karaoke song {}", source.display()))?;
-    if matches!(song.format, SourceFormat::Mp3 | SourceFormat::Mkg) {
+    if matches!(
+        song.format,
+        SourceFormat::Mp3 | SourceFormat::Mp4 | SourceFormat::Mkg
+    ) {
         bail!(
             "{} is an audio package; choose its MIDI/MKC/CBK source instead",
             source.display()

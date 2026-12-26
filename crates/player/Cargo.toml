@@ -22,6 +22,7 @@ encoding_rs.workspace = true
 flate2.workspace = true
 image.workspace = true
 midly.workspace = true
+qrcodegen.workspace = true
 rfd.workspace = true
 roxmltree.workspace = true
 rustysynth.workspace = true

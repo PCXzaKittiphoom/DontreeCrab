@@ -366,6 +366,16 @@ pub trait InsertPlugin: Send + Sync + std::fmt::Debug {
     fn recover(&self) {}
     /// Processes a stereo block in place.
     fn process(&self, left: &mut [f32], right: &mut [f32]);
+    /// Processes a stereo block with the strip's sidechain detector signal
+    /// (mono, one sample per frame), when one is available.
+    fn process_with_sidechain(
+        &self,
+        left: &mut [f32],
+        right: &mut [f32],
+        _sidechain: Option<&[f32]>,
+    ) {
+        self.process(left, right);
+    }
     /// True when this plug-in is an instrument (needs MIDI, no dry input).
     fn is_instrument(&self) -> bool {
         false
@@ -414,6 +424,82 @@ pub trait InsertPlugin: Send + Sync + std::fmt::Debug {
     /// Applies parameter values saved earlier.
     fn set_parameters(&self, values: &[f32]) {
         let _ = values;
+    }
+    /// Optional meter value for stock plug-ins (0.0 = no reading; for the
+    /// limiter it is the current gain reduction, 0.0..1.0).
+    fn meter(&self) -> f32 {
+        0.0
+    }
+    /// Optional post-processing stereo level meter (linear peak, left/right)
+    /// used by vintage-style VU meters. Defaults to silence.
+    fn output_meter(&self) -> (f32, f32) {
+        (0.0, 0.0)
+    }
+
+    /// Recent L/R sample pairs for a phase scope / goniometer display.
+    /// Defaults to empty (not an analyser).
+    fn phase_scope(&self) -> Vec<(f32, f32)> {
+        Vec::new()
+    }
+
+    /// Recent normalised frequency-band levels (0..1) for a spectrum display.
+    /// Defaults to empty (not an analyser).
+    fn spectrum(&self) -> Vec<f32> {
+        Vec::new()
+    }
+
+    /// Loudness meter values: (short-term LUFS, integrated LUFS, true peak dBFS).
+    /// Defaults to silence (not a meter).
+    fn loudness(&self) -> (f32, f32, f32) {
+        (-100.0, -100.0, -100.0)
+    }
+
+    /// Current gain applied by an automatic level rider, in dB.
+    /// Defaults to 0.0 (not a rider).
+    fn rider_gain(&self) -> f32 {
+        0.0
+    }
+
+    /// Chromatic tuner values: (frequency Hz, nearest MIDI note, cents).
+    /// Defaults to no signal (0.0, 0.0, 0.0).
+    fn tuner(&self) -> (f32, f32, f32) {
+        (0.0, 0.0, 0.0)
+    }
+
+    /// Called on the UI thread right after set_parameters() so plug-ins can
+    /// precompute parameter-dependent tables away from the audio callback.
+    fn parameters_changed(&self) {}
+
+    /// Called after prepare() so plug-ins can rebuild sample-rate dependent
+    /// tables on the calling thread (normally startup, before playback).
+    fn after_prepare(&self, _sample_rate: f32) {}
+
+    /// Load an external WAV impulse response for this plug-in.
+    fn load_ir_file(&self, _path: &str) -> Result<String, String> {
+        Err("external IR is not supported by this plug-in".to_owned())
+    }
+
+    /// Name of the currently loaded external impulse response.
+    fn ir_name(&self) -> String {
+        String::new()
+    }
+
+    /// Recent mono waveform samples for an oscilloscope display.
+    fn waveform(&self) -> Vec<f32> {
+        Vec::new()
+    }
+
+    /// Scrolling spectrogram history, oldest column first (48 bands per column).
+    fn spectrogram(&self) -> Vec<f32> {
+        Vec::new()
+    }
+
+    /// Clear the recorded loop of a looper plug-in.
+    fn looper_clear(&self) {}
+
+    /// Looper progress: (loop length in seconds, play/record head in seconds).
+    fn looper_progress(&self) -> (f32, f32) {
+        (0.0, 0.0)
     }
 }
 

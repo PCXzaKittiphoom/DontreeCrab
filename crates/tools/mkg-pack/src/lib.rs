@@ -7,14 +7,14 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use anyhow::{Result, bail};
-use eframe::egui::{self, Color32, RichText};
+use eframe::egui::{self, RichText};
 use karaoke_player::i18n::{self, tr, tr_args};
 use karaoke_player::{LoadOptions, mkg};
 
+/// Shared dark converter theme; MKG uses the yellow accent.
+pub mod theme;
+
 pub const DRUM_CHANNEL: u8 = 10;
-const ACCENT: Color32 = Color32::from_rgb(245, 200, 66);
-const DIM: Color32 = Color32::from_gray(145);
-const BG_CARD: Color32 = Color32::from_rgb(17, 17, 21);
 
 /// Check the container, manifest and audio. The returned text is suitable for
 /// both the CLI and the GUI status line; nothing is printed here.
@@ -129,21 +129,8 @@ fn install_fonts(ctx: &egui::Context) {
 }
 
 fn install_style(ctx: &egui::Context) {
+    theme::install_style(ctx, &theme::MKG);
     ctx.all_styles_mut(|style| {
-        style.visuals = egui::Visuals::dark();
-        style.visuals.panel_fill = egui::Color32::from_rgb(8, 8, 8);
-        style.visuals.window_fill = egui::Color32::from_rgb(12, 12, 12);
-        style.visuals.faint_bg_color = egui::Color32::from_gray(22);
-        style.visuals.extreme_bg_color = egui::Color32::from_gray(8);
-        style.visuals.widgets.inactive.bg_fill = egui::Color32::from_gray(26);
-        style.visuals.widgets.inactive.weak_bg_fill = egui::Color32::from_gray(26);
-        style.visuals.widgets.hovered.bg_fill = egui::Color32::from_gray(42);
-        style.visuals.widgets.hovered.weak_bg_fill = egui::Color32::from_gray(42);
-        style.visuals.widgets.active.bg_fill = egui::Color32::from_gray(54);
-        style.visuals.widgets.active.weak_bg_fill = egui::Color32::from_gray(54);
-        style.visuals.selection.bg_fill = egui::Color32::from_rgba_unmultiplied(64, 148, 255, 96);
-        style.visuals.selection.stroke = egui::Stroke::new(1.0, ACCENT);
-        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
         style.text_styles.insert(
             egui::TextStyle::Body,
             egui::FontId::new(13.0, egui::FontFamily::Proportional),
@@ -295,13 +282,14 @@ impl MkgWindow {
 
 impl eframe::App for MkgWindow {
     fn ui(&mut self, ui: &mut eframe::egui::Ui, _frame: &mut eframe::Frame) {
-        let bg = Color32::from_rgb(9, 9, 11);
-        ui.painter().rect_filled(ui.max_rect(), 0.0, bg);
+        let p = &theme::MKG;
+        theme::apply_theme(ui, p);
+        ui.painter().rect_filled(ui.max_rect(), 0.0, p.bg);
 
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::NONE
-                    .fill(bg)
+                    .fill(p.bg)
                     .inner_margin(egui::Margin::symmetric(22, 14)),
             )
             .show(ui, |ui| {
@@ -316,28 +304,27 @@ impl eframe::App for MkgWindow {
 
 impl MkgWindow {
     pub fn content_ui(&mut self, ui: &mut egui::Ui) {
+        let p = &theme::MKG;
+        theme::apply_theme(ui, p);
         ui.set_width(ui.available_width());
-        ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
-        ui.horizontal(|ui| {
-            ui.label(RichText::new("MKG").size(28.0).strong().color(ACCENT));
-            ui.add_space(2.0);
-            ui.vertical(|ui| {
-                ui.label(RichText::new(tr("Midi Karaoke OGG")).size(16.0).strong());
-                ui.label(
-                    RichText::new(tr(
-                        "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side.",
-                    ))
-                    .size(10.5)
-                    .color(DIM),
-                );
-            });
-        });
-        ui.add_space(4.0);
+        ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+
+        theme::page_header(
+            ui,
+            p,
+            "MKG",
+            &tr("Midi Karaoke OGG"),
+            &tr(
+                "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side.",
+            ),
+        );
+        ui.add_space(8.0);
 
         // Files
-        card(ui, |ui| {
+        theme::card(ui, p, |ui| {
             if file_row(
                 ui,
+                p,
                 tr("Source"),
                 self.source.as_deref(),
                 &tr("No source"),
@@ -350,6 +337,7 @@ impl MkgWindow {
                     self.set_source(path);
                 }
             }
+            ui.add_space(6.0);
             let audio_button = if self.audio.is_some() {
                 tr("Change OGG file…")
             } else {
@@ -357,6 +345,7 @@ impl MkgWindow {
             };
             if file_row(
                 ui,
+                p,
                 tr("Audio"),
                 self.audio.as_deref(),
                 &tr("No audio"),
@@ -369,8 +358,10 @@ impl MkgWindow {
                     self.set_audio(path);
                 }
             }
+            ui.add_space(6.0);
             if file_row(
                 ui,
+                p,
                 tr("Output"),
                 self.output.as_deref(),
                 &tr("No output"),
@@ -386,86 +377,80 @@ impl MkgWindow {
             }
         });
 
-        ui.add_space(10.0);
+        ui.add_space(8.0);
 
-        // Channels in two compact columns: 1-8 left, 9-16 right.
+        // Channels in four compact columns: 1-4, 5-8, 9-12, 13-16.
         let replace = &mut self.replace;
-        card(ui, |ui| {
-            ui.label(
-                RichText::new(tr("Replaced MIDI channels"))
-                    .size(12.5)
-                    .strong(),
-            );
+        theme::card(ui, p, |ui| {
             ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(tr(
-                        "No channels are selected by default. Tick the channels the audio should replace.",
-                    ))
-                    .size(10.8)
-                    .color(DIM),
-                );
+                theme::section_title(ui, p, &tr("Replaced MIDI channels"));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.small_button(tr("Clear all")).clicked() {
+                    if theme::dark_button(ui, p, &tr("Clear all"), egui::vec2(84.0, 24.0)).clicked()
+                    {
                         *replace = [false; 16];
                     }
                 });
             });
-            ui.add_space(6.0);
+            ui.add_space(2.0);
+            theme::section_note(
+                ui,
+                p,
+                &tr(
+                    "No channels are selected by default. Tick the channels the audio should replace.",
+                ),
+            );
+            ui.add_space(8.0);
             ui.columns(4, |columns| {
                 for (index, column) in columns.iter_mut().enumerate() {
                     let start = index as u8 * 4 + 1;
                     channel_column(
                         column,
+                        p,
                         format!("{start}–{}", start + 3),
                         start..=start + 3,
                         replace,
                     );
                 }
             });
+            ui.add_space(6.0);
             let selected = replace.iter().filter(|value| **value).count();
-            ui.add_space(2.0);
             ui.label(
                 RichText::new(tr_args(
                     "{} channels selected",
                     &[&selected as &dyn std::fmt::Display],
                 ))
-                .size(10.5)
-                .color(ACCENT),
+                .size(10.8)
+                .color(p.accent),
             );
         });
 
-        ui.add_space(10.0);
-        self.buttons_ui(ui);
-        ui.add_space(10.0);
-        self.log_ui(ui);
+        ui.add_space(8.0);
+        self.buttons_ui(ui, p);
+        ui.add_space(8.0);
+        self.log_ui(ui, p);
     }
 
-    fn log_ui(&mut self, ui: &mut egui::Ui) {
+    fn log_ui(&mut self, ui: &mut egui::Ui, p: &theme::Palette) {
         let mut clear = false;
         // Same card metrics as the MKC/CBK log.
-        egui::Frame::NONE
-            .fill(BG_CARD)
-            .stroke(egui::Stroke::new(1.0, Color32::from_gray(52)))
-            .corner_radius(egui::CornerRadius::same(10))
-            .inner_margin(egui::Margin::symmetric(14, 12))
-            .show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                ui.horizontal(|ui| {
-                    ui.set_min_height(20.0);
-                    ui.label(RichText::new(tr("Log")).size(12.5).strong());
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui
-                            .add_enabled(!self.log.is_empty(), egui::Button::new(tr("Clear")))
-                            .clicked()
+        theme::card(ui, p, |ui| {
+            ui.horizontal(|ui| {
+                ui.set_min_height(24.0);
+                theme::section_title(ui, p, &tr("Log"));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.add_enabled_ui(!self.log.is_empty(), |ui| {
+                        if theme::dark_button(ui, p, &tr("Clear"), egui::vec2(68.0, 24.0)).clicked()
                         {
                             clear = true;
                         }
                     });
                 });
-
-                // Fixed height: the log must not resize the page when
-                // pack/validate messages arrive.
-                let height = 88.0;
+            });
+            ui.add_space(6.0);
+            // Fixed height: the log must not resize the page when
+            // pack/validate messages arrive.
+            let height = 80.0;
+            theme::input_frame(ui, p, |ui| {
                 let rows = self.log.len().max(1);
                 egui::ScrollArea::vertical()
                     .id_salt("mkg_log")
@@ -473,21 +458,18 @@ impl MkgWindow {
                     .min_scrolled_height(height)
                     .auto_shrink([false, false])
                     .stick_to_bottom(true)
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
                     .show_rows(ui, 16.0, rows, |ui, range| {
                         if self.log.is_empty() {
                             ui.label(
                                 RichText::new(tr("Ready when you are."))
                                     .size(11.0)
-                                    .color(DIM),
+                                    .color(p.muted),
                             );
                             return;
                         }
                         for line in &self.log[range] {
-                            let color = if line.error {
-                                Color32::from_rgb(255, 120, 120)
-                            } else {
-                                Color32::from_rgb(128, 210, 158)
-                            };
+                            let color = if line.error { p.error } else { p.success };
                             ui.add(
                                 egui::Label::new(
                                     RichText::new(&line.text)
@@ -501,31 +483,20 @@ impl MkgWindow {
                         }
                     });
             });
+        });
         if clear {
             self.log.clear();
         }
     }
 
-    fn buttons_ui(&mut self, ui: &mut egui::Ui) {
+    fn buttons_ui(&mut self, ui: &mut egui::Ui, p: &theme::Palette) {
         ui.horizontal(|ui| {
-            let pack = egui::Button::new(
-                RichText::new(tr("Pack .mkg"))
-                    .size(13.5)
-                    .strong()
-                    .color(Color32::from_gray(12)),
-            )
-            .fill(ACCENT)
-            .corner_radius(8)
-            .min_size(egui::vec2(160.0, 34.0));
-            if ui.add(pack).clicked() {
+            if theme::primary_button(ui, p, &tr("Pack .mkg"), egui::vec2(160.0, 34.0)).clicked() {
                 self.run_pack();
             }
-            let validate_button =
-                egui::Button::new(RichText::new(tr("Validate output")).size(12.5))
-                    .fill(Color32::from_gray(30))
-                    .stroke(egui::Stroke::new(1.0, Color32::from_gray(60)))
-                    .min_size(egui::vec2(145.0, 34.0));
-            if ui.add(validate_button).clicked() {
+            if theme::accent_button(ui, p, &tr("Validate output"), egui::vec2(145.0, 34.0))
+                .clicked()
+            {
                 let Some(output) = self.output.clone() else {
                     self.push_log(tr("Choose an output file"), true);
                     return;
@@ -542,20 +513,9 @@ impl MkgWindow {
     }
 }
 
-fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
-    egui::Frame::NONE
-        .fill(BG_CARD)
-        .stroke(egui::Stroke::new(1.0, Color32::from_gray(52)))
-        .corner_radius(egui::CornerRadius::same(10))
-        .inner_margin(egui::Margin::symmetric(14, 12))
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            add(ui)
-        });
-}
-
 fn file_row(
     ui: &mut egui::Ui,
+    p: &theme::Palette,
     label: String,
     value: Option<&Path>,
     fallback: &str,
@@ -570,25 +530,19 @@ fn file_row(
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = gap;
         ui.add_sized(
-            [label_width, 26.0],
-            egui::Label::new(RichText::new(label).size(11.5).color(DIM)),
+            [label_width, theme::PATH_HEIGHT],
+            egui::Label::new(RichText::new(label).size(11.5).color(p.muted)),
         );
         let text = value
             .map(|path| path.display().to_string())
             .unwrap_or_else(|| fallback.to_owned());
-        let color = if value.is_some() {
-            Color32::from_gray(225)
-        } else {
-            Color32::from_gray(115)
-        };
-        ui.add_sized(
-            [path_width, 26.0],
-            egui::Label::new(RichText::new(text).size(11.5).color(color)).truncate(),
-        );
-        let button = egui::Button::new(RichText::new(button).size(11.5))
-            .fill(Color32::from_gray(30))
-            .stroke(egui::Stroke::new(1.0, Color32::from_gray(58)));
-        if ui.add_sized([button_width, 26.0], button).clicked() {
+        let response = theme::path_box(ui, p, path_width, &text, value.is_none());
+        if value.is_some() {
+            response.on_hover_text(text);
+        }
+        if theme::dark_button(ui, p, &button, egui::vec2(button_width, theme::PATH_HEIGHT))
+            .clicked()
+        {
             clicked = true;
         }
     });
@@ -597,34 +551,67 @@ fn file_row(
 
 fn channel_column(
     ui: &mut egui::Ui,
+    p: &theme::Palette,
     title: String,
     channels: std::ops::RangeInclusive<u8>,
     replace: &mut [bool; 16],
 ) {
-    ui.label(
-        RichText::new(title)
-            .size(10.8)
-            .color(Color32::from_gray(160)),
-    );
-    ui.add_space(3.0);
+    ui.label(RichText::new(title).size(10.8).color(p.muted));
+    ui.add_space(4.0);
     ui.spacing_mut().item_spacing.y = 2.0;
     for channel in channels {
         let index = channel as usize - 1;
         if channel == DRUM_CHANNEL {
-            let mut off = false;
-            ui.horizontal(|ui| {
-                ui.add_enabled(false, egui::Checkbox::new(&mut off, tr("Channel 10")));
-                ui.label(
-                    RichText::new(tr("Drums (always MIDI)"))
-                        .size(9.5)
-                        .color(Color32::from_gray(115)),
-                );
+            ui.add_enabled_ui(false, |ui| {
+                let mut off = false;
+                theme::checkbox(ui, p, &mut off, &tr("Channel 10"));
             });
         } else {
-            ui.checkbox(
+            theme::checkbox(
+                ui,
+                p,
                 &mut replace[index],
-                tr_args("Channel {}", &[&channel as &dyn std::fmt::Display]),
+                &tr_args("Channel {}", &[&channel as &dyn std::fmt::Display]),
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mkg_page_renders_with_theme() {
+        let ctx = egui::Context::default();
+        let mut raw = egui::RawInput::default();
+        raw.screen_rect = Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO,
+            egui::vec2(760.0, 640.0),
+        ));
+        let mut window = MkgWindow::new(None);
+        window.set_source(PathBuf::from(r"C:\Songs\demo.mid"));
+        window.replace[1] = true;
+        window.replace[10] = true;
+        window.push_log("demo.mid packed", false);
+        let mut output = ctx.run_ui(raw, |ui| {
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(theme::MKG.bg)
+                        .inner_margin(egui::Margin::symmetric(22, 14)),
+                )
+                .show(ui, |ui| window.content_ui(ui));
+        });
+        assert!(!output.shapes.is_empty());
+        for clipped in &output.shapes {
+            let rect = clipped.shape.visual_bounding_rect();
+            assert!(
+                !rect.is_finite()
+                    || (rect.left() >= -1.0 && rect.right() <= 761.0 && rect.bottom() <= 641.0),
+                "MKG page overflows: {rect:?}"
+            );
+        }
+        output.textures_delta.clear();
     }
 }

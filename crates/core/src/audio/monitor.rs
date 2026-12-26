@@ -3,10 +3,56 @@
 //! The audio callback writes with relaxed atomics; the UI reads a snapshot at
 //! its own pace. Nothing here locks, so the render callback never waits.
 
-use std::sync::atomic::{AtomicI16, AtomicU8, AtomicU16, Ordering};
+use std::sync::OnceLock;
+use std::sync::atomic::{AtomicI16, AtomicU8, AtomicU16, AtomicU64, Ordering};
+use std::time::Instant;
 
 pub const CHANNELS: usize = 16;
 pub const NOTES: usize = 128;
+
+/// Recent note events kept for the real-time drum/bass visualizers.
+const LIVE_NOTE_CAPACITY: usize = 2048;
+
+/// One actual note-on/note-off played by a stream, stamped on the monotonic
+/// live-visualizer clock. The key is already mapped/transposed.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct LiveNoteEvent {
+    pub at_us: u64,
+    pub channel: u8,
+    pub note: u8,
+    pub velocity: u8,
+    pub program: u8,
+    pub on: bool,
+}
+
+/// Reader position in a [`MidiMonitor`]'s live note-event ring.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct NoteEventCursor {
+    epoch: u64,
+    next: u64,
+    started: bool,
+}
+
+struct NoteEventSlot {
+    at_us: AtomicU64,
+    data: AtomicU64,
+}
+
+impl Default for NoteEventSlot {
+    fn default() -> Self {
+        Self {
+            at_us: AtomicU64::new(0),
+            data: AtomicU64::new(0),
+        }
+    }
+}
+
+/// Monotonic microsecond clock shared by audio producers and visualizer UI.
+pub fn live_note_time_us() -> u64 {
+    static ORIGIN: OnceLock<Instant> = OnceLock::new();
+    let origin = ORIGIN.get_or_init(Instant::now);
+    origin.elapsed().as_micros().min(u64::MAX as u128) as u64
+}
 
 /// Per-channel state shown by the MIDI Controller.
 pub struct MidiMonitor {
@@ -22,6 +68,11 @@ pub struct MidiMonitor {
     muted: AtomicU16,
     /// For each note, a bitmask of the channels currently sounding it.
     notes: [AtomicU16; NOTES],
+    /// Lock-free ring of recent note-ons/offs for real-time visualizers.
+    note_events: [NoteEventSlot; LIVE_NOTE_CAPACITY],
+    note_event_write: AtomicU64,
+    note_event_epoch: AtomicU64,
+    note_event_start: AtomicU64,
 }
 
 impl Default for MidiMonitor {
@@ -38,6 +89,10 @@ impl Default for MidiMonitor {
             velocity: std::array::from_fn(|_| AtomicU8::new(0)),
             muted: AtomicU16::new(0),
             notes: std::array::from_fn(|_| AtomicU16::new(0)),
+            note_events: std::array::from_fn(|_| NoteEventSlot::default()),
+            note_event_write: AtomicU64::new(0),
+            note_event_epoch: AtomicU64::new(0),
+            note_event_start: AtomicU64::new(0),
         }
     }
 }
@@ -81,13 +136,41 @@ impl MidiMonitor {
         if channel < CHANNELS as u8 && note < NOTES as u8 {
             self.notes[note as usize].fetch_or(1 << channel, Ordering::Relaxed);
             self.velocity[channel as usize].store(velocity.min(127), Ordering::Relaxed);
+            let program = self.program[channel as usize].load(Ordering::Relaxed);
+            self.push_live_note(channel, note, velocity.min(127), program, true);
         }
     }
 
     pub fn note_off(&self, channel: u8, note: u8) {
         if channel < CHANNELS as u8 && note < NOTES as u8 {
             self.notes[note as usize].fetch_and(!(1 << channel), Ordering::Relaxed);
+            let program = self.program[channel as usize].load(Ordering::Relaxed);
+            self.push_live_note(channel, note, 0, program, false);
         }
+    }
+
+    /// Record a played/mixed note for visualizers without changing the
+    /// controller's active-note state (used for MKG Live audio channels).
+    pub fn visual_note_event(&self, channel: u8, note: u8, velocity: u8, program: u8, on: bool) {
+        self.push_live_note(channel, note, velocity, program, on);
+    }
+
+    fn push_live_note(&self, channel: u8, note: u8, velocity: u8, program: u8, on: bool) {
+        if channel >= CHANNELS as u8 || note >= NOTES as u8 {
+            return;
+        }
+        let seq = self.note_event_write.load(Ordering::Relaxed);
+        let index = (seq as usize) % LIVE_NOTE_CAPACITY;
+        let data = u64::from(channel)
+            | (u64::from(note) << 8)
+            | (u64::from(velocity.min(127)) << 16)
+            | (u64::from(program.min(127)) << 24)
+            | (u64::from(on) << 63);
+        let slot = &self.note_events[index];
+        slot.data.store(data, Ordering::Relaxed);
+        slot.at_us.store(live_note_time_us(), Ordering::Relaxed);
+        self.note_event_write
+            .store(seq.wrapping_add(1), Ordering::Release);
     }
 
     pub fn set_volume(&self, channel: u8, value: u8) {
@@ -147,8 +230,12 @@ impl MidiMonitor {
         if channel >= CHANNELS as u8 {
             return;
         }
-        for note in &self.notes {
-            note.fetch_and(!(1 << channel), Ordering::Relaxed);
+        let bit = 1u16 << channel;
+        let program = self.program[channel as usize].load(Ordering::Relaxed);
+        for (note, value) in self.notes.iter().enumerate() {
+            if value.fetch_and(!bit, Ordering::Relaxed) & bit != 0 {
+                self.push_live_note(channel, note as u8, 0, program, false);
+            }
         }
         self.velocity[channel as usize].store(0, Ordering::Relaxed);
     }
@@ -161,6 +248,49 @@ impl MidiMonitor {
         for velocity in &self.velocity {
             velocity.store(0, Ordering::Relaxed);
         }
+        // Start a fresh live-note epoch so visualizers drop stale states.
+        let write = self.note_event_write.load(Ordering::Relaxed);
+        self.note_event_start.store(write, Ordering::Relaxed);
+        self.note_event_epoch.fetch_add(1, Ordering::Release);
+    }
+
+    /// Read new live note events into `out`. Returns `true` when the stream
+    /// reset (seek/stop/new song), meaning the caller should also clear its
+    /// visualizer state.
+    pub fn drain_live_notes(
+        &self,
+        cursor: &mut NoteEventCursor,
+        out: &mut Vec<LiveNoteEvent>,
+    ) -> bool {
+        let epoch = self.note_event_epoch.load(Ordering::Acquire);
+        let write = self.note_event_write.load(Ordering::Acquire);
+        let mut reset = false;
+        if !cursor.started || cursor.epoch != epoch {
+            cursor.started = true;
+            cursor.epoch = epoch;
+            cursor.next = self.note_event_start.load(Ordering::Relaxed);
+            reset = true;
+        }
+        if write.wrapping_sub(cursor.next) > LIVE_NOTE_CAPACITY as u64 {
+            cursor.next = write.wrapping_sub(LIVE_NOTE_CAPACITY as u64);
+        }
+        while cursor.next != write {
+            let seq = cursor.next;
+            let index = (seq as usize) % LIVE_NOTE_CAPACITY;
+            let slot = &self.note_events[index];
+            let data = slot.data.load(Ordering::Relaxed);
+            let at_us = slot.at_us.load(Ordering::Relaxed);
+            out.push(LiveNoteEvent {
+                at_us,
+                channel: (data & 0xFF) as u8,
+                note: ((data >> 8) & 0xFF) as u8,
+                velocity: ((data >> 16) & 0xFF) as u8,
+                program: ((data >> 24) & 0xFF) as u8,
+                on: (data >> 63) != 0,
+            });
+            cursor.next = seq.wrapping_add(1);
+        }
+        reset
     }
 
     /// Reset the channel state for a fresh song.
@@ -294,5 +424,57 @@ mod tests {
         assert_eq!(snapshot.notes[64], 0);
         assert_eq!(snapshot.velocity[3], 0);
         assert_eq!(snapshot.volume[3], 90);
+    }
+
+    #[test]
+    fn live_events_carry_mapped_notes_velocity_and_program() {
+        let monitor = MidiMonitor::default();
+        let mut cursor = NoteEventCursor::default();
+        let mut events = Vec::new();
+        monitor.set_program(2, 33);
+        monitor.note_on(2, 31, 100);
+        monitor.note_off(2, 31);
+        assert!(monitor.drain_live_notes(&mut cursor, &mut events));
+        assert_eq!(events.len(), 2);
+        assert!(events[0].on);
+        assert_eq!(events[0].channel, 2);
+        assert_eq!(events[0].note, 31);
+        assert_eq!(events[0].velocity, 100);
+        assert_eq!(events[0].program, 33);
+        assert!(!events[1].on);
+        assert_eq!(events[1].note, 31);
+        assert!(events[0].at_us <= events[1].at_us);
+
+        events.clear();
+        assert!(!monitor.drain_live_notes(&mut cursor, &mut events));
+        assert!(events.is_empty());
+    }
+
+    #[test]
+    fn live_events_reset_on_clear_and_release_muted_notes() {
+        let monitor = MidiMonitor::default();
+        let mut cursor = NoteEventCursor::default();
+        let mut events = Vec::new();
+        monitor.note_on(0, 60, 90);
+        monitor.note_on(1, 62, 80);
+        monitor.drain_live_notes(&mut cursor, &mut events);
+
+        events.clear();
+        monitor.clear_channel(0);
+        assert!(!monitor.drain_live_notes(&mut cursor, &mut events));
+        assert_eq!(events.len(), 1);
+        assert!(!events[0].on);
+        assert_eq!(events[0].channel, 0);
+        assert_eq!(events[0].note, 60);
+        assert_eq!(monitor.snapshot().notes[60], 0);
+
+        events.clear();
+        monitor.clear_notes();
+        assert!(monitor.drain_live_notes(&mut cursor, &mut events));
+        assert!(events.is_empty(), "pre-reset events must be dropped");
+        monitor.note_on(2, 31, 120);
+        assert!(!monitor.drain_live_notes(&mut cursor, &mut events));
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0].channel, 2);
     }
 }

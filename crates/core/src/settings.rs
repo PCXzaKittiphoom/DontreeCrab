@@ -1,5 +1,7 @@
 use std::collections::HashMap;
+use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result};
 use base64::Engine;
@@ -31,9 +33,9 @@ pub enum MixerStripDisplay {
     #[default]
     All,
     /// Only the instrument and drum strips the loaded song uses. The
-    /// metronome and MP3 strips stay visible because they are not MIDI
-    /// instrument channels; the MKG strip appears only while an MKG song is
-    /// loaded.
+    /// metronome, MP3, MP4 and SFX strips stay visible because they are not
+    /// MIDI instrument channels; the MKG strip appears only while an MKG song
+    /// is loaded.
     UsedBySong,
 }
 
@@ -130,6 +132,28 @@ impl MultiSoundfontPreset {
             Self::ThaiMusic => "Thai Music",
         }
     }
+
+    /// Stable ASCII key used by the remote-control page and settings JSON.
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::General => "general",
+            Self::LukThung => "luk_thung",
+            Self::LukKrung => "luk_krung",
+            Self::PueaCheewit => "puea_cheewit",
+            Self::Sixties => "sixties",
+            Self::International => "international",
+            Self::Rock => "rock",
+            Self::Remix => "remix",
+            Self::LamSing => "lam_sing",
+            Self::Jazz => "jazz",
+            Self::ThaiMusic => "thai_music",
+        }
+    }
+
+    /// Looks up a preset by its [`Self::key`].
+    pub fn from_key(key: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|preset| preset.key() == key)
+    }
 }
 
 /// SoundFont pool and group mapping for one Multi SoundFont preset.
@@ -201,6 +225,24 @@ pub enum OutputLineMode {
     MonoLeft,
     /// The right signal on the device's second output channel.
     MonoRight,
+    /// RL + RR on the device's rear surround pair.
+    StereoRear,
+    /// The left signal on the device's rear-left output channel.
+    MonoRearLeft,
+    /// The right signal on the device's rear-right output channel.
+    MonoRearRight,
+    /// FC + SW on the device's centre and subwoofer channels.
+    StereoCenterSub,
+    /// The left signal on the device's centre output channel.
+    MonoCenter,
+    /// The right signal on the device's subwoofer output channel.
+    MonoSubwoofer,
+    /// SL + SR on the device's side surround pair.
+    StereoSide,
+    /// The left signal on the device's side-left output channel.
+    MonoSideLeft,
+    /// The right signal on the device's side-right output channel.
+    MonoSideRight,
 }
 
 impl OutputLineMode {
@@ -210,7 +252,21 @@ impl OutputLineMode {
             Self::Stereo => "Stereo Front",
             Self::MonoLeft => "Mono Front Left",
             Self::MonoRight => "Mono Front Right",
+            Self::StereoRear => "Stereo Rear",
+            Self::MonoRearLeft => "Mono Rear Left",
+            Self::MonoRearRight => "Mono Rear Right",
+            Self::StereoCenterSub => "Stereo Center/Sub",
+            Self::MonoCenter => "Mono Center",
+            Self::MonoSubwoofer => "Mono Subwoofer",
+            Self::StereoSide => "Stereo Side",
+            Self::MonoSideLeft => "Mono Side Left",
+            Self::MonoSideRight => "Mono Side Right",
         }
+    }
+
+    /// Whether this placement uses a 7.1 channel beyond the front stereo pair.
+    pub fn uses_surround_channels(self) -> bool {
+        !matches!(self, Self::Stereo | Self::MonoLeft | Self::MonoRight)
     }
 }
 
@@ -357,6 +413,100 @@ pub enum BackgroundStyle {
     /// when no file is selected.
     #[default]
     Image,
+    /// A timed slideshow of the user's background images.
+    Slideshow,
+    /// A looping video decoded by the bundled FFmpeg sidecar.
+    Video,
+    /// A stage-top DMX light visualizer driven by the song's bars/energy.
+    Dmx,
+    /// A studio drum-kit visualizer driven by the song's MIDI drum notes.
+    DrumKit,
+}
+
+/// Fixture drawn in the DMX background.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum DmxFixtureStyle {
+    /// Moving-head spotlights with sweeping beams.
+    #[default]
+    MovingHead,
+    /// Hanging par-can / LED lamps with a soft glow.
+    ParCan,
+}
+
+/// How DMX fixture colours change across the show.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum DmxColorMode {
+    /// All fixtures use the primary colour.
+    Solid,
+    /// Swap between primary and secondary on every bar.
+    PerBar,
+    /// Blend from primary on the left to secondary on the right.
+    #[default]
+    Gradient,
+}
+
+/// How often the DMX brightness follows the song energy.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum DmxStep {
+    /// One brightness step per bar.
+    #[default]
+    Bar,
+    /// Two brightness steps per bar.
+    HalfBar,
+}
+
+/// How a Video background is fitted/scaled behind the lyrics.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum VideoAspect {
+    /// Native source aspect, cover-fill and crop overflow (default).
+    #[default]
+    Auto,
+    /// Native source aspect, show the whole frame (letterbox / pillarbox).
+    Fit,
+    /// Largest 16:9 box, video fitted inside.
+    Ratio16x9,
+    /// Largest 4:3 box, video fitted inside.
+    Ratio4x3,
+    /// Largest 1:1 box, video fitted inside.
+    Ratio1x1,
+    /// Largest 21:9 box, video fitted inside.
+    Ratio21x9,
+    /// Largest 9:16 box, video fitted inside.
+    Ratio9x16,
+    /// Fill the whole area, ignoring the source aspect.
+    Stretch,
+}
+
+impl VideoAspect {
+    /// Every aspect choice in menu order.
+    pub const ALL: [Self; 8] = [
+        Self::Auto,
+        Self::Fit,
+        Self::Ratio16x9,
+        Self::Ratio4x3,
+        Self::Ratio1x1,
+        Self::Ratio21x9,
+        Self::Ratio9x16,
+        Self::Stretch,
+    ];
+
+    /// Message id used by the UI (translated in `locales/`).
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Auto => "Auto (Cover)",
+            Self::Fit => "Fit / Original",
+            Self::Ratio16x9 => "16:9",
+            Self::Ratio4x3 => "4:3",
+            Self::Ratio1x1 => "1:1",
+            Self::Ratio21x9 => "21:9",
+            Self::Ratio9x16 => "9:16",
+            Self::Stretch => "Stretch",
+        }
+    }
 }
 
 /// How the moving karaoke cursor is drawn.
@@ -375,8 +525,23 @@ pub enum FontStyle {
     #[default]
     Regular,
     Bold,
-    /// Use the external font stored in [`Settings::lyric_font`].
+    /// Use the external font stored in [`Settings::lyric_font`] or
+    /// [`Settings::message_font`] depending on where it is selected.
     Custom,
+    /// Use a font installed in the operating system, stored in
+    /// [`Settings::lyric_installed_font`] or
+    /// [`Settings::message_installed_font`] depending on where it is selected.
+    Installed,
+}
+
+/// How the Send message overlay animates each line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum MessageMode {
+    #[default]
+    Normal,
+    Blink,
+    Scroll,
 }
 
 /// One mixer strip (channel, Insert bus or send return) as saved in
@@ -506,7 +671,7 @@ impl MixerFxState {
         }
     }
 
-    fn sanitise(&mut self) {
+    pub(crate) fn sanitise(&mut self) {
         let defaults = MixerFxState::default();
         while self.bands.len() < 4 {
             let index = self.bands.len().min(3);
@@ -642,11 +807,14 @@ impl MixerSendFxState {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct MixerPluginState {
-    /// Absolute path to the plug-in DLL or VST3 module.
+    /// Absolute path to the plug-in DLL or VST3 module. Empty for stock FX.
     pub path: String,
-    /// `vst2` or `vst3`; lets a moved plug-in be matched without the path.
+    /// `vst2`, `vst3` or `stock`; lets a moved plug-in be matched without the path.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Stable id of a built-in DontreeCrab stock plug-in (e.g. `dc-reverb`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stock_id: Option<String>,
     /// File name of the plug-in (without the folder).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub file_name: Option<String>,
@@ -680,6 +848,11 @@ pub struct MixerPluginState {
 pub const MAX_PLUGIN_STATE_BYTES: usize = 32 * 1024 * 1024;
 
 impl MixerPluginState {
+    /// True when this entry is a built-in DontreeCrab stock effect.
+    pub fn is_stock(&self) -> bool {
+        self.stock_id.is_some() || self.format.as_deref() == Some(crate::audio::stock::STOCK_FORMAT)
+    }
+
     /// Upper-case and validate a VST3 class id. A malformed id falls back to
     /// the module's default class instead of failing every load.
     fn sanitise_class_id(id: &mut Option<String>) {
@@ -703,13 +876,38 @@ impl MixerPluginState {
         trim(&mut self.file_name);
         trim(&mut self.name);
         trim(&mut self.vendor);
+        if let Some(id) = &mut self.stock_id {
+            let cleaned: String = id
+                .trim()
+                .chars()
+                .filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-' || *ch == '_')
+                .take(64)
+                .collect::<String>()
+                .to_ascii_lowercase();
+            *id = cleaned;
+            if id.is_empty() {
+                self.stock_id = None;
+            }
+        }
         Self::sanitise_class_id(&mut self.class_id);
         Self::sanitise_class_id(&mut self.uid);
         if let Some(format) = &mut self.format {
             *format = format.to_ascii_lowercase();
-            if *format != "vst2" && *format != "vst3" {
+            if *format != "vst2" && *format != "vst3" && *format != "stock" {
                 self.format = None;
             }
+        }
+        if self.stock_id.is_some() {
+            self.format = Some("stock".to_owned());
+            self.path.clear();
+            self.class_id = None;
+            self.uid = None;
+            self.unique_id = None;
+            self.bits = None;
+            self.file_name = None;
+            self.state = None;
+        } else if self.format.as_deref() == Some("stock") {
+            self.format = None;
         }
         if self.bits.is_some_and(|bits| bits != 32 && bits != 64) {
             self.bits = None;
@@ -745,10 +943,23 @@ impl MixerPluginState {
             _ => self.state = None,
         }
     }
+
+    /// Clamps the entry's identity, parameter list and state blob.
+    pub(crate) fn sanitise(&mut self) {
+        self.path = self.path.trim().to_owned();
+        self.sanitise_identity();
+        self.parameters
+            .truncate(crate::audio::MIXER_VST_MAX_PARAMETERS);
+        for value in &mut self.parameters {
+            if !value.is_finite() {
+                *value = 0.0;
+            }
+        }
+    }
 }
 
 /// Version written to a saved mixer-settings file.
-pub const MIXER_PRESET_VERSION: u32 = 5;
+pub const MIXER_PRESET_VERSION: u32 = 6;
 
 /// A complete mixer setup that can be saved to and loaded from its own JSON
 /// file. It mirrors every adjustable control of the mixer window, including
@@ -783,6 +994,8 @@ pub struct MixerPreset {
     pub plugins: Vec<Vec<MixerPluginState>>,
     pub vsti: Vec<MixerPluginState>,
     pub vsti_names: Vec<String>,
+    /// Per-strip icon choices for the mixer (empty = default icon).
+    pub strip_icons: Vec<String>,
     pub plugin_bypass: Vec<bool>,
     pub lock_bass: bool,
     pub lock_bass_program: u32,
@@ -825,6 +1038,7 @@ impl Default for MixerPreset {
             plugins: vec![Vec::new(); crate::audio::MIXER_FX_TARGETS],
             vsti: vec![MixerPluginState::default(); crate::audio::MIXER_VSTI],
             vsti_names: vec![String::new(); crate::audio::MIXER_VSTI],
+            strip_icons: vec![String::new(); crate::audio::MIXER_ICON_SLOTS],
             plugin_bypass: vec![false; crate::audio::MIXER_FX_TARGETS],
             lock_bass: false,
             lock_bass_program: 34,
@@ -979,8 +1193,7 @@ impl MixerPreset {
         }
         const OLD_BUSES: usize = 8;
         // Channel count before the three GTMID guitar strips were appended.
-        const BASE_CHANNELS: usize =
-            crate::audio::MIXER_CHANNELS - crate::audio::MIXER_GTMID_LAYERS;
+        const BASE_CHANNELS: usize = crate::audio::MIXER_GTMID_BASE;
         if old_version < 4 {
             const PRE_SFX_FX: usize =
                 crate::audio::MIXER_STRIPS + 3 + OLD_BUSES + crate::audio::MIXER_SENDS + 1;
@@ -1038,6 +1251,23 @@ impl MixerPreset {
                 }
             }
         }
+        if old_version < 6 {
+            // The MP4 audio strip is appended to the channel list, shifting
+            // every bus/send/master FX entry and mixer icon slot by one.
+            const LEGACY_CHANNELS: usize = crate::audio::MIXER_CHANNELS - 1;
+            const LEGACY_FX_TARGETS: usize =
+                LEGACY_CHANNELS + crate::audio::MIXER_BUSES + crate::audio::MIXER_SENDS + 1;
+            if self.fx.len() == LEGACY_FX_TARGETS {
+                self.fx
+                    .insert(crate::audio::MIXER_MP4, MixerFxState::default());
+                self.plugins.insert(crate::audio::MIXER_MP4, Vec::new());
+                self.plugin_bypass.insert(crate::audio::MIXER_MP4, false);
+            }
+            if self.strip_icons.len() == LEGACY_FX_TARGETS {
+                self.strip_icons
+                    .insert(crate::audio::MIXER_MP4, String::new());
+            }
+        }
         self.fx
             .resize(crate::audio::MIXER_FX_TARGETS, MixerFxState::default());
         self.plugins
@@ -1054,20 +1284,11 @@ impl MixerPreset {
         }
 
         for chain in &mut self.plugins {
-            chain.retain(|plugin| !plugin.path.trim().is_empty());
-            chain.truncate(crate::audio::MIXER_PLUGIN_SLOTS);
-            for plugin in chain {
-                plugin.path = plugin.path.trim().to_owned();
-                plugin.sanitise_identity();
-                plugin
-                    .parameters
-                    .truncate(crate::audio::MIXER_VST_MAX_PARAMETERS);
-                for value in &mut plugin.parameters {
-                    if !value.is_finite() {
-                        *value = 0.0;
-                    }
-                }
+            for plugin in chain.iter_mut() {
+                plugin.sanitise();
             }
+            chain.retain(|plugin| !plugin.path.is_empty() || plugin.is_stock());
+            chain.truncate(crate::audio::MIXER_PLUGIN_SLOTS);
         }
         self.vsti
             .resize(crate::audio::MIXER_VSTI, MixerPluginState::default());
@@ -1076,21 +1297,17 @@ impl MixerPreset {
                 *plugin = MixerPluginState::default();
                 continue;
             }
-            plugin.path = plugin.path.trim().to_owned();
-            plugin.sanitise_identity();
-            plugin
-                .parameters
-                .truncate(crate::audio::MIXER_VST_MAX_PARAMETERS);
-            for value in &mut plugin.parameters {
-                if !value.is_finite() {
-                    *value = 0.0;
-                }
-            }
+            plugin.sanitise();
         }
         self.vsti_names
             .resize(crate::audio::MIXER_VSTI, String::new());
         for name in &mut self.vsti_names {
             *name = name.trim().chars().take(24).collect();
+        }
+        self.strip_icons
+            .resize(crate::audio::MIXER_ICON_SLOTS, String::new());
+        for icon in &mut self.strip_icons {
+            *icon = icon.trim().chars().take(80).collect();
         }
 
         self.lock_bass_program = self.lock_bass_program.clamp(1, 128);
@@ -1115,6 +1332,162 @@ pub struct SongOverride {
     pub lyric_offset_ms: Option<i32>,
 }
 
+/// Advance playback settings chosen from the song search popup (the `\` box).
+///
+/// Stored separately from [`SongOverride`] so the MP3 layout/delay dialog and
+/// its Clear override button keep their existing scope.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct SongPreset {
+    /// Semitone shift applied to the song when it starts, `None` = original key.
+    #[serde(default)]
+    pub transpose: Option<i32>,
+    /// Target BPM when the song starts, `None` = the song's own tempo.
+    #[serde(default)]
+    pub bpm: Option<u32>,
+    /// 1-based first bar to play, `None` = bar 1.
+    #[serde(default)]
+    pub start_bar: Option<u32>,
+    /// 1-based last bar to play (inclusive), `None` = through the song end.
+    #[serde(default)]
+    pub end_bar: Option<u32>,
+}
+
+impl SongPreset {
+    pub fn is_empty(&self) -> bool {
+        self.transpose.is_none()
+            && self.bpm.is_none()
+            && self.start_bar.is_none()
+            && self.end_bar.is_none()
+    }
+}
+
+/// Hex colours of the application interface theme (Settings-style windows,
+/// dialogs, menus and the mixer), independent from background/lyrics colours.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ThemeColors {
+    pub bg: String,
+    pub sidebar: String,
+    pub card: String,
+    pub control: String,
+    pub control_hover: String,
+    pub input: String,
+    pub border: String,
+    pub border_strong: String,
+    pub text: String,
+    pub muted: String,
+    pub accent: String,
+    pub accent_soft: String,
+    pub accent_ink: String,
+    pub blue: String,
+    pub error: String,
+    pub table_header: String,
+    pub row_alt: String,
+    pub selected: String,
+}
+
+impl Default for ThemeColors {
+    fn default() -> Self {
+        Self {
+            bg: "#08090B".to_owned(),
+            sidebar: "#0C0D10".to_owned(),
+            card: "#14161A".to_owned(),
+            control: "#1B1E23".to_owned(),
+            control_hover: "#25292F".to_owned(),
+            input: "#0D0F12".to_owned(),
+            border: "#2D3137".to_owned(),
+            border_strong: "#464D54".to_owned(),
+            text: "#F2F4EE".to_owned(),
+            muted: "#9AA198".to_owned(),
+            accent: "#B4FF46".to_owned(),
+            accent_soft: "#5C8428".to_owned(),
+            accent_ink: "#0C1606".to_owned(),
+            blue: "#56A0FF".to_owned(),
+            error: "#EB6E6E".to_owned(),
+            table_header: "#1E2126".to_owned(),
+            row_alt: "#111317".to_owned(),
+            selected: "#2A381A".to_owned(),
+        }
+    }
+}
+
+/// Adjustable values of one interface theme.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ThemeValues {
+    pub colors: ThemeColors,
+    /// Corner radius of themed controls/cards in pixels (4..=16).
+    pub corner_radius: u8,
+    /// Opacity of themed window/card backgrounds (0.70..=1.0).
+    pub panel_opacity: f32,
+}
+
+impl Default for ThemeValues {
+    fn default() -> Self {
+        Self {
+            colors: ThemeColors::default(),
+            corner_radius: 8,
+            panel_opacity: 1.0,
+        }
+    }
+}
+
+/// A user-saved interface theme preset.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ThemePreset {
+    pub name: String,
+    pub theme: ThemeValues,
+}
+
+/// Currently active interface theme and its editable values.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UiThemeSettings {
+    /// Built-in id (`lime-dark`...), `user:<name>` or `custom`.
+    pub active: String,
+    pub current: ThemeValues,
+}
+
+impl Default for UiThemeSettings {
+    fn default() -> Self {
+        Self {
+            active: "lime-dark".to_owned(),
+            current: ThemeValues::default(),
+        }
+    }
+}
+
+impl ThemeValues {
+    /// Normalise every colour and clamp the numeric values in place.
+    pub fn sanitise(&mut self) {
+        let defaults = ThemeColors::default();
+        normalise_hex(&mut self.colors.bg, &defaults.bg);
+        normalise_hex(&mut self.colors.sidebar, &defaults.sidebar);
+        normalise_hex(&mut self.colors.card, &defaults.card);
+        normalise_hex(&mut self.colors.control, &defaults.control);
+        normalise_hex(&mut self.colors.control_hover, &defaults.control_hover);
+        normalise_hex(&mut self.colors.input, &defaults.input);
+        normalise_hex(&mut self.colors.border, &defaults.border);
+        normalise_hex(&mut self.colors.border_strong, &defaults.border_strong);
+        normalise_hex(&mut self.colors.text, &defaults.text);
+        normalise_hex(&mut self.colors.muted, &defaults.muted);
+        normalise_hex(&mut self.colors.accent, &defaults.accent);
+        normalise_hex(&mut self.colors.accent_soft, &defaults.accent_soft);
+        normalise_hex(&mut self.colors.accent_ink, &defaults.accent_ink);
+        normalise_hex(&mut self.colors.blue, &defaults.blue);
+        normalise_hex(&mut self.colors.error, &defaults.error);
+        normalise_hex(&mut self.colors.table_header, &defaults.table_header);
+        normalise_hex(&mut self.colors.row_alt, &defaults.row_alt);
+        normalise_hex(&mut self.colors.selected, &defaults.selected);
+        self.corner_radius = self.corner_radius.clamp(4, 16);
+        if !self.panel_opacity.is_finite() {
+            self.panel_opacity = 1.0;
+        }
+        self.panel_opacity = self.panel_opacity.clamp(0.70, 1.0);
+    }
+}
+
 /// User preferences, stored as JSON in the platform config directory
 /// (`%APPDATA%\DontreeCrab\DontreeCrab\config\settings.json` on Windows).
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1124,15 +1497,40 @@ pub struct Settings {
     pub transpose: i32,
     /// UI language code, or `auto` to follow the operating system.
     pub language: String,
+    /// LAN remote control server enabled (off by default).
+    pub remote_enabled: bool,
+    /// TCP port of the LAN remote control server.
+    pub remote_port: u16,
+    /// Random access token required by the LAN remote control URL.
+    pub remote_token: String,
+    /// Salt used to hash the controller PIN (hex; empty = no PIN set).
+    pub remote_controller_pin_salt: String,
+    /// SHA-256 based hash of the controller PIN (hex; empty = no PIN set).
+    pub remote_controller_pin_hash: String,
     /// UI scale: 0 = automatic (fit the 1366x768 design canvas), otherwise
     /// 0.5-2.0. Ctrl+plus / Ctrl+minus set an explicit value.
     pub ui_zoom: f32,
+    /// Font style of the application interface. `Regular` and `Bold` use the
+    /// bundled Sarabun faces; `Custom` uses `ui_font` and `Installed` uses
+    /// `ui_installed_font`.
+    pub ui_font_style: FontStyle,
+    /// External font file used when `ui_font_style` is `Custom`.
+    pub ui_font: Option<PathBuf>,
+    /// Installed system font file used when `ui_font_style` is `Installed`.
+    pub ui_installed_font: Option<PathBuf>,
     /// Shifts the karaoke lyric timeline of decoded (MP3) songs, in
     /// milliseconds. Positive shows the lyrics later.
     pub mp3_lyric_offset_ms: i32,
     /// Per-song playback overrides, keyed by `song_override_key(path)`.
     #[serde(default)]
     pub song_overrides: std::collections::BTreeMap<String, SongOverride>,
+    /// Per-song key/BPM/bar pre-sets chosen in song search.
+    #[serde(default)]
+    pub song_presets: std::collections::BTreeMap<String, SongPreset>,
+    /// Active interface theme and its adjustable values.
+    pub ui_theme: UiThemeSettings,
+    /// User-saved interface theme presets.
+    pub ui_theme_presets: Vec<ThemePreset>,
     /// Recently played files, newest first.
     #[serde(default)]
     pub recent_songs: Vec<PathBuf>,
@@ -1158,6 +1556,10 @@ pub struct Settings {
     pub chord_display: bool,
     /// Top-left of the chord panel as a fraction of the central area.
     pub chord_panel_pos: Option<[f32; 2]>,
+    /// Show the floating bass-guitar visualizer popup (F9).
+    pub bass_visualizer_open: bool,
+    /// Top-left of the bass visualizer as a fraction of the central area.
+    pub bass_panel_pos: Option<[f32; 2]>,
     /// Scale factor for the karaoke lyric font (1.0 = default).
     pub font_scale: f32,
     /// Outline thickness multiplier for the lyrics (1.0 = 100%).
@@ -1169,16 +1571,90 @@ pub struct Settings {
     pub lyric_font_style: FontStyle,
     /// External font file used when `lyric_font_style` is `Custom`.
     pub lyric_font: Option<PathBuf>,
+    /// Installed system font file used when `lyric_font_style` is `Installed`.
+    pub lyric_installed_font: Option<PathBuf>,
+    /// Multiline text for the Send message overlay (one line is shown at a
+    /// time, looping while it is playing).
+    pub message_text: String,
+    /// Font style for the Send message overlay, separate from the lyric font.
+    pub message_font_style: FontStyle,
+    /// External font file used when `message_font_style` is `Custom`.
+    pub message_font: Option<PathBuf>,
+    /// Installed system font file used when `message_font_style` is
+    /// `Installed`.
+    pub message_installed_font: Option<PathBuf>,
+    /// Base font size of the Send message overlay, in egui points.
+    pub message_font_size: f32,
+    /// `#RRGGBB` fill and outline colours of the Send message overlay.
+    pub message_text_color: String,
+    pub message_edge_color: String,
+    /// Display mode of the Send message overlay.
+    pub message_mode: MessageMode,
+    /// Seconds each line stays on screen in Normal mode.
+    pub message_normal_seconds: u32,
+    /// Blink mode: total seconds per line and blinks per line.
+    pub message_blink_seconds: u32,
+    pub message_blink_count: u32,
+    /// Scroll mode: seconds for one right-to-left pass and passes per line.
+    pub message_scroll_seconds: u32,
+    pub message_scroll_count: u32,
+    /// Show the next playlist entry near the end of the current song.
+    pub message_show_next_song: bool,
+    /// Trigger the next-song message during the last this-many seconds.
+    pub message_next_song_seconds: u32,
     /// Dimming of the upcoming lyric line in percent (0 = fully bright,
     /// 50 = dimmest allowed).
     pub lyric_depth: f32,
     /// `#RRGGBB` colour behind the karaoke lyrics.
     pub background_color: String,
+    /// `#RRGGBB` lit colour of the Mixer and MIDI Controller meter LEDs.
+    pub meter_color: String,
     /// Colour fill or an external image behind the lyrics.
     pub background_style: BackgroundStyle,
+    /// Show extra percussion (congas, bongos, timbales, bar chimes and
+    /// tambourine) beside the Drum Kit background visualizer.
+    pub drum_kit_percussion: bool,
+    /// Show Thai chab and ching cymbals to the left of the Drum Kit
+    /// background visualizer.
+    pub drum_kit_thai: bool,
     /// External image drawn behind the lyrics when `background_style` is
     /// `Image`; it is scaled to the window.
     pub background_image: Option<PathBuf>,
+    /// Images played in order (or shuffled) when `background_style` is
+    /// `Slideshow`.
+    pub background_slideshow: Vec<PathBuf>,
+    /// Seconds each slideshow image stays on screen (3..=600).
+    pub background_slideshow_interval: u32,
+    /// Randomise the slideshow order.
+    pub background_slideshow_shuffle: bool,
+    /// Fade between slideshow images instead of cutting.
+    pub background_slideshow_crossfade: bool,
+    /// Crossfade duration in seconds (0.2..=3.0).
+    pub background_slideshow_crossfade_seconds: f32,
+    /// Video played behind the lyrics when `background_style` is `Video`.
+    pub background_video: Option<PathBuf>,
+    /// Loop the background video (off = hold the last frame).
+    pub background_video_loop: bool,
+    /// How the background video is fitted/scaled behind the lyrics.
+    pub background_video_aspect: VideoAspect,
+    /// Fixture style drawn when `background_style` is `Dmx`.
+    pub dmx_fixture_style: DmxFixtureStyle,
+    /// Colour behaviour of the DMX lights.
+    pub dmx_color_mode: DmxColorMode,
+    /// Brightness step of the DMX lights (bar or half bar).
+    pub dmx_step: DmxStep,
+    /// `#RRGGBB` primary DMX light colour.
+    pub dmx_primary_color: String,
+    /// `#RRGGBB` secondary DMX light colour (per-bar swap / gradient).
+    pub dmx_secondary_color: String,
+    /// Master DMX brightness percentage (0..=100).
+    pub dmx_brightness: u8,
+    /// Base glow percentage at the quietest bars (0..=100).
+    pub dmx_base_glow: u8,
+    /// Song-energy response percentage (25..=200).
+    pub dmx_sensitivity: u8,
+    /// Fade time between brightness steps, in milliseconds (0..=1000).
+    pub dmx_fade_ms: u32,
     /// Seconds the action readouts (VOL/KEY/BPM/UI/FONT) stay visible.
     /// 0 hides them immediately.
     pub indicator_seconds: u32,
@@ -1217,6 +1693,10 @@ pub struct Settings {
     pub fullscreen: bool,
     /// Show the separate display-only window on another monitor.
     pub dual_screen: bool,
+    /// Show the current MP4 song's own video on both the main and secondary
+    /// displays while dual screen is active. Default is secondary only.
+    #[serde(default)]
+    pub song_video_both_screens: bool,
     /// Device name of the monitor carrying the control window, if chosen.
     pub control_monitor: Option<String>,
     /// Device name of the monitor carrying the secondary display.
@@ -1241,6 +1721,8 @@ pub struct Settings {
     pub gtmid_folder: Option<PathBuf>,
     /// Folder root for karaoke `.mp3` files.
     pub mp3_folder: Option<PathBuf>,
+    /// Folder root for `.mp4` files.
+    pub mp4_folder: Option<PathBuf>,
     /// `#RRGGBB` colours for the unsung lyrics and the karaoke cursor.
     pub lyric_text_color: String,
     pub lyric_edge_color: String,
@@ -1354,6 +1836,9 @@ pub struct Settings {
     pub mixer_vsti: Vec<MixerPluginState>,
     /// Custom names for the VSTi strips (empty = use the plug-in name).
     pub mixer_vsti_names: Vec<String>,
+    /// Per-strip icon choices for the mixer (empty = default icon;
+    /// `MIXER_ICON_SLOTS` entries: channels, Insert buses, sends, master).
+    pub mixer_strip_icons: Vec<String>,
     /// Bypass switch of every plug-in chain (`MIXER_FX_TARGETS` entries).
     pub mixer_plugin_bypass: Vec<bool>,
     /// Show all instrument/drum strips, or only the ones the song uses.
@@ -1379,6 +1864,8 @@ pub struct Settings {
     pub metronome_hihat: bool,
     pub metronome_first: u32,
     pub metronome_other: u32,
+    /// Drum-note humanize settings (off by default).
+    pub humanize: crate::audio::HumanizeOptions,
 }
 
 impl Default for Settings {
@@ -1387,9 +1874,20 @@ impl Default for Settings {
             volume: 0.7,
             transpose: 0,
             language: "auto".to_owned(),
+            remote_enabled: false,
+            remote_port: 3939,
+            remote_token: String::new(),
+            remote_controller_pin_salt: String::new(),
+            remote_controller_pin_hash: String::new(),
             ui_zoom: 0.0,
+            ui_font_style: FontStyle::Regular,
+            ui_font: None,
+            ui_installed_font: None,
             mp3_lyric_offset_ms: 0,
             song_overrides: std::collections::BTreeMap::new(),
+            song_presets: std::collections::BTreeMap::new(),
+            ui_theme: UiThemeSettings::default(),
+            ui_theme_presets: Vec::new(),
             recent_songs: Vec::new(),
             soundfont: None,
             multi_soundfont_preset: MultiSoundfontPreset::default(),
@@ -1402,6 +1900,8 @@ impl Default for Settings {
             melo_muted: false,
             chord_display: false,
             chord_panel_pos: None,
+            bass_visualizer_open: false,
+            bass_panel_pos: None,
             font_scale: 1.0,
             lyric_edge_size: 1.0,
             lyric_distance: 1.0,
@@ -1409,10 +1909,46 @@ impl Default for Settings {
             cursor_visibility: CursorVisibility::ModernUpper,
             lyric_font_style: FontStyle::Regular,
             lyric_font: None,
+            lyric_installed_font: None,
+            message_text: String::new(),
+            message_font_style: FontStyle::Regular,
+            message_font: None,
+            message_installed_font: None,
+            message_font_size: 48.0,
+            message_text_color: "#FFFFFF".to_owned(),
+            message_edge_color: "#000000".to_owned(),
+            message_mode: MessageMode::Normal,
+            message_normal_seconds: 4,
+            message_blink_seconds: 4,
+            message_blink_count: 3,
+            message_scroll_seconds: 4,
+            message_scroll_count: 1,
+            message_show_next_song: false,
+            message_next_song_seconds: 90,
             lyric_depth: 0.0,
             background_color: "#000000".to_owned(),
+            meter_color: "#B4FF46".to_owned(),
             background_style: BackgroundStyle::Image,
+            drum_kit_percussion: false,
+            drum_kit_thai: false,
             background_image: None,
+            background_slideshow: Vec::new(),
+            background_slideshow_interval: 15,
+            background_slideshow_shuffle: true,
+            background_slideshow_crossfade: true,
+            background_slideshow_crossfade_seconds: 0.8,
+            background_video: None,
+            background_video_loop: true,
+            background_video_aspect: VideoAspect::Auto,
+            dmx_fixture_style: DmxFixtureStyle::MovingHead,
+            dmx_color_mode: DmxColorMode::Gradient,
+            dmx_step: DmxStep::Bar,
+            dmx_primary_color: "#B4FF46".to_owned(),
+            dmx_secondary_color: "#FF8C42".to_owned(),
+            dmx_brightness: 100,
+            dmx_base_glow: 15,
+            dmx_sensitivity: 100,
+            dmx_fade_ms: 300,
             indicator_seconds: 5,
             playlist_seconds: 10,
             show_song_info: true,
@@ -1430,6 +1966,7 @@ impl Default for Settings {
             show_splash: true,
             fullscreen: false,
             dual_screen: false,
+            song_video_both_screens: false,
             control_monitor: None,
             display_monitor: None,
             lyrics_screen: ScreenChoice::Main,
@@ -1443,6 +1980,7 @@ impl Default for Settings {
             mkg_folder: None,
             gtmid_folder: None,
             mp3_folder: None,
+            mp4_folder: None,
             lyric_text_color: "#FFFFFF".to_owned(),
             lyric_edge_color: "#000000".to_owned(),
             cursor_text_color: "#0000FF".to_owned(),
@@ -1494,7 +2032,7 @@ impl Default for Settings {
                 .collect(),
             mixer_send_volume: vec![100.0; crate::audio::MIXER_SENDS],
             mixer_strips: vec![MixerStripState::default(); crate::audio::MIXER_CHANNELS],
-            mixer_order_version: 5,
+            mixer_order_version: 6,
             mixer_buses: vec![MixerStripState::default(); crate::audio::MIXER_BUSES],
             mixer_send_mutes: vec![false; crate::audio::MIXER_SENDS],
             mixer_send_pans: vec![0.0; crate::audio::MIXER_SENDS],
@@ -1503,6 +2041,7 @@ impl Default for Settings {
             mixer_plugins: vec![Vec::new(); crate::audio::MIXER_FX_TARGETS],
             mixer_vsti: vec![MixerPluginState::default(); crate::audio::MIXER_VSTI],
             mixer_vsti_names: vec![String::new(); crate::audio::MIXER_VSTI],
+            mixer_strip_icons: vec![String::new(); crate::audio::MIXER_ICON_SLOTS],
             mixer_plugin_bypass: vec![false; crate::audio::MIXER_FX_TARGETS],
             mixer_strip_display: MixerStripDisplay::All,
             mixer_automation: HashMap::new(),
@@ -1518,6 +2057,7 @@ impl Default for Settings {
             metronome_hihat: false,
             metronome_first: 75,
             metronome_other: 76,
+            humanize: crate::audio::HumanizeOptions::default(),
         }
     }
 }
@@ -1555,9 +2095,15 @@ impl Settings {
         let Some(path) = Self::config_path() else {
             return Self::default();
         };
-        let text = std::fs::read_to_string(&path).ok().or_else(|| {
-            Self::legacy_config_path().and_then(|legacy| std::fs::read_to_string(legacy).ok())
-        });
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => Some(text),
+            Err(error) => {
+                if error.kind() != std::io::ErrorKind::NotFound {
+                    log_settings_error(&path, &format!("reading {}: {error}", path.display()));
+                }
+                Self::legacy_config_path().and_then(|legacy| std::fs::read_to_string(legacy).ok())
+            }
+        };
         let Some(text) = text else {
             return Self::default();
         };
@@ -1565,15 +2111,26 @@ impl Settings {
         let text = text.trim_start_matches('\u{feff}');
         let mut settings: Self = match serde_json::from_str(text) {
             Ok(settings) => settings,
-            Err(_) => {
+            Err(error) => {
                 // Keep the unreadable file for inspection instead of silently
                 // overwriting it on the next save, and fall back to the copy
                 // made before the last save.
                 let _ = std::fs::copy(&path, path.with_extension("json.broken"));
-                std::fs::read_to_string(path.with_extension("json.bak"))
+                log_settings_error(&path, &format!("parsing {}: {error}", path.display()));
+                let backup = path.with_extension("json.bak");
+                match std::fs::read_to_string(&backup)
                     .ok()
                     .and_then(|text| serde_json::from_str(text.trim_start_matches('\u{feff}')).ok())
-                    .unwrap_or_default()
+                {
+                    Some(settings) => settings,
+                    None => {
+                        log_settings_error(
+                            &backup,
+                            &format!("using defaults; backup {} is unreadable", backup.display()),
+                        );
+                        Self::default()
+                    }
+                }
             }
         };
         // Older files stored the output buffer in milliseconds. Convert the
@@ -1605,12 +2162,29 @@ impl Settings {
         let Some(path) = Self::config_path() else {
             return Ok(());
         };
+        self.save_to(&path)
+    }
+
+    /// Writes the settings to a specific path, keeping the previous distinct
+    /// version and timestamped snapshots instead of overwriting a good backup
+    /// with unchanged auto-saves.
+    pub fn save_to(&self, path: &Path) -> Result<()> {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)
                 .with_context(|| format!("creating {}", parent.display()))?;
         }
-        let text = serde_json::to_string_pretty(self)?;
-        write_settings_file(&path, &text)
+        let existing = std::fs::read_to_string(path).ok();
+        let text = serialize_settings_keeping_unknown(self, existing.as_deref())?;
+        if existing.as_deref() == Some(text.as_str()) {
+            return Ok(());
+        }
+        let valid_existing = existing.as_deref().is_some_and(|raw| {
+            serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).is_ok()
+        });
+        if existing.is_some() && !valid_existing {
+            let _ = std::fs::copy(path, path.with_extension("json.broken"));
+        }
+        write_settings_file_with_rotation(path, &text, valid_existing)
     }
 
     pub fn sanitise(&mut self) {
@@ -1685,6 +2259,57 @@ impl Settings {
         if self.ui_zoom > 0.0 {
             self.ui_zoom = self.ui_zoom.clamp(0.5, 2.0);
         }
+        if self.remote_port < 1024 {
+            self.remote_port = 3939;
+        }
+        self.remote_token = self
+            .remote_token
+            .trim()
+            .chars()
+            .filter(|ch| ch.is_ascii_alphanumeric())
+            .take(32)
+            .collect();
+        self.remote_controller_pin_salt = self
+            .remote_controller_pin_salt
+            .trim()
+            .chars()
+            .filter(|ch| ch.is_ascii_hexdigit())
+            .take(64)
+            .collect::<String>()
+            .to_ascii_lowercase();
+        self.remote_controller_pin_hash = self
+            .remote_controller_pin_hash
+            .trim()
+            .chars()
+            .filter(|ch| ch.is_ascii_hexdigit())
+            .take(64)
+            .collect::<String>()
+            .to_ascii_lowercase();
+        if self.remote_controller_pin_salt.is_empty() || self.remote_controller_pin_hash.is_empty()
+        {
+            self.remote_controller_pin_salt.clear();
+            self.remote_controller_pin_hash.clear();
+        }
+        if self
+            .ui_font
+            .as_ref()
+            .is_some_and(|path| path.as_os_str().is_empty())
+        {
+            self.ui_font = None;
+        }
+        if self.ui_font.is_none() && self.ui_font_style == FontStyle::Custom {
+            self.ui_font_style = FontStyle::Regular;
+        }
+        if self
+            .ui_installed_font
+            .as_ref()
+            .is_some_and(|path| path.as_os_str().is_empty())
+        {
+            self.ui_installed_font = None;
+        }
+        if self.ui_installed_font.is_none() && self.ui_font_style == FontStyle::Installed {
+            self.ui_font_style = FontStyle::Regular;
+        }
         self.mp3_lyric_offset_ms = self.mp3_lyric_offset_ms.clamp(-2000, 2000);
         // Per-song overrides: clamp the delay and drop empty entries.
         self.song_overrides.retain(|_, value| {
@@ -1692,6 +2317,37 @@ impl Settings {
                 *delay = (*delay).clamp(-1000, 1000);
             }
             value.stereo.is_some() || value.vocal_right.is_some() || value.lyric_offset_ms.is_some()
+        });
+        // Search pre-sets: clamp every field and drop values that mean the
+        // song's own defaults.
+        self.song_presets.retain(|_, preset| {
+            if let Some(transpose) = preset.transpose.as_mut() {
+                *transpose = (*transpose).clamp(-12, 12);
+                if *transpose == 0 {
+                    preset.transpose = None;
+                }
+            }
+            if let Some(bpm) = preset.bpm.as_mut() {
+                *bpm = (*bpm).clamp(20, 200);
+            }
+            if let Some(start) = preset.start_bar.as_mut() {
+                *start = (*start).min(9999);
+                if *start == 0 {
+                    preset.start_bar = None;
+                }
+            }
+            if let Some(end) = preset.end_bar.as_mut() {
+                *end = (*end).min(9999);
+                if *end == 0 {
+                    preset.end_bar = None;
+                }
+            }
+            if let (Some(start), Some(end)) = (preset.start_bar, preset.end_bar)
+                && end < start
+            {
+                preset.end_bar = Some(start);
+            }
+            !preset.is_empty()
         });
         // Recently played: canonical paths, newest first, no duplicates.
         let mut recent = Vec::new();
@@ -1740,6 +2396,14 @@ impl Settings {
                 self.chord_panel_pos = None;
             }
         }
+        if let Some(position) = self.bass_panel_pos {
+            if position[0].is_finite() && position[1].is_finite() {
+                self.bass_panel_pos =
+                    Some([position[0].clamp(0.0, 1.0), position[1].clamp(0.0, 1.0)]);
+            } else {
+                self.bass_panel_pos = None;
+            }
+        }
 
         if self
             .lyric_font
@@ -1751,6 +2415,48 @@ impl Settings {
         if self.lyric_font.is_none() && self.lyric_font_style == FontStyle::Custom {
             self.lyric_font_style = FontStyle::Regular;
         }
+        if self
+            .lyric_installed_font
+            .as_ref()
+            .is_some_and(|path| path.as_os_str().is_empty())
+        {
+            self.lyric_installed_font = None;
+        }
+        if self.lyric_installed_font.is_none() && self.lyric_font_style == FontStyle::Installed {
+            self.lyric_font_style = FontStyle::Regular;
+        }
+
+        if self
+            .message_font
+            .as_ref()
+            .is_some_and(|path| path.as_os_str().is_empty())
+        {
+            self.message_font = None;
+        }
+        if self.message_font.is_none() && self.message_font_style == FontStyle::Custom {
+            self.message_font_style = FontStyle::Regular;
+        }
+        if self
+            .message_installed_font
+            .as_ref()
+            .is_some_and(|path| path.as_os_str().is_empty())
+        {
+            self.message_installed_font = None;
+        }
+        if self.message_installed_font.is_none() && self.message_font_style == FontStyle::Installed
+        {
+            self.message_font_style = FontStyle::Regular;
+        }
+        if !self.message_font_size.is_finite() {
+            self.message_font_size = 48.0;
+        }
+        self.message_font_size = self.message_font_size.clamp(12.0, 200.0);
+        self.message_normal_seconds = self.message_normal_seconds.clamp(1, 60);
+        self.message_blink_seconds = self.message_blink_seconds.clamp(1, 60);
+        self.message_blink_count = self.message_blink_count.clamp(1, 20);
+        self.message_scroll_seconds = self.message_scroll_seconds.clamp(1, 60);
+        self.message_scroll_count = self.message_scroll_count.clamp(1, 10);
+        self.message_next_song_seconds = self.message_next_song_seconds.clamp(1, 600);
 
         self.indicator_seconds = self.indicator_seconds.min(60);
         self.playlist_seconds = self.playlist_seconds.min(60);
@@ -1758,16 +2464,70 @@ impl Settings {
         self.music_interval_seconds = self.music_interval_seconds.min(10);
 
         normalise_hex(&mut self.background_color, "#000000");
+        normalise_hex(&mut self.meter_color, "#B4FF46");
         // The picker now offers only Image and Color. Older settings used
         // "default" for the shipped artwork, which is what Image shows while
         // no external file is selected.
         if self.background_style == BackgroundStyle::Default {
             self.background_style = BackgroundStyle::Image;
         }
+        self.background_slideshow
+            .retain(|path| !path.as_os_str().is_empty());
+        let mut seen_slideshow = std::collections::HashSet::new();
+        self.background_slideshow
+            .retain(|path| seen_slideshow.insert(path.clone()));
+        self.background_slideshow.truncate(512);
+        self.background_slideshow_interval = self.background_slideshow_interval.clamp(3, 600);
+        if !self.background_slideshow_crossfade_seconds.is_finite() {
+            self.background_slideshow_crossfade_seconds = 0.8;
+        }
+        self.background_slideshow_crossfade_seconds =
+            self.background_slideshow_crossfade_seconds.clamp(0.2, 3.0);
+        normalise_hex(&mut self.dmx_primary_color, "#B4FF46");
+        normalise_hex(&mut self.dmx_secondary_color, "#FF8C42");
+        self.dmx_brightness = self.dmx_brightness.min(100);
+        self.dmx_base_glow = self.dmx_base_glow.min(100);
+        self.dmx_sensitivity = self.dmx_sensitivity.clamp(25, 200);
+        self.dmx_fade_ms = self.dmx_fade_ms.min(1000);
         normalise_hex(&mut self.lyric_text_color, "#FFFFFF");
         normalise_hex(&mut self.lyric_edge_color, "#000000");
         normalise_hex(&mut self.cursor_text_color, "#0000FF");
         normalise_hex(&mut self.cursor_edge_color, "#FFFFFF");
+        normalise_hex(&mut self.message_text_color, "#FFFFFF");
+        normalise_hex(&mut self.message_edge_color, "#000000");
+        // Interface theme and user theme presets.
+        self.ui_theme.current.sanitise();
+        self.ui_theme.active = self.ui_theme.active.trim().to_owned();
+        if self.ui_theme.active.is_empty() {
+            self.ui_theme.active = "lime-dark".to_owned();
+        }
+        self.ui_theme.active.truncate(80);
+        for preset in &mut self.ui_theme_presets {
+            preset.name = preset.name.trim().chars().take(40).collect();
+            preset.theme.sanitise();
+        }
+        self.ui_theme_presets
+            .retain(|preset| !preset.name.is_empty());
+        let mut seen_names = std::collections::HashSet::new();
+        let mut index = 0;
+        while index < self.ui_theme_presets.len() {
+            let folded = self.ui_theme_presets[index].name.to_lowercase();
+            if seen_names.insert(folded) {
+                index += 1;
+            } else {
+                self.ui_theme_presets.remove(index);
+            }
+        }
+        self.ui_theme_presets.truncate(30);
+        if let Some(user_name) = self.ui_theme.active.strip_prefix("user:") {
+            let exists = self
+                .ui_theme_presets
+                .iter()
+                .any(|preset| preset.name.eq_ignore_ascii_case(user_name));
+            if !exists {
+                self.ui_theme.active = "custom".to_owned();
+            }
+        }
 
         for send in [
             &mut self.rev_inst,
@@ -1823,8 +2583,7 @@ impl Settings {
         // The saved layouts before the bus expansion always had eight buses.
         const OLD_BUSES: usize = 8;
         // Channel count before the three GTMID guitar strips were appended.
-        const BASE_CHANNELS: usize =
-            crate::audio::MIXER_CHANNELS - crate::audio::MIXER_GTMID_LAYERS;
+        const BASE_CHANNELS: usize = crate::audio::MIXER_GTMID_BASE;
         const PRE_SFX_FX: usize = PRE_SFX_CHANNELS + OLD_BUSES + crate::audio::MIXER_SENDS + 1;
         const OLD_FX_TARGETS: usize = BASE_CHANNELS + OLD_BUSES + crate::audio::MIXER_SENDS + 1;
 
@@ -1944,6 +2703,27 @@ impl Settings {
             }
             self.mixer_order_version = 5;
         }
+        if self.mixer_order_version < 6 {
+            // The MP4 audio strip is appended to the channel list, so the
+            // bus/send/master FX and icon slots shift by one. Channel vectors
+            // simply gain a default entry at the end (index MIXER_MP4).
+            const LEGACY_CHANNELS: usize = crate::audio::MIXER_CHANNELS - 1;
+            const LEGACY_FX_TARGETS: usize =
+                LEGACY_CHANNELS + crate::audio::MIXER_BUSES + crate::audio::MIXER_SENDS + 1;
+            if self.mixer_fx.len() == LEGACY_FX_TARGETS {
+                self.mixer_fx
+                    .insert(crate::audio::MIXER_MP4, MixerFxState::default());
+                self.mixer_plugins
+                    .insert(crate::audio::MIXER_MP4, Vec::new());
+                self.mixer_plugin_bypass
+                    .insert(crate::audio::MIXER_MP4, false);
+            }
+            if self.mixer_strip_icons.len() == LEGACY_FX_TARGETS {
+                self.mixer_strip_icons
+                    .insert(crate::audio::MIXER_MP4, String::new());
+            }
+            self.mixer_order_version = 6;
+        }
         self.mixer_routes.resize(crate::audio::MIXER_CHANNELS, 0);
         self.mixer_strips
             .resize(crate::audio::MIXER_CHANNELS, MixerStripState::default());
@@ -2022,9 +2802,7 @@ impl Settings {
         self.mixer_plugins
             .resize(crate::audio::MIXER_FX_TARGETS, Vec::new());
         for chain in &mut self.mixer_plugins {
-            chain.retain(|plugin| !plugin.path.trim().is_empty());
-            chain.truncate(crate::audio::MIXER_PLUGIN_SLOTS);
-            for plugin in chain {
+            for plugin in chain.iter_mut() {
                 plugin.path = plugin.path.trim().to_owned();
                 plugin.sanitise_identity();
                 plugin
@@ -2036,6 +2814,8 @@ impl Settings {
                     }
                 }
             }
+            chain.retain(|plugin| !plugin.path.is_empty() || plugin.is_stock());
+            chain.truncate(crate::audio::MIXER_PLUGIN_SLOTS);
         }
         self.mixer_plugin_bypass
             .resize(crate::audio::MIXER_FX_TARGETS, false);
@@ -2061,6 +2841,11 @@ impl Settings {
             .resize(crate::audio::MIXER_VSTI, String::new());
         for name in &mut self.mixer_vsti_names {
             *name = name.trim().chars().take(24).collect();
+        }
+        self.mixer_strip_icons
+            .resize(crate::audio::MIXER_ICON_SLOTS, String::new());
+        for icon in &mut self.mixer_strip_icons {
+            *icon = icon.trim().chars().take(80).collect();
         }
         for automation in self.mixer_automation.values_mut() {
             if old_layout {
@@ -2095,26 +2880,150 @@ impl Settings {
             &mut self.mkg_folder,
             &mut self.gtmid_folder,
             &mut self.mp3_folder,
+            &mut self.mp4_folder,
         ] {
             sanitise_optional_path(path);
         }
+        self.humanize.sanitise();
     }
+}
+
+/// Serialize the current settings while preserving unknown top-level keys
+/// found in the existing file. Older/test builds of the player that do not
+/// know a newly added field (for example the Send message fields) can then
+/// save without deleting newer fields written by another build.
+fn serialize_settings_keeping_unknown(
+    settings: &Settings,
+    existing: Option<&str>,
+) -> Result<String> {
+    let current = serde_json::to_value(settings)?;
+    let merged = match (
+        existing.and_then(|text| {
+            serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}')).ok()
+        }),
+        current,
+    ) {
+        (
+            Some(serde_json::Value::Object(mut existing_map)),
+            serde_json::Value::Object(current_map),
+        ) => {
+            for (key, value) in current_map {
+                existing_map.insert(key, value);
+            }
+            serde_json::Value::Object(existing_map)
+        }
+        (_, current) => current,
+    };
+    Ok(serde_json::to_string_pretty(&merged)?)
 }
 
 /// Writes `contents` to `path`, keeping the previous file as
 /// `settings.json.bak` so a bad save can always be recovered.
+#[cfg(test)]
 fn write_settings_file(path: &Path, contents: &str) -> Result<()> {
+    write_settings_file_with_rotation(path, contents, true)
+}
+
+fn write_settings_file_with_rotation(
+    path: &Path,
+    contents: &str,
+    rotate_backup: bool,
+) -> Result<()> {
     // Write a temporary file first: a crash mid-write must not leave a
-    // half-written settings file behind.
-    let tmp = path.with_extension("tmp");
+    // half-written settings file behind. Use a per-process name so two builds
+    // writing at once cannot rename each other's temporary file.
+    let name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or("settings.json");
+    let tmp = path.with_file_name(format!(".{name}.{}.tmp", std::process::id()));
     std::fs::write(&tmp, contents).with_context(|| format!("writing {}", tmp.display()))?;
     if path.exists() {
-        let _ = std::fs::copy(path, path.with_extension("json.bak"));
+        if rotate_backup {
+            snapshot_settings_file(path);
+            let _ = std::fs::copy(path, path.with_extension("json.bak"));
+        }
         // Windows refuses to rename onto an existing file.
-        let _ = std::fs::remove_file(path);
+        if let Err(error) = std::fs::remove_file(path) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(error).with_context(|| format!("replacing {}", path.display()));
+        }
     }
-    std::fs::rename(&tmp, path).with_context(|| format!("replacing {}", path.display()))?;
+    if let Err(error) = std::fs::rename(&tmp, path) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(error).with_context(|| format!("replacing {}", path.display()));
+    }
     Ok(())
+}
+
+/// Keeps dated copies of changed settings files in `config/backups` so a
+/// reset or overwritten auto-save never destroys the last good values.
+fn snapshot_settings_file(path: &Path) {
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    let folder = parent.join("backups");
+    if std::fs::create_dir_all(&folder).is_err() {
+        return;
+    }
+    let stem = path
+        .file_stem()
+        .and_then(|stem| stem.to_str())
+        .unwrap_or("settings");
+    let millis = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_millis())
+        .unwrap_or(0);
+    let target = folder.join(format!("{stem}-{millis}.json"));
+    if std::fs::copy(path, &target).is_err() {
+        return;
+    }
+    // Keep the newest 20 snapshots of this settings file.
+    let prefix = format!("{stem}-");
+    let Ok(entries) = std::fs::read_dir(&folder) else {
+        return;
+    };
+    let mut snapshots: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|entry| {
+            entry
+                .file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| {
+                    name.starts_with(&prefix)
+                        && name.ends_with(".json")
+                        && name[prefix.len()..name.len() - 5]
+                            .chars()
+                            .all(|ch| ch.is_ascii_digit())
+                })
+        })
+        .collect();
+    snapshots.sort();
+    if snapshots.len() > 20 {
+        for old in snapshots.drain(..snapshots.len() - 20) {
+            let _ = std::fs::remove_file(old);
+        }
+    }
+}
+
+fn log_settings_error(path: &Path, message: &str) {
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    let _ = std::fs::create_dir_all(parent);
+    let log = parent.join("settings-errors.log");
+    let seconds = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs())
+        .unwrap_or(0);
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log)
+    {
+        let _ = writeln!(file, "[{seconds}] {message}");
+    }
 }
 
 /// New fields that must stay enabled for existing settings files.
@@ -2378,6 +3287,95 @@ mod tests {
     }
 
     #[test]
+    fn ui_theme_and_presets_round_trip_and_sanitise() {
+        let mut settings = Settings::default();
+        assert_eq!(settings.ui_theme.active, "lime-dark");
+        assert_eq!(settings.ui_theme.current.corner_radius, 8);
+        settings.ui_theme.current.colors.accent = "nope".to_owned();
+        settings.ui_theme.current.colors.bg = "#123456".to_owned();
+        settings.ui_theme.current.corner_radius = 99;
+        settings.ui_theme.current.panel_opacity = 0.1;
+        settings.ui_theme.active = "user:Ocean".to_owned();
+        settings.ui_theme_presets = vec![
+            ThemePreset {
+                name: "  Ocean  ".to_owned(),
+                theme: ThemeValues {
+                    corner_radius: 2,
+                    panel_opacity: 4.0,
+                    ..ThemeValues::default()
+                },
+            },
+            ThemePreset {
+                name: "ocean".to_owned(),
+                theme: ThemeValues::default(),
+            },
+            ThemePreset {
+                name: "   ".to_owned(),
+                theme: ThemeValues::default(),
+            },
+        ];
+        settings.sanitise();
+        assert_eq!(settings.ui_theme.current.colors.accent, "#B4FF46");
+        assert_eq!(settings.ui_theme.current.colors.bg, "#123456");
+        assert_eq!(settings.ui_theme.current.corner_radius, 16);
+        assert_eq!(settings.ui_theme.current.panel_opacity, 0.70);
+        assert_eq!(settings.ui_theme_presets.len(), 1);
+        let preset = &settings.ui_theme_presets[0];
+        assert_eq!(preset.name, "Ocean");
+        assert_eq!(preset.theme.corner_radius, 4);
+        assert_eq!(preset.theme.panel_opacity, 1.0);
+        assert_eq!(settings.ui_theme.active, "user:Ocean");
+        let text = serde_json::to_string(&settings).unwrap();
+        let mut back: Settings = serde_json::from_str(&text).unwrap();
+        back.sanitise();
+        assert_eq!(back.ui_theme, settings.ui_theme);
+        assert_eq!(back.ui_theme_presets, settings.ui_theme_presets);
+        back.ui_theme.active = "user:Missing".to_owned();
+        back.sanitise();
+        assert_eq!(back.ui_theme.active, "custom");
+    }
+
+    #[test]
+    fn song_presets_round_trip_and_sanitise() {
+        let mut settings = Settings::default();
+        let path = std::env::temp_dir().join("DontreeCrab-Preset.mid");
+        let key = song_override_key(&path);
+        settings.song_presets.insert(
+            key.clone(),
+            SongPreset {
+                transpose: Some(99),
+                bpm: Some(5),
+                start_bar: Some(0),
+                end_bar: Some(12),
+            },
+        );
+        let empty_key = song_override_key(&std::env::temp_dir().join("Empty.mid"));
+        settings.song_presets.insert(
+            empty_key.clone(),
+            SongPreset {
+                transpose: Some(0),
+                bpm: None,
+                start_bar: Some(0),
+                end_bar: None,
+            },
+        );
+        settings.sanitise();
+        assert!(!settings.song_presets.contains_key(&empty_key));
+        let text = serde_json::to_string(&settings).unwrap();
+        let mut back: Settings = serde_json::from_str(&text).unwrap();
+        back.sanitise();
+        let saved = back.song_presets.get(&key).unwrap();
+        assert_eq!(saved.transpose, Some(12));
+        assert_eq!(saved.bpm, Some(20));
+        assert_eq!(saved.start_bar, None);
+        assert_eq!(saved.end_bar, Some(12));
+        // Older settings files without song_presets still load.
+        let old = serde_json::to_string(&Settings::default()).unwrap();
+        let old_back: Settings = serde_json::from_str(&old).unwrap();
+        assert!(old_back.song_presets.is_empty());
+    }
+
+    #[test]
     fn mixer_preset_round_trips_through_json() {
         let mut preset = MixerPreset::default();
         preset.master = 82.0;
@@ -2638,10 +3636,12 @@ mod tests {
         assert!(settings.lyric_font.is_none());
         assert!((settings.lyric_depth - 0.0).abs() < 1e-6);
         assert_eq!(settings.background_color, "#000000");
+        assert_eq!(settings.meter_color, "#B4FF46");
 
         settings.lyric_text_color = "ffffff".to_owned();
         settings.lyric_edge_color = "nope".to_owned();
         settings.background_color = "nope".to_owned();
+        settings.meter_color = "#12abef".to_owned();
         settings.lyric_edge_size = 9.0;
         settings.lyric_distance = 0.1;
         settings.lyric_depth = 99.0;
@@ -2650,6 +3650,10 @@ mod tests {
         assert_eq!(settings.lyric_text_color, "#FFFFFF");
         assert_eq!(settings.lyric_edge_color, "#000000");
         assert_eq!(settings.background_color, "#000000");
+        assert_eq!(settings.meter_color, "#12ABEF");
+        settings.meter_color = "nope".to_owned();
+        settings.sanitise();
+        assert_eq!(settings.meter_color, "#B4FF46");
         assert_eq!(settings.lyric_edge_size, 2.0);
         assert_eq!(settings.lyric_distance, 0.5);
         assert_eq!(settings.lyric_depth, 50.0);
@@ -2660,6 +3664,209 @@ mod tests {
         settings.sanitise();
         assert!(settings.lyric_font.is_none());
         assert_eq!(settings.lyric_font_style, FontStyle::Regular);
+
+        // Installed without a font path also falls back to the built-in face.
+        settings.lyric_font_style = FontStyle::Installed;
+        settings.lyric_installed_font = Some(PathBuf::new());
+        settings.message_font_style = FontStyle::Installed;
+        settings.message_installed_font = None;
+        settings.sanitise();
+        assert!(settings.lyric_installed_font.is_none());
+        assert_eq!(settings.lyric_font_style, FontStyle::Regular);
+        assert_eq!(settings.message_font_style, FontStyle::Regular);
+        // A saved installed font round-trips.
+        settings.lyric_font_style = FontStyle::Installed;
+        settings.lyric_installed_font = Some(PathBuf::from(r"C:\Windows\Fonts\arial.ttf"));
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.lyric_font_style, FontStyle::Installed);
+        assert_eq!(back.lyric_installed_font, settings.lyric_installed_font);
+
+        // The UI font follows the same rules as the lyric font.
+        settings.ui_font_style = FontStyle::Custom;
+        settings.ui_font = Some(PathBuf::new());
+        settings.ui_installed_font = Some(PathBuf::new());
+        settings.sanitise();
+        assert!(settings.ui_font.is_none());
+        assert!(settings.ui_installed_font.is_none());
+        assert_eq!(settings.ui_font_style, FontStyle::Regular);
+        settings.ui_font_style = FontStyle::Installed;
+        settings.ui_installed_font = Some(PathBuf::from(r"C:\Windows\Fonts\tahoma.ttf"));
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.ui_font_style, FontStyle::Installed);
+        assert_eq!(back.ui_installed_font, settings.ui_installed_font);
+    }
+
+    #[test]
+    fn slideshow_settings_sanitise_and_round_trip() {
+        let mut settings = Settings::default();
+        settings.background_style = BackgroundStyle::Slideshow;
+        settings.background_slideshow = vec![
+            PathBuf::from("one.png"),
+            PathBuf::from("one.png"),
+            PathBuf::new(),
+            PathBuf::from("two.webp"),
+        ];
+        settings.background_slideshow_interval = 1;
+        settings.background_slideshow_crossfade_seconds = 99.0;
+        settings.sanitise();
+        assert_eq!(settings.background_style, BackgroundStyle::Slideshow);
+        assert_eq!(
+            settings.background_slideshow,
+            vec![PathBuf::from("one.png"), PathBuf::from("two.webp")]
+        );
+        assert_eq!(settings.background_slideshow_interval, 3);
+        assert_eq!(settings.background_slideshow_crossfade_seconds, 3.0);
+
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.background_style, BackgroundStyle::Slideshow);
+        assert_eq!(loaded.background_slideshow.len(), 2);
+        assert_eq!(loaded.background_slideshow_interval, 3);
+        assert!(loaded.background_slideshow_shuffle);
+        assert!(loaded.background_slideshow_crossfade);
+    }
+
+    #[test]
+    fn video_background_settings_round_trip() {
+        let mut settings = Settings::default();
+        assert!(settings.background_video.is_none());
+        assert!(settings.background_video_loop);
+        assert_eq!(settings.background_video_aspect, VideoAspect::Auto);
+        assert_eq!(VideoAspect::ALL.len(), 8);
+        assert_eq!(VideoAspect::ALL[0], VideoAspect::Auto);
+        assert_eq!(VideoAspect::ALL[7], VideoAspect::Stretch);
+        settings.background_style = BackgroundStyle::Video;
+        settings.background_video = Some(PathBuf::from("clip.mp4"));
+        settings.background_video_loop = false;
+        settings.background_video_aspect = VideoAspect::Ratio9x16;
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.background_style, BackgroundStyle::Video);
+        assert_eq!(loaded.background_video, Some(PathBuf::from("clip.mp4")));
+        assert!(!loaded.background_video_loop);
+        assert_eq!(loaded.background_video_aspect, VideoAspect::Ratio9x16);
+
+        // Older settings files without the field keep the cover default.
+        let legacy: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(legacy.background_video_aspect, VideoAspect::Auto);
+    }
+
+    #[test]
+    fn humanize_settings_round_trip_and_clamp() {
+        let mut settings = Settings::default();
+        assert_eq!(settings.humanize, crate::audio::HumanizeOptions::default());
+        settings.humanize = crate::audio::HumanizeOptions {
+            enabled: true,
+            drums_velocity: 60.0,
+            drums_timing_ms: 25.0,
+            percussion_velocity: 35.0,
+            percussion_timing_ms: 12.0,
+            lock_cowbell: true,
+            lock_first_bar_kick: true,
+        };
+        let json = serde_json::to_string(&settings).unwrap();
+        let mut loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.humanize, settings.humanize);
+        let legacy: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(legacy.humanize, crate::audio::HumanizeOptions::default());
+        loaded.humanize.drums_timing_ms = 999.0;
+        loaded.humanize.sanitise();
+        assert_eq!(loaded.humanize.drums_timing_ms, 50.0);
+    }
+
+    #[test]
+    fn song_video_both_screens_round_trips() {
+        let mut settings = Settings::default();
+        assert!(!settings.song_video_both_screens);
+        settings.song_video_both_screens = true;
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert!(loaded.song_video_both_screens);
+        let legacy: Settings = serde_json::from_str("{}").unwrap();
+        assert!(!legacy.song_video_both_screens);
+    }
+
+    #[test]
+    fn dmx_background_settings_round_trip_and_clamp() {
+        let mut settings = Settings::default();
+        assert_eq!(settings.background_style, BackgroundStyle::Image);
+        assert_eq!(settings.dmx_fixture_style, DmxFixtureStyle::MovingHead);
+        assert_eq!(settings.dmx_color_mode, DmxColorMode::Gradient);
+        assert_eq!(settings.dmx_step, DmxStep::Bar);
+        assert_eq!(settings.dmx_primary_color, "#B4FF46");
+        assert_eq!(settings.dmx_secondary_color, "#FF8C42");
+        assert_eq!(settings.dmx_brightness, 100);
+        assert_eq!(settings.dmx_base_glow, 15);
+        assert_eq!(settings.dmx_sensitivity, 100);
+        assert_eq!(settings.dmx_fade_ms, 300);
+
+        settings.background_style = BackgroundStyle::Dmx;
+        settings.dmx_fixture_style = DmxFixtureStyle::ParCan;
+        settings.dmx_color_mode = DmxColorMode::PerBar;
+        settings.dmx_step = DmxStep::HalfBar;
+        settings.dmx_primary_color = "#00ffaa".to_owned();
+        settings.dmx_secondary_color = "#ff00aa".to_owned();
+        settings.dmx_brightness = 75;
+        settings.dmx_base_glow = 30;
+        settings.dmx_sensitivity = 140;
+        settings.dmx_fade_ms = 350;
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.background_style, BackgroundStyle::Dmx);
+        assert_eq!(loaded.dmx_fixture_style, DmxFixtureStyle::ParCan);
+        assert_eq!(loaded.dmx_color_mode, DmxColorMode::PerBar);
+        assert_eq!(loaded.dmx_step, DmxStep::HalfBar);
+        assert_eq!(loaded.dmx_primary_color, "#00ffaa");
+        assert_eq!(loaded.dmx_secondary_color, "#ff00aa");
+        assert_eq!(loaded.dmx_brightness, 75);
+        assert_eq!(loaded.dmx_base_glow, 30);
+        assert_eq!(loaded.dmx_sensitivity, 140);
+        assert_eq!(loaded.dmx_fade_ms, 350);
+
+        let mut dirty = loaded.clone();
+        dirty.dmx_primary_color = "bad".to_owned();
+        dirty.dmx_secondary_color = String::new();
+        dirty.dmx_brightness = 250;
+        dirty.dmx_base_glow = 250;
+        dirty.dmx_sensitivity = 5;
+        dirty.dmx_fade_ms = 99_999;
+        dirty.sanitise();
+        assert_eq!(dirty.dmx_primary_color, "#B4FF46");
+        assert_eq!(dirty.dmx_secondary_color, "#FF8C42");
+        assert_eq!(dirty.dmx_brightness, 100);
+        assert_eq!(dirty.dmx_base_glow, 100);
+        assert_eq!(dirty.dmx_sensitivity, 25);
+        assert_eq!(dirty.dmx_fade_ms, 1000);
+
+        dirty.dmx_sensitivity = 255;
+        dirty.sanitise();
+        assert_eq!(dirty.dmx_sensitivity, 200);
+
+        // Older settings files without DMX fields take the defaults.
+        let legacy: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(legacy.dmx_fixture_style, DmxFixtureStyle::MovingHead);
+        assert_eq!(legacy.dmx_color_mode, DmxColorMode::Gradient);
+        assert_eq!(legacy.dmx_step, DmxStep::Bar);
+        assert_eq!(legacy.dmx_primary_color, "#B4FF46");
+        assert_eq!(legacy.dmx_brightness, 100);
+
+        // The sixth background mode round-trips through its serde name.
+        settings.background_style = BackgroundStyle::DrumKit;
+        settings.drum_kit_percussion = true;
+        settings.drum_kit_thai = true;
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.background_style, BackgroundStyle::DrumKit);
+        assert!(loaded.drum_kit_percussion);
+        assert!(loaded.drum_kit_thai);
+        assert!(!Settings::default().drum_kit_percussion);
+        assert!(!Settings::default().drum_kit_thai);
+        assert!(!legacy.drum_kit_percussion);
+        assert!(!legacy.drum_kit_thai);
+        let style: BackgroundStyle = serde_json::from_str("\"drum_kit\"").unwrap();
+        assert_eq!(style, BackgroundStyle::DrumKit);
     }
 
     #[test]
@@ -2690,6 +3897,20 @@ mod tests {
         settings.chord_panel_pos = Some([f32::NAN, 0.5]);
         settings.sanitise();
         assert_eq!(settings.chord_panel_pos, None);
+
+        assert!(!settings.bass_visualizer_open);
+        assert!(settings.bass_panel_pos.is_none());
+        settings.bass_visualizer_open = true;
+        settings.bass_panel_pos = Some([2.0, -3.0]);
+        settings.sanitise();
+        assert_eq!(settings.bass_panel_pos, Some([1.0, 0.0]));
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert!(loaded.bass_visualizer_open);
+        assert_eq!(loaded.bass_panel_pos, Some([1.0, 0.0]));
+        settings.bass_panel_pos = Some([f32::NAN, 0.5]);
+        settings.sanitise();
+        assert_eq!(settings.bass_panel_pos, None);
     }
 
     #[test]
@@ -2937,6 +4158,31 @@ mod tests {
     }
 
     #[test]
+    fn saving_preserves_unknown_top_level_fields_from_older_or_newer_builds() {
+        let mut settings = Settings::default();
+        settings.message_text = "hello\nworld".to_owned();
+        settings.message_normal_seconds = 7;
+        let existing = r#"{
+            "volume": 0.5,
+            "message_text": "old text",
+            "future_setting": { "nested": true },
+            "another_future_field": 42
+        }"#;
+        let text = serialize_settings_keeping_unknown(&settings, Some(existing)).unwrap();
+        let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert!((value["volume"].as_f64().unwrap() - settings.volume as f64).abs() < 1e-6);
+        assert_eq!(value["message_text"], "hello\nworld");
+        assert_eq!(value["message_normal_seconds"], 7);
+        assert_eq!(value["future_setting"]["nested"], true);
+        assert_eq!(value["another_future_field"], 42);
+
+        // A malformed existing file is simply ignored.
+        let text = serialize_settings_keeping_unknown(&settings, Some("{not json")).unwrap();
+        let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(value["message_text"], "hello\nworld");
+    }
+
+    #[test]
     fn saving_keeps_the_previous_settings_as_a_backup() {
         let dir = std::env::temp_dir().join(format!(
             "dontreecrab-settings-backup-{}",
@@ -2951,6 +4197,55 @@ mod tests {
         assert_eq!(
             std::fs::read_to_string(path.with_extension("json.bak")).unwrap(),
             "{\"volume\":0.5}"
+        );
+        assert!(
+            std::fs::read_dir(dir.join("backups"))
+                .unwrap()
+                .flatten()
+                .any(|entry| entry.path().extension().is_some_and(|ext| ext == "json"))
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn unchanged_auto_saves_do_not_rotate_the_backup() {
+        let dir = std::env::temp_dir().join(format!(
+            "dontreecrab-settings-unchanged-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("settings.json");
+        let mut settings = Settings::default();
+        settings.volume = 0.5;
+        settings.save_to(&path).unwrap();
+        assert!(!path.with_extension("json.bak").exists());
+
+        // An identical automatic save must not create or rotate a backup.
+        settings.save_to(&path).unwrap();
+        assert!(!path.with_extension("json.bak").exists());
+
+        settings.volume = 0.6;
+        settings.save_to(&path).unwrap();
+        let backup = std::fs::read_to_string(path.with_extension("json.bak")).unwrap();
+        assert!(backup.contains("0.5"));
+        // Saving the same new value again keeps the older distinct backup.
+        settings.save_to(&path).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(path.with_extension("json.bak")).unwrap(),
+            backup
+        );
+
+        // A corrupt existing file is copied aside without destroying `.bak`.
+        std::fs::write(&path, "{not json").unwrap();
+        settings.volume = 0.7;
+        settings.save_to(&path).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(path.with_extension("json.bak")).unwrap(),
+            backup
+        );
+        assert_eq!(
+            std::fs::read_to_string(path.with_extension("json.broken")).unwrap(),
+            "{not json"
         );
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -3062,7 +4357,7 @@ mod tests {
         settings.mixer_plugin_bypass[crate::audio::MIXER_VSTI_BASE] = true;
 
         settings.sanitise();
-        assert_eq!(settings.mixer_order_version, 5);
+        assert_eq!(settings.mixer_order_version, 6);
         assert_eq!(settings.mixer_strips.len(), crate::audio::MIXER_CHANNELS);
         assert_eq!(settings.mixer_fx.len(), crate::audio::MIXER_FX_TARGETS);
         for index in
@@ -3252,7 +4547,7 @@ mod tests {
         settings.mixer_plugin_bypass[crate::audio::MIXER_MKG] = true;
 
         settings.sanitise();
-        assert_eq!(settings.mixer_order_version, 5);
+        assert_eq!(settings.mixer_order_version, 6);
         assert_eq!(settings.mixer_strips.len(), crate::audio::MIXER_CHANNELS);
         assert_eq!(settings.mixer_fx.len(), crate::audio::MIXER_FX_TARGETS);
         assert_eq!(settings.mixer_strips[crate::audio::MIXER_MKG].volume, 22.0);
@@ -3328,6 +4623,12 @@ mod tests {
             serde_json::from_str::<MultiSoundfontPreset>("\"lam_sing\"").unwrap(),
             MultiSoundfontPreset::LamSing
         );
+        for preset in MultiSoundfontPreset::ALL {
+            assert_eq!(MultiSoundfontPreset::from_key(preset.key()), Some(preset));
+            let json = serde_json::to_string(&preset).unwrap();
+            assert_eq!(json, format!("\"{}\"", preset.key()));
+        }
+        assert_eq!(MultiSoundfontPreset::from_key("missing"), None);
     }
 
     #[test]
@@ -3417,6 +4718,16 @@ mod tests {
         let text = serde_json::to_string(&routing).unwrap();
         let back: OutputRouting = serde_json::from_str(&text).unwrap();
         assert_eq!(back, routing);
+
+        routing.strip_targets[0].mode = OutputLineMode::StereoCenterSub;
+        let text = serde_json::to_string(&routing).unwrap();
+        let back: OutputRouting = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.strip_targets[0].mode, OutputLineMode::StereoCenterSub);
+        assert!(OutputLineMode::StereoRear.uses_surround_channels());
+        assert!(OutputLineMode::MonoSideRight.uses_surround_channels());
+        assert!(!OutputLineMode::Stereo.uses_surround_channels());
+        assert!(!OutputLineMode::MonoLeft.uses_surround_channels());
+        assert!(!OutputLineMode::MonoRight.uses_surround_channels());
     }
 
     #[test]
@@ -3444,7 +4755,7 @@ mod tests {
         settings.mixer_fx[OLD_FX - 1].eq_on = true;
 
         settings.sanitise();
-        assert_eq!(settings.mixer_order_version, 5);
+        assert_eq!(settings.mixer_order_version, 6);
         assert_eq!(settings.mixer_strips.len(), crate::audio::MIXER_CHANNELS);
         assert_eq!(settings.mixer_fx.len(), crate::audio::MIXER_FX_TARGETS);
         for index in crate::audio::MIXER_GTMID_BASE
@@ -3501,5 +4812,264 @@ mod tests {
             "send A must stay after the buses"
         );
         assert!(preset.fx[crate::audio::MIXER_FX_TARGETS - 1].eq_on);
+    }
+
+    #[test]
+    fn message_settings_have_defaults_and_clamp_bad_values() {
+        let defaults = Settings::default();
+        assert_eq!(defaults.message_text, "");
+        assert_eq!(defaults.message_font_style, FontStyle::Regular);
+        assert_eq!(defaults.message_font_size, 48.0);
+        assert_eq!(defaults.message_text_color, "#FFFFFF");
+        assert_eq!(defaults.message_edge_color, "#000000");
+        assert_eq!(defaults.message_mode, MessageMode::Normal);
+        assert_eq!(defaults.message_normal_seconds, 4);
+        assert_eq!(defaults.message_blink_seconds, 4);
+        assert_eq!(defaults.message_blink_count, 3);
+        assert_eq!(defaults.message_scroll_seconds, 4);
+        assert_eq!(defaults.message_scroll_count, 1);
+        assert!(!defaults.message_show_next_song);
+        assert_eq!(defaults.message_next_song_seconds, 90);
+
+        let mut settings = Settings {
+            message_text: "hello\nworld".to_owned(),
+            message_font_style: FontStyle::Custom,
+            message_font: Some(PathBuf::new()),
+            message_font_size: f32::NAN,
+            message_text_color: "nope".to_owned(),
+            message_edge_color: "ffffff".to_owned(),
+            message_mode: MessageMode::Scroll,
+            message_normal_seconds: 0,
+            message_blink_seconds: 999,
+            message_blink_count: 0,
+            message_scroll_seconds: 999,
+            message_scroll_count: 0,
+            message_show_next_song: true,
+            message_next_song_seconds: 0,
+            ..Settings::default()
+        };
+        settings.sanitise();
+        assert_eq!(settings.message_text, "hello\nworld");
+        assert_eq!(settings.message_font_style, FontStyle::Regular);
+        assert_eq!(settings.message_font, None);
+        assert_eq!(settings.message_font_size, 48.0);
+        assert_eq!(settings.message_text_color, "#FFFFFF");
+        assert_eq!(settings.message_edge_color, "#000000");
+        assert_eq!(settings.message_mode, MessageMode::Scroll);
+        assert_eq!(settings.message_normal_seconds, 1);
+        assert_eq!(settings.message_blink_seconds, 60);
+        assert_eq!(settings.message_blink_count, 1);
+        assert_eq!(settings.message_scroll_seconds, 60);
+        assert_eq!(settings.message_scroll_count, 1);
+        assert!(settings.message_show_next_song);
+        assert_eq!(settings.message_next_song_seconds, 1);
+
+        let text = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(loaded.message_text, settings.message_text);
+        assert_eq!(loaded.message_mode, MessageMode::Scroll);
+        assert_eq!(loaded.message_next_song_seconds, 1);
+    }
+
+    #[test]
+    fn remote_settings_round_trip_and_sanitise() {
+        let mut settings = Settings::default();
+        assert!(!settings.remote_enabled);
+        assert_eq!(settings.remote_port, 3939);
+        settings.remote_enabled = true;
+        settings.remote_port = 8080;
+        settings.remote_token = " abc123XYZ ".to_owned();
+        settings.sanitise();
+        assert_eq!(settings.remote_port, 8080);
+        assert_eq!(settings.remote_token, "abc123XYZ");
+        settings.remote_port = 0;
+        settings.remote_controller_pin_salt = " abCD1234 ".to_owned();
+        settings.remote_controller_pin_hash = " 00FF ".to_owned();
+        settings.sanitise();
+        assert_eq!(settings.remote_port, 3939);
+        assert_eq!(settings.remote_controller_pin_salt, "abcd1234");
+        assert_eq!(settings.remote_controller_pin_hash, "00ff");
+        settings.remote_controller_pin_hash.clear();
+        settings.sanitise();
+        assert!(settings.remote_controller_pin_salt.is_empty());
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert!(back.remote_enabled);
+        assert_eq!(back.remote_token, "abc123XYZ");
+    }
+
+    #[test]
+    fn mixer_strip_icons_round_trip_and_sanitise() {
+        let slots = crate::audio::MIXER_ICON_SLOTS;
+        let mut settings = Settings::default();
+        assert_eq!(settings.mixer_strip_icons.len(), slots);
+        settings.mixer_strip_icons[3] = " custom:star.png ".to_owned();
+        settings.mixer_strip_icons.push("extra".to_owned());
+        settings.sanitise();
+        assert_eq!(settings.mixer_strip_icons.len(), slots);
+        assert_eq!(settings.mixer_strip_icons[3], "custom:star.png");
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.mixer_strip_icons[3], "custom:star.png");
+
+        let mut preset = MixerPreset::default();
+        assert_eq!(preset.strip_icons.len(), slots);
+        preset.strip_icons[5] = " inst:7 ".to_owned();
+        preset.sanitise();
+        assert_eq!(preset.strip_icons.len(), slots);
+        assert_eq!(preset.strip_icons[5], "inst:7");
+        let text = serde_json::to_string(&preset).unwrap();
+        let back: MixerPreset = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.strip_icons[5], "inst:7");
+    }
+
+    #[test]
+    fn stock_plugin_entries_round_trip_and_sanitise() {
+        let mut settings = Settings::default();
+        settings.mixer_plugins[2] = vec![MixerPluginState {
+            format: Some("stock".to_owned()),
+            stock_id: Some(" DC-Reverb ".to_owned()),
+            name: Some("DC Reverb".to_owned()),
+            vendor: Some("DontreeCrab".to_owned()),
+            parameters: vec![0.0, 25.0, 2.0, 20.0, 40.0, 80.0],
+            ..MixerPluginState::default()
+        }];
+        settings.sanitise();
+        let saved = &settings.mixer_plugins[2][0];
+        assert!(saved.is_stock());
+        assert_eq!(saved.stock_id.as_deref(), Some("dc-reverb"));
+        assert_eq!(saved.format.as_deref(), Some("stock"));
+        assert!(saved.path.is_empty());
+        assert_eq!(saved.parameters.len(), 6);
+        let text = serde_json::to_string(&settings).unwrap();
+        let back: Settings = serde_json::from_str(&text).unwrap();
+        assert_eq!(
+            back.mixer_plugins[2][0].stock_id.as_deref(),
+            Some("dc-reverb")
+        );
+        assert_eq!(back.mixer_plugins[2][0].parameters[1], 25.0);
+
+        // A stock marker without an id is dropped instead of becoming a
+        // broken VST entry.
+        let mut preset = MixerPreset::default();
+        preset.plugins[0] = vec![MixerPluginState {
+            format: Some("stock".to_owned()),
+            ..MixerPluginState::default()
+        }];
+        preset.sanitise();
+        assert!(preset.plugins[0].is_empty());
+
+        // A stock id also implies the stock format when the format is absent.
+        let mut settings = Settings::default();
+        settings.mixer_plugins[0] = vec![MixerPluginState {
+            stock_id: Some("dc-delay".to_owned()),
+            ..MixerPluginState::default()
+        }];
+        settings.sanitise();
+        assert_eq!(
+            settings.mixer_plugins[0][0].format.as_deref(),
+            Some("stock")
+        );
+    }
+    #[test]
+    fn version_five_settings_gain_the_mp4_strip_and_shift_buses() {
+        let mut settings = Settings::default();
+        settings.mixer_order_version = 5;
+        settings.mixer_strips.truncate(crate::audio::MIXER_MP4);
+        settings.mixer_routes.truncate(crate::audio::MIXER_MP4);
+        settings.mixer_fx.remove(crate::audio::MIXER_MP4);
+        settings.mixer_plugins.remove(crate::audio::MIXER_MP4);
+        settings.mixer_plugin_bypass.remove(crate::audio::MIXER_MP4);
+        settings.mixer_strip_icons.remove(crate::audio::MIXER_MP4);
+        settings
+            .output_routing
+            .strip_targets
+            .truncate(crate::audio::MIXER_MP4);
+        assert_eq!(settings.mixer_fx.len(), crate::audio::MIXER_FX_TARGETS - 1);
+        assert_eq!(settings.mixer_fx[crate::audio::MIXER_MP4].eq_on, false);
+        // In the version-5 layout bus 1 sits where the new MP4 strip goes.
+        settings.mixer_fx[crate::audio::MIXER_MP4].eq_on = true;
+        settings.mixer_plugins[crate::audio::MIXER_MP4] = vec![MixerPluginState {
+            path: r"C:\VST\Bus.dll".to_owned(),
+            ..MixerPluginState::default()
+        }];
+        settings.mixer_plugin_bypass[crate::audio::MIXER_MP4] = true;
+        settings.mixer_strip_icons[crate::audio::MIXER_MP4] = "custom:bus.png".to_owned();
+
+        settings.sanitise();
+        assert_eq!(settings.mixer_order_version, 6);
+        assert_eq!(settings.mixer_strips.len(), crate::audio::MIXER_CHANNELS);
+        assert_eq!(settings.mixer_fx.len(), crate::audio::MIXER_FX_TARGETS);
+        assert_eq!(
+            settings.mixer_strips[crate::audio::MIXER_MP4],
+            MixerStripState::default()
+        );
+        assert!(!settings.mixer_fx[crate::audio::MIXER_MP4].eq_on);
+        assert!(settings.mixer_plugins[crate::audio::MIXER_MP4].is_empty());
+        assert!(settings.mixer_strip_icons[crate::audio::MIXER_MP4].is_empty());
+        assert!(settings.mixer_fx[crate::audio::MIXER_CHANNELS].eq_on);
+        assert_eq!(
+            settings.mixer_plugins[crate::audio::MIXER_CHANNELS][0].path,
+            r"C:\VST\Bus.dll"
+        );
+        assert!(settings.mixer_plugin_bypass[crate::audio::MIXER_CHANNELS]);
+        assert_eq!(
+            settings.mixer_strip_icons[crate::audio::MIXER_CHANNELS],
+            "custom:bus.png"
+        );
+        assert_eq!(
+            settings.output_routing.strip_targets.len(),
+            crate::audio::MIXER_CHANNELS
+        );
+    }
+
+    #[test]
+    fn version_five_mixer_presets_gain_the_mp4_strip() {
+        let mut preset = MixerPreset::default();
+        preset.version = 5;
+        preset.strips.truncate(crate::audio::MIXER_MP4);
+        preset.routes.truncate(crate::audio::MIXER_MP4);
+        preset.fx.remove(crate::audio::MIXER_MP4);
+        preset.plugins.remove(crate::audio::MIXER_MP4);
+        preset.plugin_bypass.remove(crate::audio::MIXER_MP4);
+        preset.strip_icons.remove(crate::audio::MIXER_MP4);
+        preset.fx[crate::audio::MIXER_MP4].eq_on = true;
+        preset.plugins[crate::audio::MIXER_MP4] = vec![MixerPluginState {
+            path: r"C:\VST\Bus.dll".to_owned(),
+            ..MixerPluginState::default()
+        }];
+        preset.plugin_bypass[crate::audio::MIXER_MP4] = true;
+        preset.strip_icons[crate::audio::MIXER_MP4] = "custom:bus.png".to_owned();
+
+        preset.sanitise();
+        assert_eq!(preset.version, MIXER_PRESET_VERSION);
+        assert_eq!(preset.strips.len(), crate::audio::MIXER_CHANNELS);
+        assert_eq!(preset.fx.len(), crate::audio::MIXER_FX_TARGETS);
+        assert_eq!(
+            preset.strips[crate::audio::MIXER_MP4],
+            MixerStripState::default()
+        );
+        assert!(!preset.fx[crate::audio::MIXER_MP4].eq_on);
+        assert!(preset.plugins[crate::audio::MIXER_MP4].is_empty());
+        assert!(preset.strip_icons[crate::audio::MIXER_MP4].is_empty());
+        assert!(preset.fx[crate::audio::MIXER_CHANNELS].eq_on);
+        assert_eq!(
+            preset.plugins[crate::audio::MIXER_CHANNELS][0].path,
+            r"C:\VST\Bus.dll"
+        );
+        assert_eq!(
+            preset.strip_icons[crate::audio::MIXER_CHANNELS],
+            "custom:bus.png"
+        );
+    }
+
+    #[test]
+    fn mp4_folder_round_trips_with_settings() {
+        let mut settings = Settings::default();
+        assert!(settings.mp4_folder.is_none());
+        settings.mp4_folder = Some(PathBuf::from(r"C:\Songs\MP4"));
+        let json = serde_json::to_string(&settings).unwrap();
+        let loaded: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(loaded.mp4_folder, Some(PathBuf::from(r"C:\Songs\MP4")));
     }
 }

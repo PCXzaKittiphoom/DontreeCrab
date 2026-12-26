@@ -201,13 +201,20 @@ pub const MIXER_MKG: usize = MIXER_STRIPS + 1;
 /// Channel strip that receives decoded MP3 audio.
 pub const MIXER_MP3: usize = MIXER_STRIPS + 2;
 
-/// Channel strip that receives one-shot sound effects. It is the last
-/// channel strip.
+/// Channel strip that receives one-shot sound effects.
 pub const MIXER_SFX: usize = MIXER_STRIPS + 3;
 
+/// Channel strip that receives decoded MP4 audio.
+///
+/// It is appended after the GTMID guitar layers so all historical channel
+/// indices stay stable; the mixer and output-routing tables display it right
+/// after the MP3 strip.
+pub const MIXER_MP4: usize = MIXER_GTMID_BASE + MIXER_GTMID_LAYERS;
+
 /// Every channel strip: the song strips, the utility strips, the 16 VSTi
-/// instrument strips and the three GTMID guitar layers.
-pub const MIXER_CHANNELS: usize = MIXER_GTMID_BASE + MIXER_GTMID_LAYERS;
+/// instrument strips, the three GTMID guitar layers and the appended MP4
+/// audio strip.
+pub const MIXER_CHANNELS: usize = MIXER_MP4 + 1;
 
 /// Default names for the 16 VSTi strips.
 pub const MIXER_DEFAULT_VSTI_NAMES: [&str; MIXER_VSTI] = [
@@ -220,6 +227,9 @@ pub const MIXER_METRONOME_NAME: &str = "Metronome";
 
 /// Display name of the MP3 strip.
 pub const MIXER_MP3_NAME: &str = "MP3";
+
+/// Display name of the MP4 audio strip.
+pub const MIXER_MP4_NAME: &str = "MP4";
 
 /// Display name of the MKG audio strip.
 pub const MIXER_MKG_NAME: &str = "MKG";
@@ -245,6 +255,10 @@ pub const MIXER_SPECTRUM_BANDS: usize = 62;
 
 /// Default names for the effect sends.
 pub const MIXER_DEFAULT_SEND_NAMES: [&str; MIXER_SENDS] = ["Send A", "Send B", "Send C", "Send D"];
+
+/// Number of per-strip icon slots in the mixer: every channel strip, every
+/// Insert bus, the four send returns and the master strip.
+pub const MIXER_ICON_SLOTS: usize = MIXER_CHANNELS + MIXER_BUSES + MIXER_SENDS + 1;
 
 /// Display names of the mixer's instrument strips.
 pub const MIXER_GROUP_NAMES: [&str; MIXER_GROUPS] = [
@@ -854,7 +868,8 @@ impl Default for MixerFx {
 fn gtmid_layers_get_their_own_strips_after_the_vsti_channels() {
     assert_eq!(MIXER_GTMID_LAYERS, 3);
     assert_eq!(MIXER_GTMID_BASE, MIXER_VSTI_BASE + MIXER_VSTI);
-    assert_eq!(MIXER_CHANNELS, MIXER_GTMID_BASE + MIXER_GTMID_LAYERS);
+    assert_eq!(MIXER_CHANNELS, MIXER_GTMID_BASE + MIXER_GTMID_LAYERS + 1);
+    assert_eq!(MIXER_MP4, MIXER_GTMID_BASE + MIXER_GTMID_LAYERS);
     assert_eq!(MIXER_GTMID_NAMES.len(), MIXER_GTMID_LAYERS);
     // The three guitar strips must not overlap the VSTi range or each other.
     for slot in 0..MIXER_GTMID_LAYERS {

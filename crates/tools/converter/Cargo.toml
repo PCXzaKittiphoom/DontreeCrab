@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
-description = "DontreeCrab Tools - MKC/CBK/MKG converters"
+description = "DontreeCrab Tools - MKC/CBK/MKG/GTMID converters and KMID/MIDI metadata viewer"
 
 [[bin]]
 name = "DontreeCrabTools"
@@ -21,6 +21,10 @@ rfd.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 image = { workspace = true, features = ["ico"] }
+
+[dev-dependencies]
+base64.workspace = true
+flate2.workspace = true
 
 [target."cfg(windows)".build-dependencies]
 winresource = "0.1"

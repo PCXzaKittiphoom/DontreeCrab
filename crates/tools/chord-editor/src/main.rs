@@ -12,9 +12,7 @@ use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 
 use eframe::egui;
-use egui::{
-    Align, Align2, Color32, CornerRadius, FontFamily, FontId, Layout, Pos2, Rect, RichText, Stroke,
-};
+use egui::{Align, Align2, Color32, FontFamily, FontId, Layout, Pos2, Rect, RichText, Stroke};
 use karaoke_player::audio::{self, AudioHandle, Command, MidiOptions, Player};
 use karaoke_player::chord_detect::{self, DetectWindow};
 use karaoke_player::chord_write::{self, ChordEventKind, ChordToWrite};
@@ -30,18 +28,7 @@ use karaoke_player::{kar, midi};
 use rustysynth::SoundFont;
 use serde::{Deserialize, Serialize};
 
-const ACCENT: Color32 = Color32::from_rgb(255, 158, 38);
-const BG: Color32 = Color32::from_rgb(8, 8, 8);
-const CELL: Color32 = Color32::BLACK;
-const CELL_ACTIVE: Color32 = Color32::from_rgb(52, 52, 52);
-const CELL_SELECTED: Color32 = Color32::from_rgb(60, 40, 12);
-const CELL_RANGE: Color32 = Color32::from_rgb(30, 46, 64);
-const BORDER: Color32 = Color32::WHITE;
-const FG: Color32 = Color32::from_gray(235);
-const DIM: Color32 = Color32::from_gray(150);
-const ERROR: Color32 = Color32::from_rgb(255, 120, 120);
-const BUTTON_FILL: Color32 = Color32::from_gray(127);
-const PAUSED_FILL: Color32 = Color32::from_rgb(92, 56, 18);
+mod theme;
 
 const PLAY_ICON: &str = "\u{e13c}";
 const PAUSE_ICON: &str = "\u{e12e}";
@@ -60,7 +47,16 @@ struct BarInfo {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Config {
+    /// Explicit Chord Editor SoundFont override (used when
+    /// `follow_player_soundfont` is off).
     soundfont: Option<PathBuf>,
+    /// Follow the karaoke player's selected/bundled SoundFont.
+    #[serde(default = "default_true")]
+    follow_player_soundfont: bool,
+    /// MKG/GTMID playback: Live (Ogg audio replaces mapped channels) or
+    /// MIDI (all channels from the SoundFont).
+    #[serde(default = "default_true")]
+    live_mode: bool,
     metronome: bool,
     event_kind: ChordEventKind,
     window: DetectWindow,
@@ -82,6 +78,8 @@ impl Default for Config {
         channels[9] = false;
         Self {
             soundfont: None,
+            follow_player_soundfont: true,
+            live_mode: true,
             metronome: false,
             event_kind: ChordEventKind::Text,
             window: DetectWindow::Bar,
@@ -142,7 +140,7 @@ impl Config {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum MenuKind {
     File,
     Analysis,
@@ -181,6 +179,12 @@ struct Playback {
     _handle: AudioHandle,
     commands: Sender<Command>,
     position: Arc<AtomicU64>,
+}
+
+/// Container audio attached to MKG/GTMID playback from the Chord Editor.
+enum EditorAudio {
+    Mkg { bytes: Arc<Vec<u8>>, replaced: u16 },
+    Gtmid { tracks: Arc<[Option<Vec<u8>>; 3]> },
 }
 
 #[derive(Default)]
@@ -259,6 +263,8 @@ pub struct ChordEditor {
     playback: Option<Playback>,
     paused: bool,
     sound_font: Option<Arc<SoundFont>>,
+    /// File currently loaded as the playback SoundFont (for the menu label).
+    soundfont_path: Option<PathBuf>,
     config: Config,
     status: Option<(String, bool)>,
     menu: Option<MenuKind>,
@@ -299,6 +305,7 @@ impl Default for ChordEditor {
             playback: None,
             paused: true,
             sound_font: None,
+            soundfont_path: None,
             config,
             status: None,
             menu: None,
@@ -312,28 +319,139 @@ impl Default for ChordEditor {
     }
 }
 
+struct OpenedSong {
+    song: Song,
+    meter: MeterMap,
+    bars: Vec<BarInfo>,
+    grid: Vec<Vec<Option<String>>>,
+}
+
+/// Parse a MIDI/KAR file or the embedded MIDI of an MKC/CBK/MKG/GTMID
+/// package into the editor's song, meter, bars and chord grid.
+fn read_opened_song(path: &std::path::Path) -> Result<OpenedSong, String> {
+    let extension = path
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(|value| value.to_ascii_lowercase())
+        .unwrap_or_default();
+    let song = if matches!(extension.as_str(), "mkg" | "gtmid") {
+        // Use the full loader for MKG/GTMID so the song carries the real
+        // container format and the probed Ogg duration as its transport end.
+        karaoke_player::load(path, &karaoke_player::LoadOptions::default())
+            .map_err(|error| format!("{error:#}"))?
+    } else {
+        let bytes = chord_write::read_midi_bytes(path).map_err(|error| format!("{error:#}"))?;
+        let bytes = midi::repair_altered_header(&bytes).unwrap_or(bytes);
+        let doc =
+            midi::parse(&bytes, EncodingChoice::Auto).map_err(|error| format!("{error:#}"))?;
+        kar::from_doc(doc, EncodingChoice::Auto)
+    };
+    let meter = MeterMap::new(song.ticks_per_quarter, song.time_signatures.clone());
+    let bars = bars_for(&song, &meter);
+    let chords = chord_write::read_chords(path).unwrap_or_default();
+    let grid = build_grid(&meter, &bars, &chords);
+    Ok(OpenedSong {
+        song,
+        meter,
+        bars,
+        grid,
+    })
+}
+
+/// Load the Live-mode Ogg audio of an MKG or GTMID source, if any.
+fn read_editor_audio(path: &std::path::Path) -> Result<Option<EditorAudio>, String> {
+    let extension = path
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(|value| value.to_ascii_lowercase())
+        .unwrap_or_default();
+    match extension.as_str() {
+        "mkg" => {
+            let package =
+                karaoke_player::mkg::read_package(path).map_err(|error| format!("{error:#}"))?;
+            let manifest = package.manifest().map_err(|error| format!("{error:#}"))?;
+            let bytes = package
+                .audio()
+                .map_err(|error| format!("{error:#}"))?
+                .to_vec();
+            Ok(Some(EditorAudio::Mkg {
+                bytes: Arc::new(bytes),
+                replaced: manifest.replaced_mask(),
+            }))
+        }
+        "gtmid" => {
+            let package =
+                karaoke_player::gtmid::read_package(path).map_err(|error| format!("{error:#}"))?;
+            let slots = package
+                .audio_slots()
+                .map_err(|error| format!("{error:#}"))?;
+            let mut tracks: [Option<Vec<u8>>; 3] = Default::default();
+            for (slot, bytes) in slots {
+                let index = slot
+                    .channel_index()
+                    .or_else(|| tracks.iter().position(Option::is_none));
+                if let Some(index) = index {
+                    tracks[index] = Some(bytes.to_vec());
+                }
+            }
+            Ok(Some(EditorAudio::Gtmid {
+                tracks: Arc::new(tracks),
+            }))
+        }
+        _ => Ok(None),
+    }
+}
+
+/// Choose the SoundFont path: following the player uses the player's selected
+/// SoundFont (or the bundled one) and ignores any old Chord Editor override.
+fn resolve_soundfont_path(
+    follow_player: bool,
+    override_path: Option<&std::path::Path>,
+    player_soundfont: Option<PathBuf>,
+) -> Option<PathBuf> {
+    if follow_player {
+        player_soundfont
+            .filter(|path| path.is_file())
+            .or_else(|| soundfont::resolve(None).ok())
+    } else {
+        override_path
+            .map(PathBuf::from)
+            .filter(|path| path.is_file())
+            .or_else(|| soundfont::resolve(None).ok())
+    }
+}
+
 impl ChordEditor {
     fn load_default_soundfont(&mut self) {
-        let candidate = self
-            .config
-            .soundfont
-            .clone()
-            .or_else(|| Settings::load().soundfont)
-            .or_else(|| soundfont::resolve(None).ok());
+        let candidate = resolve_soundfont_path(
+            self.config.follow_player_soundfont,
+            self.config.soundfont.as_deref(),
+            Settings::load().soundfont,
+        );
         let Some(path) = candidate else {
+            self.sound_font = None;
+            self.soundfont_path = None;
             self.status = Some((
                 i18n::tr("No SoundFont found; choose one in Settings"),
                 false,
             ));
             return;
         };
+        if self.sound_font.is_some() && self.soundfont_path.as_deref() == Some(path.as_path()) {
+            return;
+        }
         match soundfont::load(&path) {
             Ok(font) => {
                 self.sound_font = Some(font);
-                self.config.soundfont = Some(path);
-                self.config.save();
+                self.soundfont_path = Some(path.clone());
+                if !self.config.follow_player_soundfont {
+                    self.config.soundfont = Some(path);
+                    self.config.save();
+                }
             }
             Err(error) => {
+                self.sound_font = None;
+                self.soundfont_path = None;
                 self.status = Some((format!("{error:#}"), true));
             }
         }
@@ -350,7 +468,9 @@ impl ChordEditor {
         match soundfont::load(&path) {
             Ok(font) => {
                 self.sound_font = Some(font);
+                self.soundfont_path = Some(path.clone());
                 self.config.soundfont = Some(path);
+                self.config.follow_player_soundfont = false;
                 self.config.save();
                 self.status = Some((i18n::tr("SoundFont loaded"), false));
                 self.restart_playback();
@@ -371,7 +491,10 @@ impl ChordEditor {
     fn open_dialog_now(&mut self) {
         let Some(path) = dialog_on_top(|| {
             rfd::FileDialog::new()
-                .add_filter("MIDI / Karaoke", &["mid", "midi", "kar"])
+                .add_filter(
+                    "MIDI / Karaoke",
+                    &["mid", "midi", "kar", "mkc", "cbk", "mkg", "gtmid"],
+                )
                 .pick_file()
         }) else {
             return;
@@ -388,32 +511,19 @@ impl ChordEditor {
     }
 
     fn open_path(&mut self, path: PathBuf) {
-        let bytes = match std::fs::read(&path) {
-            Ok(bytes) => bytes,
+        let opened = match read_opened_song(&path) {
+            Ok(opened) => opened,
             Err(error) => {
-                self.status = Some((format!("{error}"), true));
+                self.status = Some((error, true));
                 return;
             }
         };
-        let bytes = midi::repair_altered_header(&bytes).unwrap_or(bytes);
-        let doc = match midi::parse(&bytes, EncodingChoice::Auto) {
-            Ok(doc) => doc,
-            Err(error) => {
-                self.status = Some((format!("{error:#}"), true));
-                return;
-            }
-        };
-        let song = kar::from_doc(doc, EncodingChoice::Auto);
-        let meter = MeterMap::new(song.ticks_per_quarter, song.time_signatures.clone());
-        let bars = bars_for(&song, &meter);
-        let chords = chord_write::read_chords(&path).unwrap_or_default();
-        let grid = build_grid(&meter, &bars, &chords);
         self.stop_playback();
         self.path = Some(path);
-        self.song = Some(song);
-        self.meter = meter;
-        self.bars = bars;
-        self.grid = grid;
+        self.song = Some(opened.song);
+        self.meter = opened.meter;
+        self.bars = opened.bars;
+        self.grid = opened.grid;
         self.page_start = 1;
         self.selected = (1, 0);
         self.edit = None;
@@ -435,6 +545,9 @@ impl ChordEditor {
             popups.channels[9] = false;
         }
         self.status = Some((i18n::tr("File opened"), false));
+        if self.config.follow_player_soundfont {
+            self.load_default_soundfont();
+        }
         self.start_playback(false);
     }
 
@@ -459,11 +572,32 @@ impl ChordEditor {
             metronome: self.config.metronome,
             ..Default::default()
         };
+        let container_audio = match self.path.as_deref() {
+            Some(path) => match read_editor_audio(path) {
+                Ok(audio) => audio,
+                Err(error) => {
+                    self.status = Some((error, true));
+                    return;
+                }
+            },
+            None => None,
+        };
+        let live = self.config.live_mode;
         let position_for_audio = Arc::clone(&position);
         let handle = match audio::start(
             move |rate, _channels| {
                 let mut player = Player::new(&song, font.clone(), rate, 0)?;
                 player.set_midi_options(options);
+                if let Some(audio) = &container_audio {
+                    match audio {
+                        EditorAudio::Mkg { bytes, replaced } => {
+                            player.open_mkg(bytes.as_ref().clone(), *replaced, live)?;
+                        }
+                        EditorAudio::Gtmid { tracks } => {
+                            player.open_gtmid(tracks.as_ref().clone(), live)?;
+                        }
+                    }
+                }
                 Ok(player)
             },
             position_for_audio,
@@ -991,21 +1125,43 @@ impl ChordEditor {
         if !self.fill_open {
             return;
         }
+        let p = &theme::ORANGE;
         let mut text = self.fill_text.clone();
         let mut apply = false;
         let mut close = false;
         egui::Window::new(i18n::tr("Fill selection"))
             .collapsible(false)
             .resizable(false)
+            .pivot(Align2::CENTER_CENTER)
             .default_pos(ctx.content_rect().center())
+            .frame(
+                egui::Frame::NONE
+                    .fill(p.card)
+                    .stroke(Stroke::new(1.0, p.border_strong))
+                    .corner_radius(10.0)
+                    .inner_margin(egui::Margin::symmetric(16, 12)),
+            )
             .show(ctx, |ui| {
-                ui.label(i18n::tr("Chord"));
-                ui.add(egui::TextEdit::singleline(&mut text).desired_width(140.0));
-                ui.horizontal(|ui| {
-                    if ui.button(i18n::tr("Apply")).clicked() {
+                theme::apply_theme(ui, p);
+                ui.set_width(240.0);
+                ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                ui.label(RichText::new(i18n::tr("Chord")).size(11.5).color(p.muted));
+                ui.add_space(5.0);
+                ui.add(
+                    egui::TextEdit::singleline(&mut text)
+                        .desired_width(f32::INFINITY)
+                        .font(FontId::proportional(13.0)),
+                );
+                ui.add_space(12.0);
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    if theme::primary_button(ui, p, &i18n::tr("Apply"), egui::vec2(84.0, 30.0))
+                        .clicked()
+                    {
                         apply = true;
                     }
-                    if ui.button(i18n::tr("Cancel")).clicked() {
+                    if theme::dark_button(ui, p, &i18n::tr("Cancel"), egui::vec2(84.0, 30.0))
+                        .clicked()
+                    {
                         close = true;
                     }
                 });
@@ -1099,6 +1255,8 @@ impl ChordEditor {
             builder = builder.with_position([rect.center().x - 160.0, rect.center().y - 75.0]);
         }
         ctx.show_viewport_immediate(id, builder, |ui, _class| {
+            let p = &theme::ORANGE;
+            theme::apply_theme(ui, p);
             let viewport_ctx = ui.ctx().clone();
             if viewport_ctx.input(|i| i.viewport().close_requested())
                 || viewport_ctx.input(|i| i.key_pressed(egui::Key::Escape))
@@ -1109,22 +1267,53 @@ impl ChordEditor {
             egui::CentralPanel::default()
                 .frame(
                     egui::Frame::NONE
-                        .fill(Color32::from_rgb(10, 10, 10))
+                        .fill(p.bg)
                         .inner_margin(egui::Margin::symmetric(16, 14)),
                 )
                 .show(ui, |ui| {
+                    theme::apply_theme(ui, p);
+                    ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
                     let content = ui.scope(|ui| {
-                        ui.label(i18n::tr("Semitones"));
-                        ui.add(egui::DragValue::new(&mut value).range(-24..=24));
-                        if range {
-                            ui.checkbox(&mut only_selection, i18n::tr("Selected range only"));
-                        }
-                        ui.add_space(6.0);
                         ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Apply")).clicked() {
+                            ui.label(
+                                RichText::new(i18n::tr("Semitones"))
+                                    .size(12.0)
+                                    .color(p.muted),
+                            );
+                            ui.add_sized(
+                                [84.0, 26.0],
+                                egui::DragValue::new(&mut value).range(-24..=24),
+                            );
+                        });
+                        ui.add_space(8.0);
+                        if range {
+                            theme::checkbox(
+                                ui,
+                                p,
+                                &mut only_selection,
+                                &i18n::tr("Selected range only"),
+                            );
+                            ui.add_space(8.0);
+                        }
+                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                            if theme::primary_button(
+                                ui,
+                                p,
+                                &i18n::tr("Apply"),
+                                egui::vec2(84.0, 30.0),
+                            )
+                            .clicked()
+                            {
                                 apply = true;
                             }
-                            if ui.button(i18n::tr("Cancel")).clicked() {
+                            if theme::dark_button(
+                                ui,
+                                p,
+                                &i18n::tr("Cancel"),
+                                egui::vec2(84.0, 30.0),
+                            )
+                            .clicked()
+                            {
                                 close = true;
                             }
                         });
@@ -1204,11 +1393,7 @@ impl ChordEditor {
         let Some(mut target) = dialog_on_top(|| dialog.save_file()) else {
             return;
         };
-        if target.extension().is_none()
-            && let Some(extension) = source.extension()
-        {
-            target.set_extension(extension);
-        }
+        ensure_save_extension(&source, &mut target);
         if target.exists() && target != source {
             let mut popups = self.popups.lock().unwrap();
             popups.save_target = Some(target);
@@ -1525,23 +1710,43 @@ impl ChordEditor {
     }
 
     fn toolbar(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let p = &theme::ORANGE;
         ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 6.0;
             // Show the action that a click performs, like the main player:
             // pause bars while the song is running, play when it is paused.
-            let (glyph, tip, fill) = if self.paused {
-                (PLAY_ICON, i18n::tr("Play (F5)"), PAUSED_FILL)
+            let (glyph, tip) = if self.paused {
+                (PLAY_ICON, i18n::tr("Play (F5)"))
             } else {
-                (PAUSE_ICON, i18n::tr("Pause (F5)"), BUTTON_FILL)
+                (PAUSE_ICON, i18n::tr("Pause (F5)"))
             };
-            if icon_button(ui, glyph, &tip, 50.0, fill).clicked() {
+            if icon_button(
+                ui,
+                p,
+                glyph,
+                &tip,
+                egui::vec2(42.0, 32.0),
+                IconButtonStyle::Primary,
+            )
+            .clicked()
+            {
                 self.toggle_play();
             }
-            if icon_button(ui, STOP_ICON, &i18n::tr("Stop (F6)"), 50.0, BUTTON_FILL).clicked() {
+            if icon_button(
+                ui,
+                p,
+                STOP_ICON,
+                &i18n::tr("Stop (F6)"),
+                egui::vec2(42.0, 32.0),
+                IconButtonStyle::Dark,
+            )
+            .clicked()
+            {
                 self.stop_transport();
             }
             let duration = self.duration_us().max(1) as f64 / 1_000_000.0;
             let mut value = self.position_us() as f64 / 1_000_000.0;
-            let right_width = 3.0 * 38.0 + 2.0 * 6.0;
+            let right_width = 3.0 * 36.0 + 2.0 * 6.0;
             let width = (ui.available_width() - right_width - 10.0).max(120.0);
             if time_slider(ui, &mut value, duration, width).changed() {
                 let us = (value * 1_000_000.0) as u64;
@@ -1585,13 +1790,22 @@ impl ChordEditor {
         glyph: &str,
         tooltip: &str,
     ) {
-        let response = icon_button(ui, glyph, tooltip, 38.0, BUTTON_FILL);
+        let p = &theme::ORANGE;
+        let active = self.menu == Some(kind);
+        let response = icon_button(
+            ui,
+            p,
+            glyph,
+            tooltip,
+            egui::vec2(36.0, 32.0),
+            IconButtonStyle::Menu(active),
+        );
         if response.clicked() {
-            if self.menu == Some(kind) {
+            if active {
                 self.menu = None;
             } else {
                 self.menu = Some(kind);
-                self.menu_anchor = response.rect.left_bottom() + egui::vec2(-170.0, 4.0);
+                self.menu_anchor = response.rect.left_bottom() + egui::vec2(-170.0, 6.0);
                 self.menu_rect = Rect::NOTHING;
             }
             ctx.request_repaint();
@@ -1602,13 +1816,14 @@ impl ChordEditor {
         let Some(kind) = self.menu else {
             return;
         };
+        let p = &theme::ORANGE;
         let before = (
             self.config.event_kind,
             self.config.window,
             self.config.sevenths,
         );
         let screen = ctx.content_rect();
-        let width = 230.0;
+        let width = 236.0;
         let pos = Pos2::new(
             self.menu_anchor
                 .x
@@ -1630,18 +1845,23 @@ impl ChordEditor {
         let mut clear_selection = false;
         let mut channels = false;
         let mut choose_font = false;
+        let mut reload_font = false;
+        let mut mode_change: Option<bool> = None;
+        let mut language_change: Option<Option<String>> = None;
         let area = egui::Area::new(egui::Id::unique("chord_menu"))
             .order(egui::Order::Foreground)
             .fixed_pos(pos)
             .show(ctx, |ui| {
                 egui::Frame::NONE
-                    .fill(Color32::from_rgb(20, 20, 20))
-                    .stroke(Stroke::new(1.0, Color32::from_gray(80)))
-                    .corner_radius(CornerRadius::same(6))
-                    .inner_margin(egui::Margin::symmetric(8, 8))
+                    .fill(p.card)
+                    .stroke(Stroke::new(1.0, p.border_strong))
+                    .corner_radius(10.0)
+                    .inner_margin(egui::Margin::symmetric(6, 6))
                     .show(ui, |ui| {
-                        ui.set_width(width - 16.0);
-                        ui.spacing_mut().item_spacing = egui::vec2(4.0, 4.0);
+                        theme::apply_menu_theme(ui, p);
+                        ui.set_width(width - 12.0);
+                        ui.spacing_mut().item_spacing = egui::vec2(4.0, 2.0);
+                        ui.spacing_mut().button_padding = egui::vec2(8.0, 5.0);
                         match kind {
                             MenuKind::File => {
                                 if ui.button(i18n::tr("Open…")).clicked() {
@@ -1667,80 +1887,118 @@ impl ChordEditor {
                                 }
                                 ui.separator();
                                 ui.menu_button(
-                                    format!("{}  \u{203a}", i18n::tr("Save events as")),
+                                    format!("{}  ›", i18n::tr("Save events as")),
                                     |ui| {
-                                        ui.radio_value(
-                                            &mut self.config.event_kind,
-                                            ChordEventKind::Text,
-                                            i18n::tr("Text Event"),
-                                        );
-                                        ui.radio_value(
-                                            &mut self.config.event_kind,
-                                            ChordEventKind::Marker,
-                                            i18n::tr("Marker"),
-                                        );
-                                        ui.radio_value(
-                                            &mut self.config.event_kind,
-                                            ChordEventKind::Both,
-                                            i18n::tr("Both"),
-                                        );
-                                    },
-                                );
-                                ui.menu_button(
-                                    format!("{}  \u{203a}", i18n::tr("Selection")),
-                                    |ui| {
-                                        ui.label(
-                                            RichText::new(i18n::tr("Selection (shift-click)"))
-                                                .size(11.0)
-                                                .color(DIM),
-                                        );
-                                        if ui.button(i18n::tr("Select whole song")).clicked() {
-                                            select_all = true;
-                                            close = true;
+                                        theme::apply_menu_theme(ui, p);
+                                        ui.spacing_mut().item_spacing.y = 2.0;
+                                        if theme::radio(
+                                            ui,
+                                            p,
+                                            self.config.event_kind == ChordEventKind::Text,
+                                            &i18n::tr("Text Event"),
+                                        )
+                                        .clicked()
+                                        {
+                                            self.config.event_kind = ChordEventKind::Text;
                                         }
-                                        if ui.button(i18n::tr("Copy selection")).clicked() {
-                                            copy = true;
-                                            close = true;
+                                        if theme::radio(
+                                            ui,
+                                            p,
+                                            self.config.event_kind == ChordEventKind::Marker,
+                                            &i18n::tr("Marker"),
+                                        )
+                                        .clicked()
+                                        {
+                                            self.config.event_kind = ChordEventKind::Marker;
                                         }
-                                        if ui.button(i18n::tr("Paste at selection")).clicked() {
-                                            paste = true;
-                                            close = true;
-                                        }
-                                        if ui.button(i18n::tr("Fill selection…")).clicked() {
-                                            fill = true;
-                                            close = true;
-                                        }
-                                        if ui.button(i18n::tr("Clear selection")).clicked() {
-                                            clear_selection = true;
-                                            close = true;
+                                        if theme::radio(
+                                            ui,
+                                            p,
+                                            self.config.event_kind == ChordEventKind::Both,
+                                            &i18n::tr("Both"),
+                                        )
+                                        .clicked()
+                                        {
+                                            self.config.event_kind = ChordEventKind::Both;
                                         }
                                     },
                                 );
+                                ui.menu_button(format!("{}  ›", i18n::tr("Selection")), |ui| {
+                                    theme::apply_menu_theme(ui, p);
+                                    ui.spacing_mut().item_spacing.y = 2.0;
+                                    ui.spacing_mut().button_padding = egui::vec2(8.0, 5.0);
+                                    ui.label(
+                                        RichText::new(i18n::tr("Selection (shift-click)"))
+                                            .size(11.0)
+                                            .color(p.muted),
+                                    );
+                                    if ui.button(i18n::tr("Select whole song")).clicked() {
+                                        select_all = true;
+                                        close = true;
+                                    }
+                                    if ui.button(i18n::tr("Copy selection")).clicked() {
+                                        copy = true;
+                                        close = true;
+                                    }
+                                    if ui.button(i18n::tr("Paste at selection")).clicked() {
+                                        paste = true;
+                                        close = true;
+                                    }
+                                    if ui.button(i18n::tr("Fill selection…")).clicked() {
+                                        fill = true;
+                                        close = true;
+                                    }
+                                    if ui.button(i18n::tr("Clear selection")).clicked() {
+                                        clear_selection = true;
+                                        close = true;
+                                    }
+                                });
                             }
                             MenuKind::Analysis => {
                                 ui.label(
-                                    RichText::new(i18n::tr("Analyse by")).size(11.0).color(DIM),
+                                    RichText::new(i18n::tr("Analyse by"))
+                                        .size(11.0)
+                                        .color(p.muted),
                                 );
-                                ui.radio_value(
-                                    &mut self.config.window,
-                                    DetectWindow::Bar,
-                                    i18n::tr("Whole bar"),
-                                );
-                                ui.radio_value(
-                                    &mut self.config.window,
-                                    DetectWindow::HalfBar,
-                                    i18n::tr("Half bar"),
-                                );
-                                ui.radio_value(
-                                    &mut self.config.window,
-                                    DetectWindow::Beat,
-                                    i18n::tr("Each beat"),
-                                );
+                                if theme::radio(
+                                    ui,
+                                    p,
+                                    self.config.window == DetectWindow::Bar,
+                                    &i18n::tr("Whole bar"),
+                                )
+                                .clicked()
+                                {
+                                    self.config.window = DetectWindow::Bar;
+                                }
+                                if theme::radio(
+                                    ui,
+                                    p,
+                                    self.config.window == DetectWindow::HalfBar,
+                                    &i18n::tr("Half bar"),
+                                )
+                                .clicked()
+                                {
+                                    self.config.window = DetectWindow::HalfBar;
+                                }
+                                if theme::radio(
+                                    ui,
+                                    p,
+                                    self.config.window == DetectWindow::Beat,
+                                    &i18n::tr("Each beat"),
+                                )
+                                .clicked()
+                                {
+                                    self.config.window = DetectWindow::Beat;
+                                }
                                 ui.separator();
                                 let mut sevenths = self.config.sevenths;
-                                if ui
-                                    .checkbox(&mut sevenths, i18n::tr("Include 7th chords"))
-                                    .changed()
+                                if theme::checkbox(
+                                    ui,
+                                    p,
+                                    &mut sevenths,
+                                    &i18n::tr("Include 7th chords"),
+                                )
+                                .changed()
                                 {
                                     self.config.sevenths = sevenths;
                                 }
@@ -1755,9 +2013,13 @@ impl ChordEditor {
                                 }
                             }
                             MenuKind::Settings => {
+                                ui.label(
+                                    RichText::new(i18n::tr("SoundFont"))
+                                        .size(11.0)
+                                        .color(p.muted),
+                                );
                                 let name = self
-                                    .config
-                                    .soundfont
+                                    .soundfont_path
                                     .as_deref()
                                     .map(|path| {
                                         path.file_name()
@@ -1765,14 +2027,32 @@ impl ChordEditor {
                                             .unwrap_or_else(|| path.display().to_string())
                                     })
                                     .unwrap_or_else(|| i18n::tr("No SoundFont"));
-                                ui.label(RichText::new(name).size(11.0).color(DIM));
+                                ui.add(
+                                    egui::Label::new(RichText::new(name).size(11.5).color(p.text))
+                                        .truncate(),
+                                );
                                 if ui.button(i18n::tr("Choose SoundFont…")).clicked() {
                                     choose_font = true;
                                     close = true;
                                 }
+                                let mut follow_soundfont = self.config.follow_player_soundfont;
+                                if theme::checkbox(
+                                    ui,
+                                    p,
+                                    &mut follow_soundfont,
+                                    &i18n::tr("Follow player"),
+                                )
+                                .changed()
+                                {
+                                    self.config.follow_player_soundfont = follow_soundfont;
+                                    self.config.save();
+                                    reload_font = true;
+                                }
                                 ui.separator();
                                 let mut metronome = self.config.metronome;
-                                if ui.checkbox(&mut metronome, i18n::tr("Metronome")).changed() {
+                                if theme::checkbox(ui, p, &mut metronome, &i18n::tr("Metronome"))
+                                    .changed()
+                                {
                                     self.config.metronome = metronome;
                                     self.config.save();
                                     if let Some(playback) = &self.playback {
@@ -1785,40 +2065,81 @@ impl ChordEditor {
                                     }
                                 }
                                 ui.separator();
-                                ui.label(RichText::new(i18n::tr("Language")).size(11.0).color(DIM));
-                                if ui
-                                    .radio(
-                                        self.config.language.is_none(),
-                                        i18n::tr("Follow player"),
-                                    )
-                                    .clicked()
+                                let live = self.config.live_mode;
+                                if theme::radio(ui, p, live, &i18n::tr("Live mode")).clicked()
+                                    && !live
                                 {
-                                    self.config.language = None;
-                                    i18n::set_language(&self.config.language_code());
-                                    ctx.send_viewport_cmd(egui::ViewportCommand::Title(i18n::tr(
-                                        "Chord Editor",
-                                    )));
+                                    self.config.live_mode = true;
                                     self.config.save();
-                                    close = true;
+                                    mode_change = Some(true);
                                 }
-                                for language in i18n::available_languages() {
-                                    let selected = self.config.language.as_deref()
-                                        == Some(language.code.as_str());
-                                    if ui.radio(selected, &language.name).clicked() {
-                                        self.config.language = Some(language.code.clone());
-                                        i18n::set_language(&language.code);
-                                        ctx.send_viewport_cmd(egui::ViewportCommand::Title(
-                                            i18n::tr("Chord Editor"),
-                                        ));
-                                        self.config.save();
-                                        close = true;
-                                    }
+                                if theme::radio(ui, p, !live, &i18n::tr("MIDI mode")).clicked()
+                                    && live
+                                {
+                                    self.config.live_mode = false;
+                                    self.config.save();
+                                    mode_change = Some(false);
+                                }
+                                ui.separator();
+                                ui.label(
+                                    RichText::new(i18n::tr("Language"))
+                                        .size(11.0)
+                                        .color(p.muted),
+                                );
+                                let languages = i18n::available_languages();
+                                let selected_text = self
+                                    .config
+                                    .language
+                                    .as_deref()
+                                    .map(|code| {
+                                        languages
+                                            .iter()
+                                            .find(|language| {
+                                                language.code.eq_ignore_ascii_case(code)
+                                            })
+                                            .map(|language| language.name.clone())
+                                            .unwrap_or_else(|| code.to_owned())
+                                    })
+                                    .unwrap_or_else(|| i18n::tr("Follow player"));
+                                let mut language_choice = self.config.language.clone();
+                                ui.scope(|ui| {
+                                    theme::apply_theme(ui, p);
+                                    ui.spacing_mut().combo_height = 280.0;
+                                    egui::ComboBox::from_id_salt("chord_editor_language")
+                                        .width(ui.available_width().max(120.0))
+                                        .selected_text(
+                                            RichText::new(selected_text).size(11.5).color(p.text),
+                                        )
+                                        .show_ui(ui, |ui| {
+                                            ui.selectable_value(
+                                                &mut language_choice,
+                                                None,
+                                                i18n::tr("Follow player"),
+                                            );
+                                            for language in &languages {
+                                                ui.selectable_value(
+                                                    &mut language_choice,
+                                                    Some(language.code.clone()),
+                                                    language.name.clone(),
+                                                );
+                                            }
+                                        });
+                                });
+                                if language_choice != self.config.language {
+                                    language_change = Some(language_choice);
                                 }
                             }
                         }
                     });
             });
         self.menu_rect = area.response.rect;
+        if let Some(language) = language_change {
+            self.config.language = language;
+            i18n::set_language(&self.config.language_code());
+            ctx.send_viewport_cmd(egui::ViewportCommand::Title(i18n::tr("Chord Editor")));
+            self.config.save();
+            close = true;
+        }
         if close {
             self.menu = None;
         }
@@ -1874,6 +2195,15 @@ impl ChordEditor {
         if choose_font {
             self.choose_soundfont();
         }
+        if reload_font {
+            self.load_default_soundfont();
+            self.restart_playback();
+        }
+        if let Some(live) = mode_change {
+            if let Some(playback) = &self.playback {
+                let _ = playback.commands.send(Command::SetMkgLive(live));
+            }
+        }
         if before
             != (
                 self.config.event_kind,
@@ -1893,18 +2223,18 @@ impl ChordEditor {
             self.menu = None;
         }
     }
-
     fn menu_anchor_contains(&self, ctx: &egui::Context) -> bool {
         // The menu buttons are drawn in the toolbar; a click on one is handled
         // by the button itself, so simply keep the menu open for the top strip.
         ctx.input(|i| i.pointer.interact_pos())
-            .is_some_and(|pos| pos.y < 44.0)
+            .is_some_and(|pos| pos.y < 58.0)
     }
 
     fn grid_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let p = &theme::ORANGE;
         let (rect, response) = ui.allocate_exact_size(ui.available_size(), egui::Sense::click());
         let painter = ui.painter_at(rect);
-        painter.rect_filled(rect, 0.0, Color32::BLACK);
+        painter.rect_filled(rect, 0.0, p.card);
 
         let (current_bar, current_beat) = self.current_position();
         // Follow the playback position while the song is playing, but never
@@ -1916,9 +2246,9 @@ impl ChordEditor {
             self.page_start = ((current_bar - 1) / 16) * 16 + 1;
         }
 
-        let margin = 8.0;
-        let gap = 8.0;
-        let footer = 12.0;
+        let margin = 6.0;
+        let gap = 6.0;
+        let footer = 14.0;
         let area = Rect::from_min_max(
             rect.min + egui::vec2(margin, margin),
             Pos2::new(rect.right() - margin, rect.bottom() - footer),
@@ -1943,17 +2273,18 @@ impl ChordEditor {
                     .find(|bar| bar.number == bar_number)
                     .cloned()
                 else {
+                    painter.rect_filled(bar_rect, 0.0, p.input);
                     painter.rect_stroke(
                         bar_rect,
                         0.0,
-                        Stroke::new(1.0, Color32::from_gray(55)),
+                        Stroke::new(1.0, p.border),
                         egui::StrokeKind::Inside,
                     );
                     continue;
                 };
                 let beats = bar.beats.max(1);
                 let cell_width = bar_rect.width() / beats as f32;
-                painter.rect_filled(bar_rect, 0.0, CELL);
+                painter.rect_filled(bar_rect, 0.0, p.input);
                 for beat in 0..beats {
                     let cell = Rect::from_min_size(
                         Pos2::new(bar_rect.left() + beat as f32 * cell_width, bar_rect.top()),
@@ -1963,19 +2294,21 @@ impl ChordEditor {
                     let selected = self.selected == (bar_number, beat);
                     let in_range = cell_in_bounds(bounds, bar_number, beat);
                     let fill = if selected {
-                        CELL_SELECTED
+                        p.accent_dim
                     } else if in_range {
-                        CELL_RANGE
+                        p.accent_wash
                     } else if active {
-                        CELL_ACTIVE
+                        p.control_hover
                     } else {
-                        CELL
+                        p.input
                     };
                     painter.rect_filled(cell, 0.0, fill);
                     let stroke = if selected {
-                        Stroke::new(1.5, ACCENT)
+                        Stroke::new(1.5, p.accent)
+                    } else if active {
+                        Stroke::new(1.0, p.accent_soft)
                     } else {
-                        Stroke::new(1.0, BORDER)
+                        Stroke::new(1.0, p.border)
                     };
                     painter.rect_stroke(cell, 0.0, stroke, egui::StrokeKind::Inside);
 
@@ -1994,7 +2327,7 @@ impl ChordEditor {
                     if let Some(text) = text
                         && !text.is_empty()
                     {
-                        let color = if active { ACCENT } else { FG };
+                        let color = if active { p.accent } else { p.text };
                         let font_size =
                             (cell.width() / (text.len().max(1) as f32 * 0.62)).clamp(10.0, 18.0);
                         let galley =
@@ -2007,7 +2340,7 @@ impl ChordEditor {
                     painter.rect_stroke(
                         bar_rect,
                         0.0,
-                        Stroke::new(2.0, ACCENT),
+                        Stroke::new(2.0, p.accent),
                         egui::StrokeKind::Inside,
                     );
                 }
@@ -2036,21 +2369,21 @@ impl ChordEditor {
         if !self.bars.is_empty() {
             let page_end = (self.page_start + 15).min(self.bars.len() as u32);
             painter.text(
-                Pos2::new(rect.right() - 10.0, rect.bottom() - 3.0),
+                Pos2::new(rect.right() - 6.0, rect.bottom() - 2.0),
                 Align2::RIGHT_BOTTOM,
                 i18n::tr_args("Bars {}-{}", &[&self.page_start, &page_end]),
-                FontId::proportional(10.0),
-                Color32::from_gray(110),
+                FontId::proportional(10.5),
+                p.muted,
             );
         }
 
         if let Some(status) = &self.status {
-            let color = if status.1 { ERROR } else { DIM };
+            let color = if status.1 { p.error } else { p.muted };
             painter.text(
-                Pos2::new(rect.left() + 10.0, rect.bottom() - 3.0),
+                Pos2::new(rect.left() + 6.0, rect.bottom() - 2.0),
                 Align2::LEFT_BOTTOM,
                 &status.0,
-                FontId::proportional(10.0),
+                FontId::proportional(10.5),
                 color,
             );
         }
@@ -2072,17 +2405,7 @@ fn ensure_popup_style(ctx: &egui::Context, key: &str) {
     });
     if first {
         install_fonts(ctx);
-        install_style(ctx);
-        ctx.all_styles_mut(|style| {
-            style.text_styles.insert(
-                egui::TextStyle::Body,
-                FontId::new(12.5, FontFamily::Proportional),
-            );
-            style.text_styles.insert(
-                egui::TextStyle::Button,
-                FontId::new(13.0, FontFamily::Proportional),
-            );
-        });
+        theme::install_style(ctx);
     }
 }
 
@@ -2095,23 +2418,62 @@ fn popup_position(ctx: &egui::Context, size: [f32; 2]) -> Option<[f32; 2]> {
     ])
 }
 
+#[derive(Clone, Copy)]
+enum IconButtonStyle {
+    Primary,
+    Dark,
+    Menu(bool),
+}
+
 fn icon_button(
     ui: &mut egui::Ui,
+    p: &theme::Palette,
     glyph: &str,
     tooltip: &str,
-    width: f32,
-    fill: Color32,
+    size: egui::Vec2,
+    style: IconButtonStyle,
 ) -> egui::Response {
-    let response = ui.add(
-        egui::Button::new(
-            RichText::new(glyph)
-                .font(FontId::new(18.0, FontFamily::Name("icons".into())))
-                .color(Color32::WHITE),
-        )
-        .fill(fill)
-        .corner_radius(CornerRadius::same(7))
-        .min_size(egui::vec2(width, 30.0)),
+    let (rect, response) = ui.allocate_exact_size(size, egui::Sense::click());
+    let response = response.on_hover_cursor(egui::CursorIcon::PointingHand);
+    let hovered = response.hovered();
+    let (fill, stroke, color, stroke_width) = match style {
+        IconButtonStyle::Primary => (
+            p.accent,
+            if hovered { Color32::WHITE } else { p.accent },
+            p.accent_ink,
+            if hovered { 1.5 } else { 1.0 },
+        ),
+        IconButtonStyle::Dark => {
+            if hovered {
+                (p.control_hover, p.accent_soft, p.text, 1.0)
+            } else {
+                (p.control, p.border, p.text, 1.0)
+            }
+        }
+        IconButtonStyle::Menu(active) => {
+            if active {
+                (p.accent_dim, p.accent, p.accent, 1.5)
+            } else if hovered {
+                (p.control_hover, p.accent_soft, p.text, 1.0)
+            } else {
+                (p.control, p.border, p.muted, 1.0)
+            }
+        }
+    };
+    let painter = ui.painter_at(rect);
+    painter.rect_filled(rect, 7.0, fill);
+    painter.rect_stroke(
+        rect,
+        7.0,
+        Stroke::new(stroke_width, stroke),
+        egui::StrokeKind::Inside,
     );
+    let galley = painter.layout_no_wrap(
+        glyph.to_owned(),
+        FontId::new(18.0, FontFamily::Name("icons".into())),
+        color,
+    );
+    painter.galley(rect.center() - galley.size() * 0.5, galley, color);
     response.on_hover_text(tooltip)
 }
 
@@ -2130,34 +2492,46 @@ fn cell_in_bounds(bounds: (u32, u32, u32, u32), bar: u32, beat: u32) -> bool {
     true
 }
 
-/// Transport slider drawn like the design: a grey rail with a slim white grip.
+/// Transport slider: a dark rail with an orange progress fill and grip.
 fn time_slider(ui: &mut egui::Ui, value: &mut f64, duration: f64, width: f32) -> egui::Response {
+    let p = &theme::ORANGE;
     let (rect, mut response) =
-        ui.allocate_exact_size(egui::vec2(width, 22.0), egui::Sense::click_and_drag());
-    let rail = Rect::from_center_size(rect.center(), egui::vec2(rect.width(), 5.0));
+        ui.allocate_exact_size(egui::vec2(width, 24.0), egui::Sense::click_and_drag());
+    let rail = Rect::from_min_max(
+        Pos2::new(rect.left() + 4.0, rect.center().y - 3.0),
+        Pos2::new(rect.right() - 4.0, rect.center().y + 3.0),
+    );
     let painter = ui.painter();
-    painter.rect_filled(rail, 2.5, Color32::from_gray(127));
+    painter.rect_filled(rail, 3.0, p.input);
+    painter.rect_stroke(
+        rail,
+        3.0,
+        Stroke::new(1.0, p.border),
+        egui::StrokeKind::Inside,
+    );
     let fraction = if duration > 0.0 {
         (*value / duration).clamp(0.0, 1.0)
     } else {
         0.0
     };
-    let x = rect.left() + rect.width() * fraction as f32;
-    let handle = Rect::from_center_size(Pos2::new(x, rect.center().y), egui::vec2(10.0, 20.0));
+    let x = rail.left() + rail.width() * fraction as f32;
+    if fraction > 0.0 {
+        let lit = Rect::from_min_max(rail.min, Pos2::new(x, rail.max.y));
+        painter.rect_filled(lit, 3.0, p.accent_soft);
+    }
     let lit = response.hovered() || response.dragged();
-    painter.rect_filled(
+    let handle = Rect::from_center_size(Pos2::new(x, rect.center().y), egui::vec2(8.0, 18.0));
+    painter.rect_filled(handle, 4.0, if lit { p.accent } else { p.text });
+    painter.rect_stroke(
         handle,
         4.0,
-        if lit {
-            Color32::WHITE
-        } else {
-            Color32::from_gray(235)
-        },
+        Stroke::new(1.0, if lit { Color32::WHITE } else { p.border_strong }),
+        egui::StrokeKind::Inside,
     );
     if (response.clicked() || response.dragged())
         && let Some(pos) = response.interact_pointer_pos()
     {
-        let next = ((pos.x - rect.left()) / rect.width()).clamp(0.0, 1.0);
+        let next = ((pos.x - rail.left()) / rail.width()).clamp(0.0, 1.0);
         *value = duration * f64::from(next);
         response.mark_changed();
     }
@@ -2301,32 +2675,7 @@ fn install_fonts(ctx: &egui::Context) {
 }
 
 fn install_style(ctx: &egui::Context) {
-    ctx.all_styles_mut(|style| {
-        style.visuals = egui::Visuals::dark();
-        style.visuals.panel_fill = BG;
-        style.visuals.window_fill = Color32::from_rgb(14, 14, 14);
-        style.visuals.extreme_bg_color = Color32::from_gray(8);
-        style.visuals.widgets.inactive.bg_fill = Color32::from_gray(28);
-        style.visuals.widgets.inactive.weak_bg_fill = Color32::from_gray(28);
-        style.visuals.widgets.hovered.bg_fill = Color32::from_gray(44);
-        style.visuals.widgets.hovered.weak_bg_fill = Color32::from_gray(44);
-        style.visuals.widgets.active.bg_fill = Color32::from_gray(56);
-        style.visuals.selection.bg_fill = Color32::from_rgba_unmultiplied(255, 158, 38, 80);
-        style.visuals.selection.stroke = Stroke::new(1.0, ACCENT);
-        style.spacing.item_spacing = egui::vec2(6.0, 6.0);
-        style.text_styles.insert(
-            egui::TextStyle::Body,
-            FontId::new(12.0, FontFamily::Proportional),
-        );
-        style.text_styles.insert(
-            egui::TextStyle::Button,
-            FontId::new(12.0, FontFamily::Proportional),
-        );
-        style.text_styles.insert(
-            egui::TextStyle::Small,
-            FontId::new(10.5, FontFamily::Proportional),
-        );
-    });
+    theme::install_style(ctx);
 }
 
 impl ChordEditor {
@@ -2371,29 +2720,56 @@ impl ChordEditor {
                         .as_deref()
                         .map(|path| path.display().to_string())
                         .unwrap_or_default();
+                    let p = &theme::ORANGE;
                     let mut choice = None;
-                    egui::CentralPanel::default().show(ctx, |ui| {
-                        ui.label(
-                            RichText::new(i18n::tr("Save over this file?"))
-                                .size(15.5)
-                                .strong(),
-                        );
-                        ui.add_space(2.0);
-                        ui.add(
-                            egui::Label::new(RichText::new(&target).size(11.5).color(DIM))
-                                .truncate(),
+                    egui::CentralPanel::default()
+                        .frame(
+                            egui::Frame::NONE
+                                .fill(p.bg)
+                                .inner_margin(egui::Margin::symmetric(16, 12)),
                         )
-                        .on_hover_text(&target);
-                        ui.add_space(10.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Cancel")).clicked() {
-                                choice = Some(false);
-                            }
-                            if ui.button(i18n::tr("Save")).clicked() {
-                                choice = Some(true);
-                            }
+                        .show(ctx, |ui| {
+                            theme::apply_theme(ui, p);
+                            ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                            ui.label(
+                                RichText::new(i18n::tr("Save over this file?"))
+                                    .size(15.0)
+                                    .strong()
+                                    .color(p.accent),
+                            );
+                            ui.add_space(6.0);
+                            let response = theme::path_box(
+                                ui,
+                                p,
+                                ui.available_width(),
+                                &target,
+                                target.is_empty(),
+                            );
+                            response.on_hover_text(&target);
+                            ui.add_space(12.0);
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if theme::primary_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Save"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(true);
+                                }
+                                if theme::dark_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Cancel"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(false);
+                                }
+                            });
                         });
-                    });
                     if ctx.input(|i| i.key_pressed(egui::Key::Enter)) {
                         choice = Some(true);
                     }
@@ -2434,46 +2810,88 @@ impl ChordEditor {
                         popups.clear_focus = false;
                         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
                     }
+                    let p = &theme::ORANGE;
                     let mut choice = None;
-                    egui::CentralPanel::default().show(ctx, |ui| {
-                        ui.label(
-                            RichText::new(i18n::tr("Clear which chord events?"))
-                                .size(15.5)
-                                .strong(),
-                        );
-                        ui.label(
-                            RichText::new(i18n::tr(
-                                "Only real chord symbols are removed; lyrics and other text stay.",
-                            ))
-                            .size(11.5)
-                            .color(DIM),
-                        );
-                        ui.add_space(6.0);
-                        ui.radio_value(
-                            &mut popups.clear_kind,
-                            ChordEventKind::Text,
-                            i18n::tr("Text Event"),
-                        );
-                        ui.radio_value(
-                            &mut popups.clear_kind,
-                            ChordEventKind::Marker,
-                            i18n::tr("Marker"),
-                        );
-                        ui.radio_value(
-                            &mut popups.clear_kind,
-                            ChordEventKind::Both,
-                            i18n::tr("Both"),
-                        );
-                        ui.add_space(12.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Cancel")).clicked() {
-                                choice = Some(false);
+                    egui::CentralPanel::default()
+                        .frame(
+                            egui::Frame::NONE
+                                .fill(p.bg)
+                                .inner_margin(egui::Margin::symmetric(16, 12)),
+                        )
+                        .show(ctx, |ui| {
+                            theme::apply_theme(ui, p);
+                            ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                            ui.label(
+                                RichText::new(i18n::tr("Clear which chord events?"))
+                                    .size(15.0)
+                                    .strong()
+                                    .color(p.accent),
+                            );
+                            ui.add_space(2.0);
+                            ui.label(
+                                RichText::new(i18n::tr(
+                                    "Only real chord symbols are removed; lyrics and other text stay.",
+                                ))
+                                .size(11.5)
+                                .color(p.muted),
+                            );
+                            ui.add_space(8.0);
+                            if theme::radio(
+                                ui,
+                                p,
+                                popups.clear_kind == ChordEventKind::Text,
+                                &i18n::tr("Text Event"),
+                            )
+                            .clicked()
+                            {
+                                popups.clear_kind = ChordEventKind::Text;
                             }
-                            if ui.button(i18n::tr("Clear")).clicked() {
-                                choice = Some(true);
+                            ui.add_space(3.0);
+                            if theme::radio(
+                                ui,
+                                p,
+                                popups.clear_kind == ChordEventKind::Marker,
+                                &i18n::tr("Marker"),
+                            )
+                            .clicked()
+                            {
+                                popups.clear_kind = ChordEventKind::Marker;
                             }
+                            ui.add_space(3.0);
+                            if theme::radio(
+                                ui,
+                                p,
+                                popups.clear_kind == ChordEventKind::Both,
+                                &i18n::tr("Both"),
+                            )
+                            .clicked()
+                            {
+                                popups.clear_kind = ChordEventKind::Both;
+                            }
+                            ui.add_space(12.0);
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if theme::danger_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Clear"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(true);
+                                }
+                                if theme::dark_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Cancel"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(false);
+                                }
+                            });
                         });
-                    });
                     if ctx.input(|i| i.viewport().close_requested()) {
                         choice = Some(false);
                     }
@@ -2514,32 +2932,56 @@ impl ChordEditor {
                         popups.analyze_focus = false;
                         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
                     }
+                    let p = &theme::ORANGE;
                     let mut choice = None;
-                    egui::CentralPanel::default().show(ctx, |ui| {
-                        ui.label(
-                            RichText::new(i18n::tr("Overwrite the chord grid?"))
-                                .size(15.5)
-                                .strong(),
-                        );
-                        ui.add_space(4.0);
-                        ui.label(
-                            RichText::new(i18n::tr_args(
-                                "Overwrites the grid with {}.",
-                                &[&window],
-                            ))
-                            .size(12.0)
-                            .color(DIM),
-                        );
-                        ui.add_space(12.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Cancel")).clicked() {
-                                choice = Some(false);
-                            }
-                            if ui.button(i18n::tr("Analyse")).clicked() {
-                                choice = Some(true);
-                            }
+                    egui::CentralPanel::default()
+                        .frame(
+                            egui::Frame::NONE
+                                .fill(p.bg)
+                                .inner_margin(egui::Margin::symmetric(16, 12)),
+                        )
+                        .show(ctx, |ui| {
+                            theme::apply_theme(ui, p);
+                            ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                            ui.label(
+                                RichText::new(i18n::tr("Overwrite the chord grid?"))
+                                    .size(15.0)
+                                    .strong()
+                                    .color(p.accent),
+                            );
+                            ui.add_space(6.0);
+                            ui.label(
+                                RichText::new(i18n::tr_args(
+                                    "Overwrites the grid with {}.",
+                                    &[&window],
+                                ))
+                                .size(11.5)
+                                .color(p.muted),
+                            );
+                            ui.add_space(12.0);
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if theme::primary_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Analyse"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(true);
+                                }
+                                if theme::dark_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Cancel"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(false);
+                                }
+                            });
                         });
-                    });
                     if ctx.input(|i| i.key_pressed(egui::Key::Escape))
                         || ctx.input(|i| i.viewport().close_requested())
                     {
@@ -2577,46 +3019,81 @@ impl ChordEditor {
                         popups.channels_focus = false;
                         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
                     }
+                    let p = &theme::ORANGE;
                     let mut choice = None;
-                    egui::CentralPanel::default().show(ctx, |ui| {
-                        ui.label(
-                            RichText::new(i18n::tr("Channels used to guess chords"))
-                                .size(15.5)
-                                .strong(),
-                        );
-                        ui.label(
-                            RichText::new(i18n::tr("Channel 10 is drums and is always excluded."))
+                    egui::CentralPanel::default()
+                        .frame(
+                            egui::Frame::NONE
+                                .fill(p.bg)
+                                .inner_margin(egui::Margin::symmetric(16, 12)),
+                        )
+                        .show(ctx, |ui| {
+                            theme::apply_theme(ui, p);
+                            ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                            ui.label(
+                                RichText::new(i18n::tr("Channels used to guess chords"))
+                                    .size(15.0)
+                                    .strong()
+                                    .color(p.accent),
+                            );
+                            ui.add_space(2.0);
+                            ui.label(
+                                RichText::new(i18n::tr(
+                                    "Channel 10 is drums and is always excluded.",
+                                ))
                                 .size(11.5)
-                                .color(DIM),
-                        );
-                        ui.add_space(6.0);
-                        for row in 0..4 {
-                            ui.horizontal(|ui| {
-                                for column in 0..4 {
-                                    let index = row * 4 + column;
-                                    let label = format!("CH {}", index + 1);
-                                    if index == 9 {
-                                        let mut enabled = false;
-                                        ui.add_enabled(
-                                            false,
-                                            egui::Checkbox::new(&mut enabled, label),
-                                        );
-                                    } else {
-                                        ui.checkbox(&mut popups.channels[index], label);
+                                .color(p.muted),
+                            );
+                            ui.add_space(8.0);
+                            for row in 0..4 {
+                                if row > 0 {
+                                    ui.add_space(4.0);
+                                }
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = 8.0;
+                                    for column in 0..4 {
+                                        let index = row * 4 + column;
+                                        let label = format!("CH {}", index + 1);
+                                        if index == 9 {
+                                            let mut enabled = false;
+                                            ui.add_enabled_ui(false, |ui| {
+                                                theme::checkbox(ui, p, &mut enabled, &label);
+                                            });
+                                        } else {
+                                            theme::checkbox(
+                                                ui,
+                                                p,
+                                                &mut popups.channels[index],
+                                                &label,
+                                            );
+                                        }
                                     }
+                                });
+                            }
+                            ui.add_space(10.0);
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if theme::primary_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("OK"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(true);
+                                }
+                                if theme::dark_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Cancel"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(false);
                                 }
                             });
-                        }
-                        ui.add_space(10.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Cancel")).clicked() {
-                                choice = Some(false);
-                            }
-                            if ui.button(i18n::tr("OK")).clicked() {
-                                choice = Some(true);
-                            }
                         });
-                    });
                     if ctx.input(|i| i.key_pressed(egui::Key::Escape))
                         || ctx.input(|i| i.viewport().close_requested())
                     {
@@ -2662,28 +3139,59 @@ impl ChordEditor {
                         popups.unsaved_focus = false;
                         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
                     }
+                    let p = &theme::ORANGE;
                     let mut choice = None;
-                    egui::CentralPanel::default().show(ctx, |ui| {
-                        ui.label(
-                            RichText::new(i18n::tr("Unsaved chord changes"))
-                                .size(15.5)
-                                .strong(),
-                        );
-                        ui.add_space(4.0);
-                        ui.label(RichText::new(&message).size(12.0).color(DIM));
-                        ui.add_space(12.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(i18n::tr("Cancel")).clicked() {
-                                choice = Some(UnsavedChoice::Cancel);
-                            }
-                            if ui.button(i18n::tr("Discard")).clicked() {
-                                choice = Some(UnsavedChoice::Discard);
-                            }
-                            if ui.button(i18n::tr("Save")).clicked() {
-                                choice = Some(UnsavedChoice::Save);
-                            }
+                    egui::CentralPanel::default()
+                        .frame(
+                            egui::Frame::NONE
+                                .fill(p.bg)
+                                .inner_margin(egui::Margin::symmetric(16, 12)),
+                        )
+                        .show(ctx, |ui| {
+                            theme::apply_theme(ui, p);
+                            ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                            ui.label(
+                                RichText::new(i18n::tr("Unsaved chord changes"))
+                                    .size(15.0)
+                                    .strong()
+                                    .color(p.accent),
+                            );
+                            ui.add_space(6.0);
+                            ui.label(RichText::new(&message).size(11.5).color(p.muted));
+                            ui.add_space(12.0);
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if theme::primary_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Save"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(UnsavedChoice::Save);
+                                }
+                                if theme::danger_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Discard"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(UnsavedChoice::Discard);
+                                }
+                                if theme::dark_button(
+                                    ui,
+                                    p,
+                                    &i18n::tr("Cancel"),
+                                    egui::vec2(84.0, 30.0),
+                                )
+                                .clicked()
+                                {
+                                    choice = Some(UnsavedChoice::Cancel);
+                                }
+                            });
                         });
-                    });
                     if ctx.input(|i| i.key_pressed(egui::Key::Escape))
                         || ctx.input(|i| i.viewport().close_requested())
                     {
@@ -2697,6 +3205,41 @@ impl ChordEditor {
                 },
             );
         }
+    }
+}
+
+impl ChordEditor {
+    fn draw_editor(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        let p = &theme::ORANGE;
+        theme::apply_theme(ui, p);
+        ui.painter().rect_filled(ui.max_rect(), 0.0, p.bg);
+        ui.spacing_mut().item_spacing = egui::vec2(6.0, 0.0);
+        egui::Frame::NONE
+            .inner_margin(egui::Margin::symmetric(8, 6))
+            .show(ui, |ui| {
+                ui.spacing_mut().item_spacing = egui::vec2(6.0, 0.0);
+                let card_width = ui.available_width();
+                egui::Frame::NONE
+                    .fill(p.card)
+                    .stroke(Stroke::new(1.0, p.border))
+                    .corner_radius(10.0)
+                    .inner_margin(egui::Margin::symmetric(8, 5))
+                    .show(ui, |ui| {
+                        ui.set_min_width((card_width - 18.0).max(120.0));
+                        self.toolbar(ui, &ctx);
+                    });
+                ui.add_space(6.0);
+                egui::Frame::NONE
+                    .fill(p.card)
+                    .stroke(Stroke::new(1.0, p.border))
+                    .corner_radius(10.0)
+                    .inner_margin(egui::Margin::same(6))
+                    .show(ui, |ui| {
+                        ui.set_min_width((card_width - 14.0).max(120.0));
+                        self.grid_ui(ui, &ctx);
+                    });
+            });
     }
 }
 
@@ -2725,13 +3268,7 @@ impl eframe::App for ChordEditor {
             }
         }
 
-        egui::Frame::NONE
-            .inner_margin(egui::Margin::symmetric(8, 6))
-            .show(ui, |ui| {
-                self.toolbar(ui, &ctx);
-                ui.add_space(4.0);
-                self.grid_ui(ui, &ctx);
-            });
+        self.draw_editor(ui);
 
         self.menus(&ctx);
         self.show_popups(&ctx);
@@ -2742,6 +3279,29 @@ impl eframe::App for ChordEditor {
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
         } else {
             ctx.request_repaint_after(std::time::Duration::from_millis(120));
+        }
+    }
+}
+
+/// Keep a container's original package extension when saving (including
+/// Save As), and add the source extension when the save dialog returned a
+/// name without one.
+fn ensure_save_extension(source: &std::path::Path, target: &mut PathBuf) {
+    if target.extension().is_none()
+        && let Some(extension) = source.extension()
+    {
+        target.set_extension(extension);
+    }
+    if chord_write::is_container(source) {
+        let Some(extension) = source.extension() else {
+            return;
+        };
+        let source_extension = extension.to_string_lossy().to_ascii_lowercase();
+        let target_extension = target
+            .extension()
+            .map(|value| value.to_string_lossy().to_ascii_lowercase());
+        if target_extension.as_deref() != Some(source_extension.as_str()) {
+            target.set_extension(extension);
         }
     }
 }
@@ -2786,6 +3346,66 @@ fn main() -> eframe::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn editor_renders_with_theme() {
+        let ctx = egui::Context::default();
+        install_fonts(&ctx);
+        install_style(&ctx);
+        let mut editor = two_bar_editor();
+        editor.grid[0][0] = Some("Am".to_owned());
+        editor.grid[0][2] = Some("F".to_owned());
+        editor.grid[1][0] = Some("C".to_owned());
+        editor.grid[1][2] = Some("G".to_owned());
+        editor.range_anchor = Some((1, 2));
+        editor.selected = (1, 3);
+        editor.status = Some((i18n::tr("File opened"), false));
+        let mut raw = egui::RawInput::default();
+        raw.screen_rect = Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(760.0, 300.0)));
+        let mut output = ctx.run_ui(raw, |ui| editor.draw_editor(ui));
+        assert!(!output.shapes.is_empty());
+        for clipped in &output.shapes {
+            let rect = clipped.shape.visual_bounding_rect();
+            assert!(
+                !rect.is_finite()
+                    || (rect.left() >= -1.0 && rect.right() <= 761.0 && rect.bottom() <= 301.0),
+                "Chord editor overflows: {rect:?}"
+            );
+        }
+        output.textures_delta.clear();
+    }
+
+    #[test]
+    fn editor_menus_fit_the_window() {
+        for kind in [MenuKind::File, MenuKind::Analysis, MenuKind::Settings] {
+            let ctx = egui::Context::default();
+            install_fonts(&ctx);
+            install_style(&ctx);
+            let mut editor = two_bar_editor();
+            editor.menu = Some(kind);
+            editor.menu_anchor = Pos2::new(500.0, 46.0);
+            let render_ctx = ctx.clone();
+            let mut raw = egui::RawInput::default();
+            raw.screen_rect = Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(760.0, 300.0)));
+            let mut output = ctx.run_ui(raw, |ui| {
+                editor.draw_editor(ui);
+                editor.menus(&render_ctx);
+            });
+            let max_bottom = output
+                .shapes
+                .iter()
+                .filter_map(|clipped| {
+                    let rect = clipped.shape.visual_bounding_rect();
+                    rect.is_finite().then_some(rect.bottom())
+                })
+                .fold(0.0f32, f32::max);
+            assert!(
+                max_bottom <= 301.0,
+                "{kind:?} menu is clipped at bottom {max_bottom}"
+            );
+            output.textures_delta.clear();
+        }
+    }
 
     #[test]
     fn analysis_channels_default_to_all_except_drums() {
@@ -2978,5 +3598,336 @@ mod tests {
         editor.redo();
         assert_eq!(editor.note_transposes, vec![(0, u64::MAX, 2)]);
         assert_eq!(editor.grid[0][0].as_deref(), Some("D"));
+    }
+
+    fn sample_midi() -> Vec<u8> {
+        let track: &[u8] = &[
+            0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20, // 120 BPM
+            0x00, 0x90, 0x3C, 0x64, // C4 note on
+            0x83, 0x60, 0x80, 0x3C, 0x00, // note off (480 ticks)
+            0x00, 0xFF, 0x2F, 0x00, // end of track
+        ];
+        let mut bytes = b"MThd\x00\x00\x00\x06\x00\x00\x00\x01\x00\x60".to_vec();
+        bytes.extend_from_slice(b"MTrk");
+        bytes.extend_from_slice(&(track.len() as u32).to_be_bytes());
+        bytes.extend_from_slice(track);
+        bytes
+    }
+
+    fn synthetic_ogg() -> Vec<u8> {
+        let mut packet = Vec::new();
+        packet.push(1);
+        packet.extend_from_slice(b"vorbis");
+        packet.extend_from_slice(&0u32.to_le_bytes());
+        packet.push(2);
+        packet.extend_from_slice(&44_100u32.to_le_bytes());
+        packet.extend_from_slice(&0i32.to_le_bytes());
+        packet.extend_from_slice(&128_000i32.to_le_bytes());
+        packet.extend_from_slice(&0i32.to_le_bytes());
+        packet.push(0xB8);
+        packet.push(1);
+        let mut page = b"OggS".to_vec();
+        page.push(0);
+        page.push(2);
+        page.extend_from_slice(&0u64.to_le_bytes());
+        page.extend_from_slice(&0u32.to_le_bytes());
+        page.extend_from_slice(&0u32.to_le_bytes());
+        page.extend_from_slice(&1u32.to_le_bytes());
+        page.push(1);
+        page.push(packet.len() as u8);
+        page.extend_from_slice(&packet);
+        page
+    }
+
+    fn test_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "dontreecrab-chord-editor-{tag}-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    /// One fixture per supported chord-editor input format.
+    fn format_fixtures(dir: &std::path::Path) -> Vec<(&'static str, &'static str, PathBuf)> {
+        let midi = sample_midi();
+        let mid = dir.join("source.mid");
+        std::fs::write(&mid, &midi).unwrap();
+        let kar = dir.join("source.kar");
+        std::fs::write(&kar, &midi).unwrap();
+
+        let mkc = dir.join("source.mkc");
+        karaoke_player::mkc::pack_song(&mid, &mkc, true).unwrap();
+
+        let cbk = dir.join("source.cbk");
+        let mut metadata = karaoke_player::cbk::CbkMetadata::default();
+        metadata.code = "TEST01".to_owned();
+        metadata.title = "Test Song".to_owned();
+        metadata.artist = "Artist".to_owned();
+        metadata.tempo_key = "C".to_owned();
+        metadata.bpm = 120;
+        karaoke_player::cbk::pack(
+            &cbk,
+            &metadata,
+            &midi,
+            b"Test Song\nArtist\nC\n\nHello\n",
+            &[0xFF, 0xFF],
+        )
+        .unwrap();
+
+        let ogg = dir.join("audio.ogg");
+        std::fs::write(&ogg, synthetic_ogg()).unwrap();
+        let mkg = dir.join("source.mkg");
+        karaoke_player::mkg::pack_song(
+            &mid,
+            &ogg,
+            &mkg,
+            None,
+            true,
+            &karaoke_player::LoadOptions::default(),
+        )
+        .unwrap();
+        let gtmid = dir.join("source.gtmid");
+        karaoke_player::gtmid::pack_song_slots(
+            &mid,
+            &[Some(ogg.clone()), None, None],
+            &gtmid,
+            true,
+            &karaoke_player::LoadOptions::default(),
+        )
+        .unwrap();
+
+        vec![
+            ("mid", "mid", mid),
+            ("kar", "kar", kar),
+            ("mkc", "mkc", mkc),
+            ("cbk", "cbk", cbk),
+            ("mkg", "mkg", mkg),
+            ("gtmid", "gtmid", gtmid),
+        ]
+    }
+
+    #[test]
+    fn editor_reads_midi_kar_and_every_container_format() {
+        let dir = test_dir("read");
+        for (label, _extension, path) in format_fixtures(&dir) {
+            let opened = read_opened_song(&path)
+                .unwrap_or_else(|error| panic!("{label}: open failed: {error}"));
+            assert!(
+                opened.song.events.iter().any(|event| matches!(
+                    event.kind,
+                    karaoke_player::model::EventKind::NoteOn { .. }
+                )),
+                "{label}: no notes parsed"
+            );
+            assert!(!opened.bars.is_empty(), "{label}: no bars");
+            assert_eq!(opened.grid.len(), opened.bars.len(), "{label}: grid");
+            if label == "mkg" {
+                assert_eq!(
+                    opened.song.format,
+                    karaoke_player::model::SourceFormat::Mkg,
+                    "MKG keeps its container format for Live playback"
+                );
+            } else if label == "gtmid" {
+                assert_eq!(
+                    opened.song.format,
+                    karaoke_player::model::SourceFormat::Gtmid,
+                    "GTMID keeps its container format for Live playback"
+                );
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn editor_reads_live_audio_from_mkg_and_gtmid_only() {
+        let dir = test_dir("live-audio");
+        for (label, _extension, path) in format_fixtures(&dir) {
+            match label {
+                "mkg" => match read_editor_audio(&path).unwrap() {
+                    Some(EditorAudio::Mkg { bytes, replaced }) => {
+                        assert!(!bytes.is_empty(), "MKG audio empty");
+                        assert_eq!(replaced & (1 << 9), 0, "drum channel is never replaced");
+                    }
+                    _ => panic!("MKG did not produce MKG audio"),
+                },
+                "gtmid" => match read_editor_audio(&path).unwrap() {
+                    Some(EditorAudio::Gtmid { tracks }) => {
+                        assert_eq!(
+                            tracks.iter().filter(|track| track.is_some()).count(),
+                            1,
+                            "GTMID should attach its single packed layer"
+                        );
+                    }
+                    _ => panic!("GTMID did not produce GTMID audio"),
+                },
+                _ => assert!(
+                    read_editor_audio(&path).unwrap().is_none(),
+                    "{label} must not attach container audio"
+                ),
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn config_defaults_follow_player_and_live_mode() {
+        let config = Config::default();
+        assert!(config.follow_player_soundfont);
+        assert!(config.live_mode);
+        let round_trip: Config =
+            serde_json::from_str(&serde_json::to_string(&config).unwrap()).unwrap();
+        assert!(round_trip.follow_player_soundfont);
+        assert!(round_trip.live_mode);
+    }
+
+    #[test]
+    fn soundfont_follow_prefers_the_player_over_a_stale_override() {
+        let dir = test_dir("soundfont");
+        let player = dir.join("bundled.sf2");
+        let custom = dir.join("custom.sf2");
+        std::fs::write(&player, b"x").unwrap();
+        std::fs::write(&custom, b"x").unwrap();
+        assert_eq!(
+            resolve_soundfont_path(true, Some(&custom), Some(player.clone())),
+            Some(player.clone())
+        );
+        assert_eq!(
+            resolve_soundfont_path(false, Some(&custom), Some(player)),
+            Some(custom)
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn editor_saves_chords_into_every_source_format() {
+        let dir = test_dir("save");
+        let original_midi = sample_midi();
+        for (label, extension, source) in format_fixtures(&dir) {
+            let opened = read_opened_song(&source).unwrap();
+            let mut editor = ChordEditor::default();
+            editor.sound_font = None;
+            editor.config.event_kind = ChordEventKind::Text;
+            editor.path = Some(source.clone());
+            editor.song = Some(opened.song);
+            editor.meter = opened.meter;
+            editor.bars = opened.bars;
+            editor.grid = opened.grid;
+            editor.grid[0][0] = Some("Am".to_owned());
+
+            let target = dir.join(format!("{label} - chords.{extension}"));
+            assert!(
+                editor.perform_save(target.clone()),
+                "{label}: save failed: {:?}",
+                editor.status
+            );
+            assert_eq!(editor.path.as_deref(), Some(target.as_path()));
+            assert_eq!(
+                chord_write::read_chords(&target).unwrap(),
+                vec![ChordToWrite {
+                    tick: 0,
+                    text: "Am".to_owned(),
+                }],
+                "{label}: saved chords"
+            );
+            assert_eq!(
+                chord_write::read_midi_bytes(&source).unwrap(),
+                original_midi,
+                "{label}: source file was modified"
+            );
+
+            match label {
+                "mkc" => {
+                    let before = karaoke_player::mkc::read_package(&source).unwrap();
+                    let after = karaoke_player::mkc::read_package(&target).unwrap();
+                    assert_eq!(
+                        serde_json::to_value(before.manifest().unwrap()).unwrap(),
+                        serde_json::to_value(after.manifest().unwrap()).unwrap(),
+                        "{label}: manifest"
+                    );
+                    assert_eq!(
+                        before.entries.get("lyrics.json"),
+                        after.entries.get("lyrics.json"),
+                        "{label}: lyrics"
+                    );
+                }
+                "cbk" => {
+                    let before = karaoke_player::cbk::unpack(&source).unwrap();
+                    let after = karaoke_player::cbk::unpack(&target).unwrap();
+                    assert_eq!(before.metadata, after.metadata, "{label}: metadata");
+                    assert_eq!(before.lyr, after.lyr, "{label}: lyr");
+                    assert_eq!(before.cur, after.cur, "{label}: cur");
+                }
+                "mkg" => {
+                    let before = karaoke_player::mkg::read_package(&source).unwrap();
+                    let after = karaoke_player::mkg::read_package(&target).unwrap();
+                    assert_eq!(
+                        before.manifest().unwrap(),
+                        after.manifest().unwrap(),
+                        "{label}: manifest"
+                    );
+                    assert_eq!(
+                        before.audio().unwrap(),
+                        after.audio().unwrap(),
+                        "{label}: audio"
+                    );
+                }
+                "gtmid" => {
+                    let before = karaoke_player::gtmid::read_package(&source).unwrap();
+                    let after = karaoke_player::gtmid::read_package(&target).unwrap();
+                    assert_eq!(
+                        before.manifest().unwrap(),
+                        after.manifest().unwrap(),
+                        "{label}: manifest"
+                    );
+                    let before_slots = before.audio_slots().unwrap();
+                    let after_slots = after.audio_slots().unwrap();
+                    assert_eq!(before_slots.len(), after_slots.len(), "{label}: slots");
+                    for (before, after) in before_slots.iter().zip(after_slots.iter()) {
+                        assert_eq!(before.1, after.1, "{label}: audio bytes");
+                    }
+                }
+                _ => {}
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn save_extension_keeps_the_container_format() {
+        for extension in ["mkc", "cbk", "mkg", "gtmid"] {
+            let source = PathBuf::from(format!("song.{extension}"));
+            let mut target = PathBuf::from("out/chords.mid");
+            ensure_save_extension(&source, &mut target);
+            assert_eq!(
+                target.extension().and_then(|value| value.to_str()),
+                Some(extension)
+            );
+            assert_eq!(
+                target.file_stem().and_then(|value| value.to_str()),
+                Some("chords")
+            );
+
+            let mut bare = PathBuf::from("out/chords");
+            ensure_save_extension(&source, &mut bare);
+            assert_eq!(
+                bare.extension().and_then(|value| value.to_str()),
+                Some(extension)
+            );
+        }
+
+        let mut target = PathBuf::from("out/chords");
+        ensure_save_extension(std::path::Path::new("song.mid"), &mut target);
+        assert_eq!(
+            target.extension().and_then(|value| value.to_str()),
+            Some("mid")
+        );
+        let mut target = PathBuf::from("out/chords.mid");
+        ensure_save_extension(std::path::Path::new("song.kar"), &mut target);
+        assert_eq!(
+            target.extension().and_then(|value| value.to_str()),
+            Some("mid")
+        );
     }
 }

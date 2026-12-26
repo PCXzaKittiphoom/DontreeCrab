@@ -494,7 +494,8 @@ mod tests {
         });
         fx.strip.plugins = vec![Arc::new(Constant(0.5)) as Arc<dyn InsertPlugin>];
         let output = render(&mut fx, 4);
-        let level = output[512..]
+        // Skip the first blocks while the smoothed compressor fade-in settles.
+        let level = output[512 * 3..]
             .iter()
             .fold(0.0_f32, |peak, v| peak.max(v.abs()));
         assert!(

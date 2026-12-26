@@ -288,6 +288,9 @@ msgstr ""
 msgid "Key"
 msgstr ""
 
+msgid "Gender"
+msgstr ""
+
 msgid "Karaoke"
 msgstr ""
 
@@ -363,7 +366,16 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-msgid "Bundled fonts: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), and the egui default fonts. See THIRD_PARTY_NOTICES.md."
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr ""
+
+msgid "Third-party notices"
+msgstr ""
+
+msgid "QR code generation"
+msgstr ""
+
+msgid "Background video / MP4 preview"
 msgstr ""
 
 msgid "Built with"
@@ -1486,7 +1498,7 @@ msgstr ""
 msgid "samples"
 msgstr ""
 
-msgid "Plugin slot (VST2 / VST3)"
+msgid "Plugin slot (VST2 / VST3 / Stock)"
 msgstr ""
 
 msgid "Add VST3"
@@ -2023,6 +2035,27 @@ msgstr ""
 msgid "Starting the plug-in, please wait..."
 msgstr ""
 
+msgid "Reading plug-in: {}"
+msgstr ""
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr ""
+
+msgid "Reading cancelled"
+msgstr ""
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr ""
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr ""
+
+msgid "Loading cancelled"
+msgstr ""
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr ""
+
 msgid "Please wait, the application is still working."
 msgstr ""
 
@@ -2465,4 +2498,5280 @@ msgid "Update checksum"
 msgstr ""
 
 msgid "Version comparison"
+msgstr ""
+
+msgid "Send message"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Type one message per line"
+msgstr ""
+
+msgid "Display mode"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Blink"
+msgstr ""
+
+msgid "Scroll"
+msgstr ""
+
+msgid "Seconds before end"
+msgstr ""
+
+msgid "Message colors"
+msgstr ""
+
+msgid "Normal time"
+msgstr ""
+
+msgid "Blink time"
+msgstr ""
+
+msgid "Blink count"
+msgstr ""
+
+msgid "Scroll time"
+msgstr ""
+
+msgid "Scroll count"
+msgstr ""
+
+msgid "No next song in playlist"
+msgstr ""
+
+msgid "Next song : {} -> {} ({})"
+msgstr ""
+
+msgid "Unknown artist"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Play (Space)"
+msgstr ""
+
+msgid "Pause (Space)"
+msgstr ""
+
+msgid "Record (F5)"
+msgstr ""
+
+
+msgid "Show next song"
+msgstr ""
+
+msgid "Choose an external font"
+msgstr ""
+
+msgid "KMID Info"
+msgstr ""
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr ""
+
+msgid "Open MIDI / KMID…"
+msgstr ""
+
+msgid "No MIDI file selected"
+msgstr ""
+
+msgid "Could not read file: {}"
+msgstr ""
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr ""
+
+msgid "File size"
+msgstr ""
+
+msgid "SMF format"
+msgstr ""
+
+msgid "PPQN / division"
+msgstr ""
+
+msgid "Tracks"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "KMID metadata"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Creator"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Vocal channel"
+msgstr ""
+
+msgid "Time format"
+msgstr ""
+
+msgid "KMID version"
+msgstr ""
+
+msgid "Lyrics summary"
+msgstr ""
+
+msgid "{} line(s), {} word(s)"
+msgstr ""
+
+msgid "First lyric"
+msgstr ""
+
+msgid "Last lyric"
+msgstr ""
+
+msgid "XML INFO fields (raw)"
+msgstr ""
+
+msgid "No INFO fields"
+msgstr ""
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr ""
+
+msgid "Copy / save metadata"
+msgstr ""
+
+msgid "Copy JSON"
+msgstr ""
+
+msgid "Save JSON…"
+msgstr ""
+
+msgid "Copy XML"
+msgstr ""
+
+msgid "Save XML…"
+msgstr ""
+
+msgid "Copy lyrics"
+msgstr ""
+
+msgid "Save lyrics…"
+msgstr ""
+
+msgid "MIDI metadata"
+msgstr ""
+
+msgid "Initial tempo"
+msgstr ""
+
+msgid "{} BPM ({} changes)"
+msgstr ""
+
+msgid "Time signature"
+msgstr ""
+
+msgid "Note-ons"
+msgstr ""
+
+msgid "Control changes"
+msgstr ""
+
+msgid "Events"
+msgstr ""
+
+msgid "Text events"
+msgstr ""
+
+msgid "Chord symbols"
+msgstr ""
+
+msgid "Channels"
+msgstr ""
+
+msgid "Programs"
+msgstr ""
+
+msgid "Max tick"
+msgstr ""
+
+msgid "Text meta events ({})"
+msgstr ""
+
+msgid "No text meta events"
+msgstr ""
+
+msgid "Raw KMID XML"
+msgstr ""
+
+msgid "Copied JSON to clipboard"
+msgstr ""
+
+msgid "Copied XML to clipboard"
+msgstr ""
+
+msgid "Copied lyrics to clipboard"
+msgstr ""
+
+msgid "Save JSON"
+msgstr ""
+
+msgid "Save XML"
+msgstr ""
+
+msgid "Save lyrics"
+msgstr ""
+
+msgid "Saved {}"
+msgstr ""
+
+msgid "Could not save {}: {}"
+msgstr ""
+
+msgid "Nothing to undo"
+msgstr ""
+
+msgid "Undid the last edit"
+msgstr ""
+
+msgid "Nothing to redo"
+msgstr ""
+
+msgid "Redid the edit"
+msgstr ""
+
+msgid "Recording stopped"
+msgstr ""
+
+msgid "Open a KMID file first"
+msgstr ""
+
+msgid "Playback started"
+msgstr ""
+
+msgid "Playback paused"
+msgstr ""
+
+msgid "Playback resumed"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "No lyrics lines"
+msgstr ""
+
+msgid "No words to record on the selected line"
+msgstr ""
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr ""
+
+msgid "Stamped line {} word {}: {}"
+msgstr ""
+
+msgid "All words stamped"
+msgstr ""
+
+msgid "Opened {}"
+msgstr ""
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr ""
+
+msgid "Line deleted"
+msgstr ""
+
+msgid "Line added"
+msgstr ""
+
+msgid "Line updated"
+msgstr ""
+
+msgid "Unsaved lyrics changes"
+msgstr ""
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr ""
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr ""
+
+msgid "Lyrics Editor"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "No lyrics lines yet"
+msgstr ""
+
+msgid "Before selected"
+msgstr ""
+
+msgid "After selected"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Mute the melody channel (channel 9)"
+msgstr ""
+
+msgid "Record"
+msgstr ""
+
+msgid "Song data"
+msgstr ""
+
+msgid "Lyric preview"
+msgstr ""
+
+msgid "Melody muted"
+msgstr ""
+
+msgid "Melody unmuted"
+msgstr ""
+
+msgid "REC"
+msgstr ""
+
+msgid "Add lyrics"
+msgstr ""
+
+msgid "Read file"
+msgstr ""
+
+msgid "Import text"
+msgstr ""
+
+msgid "Open lyrics text"
+msgstr ""
+
+msgid "No lyrics text to import"
+msgstr ""
+
+msgid "Imported {} lines"
+msgstr ""
+
+msgid "Album"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Genre"
+msgstr ""
+
+msgid "Rhythm"
+msgstr ""
+
+msgid "Company"
+msgstr ""
+
+msgid "Year (AD)"
+msgstr ""
+
+msgid "Melody channel"
+msgstr ""
+
+msgid "Save file"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Encoding"
+msgstr ""
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr ""
+
+msgid "Packages the edited song as one .mkc file"
+msgstr ""
+
+msgid "Save NCN"
+msgstr ""
+
+msgid "Save MKC"
+msgstr ""
+
+msgid "Saved NCN folder {}"
+msgstr ""
+
+msgid "Save as KMID…"
+msgstr ""
+
+msgid "Save as NCN…"
+msgstr ""
+
+msgid "Save as MKC…"
+msgstr ""
+
+msgid "Edit chords"
+msgstr ""
+
+msgid "Chord events"
+msgstr ""
+
+msgid "No chords"
+msgstr ""
+
+msgid "Bar {}"
+msgstr ""
+
+msgid "Clear all chords"
+msgstr ""
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr ""
+
+msgid "Save as MP3…"
+msgstr ""
+
+msgid "Save MP3"
+msgstr ""
+
+msgid "Open a KMID or MP3 file first"
+msgstr ""
+
+msgid "Mono left"
+msgstr ""
+
+msgid "Mono right"
+msgstr ""
+
+msgid "Add audio"
+msgstr ""
+
+msgid "Add audio file first"
+msgstr ""
+
+msgid "Audio file"
+msgstr ""
+
+msgid "Choose OGG file…"
+msgstr ""
+
+msgid "Change OGG file…"
+msgstr ""
+
+msgid "Replaced channels"
+msgstr ""
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr ""
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr ""
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr ""
+
+msgid "{} channels selected"
+msgstr ""
+
+msgid "Use {} format?"
+msgstr ""
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Save as MKG…"
+msgstr ""
+
+msgid "Save as GTMID…"
+msgstr ""
+
+msgid "Save MKG"
+msgstr ""
+
+msgid "Save GTMID"
+msgstr ""
+
+msgid "Playback mode"
+msgstr ""
+
+msgid "Attached {} audio"
+msgstr ""
+
+msgid "Warnings before saving"
+msgstr ""
+
+msgid "Line {} is empty"
+msgstr ""
+
+msgid "Line {} has an empty word"
+msgstr ""
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr ""
+
+msgid "Line {}: duplicate time at word {}"
+msgstr ""
+
+msgid "Line {} starts before the previous line"
+msgstr ""
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr ""
+
+msgid "Language & UI scale"
+msgstr ""
+
+msgid "How long each on-screen notice stays visible."
+msgstr ""
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr ""
+
+msgid "Show or hide parts of the player window."
+msgstr ""
+
+msgid "Display options"
+msgstr ""
+
+msgid "Active SoundFont and polyphony."
+msgstr ""
+
+msgid "SoundFont effects"
+msgstr ""
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr ""
+
+msgid "Output device used for the main stream."
+msgstr ""
+
+msgid "Sample rate and buffer length."
+msgstr ""
+
+msgid "Background playback"
+msgstr ""
+
+msgid "Font size and lyric layout."
+msgstr ""
+
+msgid "Separate font for the karaoke lyrics."
+msgstr ""
+
+msgid "Colours"
+msgstr ""
+
+msgid "Lyrics"
+msgstr ""
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr ""
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr ""
+
+msgid "Click on every beat."
+msgstr ""
+
+msgid "Playlist behaviour between songs."
+msgstr ""
+
+msgid "Key & MIDI Reset"
+msgstr ""
+
+msgid "Colour or image behind the lyrics."
+msgstr ""
+
+msgid "Folders searched for each song format."
+msgstr ""
+
+
+msgid "Adjust lyric smoothness…"
+msgstr ""
+
+msgid "Adjust lyric smoothness"
+msgstr ""
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr ""
+
+msgid "Smoothness"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Adjust lyric smoothness?"
+msgstr ""
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr ""
+
+msgid "Score the lyrics first"
+msgstr ""
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Lyrics are already smooth"
+msgstr ""
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr ""
+
+msgid "Meter colours…"
+msgstr ""
+
+msgid "Meter colours"
+msgstr ""
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Live preview"
+msgstr ""
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr ""
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr ""
+
+msgid "Lime"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Cyan"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Amber"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Pink"
+msgstr ""
+
+msgid "Purple"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "White"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Vendor"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Choose icon"
+msgstr ""
+
+msgid "Add icon..."
+msgstr ""
+
+msgid "Add an icon image from your computer"
+msgstr ""
+
+msgid "Could not add the icon"
+msgstr ""
+
+msgid "No icons"
+msgstr ""
+
+msgid "Drum kit"
+msgstr ""
+
+msgid "Metronome"
+msgstr ""
+
+msgid "Master"
+msgstr ""
+
+msgid "SEARCH : ALL"
+msgstr ""
+
+msgid "SEARCH : FILE"
+msgstr ""
+
+msgid "SEARCH : TITLE"
+msgstr ""
+
+msgid "SEARCH : ARTIST"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Installed fonts"
+msgstr ""
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr ""
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr ""
+
+msgid "Search fonts"
+msgstr ""
+
+msgid "No fonts found"
+msgstr ""
+
+msgid "Select a font"
+msgstr ""
+
+msgid "Use font"
+msgstr ""
+
+msgid "No installed font"
+msgstr ""
+
+msgid "Choose an installed font"
+msgstr ""
+
+msgid "UI font"
+msgstr ""
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr ""
+
+msgid "Remote control…"
+msgstr ""
+
+msgid "Remote control"
+msgstr ""
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr ""
+
+msgid "Enable remote control"
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "Remote control error"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy URL"
+msgstr ""
+
+msgid "Connected devices: {}"
+msgstr ""
+
+msgid "Regenerate token"
+msgstr ""
+
+msgid "Old links stop working after changing the token"
+msgstr ""
+
+msgid "Controller settings"
+msgstr ""
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr ""
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr ""
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr ""
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr ""
+
+msgid "New controller PIN (6 digits)"
+msgstr ""
+
+msgid "Confirm new PIN"
+msgstr ""
+
+msgid "Save PIN"
+msgstr ""
+
+msgid "Clear PIN"
+msgstr ""
+
+msgid "Confirm clear PIN"
+msgstr ""
+
+msgid "PIN must be exactly 6 digits."
+msgstr ""
+
+msgid "PIN confirmation does not match."
+msgstr ""
+
+msgid "PIN saved."
+msgstr ""
+
+msgid "PIN cleared."
+msgstr ""
+
+msgid "Logged-in controller devices"
+msgstr ""
+
+msgid "No controller devices are logged in."
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Last active"
+msgstr ""
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Log out all"
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+msgid "Stock FX Editor"
+msgstr ""
+
+msgid "Unknown stock plug-in"
+msgstr ""
+
+msgid "Gain reduction"
+msgstr ""
+
+msgid "Preset name"
+msgstr ""
+
+msgid "Preset saved."
+msgstr ""
+
+msgid "Enter a preset name."
+msgstr ""
+
+msgid "Could not save preset."
+msgstr ""
+
+msgid "Frequency response"
+msgstr ""
+
+msgid "Slot"
+msgstr ""
+
+msgid "Drag points to adjust"
+msgstr ""
+
+msgid "Compare A/B"
+msgstr ""
+
+msgid "Transfer curve"
+msgstr ""
+
+msgid "Decay"
+msgstr ""
+
+msgid "Echoes"
+msgstr ""
+
+msgid "LFO waveform"
+msgstr ""
+
+msgid "Waveshaper"
+msgstr ""
+
+msgid "Stereo image"
+msgstr ""
+
+msgid "Signal chain"
+msgstr ""
+
+msgid "Could not build QR code"
+msgstr ""
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr ""
+
+msgid "Remote control is off."
+msgstr ""
+
+msgid "Turn it on above to show the address and QR code."
+msgstr ""
+
+msgid "1/16"
+msgstr ""
+
+msgid "1/4"
+msgstr ""
+
+msgid "1/4 Dotted"
+msgstr ""
+
+msgid "1/8"
+msgstr ""
+
+msgid "1/8 Dotted"
+msgstr ""
+
+msgid "2x"
+msgstr ""
+
+msgid "4x"
+msgstr ""
+
+msgid "8-bit Retro"
+msgstr ""
+
+msgid "Air Exciter"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Band-pass"
+msgstr ""
+
+msgid "Bits"
+msgstr ""
+
+msgid "Bright"
+msgstr ""
+
+msgid "Bright Pop"
+msgstr ""
+
+msgid "Ceiling"
+msgstr ""
+
+msgid "Chopper"
+msgstr ""
+
+msgid "Classic Flanger"
+msgstr ""
+
+msgid "Clean"
+msgstr ""
+
+msgid "Crunchy"
+msgstr ""
+
+msgid "Cutoff"
+msgstr ""
+
+msgid "Damping"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Deep Pulse"
+msgstr ""
+
+msgid "Deep Sweep"
+msgstr ""
+
+msgid "Depth"
+msgstr ""
+
+msgid "Downsample"
+msgstr ""
+
+msgid "Drive"
+msgstr ""
+
+msgid "Drum Bus"
+msgstr ""
+
+msgid "Dub"
+msgstr ""
+
+msgid "Dynamics"
+msgstr ""
+
+msgid "EQ"
+msgstr ""
+
+msgid "Exciter"
+msgstr ""
+
+msgid "Fast Pan"
+msgstr ""
+
+msgid "Female Vocal"
+msgstr ""
+
+msgid "Foldback"
+msgstr ""
+
+msgid "Foldback Lead"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Full Mono"
+msgstr ""
+
+msgid "Gentle"
+msgstr ""
+
+msgid "Gentle 80 Hz"
+msgstr ""
+
+msgid "Gentle Glue"
+msgstr ""
+
+msgid "Gentle Tremolo"
+msgstr ""
+
+msgid "HPF"
+msgstr ""
+
+msgid "Hall"
+msgstr ""
+
+msgid "Hard Clip"
+msgstr ""
+
+msgid "Hard Crunch"
+msgstr ""
+
+msgid "Harsh Cymbals"
+msgstr ""
+
+msgid "High Freq"
+msgstr ""
+
+msgid "High Gain"
+msgstr ""
+
+msgid "High-pass"
+msgstr ""
+
+msgid "High-pass Clean"
+msgstr ""
+
+msgid "Hold"
+msgstr ""
+
+msgid "IN"
+msgstr ""
+
+msgid "Input Gain"
+msgstr ""
+
+msgid "Invert"
+msgstr ""
+
+msgid "Invert Phase"
+msgstr ""
+
+msgid "Jet"
+msgstr ""
+
+msgid "L"
+msgstr ""
+
+msgid "Lead Vocal"
+msgstr ""
+
+msgid "Left Focus"
+msgstr ""
+
+msgid "Left Only"
+msgstr ""
+
+msgid "Lo-fi"
+msgstr ""
+
+msgid "Loud"
+msgstr ""
+
+msgid "Loud Master"
+msgstr ""
+
+msgid "Low Freq"
+msgstr ""
+
+msgid "Low Gain"
+msgstr ""
+
+msgid "Low-pass"
+msgstr ""
+
+msgid "Low-pass Warmth"
+msgstr ""
+
+msgid "Makeup"
+msgstr ""
+
+msgid "Male Vocal"
+msgstr ""
+
+msgid "Master Safe"
+msgstr ""
+
+msgid "Mid Freq"
+msgstr ""
+
+msgid "Mid Gain"
+msgstr ""
+
+msgid "Mid Only"
+msgstr ""
+
+msgid "Mid Q"
+msgstr ""
+
+msgid "Mid only"
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Modulation"
+msgstr ""
+
+msgid "Mono"
+msgstr ""
+
+msgid "Mono Bass"
+msgstr ""
+
+msgid "Mono Bass 120 Hz"
+msgstr ""
+
+msgid "Mono Sum"
+msgstr ""
+
+msgid "Narrow"
+msgstr ""
+
+msgid "Negative"
+msgstr ""
+
+msgid "Noise Reducer"
+msgstr ""
+
+msgid "OUT"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Overdrive"
+msgstr ""
+
+msgid "Oversampling"
+msgstr ""
+
+msgid "Parallel"
+msgstr ""
+
+msgid "Phase"
+msgstr ""
+
+msgid "Ping-Pong"
+msgstr ""
+
+msgid "Ping-Pong 1/8"
+msgstr ""
+
+msgid "Pivot"
+msgstr ""
+
+msgid "Plate"
+msgstr ""
+
+msgid "Podcast"
+msgstr ""
+
+msgid "Presence"
+msgstr ""
+
+msgid "Presence Freq"
+msgstr ""
+
+msgid "Presence Gain"
+msgstr ""
+
+msgid "Punchy"
+msgstr ""
+
+msgid "Punchy Drums"
+msgstr ""
+
+msgid "R"
+msgstr ""
+
+msgid "Range"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
+msgid "Resonance"
+msgstr ""
+
+msgid "Resonant Sweep"
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Safe Master"
+msgstr ""
+
+msgid "Shape"
+msgstr ""
+
+msgid "Side Gain"
+msgstr ""
+
+msgid "Side Only"
+msgstr ""
+
+msgid "Side only"
+msgstr ""
+
+msgid "Sidechain"
+msgstr ""
+
+msgid "Sidechain Duck"
+msgstr ""
+
+msgid "Sidechain Mix"
+msgstr ""
+
+msgid "Sine"
+msgstr ""
+
+msgid "Slapback"
+msgstr ""
+
+msgid "Slow Pan"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Soft Attack"
+msgstr ""
+
+msgid "Soft Ballad"
+msgstr ""
+
+msgid "Soft Clip"
+msgstr ""
+
+msgid "Soft Noise Floor"
+msgstr ""
+
+msgid "Special"
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "Square"
+msgstr ""
+
+msgid "Stereo 1/4"
+msgstr ""
+
+msgid "Stereo Phase"
+msgstr ""
+
+msgid "Stereo Wobble"
+msgstr ""
+
+msgid "Sub Boost"
+msgstr ""
+
+msgid "Subtle"
+msgstr ""
+
+msgid "Subtle Drive"
+msgstr ""
+
+msgid "Subtle Grit"
+msgstr ""
+
+msgid "Sustain"
+msgstr ""
+
+msgid "Sustain Boost"
+msgstr ""
+
+msgid "Swap L/R"
+msgstr ""
+
+msgid "Sync"
+msgstr ""
+
+msgid "Tape"
+msgstr ""
+
+msgid "Tape Glue"
+msgstr ""
+
+msgid "Telephone"
+msgstr ""
+
+msgid "Telephone Band"
+msgstr ""
+
+msgid "Tight"
+msgstr ""
+
+msgid "Tight Drums"
+msgstr ""
+
+msgid "Tight Kick"
+msgstr ""
+
+msgid "Tight Low End"
+msgstr ""
+
+msgid "Tight Pluck"
+msgstr ""
+
+msgid "Tilt"
+msgstr ""
+
+msgid "Time L"
+msgstr ""
+
+msgid "Time R"
+msgstr ""
+
+msgid "Tone"
+msgstr ""
+
+msgid "Triangle"
+msgstr ""
+
+msgid "Triangle Sweep"
+msgstr ""
+
+msgid "Tube"
+msgstr ""
+
+msgid "Tube Drive"
+msgstr ""
+
+msgid "Unity"
+msgstr ""
+
+msgid "Utility"
+msgstr ""
+
+msgid "Vintage Phaser"
+msgstr ""
+
+msgid "Vocal Chorus"
+msgstr ""
+
+msgid "Vocal Clarity"
+msgstr ""
+
+msgid "Vocal Gate"
+msgstr ""
+
+msgid "Vocal Presence"
+msgstr ""
+
+msgid "Vocal Punch"
+msgstr ""
+
+msgid "Vocal Sibilance"
+msgstr ""
+
+msgid "Vocal Space"
+msgstr ""
+
+msgid "Warm"
+msgstr ""
+
+msgid "Warm Bass"
+msgstr ""
+
+msgid "Warm Low End"
+msgstr ""
+
+msgid "Warm Vocal"
+msgstr ""
+
+msgid "Wide"
+msgstr ""
+
+msgid "Wide + Tight Bass"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr ""
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr ""
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr ""
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr ""
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr ""
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr ""
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr ""
+
+msgid "Noise gate with hold, attack and range control."
+msgstr ""
+
+msgid "Downward expander for tightening quiet passages."
+msgstr ""
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr ""
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr ""
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr ""
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr ""
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr ""
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr ""
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr ""
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr ""
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr ""
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr ""
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr ""
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr ""
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr ""
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr ""
+
+msgid "Mid/side gain and solo controls."
+msgstr ""
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr ""
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr ""
+
+msgid "Channel"
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Ensemble"
+msgstr ""
+
+msgid "Preset"
+msgstr ""
+
+msgid "Mid"
+msgstr ""
+
+msgid "0.1 ms"
+msgstr ""
+
+msgid "0.1 s"
+msgstr ""
+
+msgid "0.3 ms"
+msgstr ""
+
+msgid "0.3 s"
+msgstr ""
+
+msgid "0.6 s"
+msgstr ""
+
+msgid "1 ms"
+msgstr ""
+
+msgid "1.2 s"
+msgstr ""
+
+msgid "10 ms"
+msgstr ""
+
+msgid "10:1"
+msgstr ""
+
+msgid "12:1"
+msgstr ""
+
+msgid "2.4 s"
+msgstr ""
+
+msgid "20:1"
+msgstr ""
+
+msgid "2:1"
+msgstr ""
+
+msgid "3 ms"
+msgstr ""
+
+msgid "30 ms"
+msgstr ""
+
+msgid "4:1"
+msgstr ""
+
+msgid "8:1"
+msgstr ""
+
+msgid "Bass Opto"
+msgstr ""
+
+msgid "Bass Punch"
+msgstr ""
+
+msgid "Bias"
+msgstr ""
+
+msgid "Bright Spring"
+msgstr ""
+
+msgid "Bus Glue"
+msgstr ""
+
+msgid "Classic Spring"
+msgstr ""
+
+msgid "Clean Valve"
+msgstr ""
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr ""
+
+msgid "Driven Tube"
+msgstr ""
+
+msgid "Drum Smash"
+msgstr ""
+
+msgid "Dub Spring"
+msgstr ""
+
+msgid "Dwell"
+msgstr ""
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr ""
+
+msgid "Head Bump"
+msgstr ""
+
+msgid "Heavy Squash"
+msgstr ""
+
+msgid "Hiss"
+msgstr ""
+
+msgid "Hot Tape"
+msgstr ""
+
+msgid "Input"
+msgstr ""
+
+msgid "Lo-fi Wobble"
+msgstr ""
+
+msgid "Long Tank"
+msgstr ""
+
+msgid "Master Punch"
+msgstr ""
+
+msgid "Mix Bus"
+msgstr ""
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr ""
+
+msgid "Parallel Bus"
+msgstr ""
+
+msgid "Parallel Crush"
+msgstr ""
+
+msgid "Peak Reduction"
+msgstr ""
+
+msgid "Sidechain HPF"
+msgstr ""
+
+msgid "Smooth Bass"
+msgstr ""
+
+msgid "Studio Tape"
+msgstr ""
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr ""
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr ""
+
+msgid "Vintage"
+msgstr ""
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr ""
+
+msgid "Vocal Control"
+msgstr ""
+
+msgid "Vocal Leveler"
+msgstr ""
+
+msgid "Warm Cassette"
+msgstr ""
+
+msgid "Warm Console"
+msgstr ""
+
+msgid "Warmth"
+msgstr ""
+
+msgid "Wow & Flutter"
+msgstr ""
+
+msgid "Compress"
+msgstr ""
+
+msgid "Emphasis"
+msgstr ""
+
+msgid "Flat"
+msgstr ""
+
+msgid "Limit"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "GR"
+msgstr ""
+
+msgid "Meter"
+msgstr ""
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr ""
+
+msgid "Auto Fade"
+msgstr ""
+
+msgid "Headroom"
+msgstr ""
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr ""
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr ""
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr ""
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr ""
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr ""
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr ""
+
+msgid "Echo Volume"
+msgstr ""
+
+msgid "Reverb Volume"
+msgstr ""
+
+msgid "Repeat Rate"
+msgstr ""
+
+msgid "Intensity"
+msgstr ""
+
+msgid "Bass"
+msgstr ""
+
+msgid "Treble"
+msgstr ""
+
+msgid "Tape Age"
+msgstr ""
+
+msgid "Head 1"
+msgstr ""
+
+msgid "Head 2"
+msgstr ""
+
+msgid "Head 3"
+msgstr ""
+
+msgid "Reverb Only"
+msgstr ""
+
+msgid "Classic Echo"
+msgstr ""
+
+msgid "Dub Tape"
+msgstr ""
+
+msgid "Cosmic Space"
+msgstr ""
+
+msgid "Ramp"
+msgstr ""
+
+msgid "Horn / Drum"
+msgstr ""
+
+msgid "Mic Distance"
+msgstr ""
+
+msgid "Slow"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Brake"
+msgstr ""
+
+msgid "Slow Gospel"
+msgstr ""
+
+msgid "Fast Rock"
+msgstr ""
+
+msgid "Brake Ballad"
+msgstr ""
+
+msgid "Overdriven Cab"
+msgstr ""
+
+msgid "Pre-Delay"
+msgstr ""
+
+msgid "Classic Plate"
+msgstr ""
+
+msgid "Vocal Plate"
+msgstr ""
+
+msgid "Drum Plate"
+msgstr ""
+
+msgid "Dark Steel"
+msgstr ""
+
+msgid "Time Constant"
+msgstr ""
+
+msgid "Stereo Link"
+msgstr ""
+
+msgid "Balance"
+msgstr ""
+
+msgid "TC 1"
+msgstr ""
+
+msgid "TC 2"
+msgstr ""
+
+msgid "TC 3"
+msgstr ""
+
+msgid "TC 4"
+msgstr ""
+
+msgid "TC 5"
+msgstr ""
+
+msgid "TC 6"
+msgstr ""
+
+msgid "Independent"
+msgstr ""
+
+msgid "Linked"
+msgstr ""
+
+msgid "Glow Glue"
+msgstr ""
+
+msgid "Vocal Level"
+msgstr ""
+
+msgid "Drum Room"
+msgstr ""
+
+msgid "Dual Mono"
+msgstr ""
+
+msgid "Low Boost"
+msgstr ""
+
+msgid "Low Atten"
+msgstr ""
+
+msgid "Low Frequency"
+msgstr ""
+
+msgid "High Boost"
+msgstr ""
+
+msgid "High Atten"
+msgstr ""
+
+msgid "High Frequency"
+msgstr ""
+
+msgid "Bandwidth"
+msgstr ""
+
+msgid "Atten Select"
+msgstr ""
+
+msgid "20 Hz"
+msgstr ""
+
+msgid "30 Hz"
+msgstr ""
+
+msgid "60 Hz"
+msgstr ""
+
+msgid "100 Hz"
+msgstr ""
+
+msgid "3 kHz"
+msgstr ""
+
+msgid "4 kHz"
+msgstr ""
+
+msgid "5 kHz"
+msgstr ""
+
+msgid "8 kHz"
+msgstr ""
+
+msgid "10 kHz"
+msgstr ""
+
+msgid "12 kHz"
+msgstr ""
+
+msgid "16 kHz"
+msgstr ""
+
+msgid "5 dB"
+msgstr ""
+
+msgid "10 dB"
+msgstr ""
+
+msgid "20 dB"
+msgstr ""
+
+msgid "Vocal Air"
+msgstr ""
+
+msgid "Bass Warmth"
+msgstr ""
+
+msgid "Kick Punch"
+msgstr ""
+
+msgid "Flat Tube"
+msgstr ""
+
+msgid "Boost"
+msgstr ""
+
+msgid "Atten"
+msgstr ""
+
+msgid "Atten Sel"
+msgstr ""
+
+msgid "Dimension Mode"
+msgstr ""
+
+msgid "Bypass"
+msgstr ""
+
+msgid "Mode 1 Subtle"
+msgstr ""
+
+msgid "Mode 2 Wide"
+msgstr ""
+
+msgid "Mode 3 Chorus"
+msgstr ""
+
+msgid "Mode 4 Lush"
+msgstr ""
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr ""
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr ""
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr ""
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr ""
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr ""
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr ""
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr ""
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr ""
+
+msgid "Low Boost / Cut"
+msgstr ""
+
+msgid "Mid Boost / Cut"
+msgstr ""
+
+msgid "Mid Frequency"
+msgstr ""
+
+msgid "High Boost / Cut"
+msgstr ""
+
+msgid "40 Hz"
+msgstr ""
+
+msgid "70 Hz"
+msgstr ""
+
+msgid "150 Hz"
+msgstr ""
+
+msgid "250 Hz"
+msgstr ""
+
+msgid "500 Hz"
+msgstr ""
+
+msgid "1 kHz"
+msgstr ""
+
+msgid "2 kHz"
+msgstr ""
+
+msgid "Master Flat"
+msgstr ""
+
+msgid "Low Warmth"
+msgstr ""
+
+msgid "Master Polish"
+msgstr ""
+
+msgid "Low Hz"
+msgstr ""
+
+msgid "Mid Hz"
+msgstr ""
+
+msgid "High Hz"
+msgstr ""
+
+msgid "Program"
+msgstr ""
+
+msgid "Cross Over"
+msgstr ""
+
+msgid "Treble Decay"
+msgstr ""
+
+msgid "Reverb Diffusion"
+msgstr ""
+
+msgid "Mode Enhancement"
+msgstr ""
+
+msgid "Decay Optimization"
+msgstr ""
+
+msgid "Small Hall"
+msgstr ""
+
+msgid "Large Hall"
+msgstr ""
+
+msgid "Chamber"
+msgstr ""
+
+msgid "Perc Plate"
+msgstr ""
+
+msgid "Rich Hall"
+msgstr ""
+
+msgid "Bright Plate"
+msgstr ""
+
+msgid "Hall A"
+msgstr ""
+
+msgid "Chorus Space"
+msgstr ""
+
+msgid "X-Over"
+msgstr ""
+
+msgid "Pre-Dly"
+msgstr ""
+
+msgid "Pitch"
+msgstr ""
+
+msgid "Anti-Feedback"
+msgstr ""
+
+msgid "Input Level"
+msgstr ""
+
+msgid "Delay Only"
+msgstr ""
+
+msgid "Additional Delay"
+msgstr ""
+
+msgid "7.5 ms"
+msgstr ""
+
+msgid "15 ms"
+msgstr ""
+
+msgid "60 ms"
+msgstr ""
+
+msgid "Octave Up"
+msgstr ""
+
+msgid "Fifth Up"
+msgstr ""
+
+msgid "Octave Down"
+msgstr ""
+
+msgid "Anti-Fb"
+msgstr ""
+
+msgid "Delay Time"
+msgstr ""
+
+msgid "Clean Digital"
+msgstr ""
+
+msgid "Ping Pong"
+msgstr ""
+
+msgid "Short Slap"
+msgstr ""
+
+msgid "Long Mod"
+msgstr ""
+
+msgid "High Pass"
+msgstr ""
+
+msgid "360 Hz"
+msgstr ""
+
+msgid "700 Hz"
+msgstr ""
+
+msgid "1.6 kHz"
+msgstr ""
+
+msgid "3.2 kHz"
+msgstr ""
+
+msgid "4.8 kHz"
+msgstr ""
+
+msgid "7.2 kHz"
+msgstr ""
+
+msgid "35 Hz"
+msgstr ""
+
+msgid "110 Hz"
+msgstr ""
+
+msgid "220 Hz"
+msgstr ""
+
+msgid "80 Hz"
+msgstr ""
+
+msgid "160 Hz"
+msgstr ""
+
+msgid "300 Hz"
+msgstr ""
+
+msgid "Console Flat"
+msgstr ""
+
+msgid "Bass DI"
+msgstr ""
+
+msgid "Driven Pre"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
+msgid "Output Gain"
+msgstr ""
+
+msgid "Gain Change"
+msgstr ""
+
+msgid "Bass Level"
+msgstr ""
+
+msgid "BELOW"
+msgstr ""
+
+msgid "ABOVE"
+msgstr ""
+
+msgid "GAIN CHG"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Sweep"
+msgstr ""
+
+msgid "Regen"
+msgstr ""
+
+msgid "Flanger"
+msgstr ""
+
+msgid "Doubler"
+msgstr ""
+
+msgid "Classic Flange"
+msgstr ""
+
+msgid "Jet Sweep"
+msgstr ""
+
+msgid "Subtle Doubler"
+msgstr ""
+
+msgid "Metallic"
+msgstr ""
+
+msgid "Key Low"
+msgstr ""
+
+msgid "Key High"
+msgstr ""
+
+msgid "Key Listen"
+msgstr ""
+
+msgid "Gate"
+msgstr ""
+
+msgid "Duck"
+msgstr ""
+
+msgid "Drum Gate"
+msgstr ""
+
+msgid "Vocal Clean"
+msgstr ""
+
+msgid "Duck Music"
+msgstr ""
+
+msgid "Tight Snare"
+msgstr ""
+
+msgid "KEY LISTEN"
+msgstr ""
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr ""
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr ""
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr ""
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr ""
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr ""
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr ""
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr ""
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr ""
+
+msgid "Length of Swell"
+msgstr ""
+
+msgid "Drum Speed"
+msgstr ""
+
+msgid "Head Selector"
+msgstr ""
+
+msgid "Head 4"
+msgstr ""
+
+msgid "1+2"
+msgstr ""
+
+msgid "2+3"
+msgstr ""
+
+msgid "3+4"
+msgstr ""
+
+msgid "All Heads"
+msgstr ""
+
+msgid "Classic Drum Echo"
+msgstr ""
+
+msgid "Long Swell"
+msgstr ""
+
+msgid "Short Heads"
+msgstr ""
+
+msgid "Space Reverb"
+msgstr ""
+
+msgid "Tape Type"
+msgstr ""
+
+msgid "Type I"
+msgstr ""
+
+msgid "Type II"
+msgstr ""
+
+msgid "Type IV"
+msgstr ""
+
+msgid "Noise Reduction"
+msgstr ""
+
+msgid "Type II Clean"
+msgstr ""
+
+msgid "Metal Studio"
+msgstr ""
+
+msgid "DCVA Graphic 560"
+msgstr ""
+
+msgid "31 Hz"
+msgstr ""
+
+msgid "63 Hz"
+msgstr ""
+
+msgid "125 Hz"
+msgstr ""
+
+msgid "Bass Boost"
+msgstr ""
+
+msgid "Smile Curve"
+msgstr ""
+
+msgid "Compress Ratio"
+msgstr ""
+
+msgid "Limit Level"
+msgstr ""
+
+msgid "Limit Recovery"
+msgstr ""
+
+msgid "Compress Recovery"
+msgstr ""
+
+msgid "Gain Make Up"
+msgstr ""
+
+msgid "Bus Compress"
+msgstr ""
+
+msgid "Limit Peaks"
+msgstr ""
+
+msgid "Both Gentle"
+msgstr ""
+
+msgid "Makeup Push"
+msgstr ""
+
+msgid "BP"
+msgstr ""
+
+msgid "MIX1"
+msgstr ""
+
+msgid "MIX2"
+msgstr ""
+
+msgid "AX"
+msgstr ""
+
+msgid "AX Mix"
+msgstr ""
+
+msgid "Tune"
+msgstr ""
+
+msgid "Bright Master"
+msgstr ""
+
+msgid "Subtle Exciter"
+msgstr ""
+
+msgid "Aggressive"
+msgstr ""
+
+msgid "Subwoofer"
+msgstr ""
+
+msgid "LF Boost"
+msgstr ""
+
+msgid "Subharmonics"
+msgstr ""
+
+msgid "Crossover"
+msgstr ""
+
+msgid "Deep Sub"
+msgstr ""
+
+msgid "Tight Bass"
+msgstr ""
+
+msgid "Heavy Woofer"
+msgstr ""
+
+msgid "Punch Drums"
+msgstr ""
+
+msgid "Soft Keys"
+msgstr ""
+
+msgid "Room Control"
+msgstr ""
+
+msgid "Attack Time"
+msgstr ""
+
+msgid "Release Time"
+msgstr ""
+
+msgid "Function"
+msgstr ""
+
+msgid "Atten Limit"
+msgstr ""
+
+msgid "Gain Limit"
+msgstr ""
+
+msgid "Bass Cut"
+msgstr ""
+
+msgid "Glue Comp"
+msgstr ""
+
+msgid "Expand Drums"
+msgstr ""
+
+msgid "Gate Chop"
+msgstr ""
+
+msgid "Swell"
+msgstr ""
+
+msgid "Output Level"
+msgstr ""
+
+msgid "Pitch Control"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Input Trim"
+msgstr ""
+
+msgid "Output Trim"
+msgstr ""
+
+msgid "DCS MultiBand Comp"
+msgstr ""
+
+msgid "DCS Dynamic EQ"
+msgstr ""
+
+msgid "DCS TruePeak Limiter"
+msgstr ""
+
+msgid "DCS DeEsser Pro"
+msgstr ""
+
+msgid "DCS Channel Strip"
+msgstr ""
+
+msgid "DCS MultiBand Drive"
+msgstr ""
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr ""
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr ""
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr ""
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr ""
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr ""
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr ""
+
+msgid "X-Over 1"
+msgstr ""
+
+msgid "X-Over 2"
+msgstr ""
+
+msgid "X-Over 3"
+msgstr ""
+
+msgid "Low Threshold"
+msgstr ""
+
+msgid "Low Ratio"
+msgstr ""
+
+msgid "Low Makeup"
+msgstr ""
+
+msgid "Low Solo"
+msgstr ""
+
+msgid "Low Bypass"
+msgstr ""
+
+msgid "Low-Mid Threshold"
+msgstr ""
+
+msgid "Low-Mid Ratio"
+msgstr ""
+
+msgid "Low-Mid Makeup"
+msgstr ""
+
+msgid "Low-Mid Solo"
+msgstr ""
+
+msgid "Low-Mid Bypass"
+msgstr ""
+
+msgid "High-Mid Threshold"
+msgstr ""
+
+msgid "High-Mid Ratio"
+msgstr ""
+
+msgid "High-Mid Makeup"
+msgstr ""
+
+msgid "High-Mid Solo"
+msgstr ""
+
+msgid "High-Mid Bypass"
+msgstr ""
+
+msgid "High Threshold"
+msgstr ""
+
+msgid "High Ratio"
+msgstr ""
+
+msgid "High Makeup"
+msgstr ""
+
+msgid "High Solo"
+msgstr ""
+
+msgid "High Bypass"
+msgstr ""
+
+msgid "Low Q"
+msgstr ""
+
+msgid "Low-Mid Freq"
+msgstr ""
+
+msgid "Low-Mid Gain"
+msgstr ""
+
+msgid "Low-Mid Q"
+msgstr ""
+
+msgid "High-Mid Freq"
+msgstr ""
+
+msgid "High-Mid Gain"
+msgstr ""
+
+msgid "High-Mid Q"
+msgstr ""
+
+msgid "High Q"
+msgstr ""
+
+msgid "Lookahead"
+msgstr ""
+
+msgid "Preamp"
+msgstr ""
+
+msgid "Comp Threshold"
+msgstr ""
+
+msgid "Comp Ratio"
+msgstr ""
+
+msgid "Comp Attack"
+msgstr ""
+
+msgid "Comp Release"
+msgstr ""
+
+msgid "Comp Makeup"
+msgstr ""
+
+msgid "Gate Threshold"
+msgstr ""
+
+msgid "Gate Range"
+msgstr ""
+
+msgid "Gate Attack"
+msgstr ""
+
+msgid "Gate Release"
+msgstr ""
+
+msgid "X-Over Low"
+msgstr ""
+
+msgid "X-Over High"
+msgstr ""
+
+msgid "Low Drive"
+msgstr ""
+
+msgid "Low Mix"
+msgstr ""
+
+msgid "Mid Drive"
+msgstr ""
+
+msgid "Mid Mix"
+msgstr ""
+
+msgid "High Drive"
+msgstr ""
+
+msgid "High Mix"
+msgstr ""
+
+msgid "Solo Low"
+msgstr ""
+
+msgid "Vocal De-Mud"
+msgstr ""
+
+msgid "Bass Control"
+msgstr ""
+
+msgid "Air Lift"
+msgstr ""
+
+msgid "Gentle Tame"
+msgstr ""
+
+msgid "Streaming Safe"
+msgstr ""
+
+msgid "Gentle Peak"
+msgstr ""
+
+msgid "Hot Push"
+msgstr ""
+
+msgid "Harsh 5k"
+msgstr ""
+
+msgid "Cymbal Tame"
+msgstr ""
+
+msgid "Heavy De-Ess"
+msgstr ""
+
+msgid "Vocal Channel"
+msgstr ""
+
+msgid "Kick Channel"
+msgstr ""
+
+msgid "Snare Channel"
+msgstr ""
+
+msgid "Gentle Bus"
+msgstr ""
+
+msgid "Tape Warmth"
+msgstr ""
+
+msgid "Exciter Air"
+msgstr ""
+
+msgid "Full Spectrum"
+msgstr ""
+
+msgid "Studio"
+msgstr ""
+
+msgid "DCS DeNoise"
+msgstr ""
+
+msgid "DCS DeHum"
+msgstr ""
+
+msgid "DCS DeClick"
+msgstr ""
+
+msgid "DCS DeReverb"
+msgstr ""
+
+msgid "DCS PhaseScope"
+msgstr ""
+
+msgid "DCS Spectrum"
+msgstr ""
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr ""
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr ""
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr ""
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr ""
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr ""
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr ""
+
+msgid "Learn Noise"
+msgstr ""
+
+msgid "Reduction"
+msgstr ""
+
+msgid "Sensitivity"
+msgstr ""
+
+msgid "Smoothing"
+msgstr ""
+
+msgid "Hum Frequency"
+msgstr ""
+
+msgid "Harmonics"
+msgstr ""
+
+msgid "Clicks"
+msgstr ""
+
+msgid "Crackle"
+msgstr ""
+
+msgid "Zoom"
+msgstr ""
+
+msgid "50 Hz"
+msgstr ""
+
+msgid "Light Cleanup"
+msgstr ""
+
+msgid "Medium Denoise"
+msgstr ""
+
+msgid "Heavy Denoise"
+msgstr ""
+
+msgid "50 Hz Hum"
+msgstr ""
+
+msgid "60 Hz Hum"
+msgstr ""
+
+msgid "Light Hum"
+msgstr ""
+
+msgid "Deep Hum"
+msgstr ""
+
+msgid "Light Clicks"
+msgstr ""
+
+msgid "Vinyl Crackle"
+msgstr ""
+
+msgid "Heavy Restoration"
+msgstr ""
+
+msgid "Tape Drops"
+msgstr ""
+
+msgid "Gentle De-Reverb"
+msgstr ""
+
+msgid "Vocal Dry"
+msgstr ""
+
+msgid "Karaoke Room"
+msgstr ""
+
+msgid "Heavy Dry"
+msgstr ""
+
+msgid "Normal Stereo"
+msgstr ""
+
+msgid "Mono Check"
+msgstr ""
+
+msgid "Full Range"
+msgstr ""
+
+msgid "Low Focus"
+msgstr ""
+
+msgid "High Focus"
+msgstr ""
+
+msgid "Slow Decay"
+msgstr ""
+
+msgid "DCS Convolution"
+msgstr ""
+
+msgid "DCS PitchFix"
+msgstr ""
+
+msgid "DCS Shimmer"
+msgstr ""
+
+msgid "DCS Vocoder"
+msgstr ""
+
+msgid "DCS RingMod"
+msgstr ""
+
+msgid "DCS Loudness"
+msgstr ""
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr ""
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr ""
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr ""
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr ""
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr ""
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr ""
+
+msgid "Space"
+msgstr ""
+
+msgid "Scale"
+msgstr ""
+
+msgid "Retune Speed"
+msgstr ""
+
+msgid "Formant"
+msgstr ""
+
+msgid "Interval"
+msgstr ""
+
+msgid "Shimmer"
+msgstr ""
+
+msgid "Freeze"
+msgstr ""
+
+msgid "Carrier"
+msgstr ""
+
+msgid "Bands"
+msgstr ""
+
+msgid "Waveform"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Cathedral"
+msgstr ""
+
+msgid "Spring"
+msgstr ""
+
+msgid "Major"
+msgstr ""
+
+msgid "Minor"
+msgstr ""
+
+msgid "Chromatic"
+msgstr ""
+
+msgid "Octave"
+msgstr ""
+
+msgid "Fifth"
+msgstr ""
+
+msgid "Octave+5th"
+msgstr ""
+
+msgid "Two Octaves"
+msgstr ""
+
+msgid "Internal Saw"
+msgstr ""
+
+msgid "Internal Noise"
+msgstr ""
+
+msgid "Stereo R"
+msgstr ""
+
+msgid "Concert Hall"
+msgstr ""
+
+msgid "Small Room"
+msgstr ""
+
+msgid "Natural Vocal"
+msgstr ""
+
+msgid "Pop Tune"
+msgstr ""
+
+msgid "Hard Tune"
+msgstr ""
+
+msgid "Minor Ballad"
+msgstr ""
+
+msgid "Shimmer Hall"
+msgstr ""
+
+msgid "Freeze Pad"
+msgstr ""
+
+msgid "Angel Choir"
+msgstr ""
+
+msgid "Subtle Shimmer"
+msgstr ""
+
+msgid "Classic Vocoder"
+msgstr ""
+
+msgid "Robot Voice"
+msgstr ""
+
+msgid "Whisper Noise"
+msgstr ""
+
+msgid "Stereo Carrier"
+msgstr ""
+
+msgid "Vintage Ring"
+msgstr ""
+
+msgid "Robot"
+msgstr ""
+
+msgid "Bell Tone"
+msgstr ""
+
+msgid "Subtle Mod"
+msgstr ""
+
+msgid "Streaming -14"
+msgstr ""
+
+msgid "Broadcast -23"
+msgstr ""
+
+msgid "Club -9"
+msgstr ""
+
+msgid "Cinema -27"
+msgstr ""
+
+msgid "DCS Harmonizer"
+msgstr ""
+
+msgid "DCS Vocal Rider"
+msgstr ""
+
+msgid "DCS DePlosive"
+msgstr ""
+
+msgid "DCS Ensemble"
+msgstr ""
+
+msgid "DCS Stereo Delay"
+msgstr ""
+
+msgid "DCS Stereo Imager"
+msgstr ""
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr ""
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr ""
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr ""
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr ""
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr ""
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr ""
+
+msgid "Voice 1"
+msgstr ""
+
+msgid "Voice 2"
+msgstr ""
+
+msgid "3rd Below"
+msgstr ""
+
+msgid "3rd Above"
+msgstr ""
+
+msgid "5th Below"
+msgstr ""
+
+msgid "5th Above"
+msgstr ""
+
+msgid "Octave Above"
+msgstr ""
+
+msgid "Max Gain"
+msgstr ""
+
+msgid "Voices"
+msgstr ""
+
+msgid "2 Voices"
+msgstr ""
+
+msgid "4 Voices"
+msgstr ""
+
+msgid "6 Voices"
+msgstr ""
+
+msgid "8 Voices"
+msgstr ""
+
+msgid "Cross"
+msgstr ""
+
+msgid "Mod"
+msgstr ""
+
+msgid "Low Width"
+msgstr ""
+
+msgid "Mid Width"
+msgstr ""
+
+msgid "High Width"
+msgstr ""
+
+msgid "Vocal Thirds"
+msgstr ""
+
+msgid "Country Fifth"
+msgstr ""
+
+msgid "Choir Stack"
+msgstr ""
+
+msgid "Minor Harmony"
+msgstr ""
+
+msgid "Vocal Smooth"
+msgstr ""
+
+msgid "Podcast Level"
+msgstr ""
+
+msgid "Loud Lead"
+msgstr ""
+
+msgid "Gentle Ride"
+msgstr ""
+
+msgid "Vocal Plosive"
+msgstr ""
+
+msgid "Heavy Pop"
+msgstr ""
+
+msgid "Breath Control"
+msgstr ""
+
+msgid "Subtle Clean"
+msgstr ""
+
+msgid "Lush Ensemble"
+msgstr ""
+
+msgid "Subtle Chorus"
+msgstr ""
+
+msgid "Wide Strings"
+msgstr ""
+
+msgid "Vintage 4-Voice"
+msgstr ""
+
+msgid "Stereo Echo"
+msgstr ""
+
+msgid "Wide Dream"
+msgstr ""
+
+msgid "Master Wide"
+msgstr ""
+
+msgid "Natural Stereo"
+msgstr ""
+
+msgid "Extra Wide"
+msgstr ""
+
+msgid "Pedal"
+msgstr ""
+
+msgid "DCGP Overdrive"
+msgstr ""
+
+msgid "DCGP Distortion"
+msgstr ""
+
+msgid "DCGP Fuzz"
+msgstr ""
+
+msgid "DCGP Boost"
+msgstr ""
+
+msgid "DCGP Compressor"
+msgstr ""
+
+msgid "DCGP Noise Gate"
+msgstr ""
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr ""
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr ""
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr ""
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr ""
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr ""
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Distortion"
+msgstr ""
+
+msgid "Blues Drive"
+msgstr ""
+
+msgid "Classic Rock"
+msgstr ""
+
+msgid "Warm Boost"
+msgstr ""
+
+msgid "Lead Scream"
+msgstr ""
+
+msgid "Classic Dist"
+msgstr ""
+
+msgid "Punk Crunch"
+msgstr ""
+
+msgid "Fuzz-ish"
+msgstr ""
+
+msgid "Boost Dist"
+msgstr ""
+
+msgid "Muff Wall"
+msgstr ""
+
+msgid "Fuzz Face"
+msgstr ""
+
+msgid "Velcro"
+msgstr ""
+
+msgid "Doom"
+msgstr ""
+
+msgid "Clean Lift"
+msgstr ""
+
+msgid "Treble Booster"
+msgstr ""
+
+msgid "Solo Boost"
+msgstr ""
+
+msgid "Warm Push"
+msgstr ""
+
+msgid "Squash Country"
+msgstr ""
+
+msgid "Chicken Pickin"
+msgstr ""
+
+msgid "Sustain Lead"
+msgstr ""
+
+msgid "Pedal Glue"
+msgstr ""
+
+msgid "Tight Gate"
+msgstr ""
+
+msgid "Ambient Cut"
+msgstr ""
+
+msgid "Subtle Hiss"
+msgstr ""
+
+msgid "Hard Mute"
+msgstr ""
+
+msgid "DCGP Chorus"
+msgstr ""
+
+msgid "DCGP Flanger"
+msgstr ""
+
+msgid "DCGP Phaser"
+msgstr ""
+
+msgid "DCGP Tremolo"
+msgstr ""
+
+msgid "DCGP Uni-Vibe"
+msgstr ""
+
+msgid "DCGP Auto-Wah"
+msgstr ""
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr ""
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr ""
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr ""
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr ""
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr ""
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr ""
+
+msgid "Vibrato"
+msgstr ""
+
+msgid "Low Pass"
+msgstr ""
+
+msgid "Band Pass"
+msgstr ""
+
+msgid "Vintage Chorus"
+msgstr ""
+
+msgid "Lush Wide"
+msgstr ""
+
+msgid "Fast Shimmer"
+msgstr ""
+
+msgid "Jet Plane"
+msgstr ""
+
+msgid "Negative Sweep"
+msgstr ""
+
+msgid "Phase 90"
+msgstr ""
+
+msgid "Slow Sweep"
+msgstr ""
+
+msgid "Deep"
+msgstr ""
+
+msgid "Vintage Trem"
+msgstr ""
+
+msgid "Hard Chop"
+msgstr ""
+
+msgid "Slow Surf"
+msgstr ""
+
+msgid "Classic Vibe"
+msgstr ""
+
+msgid "Chorus Vibe"
+msgstr ""
+
+msgid "Slow Swirl"
+msgstr ""
+
+msgid "Funk Wah"
+msgstr ""
+
+msgid "Deep Low"
+msgstr ""
+
+msgid "Touch Wah"
+msgstr ""
+
+msgid "Synth Sweep"
+msgstr ""
+
+msgid "DCGP Analog Delay"
+msgstr ""
+
+msgid "DCGP Digital Delay"
+msgstr ""
+
+msgid "DCGP Spring Reverb"
+msgstr ""
+
+msgid "DCGP Plate Reverb"
+msgstr ""
+
+msgid "DCGP Octave"
+msgstr ""
+
+msgid "DCGP Graphic EQ"
+msgstr ""
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr ""
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr ""
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr ""
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr ""
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr ""
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr ""
+
+msgid "Dry"
+msgstr ""
+
+msgid "Sub"
+msgstr ""
+
+msgid "Up"
+msgstr ""
+
+msgid "Up 2"
+msgstr ""
+
+msgid "Warm Slap"
+msgstr ""
+
+msgid "Analog Echo"
+msgstr ""
+
+msgid "Long Trail"
+msgstr ""
+
+msgid "Dub Delay"
+msgstr ""
+
+msgid "Clean Delay"
+msgstr ""
+
+msgid "Tempo 1/8"
+msgstr ""
+
+msgid "Long Digital"
+msgstr ""
+
+msgid "Bright Echo"
+msgstr ""
+
+msgid "Surf Tank"
+msgstr ""
+
+msgid "Short Spring"
+msgstr ""
+
+msgid "Drip"
+msgstr ""
+
+msgid "Studio Plate"
+msgstr ""
+
+msgid "Long Plate"
+msgstr ""
+
+msgid "Classic POG"
+msgstr ""
+
+msgid "Sub Bass"
+msgstr ""
+
+msgid "12 String"
+msgstr ""
+
+msgid "Synth Octave"
+msgstr ""
+
+msgid "V Shape"
+msgstr ""
+
+msgid "Mid Boost"
+msgstr ""
+
+msgid "Loudness"
+msgstr ""
+
+msgid "DCGP Synth"
+msgstr ""
+
+msgid "DCGP Harmonizer"
+msgstr ""
+
+msgid "DCGP RingMod"
+msgstr ""
+
+msgid "DCGP Bitcrusher"
+msgstr ""
+
+msgid "DCGP Formant"
+msgstr ""
+
+msgid "DCGP Freeze"
+msgstr ""
+
+msgid "DCGP Tuner"
+msgstr ""
+
+msgid "DCGP Buffer"
+msgstr ""
+
+msgid "DCGP Volume"
+msgstr ""
+
+msgid "DCGP Acoustic Sim"
+msgstr ""
+
+msgid "DCGP Bass Driver"
+msgstr ""
+
+msgid "DCGP Bass Preamp"
+msgstr ""
+
+msgid "DCGP Tweed Box"
+msgstr ""
+
+msgid "DCGP British Box"
+msgstr ""
+
+msgid "DCGP Clean Box"
+msgstr ""
+
+msgid "DCGP Lead Box"
+msgstr ""
+
+msgid "DCGP Modern Box"
+msgstr ""
+
+msgid "DCGP Cab Sim"
+msgstr ""
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr ""
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr ""
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr ""
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr ""
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr ""
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr ""
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr ""
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr ""
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr ""
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr ""
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr ""
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr ""
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr ""
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr ""
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr ""
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr ""
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr ""
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr ""
+
+msgid "Wave"
+msgstr ""
+
+msgid "Saw"
+msgstr ""
+
+msgid "Saw+Square"
+msgstr ""
+
+msgid "Voice"
+msgstr ""
+
+msgid "Vowel"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Minimum"
+msgstr ""
+
+msgid "Curve"
+msgstr ""
+
+msgid "Linear"
+msgstr ""
+
+msgid "Body"
+msgstr ""
+
+msgid "Air"
+msgstr ""
+
+msgid "Blend"
+msgstr ""
+
+msgid "Cab"
+msgstr ""
+
+msgid "Mic"
+msgstr ""
+
+msgid "1x12 Open"
+msgstr ""
+
+msgid "1x12 Closed"
+msgstr ""
+
+msgid "2x12"
+msgstr ""
+
+msgid "4x12 British"
+msgstr ""
+
+msgid "4x10 Bass"
+msgstr ""
+
+msgid "Dynamic"
+msgstr ""
+
+msgid "Ribbon"
+msgstr ""
+
+msgid "Condenser"
+msgstr ""
+
+msgid "Synth Lead"
+msgstr ""
+
+msgid "Square Bass"
+msgstr ""
+
+msgid "Saw Stack"
+msgstr ""
+
+msgid "Acid Sweep"
+msgstr ""
+
+msgid "Thirds"
+msgstr ""
+
+msgid "Fifths"
+msgstr ""
+
+msgid "Minor Thirds"
+msgstr ""
+
+msgid "Lo-Fi Crush"
+msgstr ""
+
+msgid "Radio Static"
+msgstr ""
+
+msgid "Synth Fizz"
+msgstr ""
+
+msgid "Bit Solo"
+msgstr ""
+
+msgid "Talkbox A"
+msgstr ""
+
+msgid "Vowel Wah"
+msgstr ""
+
+msgid "Robot E"
+msgstr ""
+
+msgid "Deep O"
+msgstr ""
+
+msgid "Drone Cloud"
+msgstr ""
+
+msgid "Glass Halo"
+msgstr ""
+
+msgid "Short Freeze"
+msgstr ""
+
+msgid "Standard 440"
+msgstr ""
+
+msgid "Mute Off"
+msgstr ""
+
+msgid "Flat 432"
+msgstr ""
+
+msgid "Stage Tuner"
+msgstr ""
+
+msgid "Clean Buffer"
+msgstr ""
+
+msgid "Line Driver"
+msgstr ""
+
+msgid "Bright Boost"
+msgstr ""
+
+msgid "Warm Cable"
+msgstr ""
+
+msgid "Full On"
+msgstr ""
+
+msgid "Stage Level"
+msgstr ""
+
+msgid "Cut Off"
+msgstr ""
+
+msgid "Steel String"
+msgstr ""
+
+msgid "Nylon"
+msgstr ""
+
+msgid "Bright Acoustic"
+msgstr ""
+
+msgid "Warm Acoustic"
+msgstr ""
+
+msgid "Warm Bass Drive"
+msgstr ""
+
+msgid "Growl"
+msgstr ""
+
+msgid "Fuzz Bass"
+msgstr ""
+
+msgid "Clean Low Boost"
+msgstr ""
+
+msgid "Clean DI"
+msgstr ""
+
+msgid "Warm Tube"
+msgstr ""
+
+msgid "Rock Bass"
+msgstr ""
+
+msgid "Scoop"
+msgstr ""
+
+msgid "Tweed Clean"
+msgstr ""
+
+msgid "Tweed Blues"
+msgstr ""
+
+msgid "Tweed Breakup"
+msgstr ""
+
+msgid "Tweed Lead"
+msgstr ""
+
+msgid "Plexi Crunch"
+msgstr ""
+
+msgid "Heavy Crunch"
+msgstr ""
+
+msgid "Scooped Rock"
+msgstr ""
+
+msgid "Clean Headroom"
+msgstr ""
+
+msgid "Chime"
+msgstr ""
+
+msgid "Edge Of Breakup"
+msgstr ""
+
+msgid "Jangly Clean"
+msgstr ""
+
+msgid "Lead Crunch"
+msgstr ""
+
+msgid "Lead Sustain"
+msgstr ""
+
+msgid "Lead Scoop"
+msgstr ""
+
+msgid "Lead Metal"
+msgstr ""
+
+msgid "Modern High Gain"
+msgstr ""
+
+msgid "Djent Tight"
+msgstr ""
+
+msgid "Metal Rhythm"
+msgstr ""
+
+msgid "Modern Lead"
+msgstr ""
+
+msgid "4x12 Rock"
+msgstr ""
+
+msgid "1x12 Clean"
+msgstr ""
+
+msgid "Bass 4x10"
+msgstr ""
+
+msgid "Ribbon Warm"
+msgstr ""
+
+msgid "Amp"
+msgstr ""
+
+msgid "DCAMP Tweed"
+msgstr ""
+
+msgid "DCAMP Blackface"
+msgstr ""
+
+msgid "DCAMP Chime"
+msgstr ""
+
+msgid "DCAMP Plexi"
+msgstr ""
+
+msgid "DCAMP JCM Lead"
+msgstr ""
+
+msgid "DCAMP Modern"
+msgstr ""
+
+msgid "DCAMP Bass"
+msgstr ""
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr ""
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr ""
+
+msgid "DCAMP 2x12 British Closed"
+msgstr ""
+
+msgid "DCAMP 4x12 Greenback"
+msgstr ""
+
+msgid "DCAMP 4x12 V30"
+msgstr ""
+
+msgid "DCAMP 4x10 Bass"
+msgstr ""
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr ""
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr ""
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr ""
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr ""
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr ""
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr ""
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr ""
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr ""
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr ""
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr ""
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr ""
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr ""
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr ""
+
+msgid "Bright Clean"
+msgstr ""
+
+msgid "Pedal Platform"
+msgstr ""
+
+msgid "Chime Clean"
+msgstr ""
+
+msgid "British Invasion"
+msgstr ""
+
+msgid "Top Boost"
+msgstr ""
+
+msgid "Jangly Lead"
+msgstr ""
+
+msgid "Plexi Clean"
+msgstr ""
+
+msgid "Plexi Lead"
+msgstr ""
+
+msgid "JCM Crunch"
+msgstr ""
+
+msgid "Hard Rock"
+msgstr ""
+
+msgid "JCM Lead"
+msgstr ""
+
+msgid "Thrash Rhythm"
+msgstr ""
+
+msgid "Modern Clean"
+msgstr ""
+
+msgid "Modern Rhythm"
+msgstr ""
+
+msgid "Bass Clean"
+msgstr ""
+
+msgid "Bass Warm"
+msgstr ""
+
+msgid "Bass Rock"
+msgstr ""
+
+msgid "Bass Growl"
+msgstr ""
+
+msgid "Dynamic Center"
+msgstr ""
+
+msgid "Room Blend"
+msgstr ""
+
+msgid "Close Edge"
+msgstr ""
+
+msgid "DCAMP Dumble"
+msgstr ""
+
+msgid "DCAMP Orange"
+msgstr ""
+
+msgid "DCAMP Mark"
+msgstr ""
+
+msgid "DCAMP HiWatt"
+msgstr ""
+
+msgid "DCAMP Supro"
+msgstr ""
+
+msgid "DCAMP Bassman"
+msgstr ""
+
+msgid "DCAMP 1x8 Small"
+msgstr ""
+
+msgid "DCAMP 1x10 Open"
+msgstr ""
+
+msgid "DCAMP 1x15 Bass"
+msgstr ""
+
+msgid "DCAMP 2x10 Bass"
+msgstr ""
+
+msgid "DCAMP 2x12 Open British"
+msgstr ""
+
+msgid "DCAMP 4x12 Alnico"
+msgstr ""
+
+msgid "DCGP Looper"
+msgstr ""
+
+msgid "DCS Spectrogram"
+msgstr ""
+
+msgid "DCS Oscilloscope"
+msgstr ""
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr ""
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr ""
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr ""
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr ""
+
+msgid "Small vintage American guitar amp head."
+msgstr ""
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr ""
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr ""
+
+msgid "Open 1x10 guitar cabinet."
+msgstr ""
+
+msgid "Deep 1x15 bass cabinet."
+msgstr ""
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr ""
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr ""
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr ""
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr ""
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr ""
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr ""
+
+msgid "Dynamic 421"
+msgstr ""
+
+msgid "Ribbon 121"
+msgstr ""
+
+msgid "Built-in"
+msgstr ""
+
+msgid "External IR"
+msgstr ""
+
+msgid "IR Mode"
+msgstr ""
+
+msgid "Load IR..."
+msgstr ""
+
+msgid "Load impulse response"
+msgstr ""
+
+msgid "WAV audio"
+msgstr ""
+
+msgid "IR loaded"
+msgstr ""
+
+msgid "Could not load IR"
+msgstr ""
+
+msgid "Load an external WAV impulse response"
+msgstr ""
+
+msgid "No external IR loaded"
+msgstr ""
+
+msgid "Loop Level"
+msgstr ""
+
+msgid "Dry Level"
+msgstr ""
+
+msgid "CLEAR"
+msgstr ""
+
+msgid "Loop Ready"
+msgstr ""
+
+msgid "Loop Play"
+msgstr ""
+
+msgid "Overdub"
+msgstr ""
+
+msgid "Loop Only"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Vocal"
+msgstr ""
+
+msgid "Dumble Clean"
+msgstr ""
+
+msgid "Dumble Lead"
+msgstr ""
+
+msgid "Orange Crunch"
+msgstr ""
+
+msgid "Orange Fuzz"
+msgstr ""
+
+msgid "Mark Clean"
+msgstr ""
+
+msgid "Mark Lead"
+msgstr ""
+
+msgid "HiWatt Clean"
+msgstr ""
+
+msgid "HiWatt Punch"
+msgstr ""
+
+msgid "Supro Clean"
+msgstr ""
+
+msgid "Supro Drive"
+msgstr ""
+
+msgid "Bassman Clean"
+msgstr ""
+
+msgid "Bassman Drive"
+msgstr ""
+
+msgid "Balanced"
+msgstr ""
+
+msgid "Karaoke / Vocal"
+msgstr ""
+
+msgid "Acoustic / Warm"
+msgstr ""
+
+msgid "Loudness / Master"
+msgstr ""
+
+msgid "Even balance across all instrument and drum strips."
+msgstr ""
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr ""
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr ""
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr ""
+
+msgid "Auto Mix…"
+msgstr ""
+
+msgid "Auto Mix"
+msgstr ""
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr ""
+
+msgid "Analyze SoundFont"
+msgstr ""
+
+msgid "Analyzing SoundFont…"
+msgstr ""
+
+msgid "Analyzed"
+msgstr ""
+
+msgid "Vol"
+msgstr ""
+
+msgid "Comp"
+msgstr ""
+
+msgid "Inserts"
+msgstr ""
+
+msgid "Apply Auto Mix?"
+msgstr ""
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr ""
+
+msgid "Clear insert slots & auto-insert"
+msgstr ""
+
+msgid "Skip insert slots"
+msgstr ""
+
+msgid "Auto Mix applied."
+msgstr ""
+
+msgid "No SoundFont is loaded."
+msgstr ""
+
+msgid "Analysis stopped unexpectedly."
+msgstr ""
+
+msgid "SoundFont changed. Analyze again."
+msgstr ""
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr ""
+
+msgid "{} strips"
+msgstr ""
+
+msgid "Strip"
+msgstr ""
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr ""
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr ""
+
+msgid "Slideshow"
+msgstr ""
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr ""
+
+msgid "Slideshow images"
+msgstr ""
+
+msgid "Add images…"
+msgstr ""
+
+msgid "No images added yet."
+msgstr ""
+
+msgid "missing"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Shuffle"
+msgstr ""
+
+msgid "Crossfade"
+msgstr ""
+
+msgid "Crossfade time"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Add slideshow images"
+msgstr ""
+
+msgid "Add slideshow folder"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "No supported images were found in that folder."
+msgstr ""
+
+msgid "Could not load the slideshow image: {}"
+msgstr ""
+
+msgid "The slideshow image loader stopped."
+msgstr ""
+
+msgid "No slideshow images were found."
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr ""
+
+msgid "Background video"
+msgstr ""
+
+msgid "Choose video…"
+msgstr ""
+
+msgid "No video selected"
+msgstr ""
+
+msgid "Loop"
+msgstr ""
+
+msgid "Choose background video"
+msgstr ""
+
+msgid "Could not start FFmpeg: {}"
+msgstr ""
+
+msgid "FFmpeg did not provide an output stream."
+msgstr ""
+
+msgid "Could not decode the video file."
+msgstr ""
+
+msgid "Video playback stopped: {}"
+msgstr ""
+
+msgid "The selected file has no video stream."
+msgstr ""
+
+msgid "Could not read the video resolution."
+msgstr ""
+
+msgid "Video aspect ratio"
+msgstr ""
+
+msgid "Auto (Cover)"
+msgstr ""
+
+msgid "Fit / Original"
+msgstr ""
+
+msgid "16:9"
+msgstr ""
+
+msgid "4:3"
+msgstr ""
+
+msgid "1:1"
+msgstr ""
+
+msgid "21:9"
+msgstr ""
+
+msgid "9:16"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
+msgid "MP4 Metadata Editor"
+msgstr ""
+
+msgid "BPM must be a number"
+msgstr ""
+
+msgid "Year must be a number"
+msgstr ""
+
+msgid "MP4 video/audio"
+msgstr ""
+
+msgid "Open an MP4 file first"
+msgstr ""
+
+msgid "Metadata saved"
+msgstr ""
+
+msgid "Preview channel mode"
+msgstr ""
+
+msgid "Video preview"
+msgstr ""
+
+msgid "Audio-only file"
+msgstr ""
+
+msgid "Video metadata"
+msgstr ""
+
+msgid "(same as KMID and MP3)"
+msgstr ""
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr ""
+
+msgid "Audio mode"
+msgstr ""
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr ""
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr ""
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr ""
+
+msgid "MP4 Video"
+msgstr ""
+
+msgid "MP4"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Stereo (LR)"
+msgstr ""
+
+msgid "Dual mono - vocal left"
+msgstr ""
+
+msgid "Dual mono - vocal right"
+msgstr ""
+
+msgid "Video on both screens"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Humanize"
+msgstr ""
+
+msgid "Drum note humanize"
+msgstr ""
+
+msgid "Drum Humanize"
+msgstr ""
+
+msgid "Enable Humanize"
+msgstr ""
+
+msgid "Adjust drum note weight and timing."
+msgstr ""
+
+msgid "Drums"
+msgstr ""
+
+msgid "Percussion"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Timing"
+msgstr ""
+
+msgid "Locks"
+msgstr ""
+
+msgid "Lock Cowbell (note 56)"
+msgstr ""
+
+msgid "Lock first-bar kick"
+msgstr ""
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr ""
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr ""
+
+msgid "Bus Group"
+msgstr ""
+
+msgid "Stereo Rear"
+msgstr ""
+
+msgid "Mono Rear Left"
+msgstr ""
+
+msgid "Mono Rear Right"
+msgstr ""
+
+msgid "Stereo Center/Sub"
+msgstr ""
+
+msgid "Mono Center"
+msgstr ""
+
+msgid "Mono Subwoofer"
+msgstr ""
+
+msgid "Stereo Side"
+msgstr ""
+
+msgid "Mono Side Left"
+msgstr ""
+
+msgid "Mono Side Right"
+msgstr ""
+
+msgid "Channel presets"
+msgstr "msgstr """
+
+msgid "Built-in presets"
+msgstr "msgstr """
+
+msgid "My presets"
+msgstr "msgstr """
+
+msgid "No saved presets"
+msgstr "msgstr """
+
+msgid "Import preset…"
+msgstr "msgstr """
+
+msgid "Export current preset…"
+msgstr "msgstr """
+
+msgid "Delete preset"
+msgstr "msgstr """
+
+msgid "Preset: Neutral"
+msgstr "msgstr """
+
+msgid "Preset: Warm"
+msgstr "msgstr """
+
+msgid "Preset: Bright"
+msgstr "msgstr """
+
+msgid "Preset: Soft"
+msgstr "msgstr """
+
+msgid "Preset: Punchy"
+msgstr "msgstr """
+
+msgid "Preset: Wide"
+msgstr "msgstr """
+
+msgid "Preset: Live"
+msgstr "msgstr """
+
+msgid "Preset: Clear"
+msgstr "msgstr """
+
+msgid "Channel preset applied"
+msgstr "msgstr """
+
+msgid "Preset not found"
+msgstr "msgstr """
+
+msgid "Import channel preset"
+msgstr "msgstr """
+
+msgid "Channel preset file"
+msgstr "msgstr """
+
+msgid "Channel preset imported"
+msgstr "msgstr """
+
+msgid "Could not import preset"
+msgstr "msgstr """
+
+msgid "Export channel preset"
+msgstr "msgstr """
+
+msgid "Channel preset exported"
+msgstr "msgstr """
+
+msgid "Could not export preset"
+msgstr "msgstr """
+
+msgid "Preset deleted"
+msgstr "msgstr """
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr ""
+
+msgid "Open file…"
+msgstr ""
+
+msgid "No file selected"
+msgstr ""
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr ""
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr ""
+
+msgid "MP3 metadata"
+msgstr ""
+
+msgid "MP4 metadata"
+msgstr ""
+
+msgid "Audio tracks"
+msgstr ""
+
+msgid "Video tracks"
+msgstr ""
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr ""
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr ""
+
+msgid "MKP"
+msgstr ""
+
+msgid "Midi Karaoke Pack"
+msgstr ""
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr ""
+
+msgid "Songs to pack"
+msgstr ""
+
+msgid "Choose folder…"
+msgstr ""
+
+msgid "Add files…"
+msgstr ""
+
+msgid "{} selected / {} song(s)"
+msgstr ""
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Karaoke songs"
+msgstr ""
+
+msgid "Pack .mkp"
+msgstr ""
+
+msgid "Packing…"
+msgstr ""
+
+msgid "Scanning…"
+msgstr ""
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr ""
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr ""
+
+msgid "Open MKP pack"
+msgstr ""
+
+msgid "Open a .mkp pack to see its songs."
+msgstr ""
+
+msgid "Loading MKP pack…"
+msgstr ""
+
+msgid "The MKP load stopped unexpectedly"
+msgstr ""
+
+msgid "DMX"
+msgstr ""
+
+msgid "DMX lights"
+msgstr ""
+
+msgid "Fixture"
+msgstr ""
+
+msgid "Moving head"
+msgstr ""
+
+msgid "Par can"
+msgstr ""
+
+msgid "Color mode"
+msgstr ""
+
+msgid "Single color"
+msgstr ""
+
+msgid "Per bar"
+msgstr ""
+
+msgid "Gradient"
+msgstr ""
+
+msgid "Primary color"
+msgstr ""
+
+msgid "Secondary color"
+msgstr ""
+
+msgid "Brightness step"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "Base glow"
+msgstr ""
+
+msgid "Song response"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr ""
+
+msgid "Drum Kit"
+msgstr ""
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr ""
+
+msgid "Bass visualizer"
+msgstr ""
+
+msgid "BASS [{}]"
+msgstr ""
+
+msgid "Rhythms"
+msgstr ""
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr ""
+
+msgid "Active rhythm"
+msgstr ""
+
+msgid "Own drums"
+msgstr ""
+
+msgid "BPM"
+msgstr ""
+
+msgid "Locked to song BPM"
+msgstr ""
+
+msgid "Follows the loaded song's tempo."
+msgstr ""
+
+msgid "Follows the song tempo: {}"
+msgstr ""
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr ""
+
+msgid "Rhythm list"
+msgstr ""
+
+msgid "No rhythms found"
+msgstr ""
+
+msgid "Rhythms folder: {}"
+msgstr ""
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Could not load rhythm: {}"
+msgstr ""
+
+msgid "RHYTHM [{}]"
+msgstr ""
+
+msgid "FILL IN"
+msgstr ""
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr ""
+
+msgid "Rhythms need a 4/4 song"
+msgstr ""
+
+msgid "Lock BPM"
+msgstr ""
+
+msgid "BPM is locked to this value."
+msgstr ""
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr ""
+
+msgid "Shortcuts…"
+msgstr ""
+
+msgid "Shortcuts"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "What each key does in the player."
+msgstr ""
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr ""
+
+msgid "Playback"
+msgstr ""
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr ""
+
+msgid "Stop and clear the current song"
+msgstr ""
+
+msgid "Previous bar / next bar"
+msgstr ""
+
+msgid "Reset the MIDI device"
+msgstr ""
+
+msgid "Mouse wheel"
+msgstr ""
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr ""
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr ""
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr ""
+
+msgid "Open or close the Rhythms window"
+msgstr ""
+
+msgid "Search and playlist"
+msgstr ""
+
+msgid "Open song search"
+msgstr ""
+
+msgid "Reveal the playlist, then move the selection"
+msgstr ""
+
+msgid "Play the highlighted playlist entry"
+msgstr ""
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr ""
+
+msgid "Browse song search results"
+msgstr ""
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr ""
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr ""
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr ""
+
+msgid "Key and tempo"
+msgstr ""
+
+msgid "Transpose down / up one semitone"
+msgstr ""
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr ""
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr ""
+
+msgid "View and panels"
+msgstr ""
+
+msgid "Show / hide the MIDI Controller"
+msgstr ""
+
+msgid "Show / hide the chord display"
+msgstr ""
+
+msgid "Show / hide the transport bar"
+msgstr ""
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr ""
+
+msgid "Turn the metronome on / off"
+msgstr ""
+
+msgid "Toggle playlist repeat"
+msgstr ""
+
+msgid "Show / hide the bass visualizer"
+msgstr ""
+
+msgid "Smaller / larger lyric text"
+msgstr ""
+
+msgid "Zoom the interface out / in"
+msgstr ""
+
+msgid "Reset interface zoom to 100%"
+msgstr ""
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Open a song file or import a playlist JSON"
+msgstr ""
+
+msgid "Low-poly cube"
+msgstr ""
+
+msgid "Flat-shaded icosahedron"
+msgstr ""
+
+msgid "Low-poly terrain flyover"
+msgstr ""
+
+msgid "Textured low-poly village"
+msgstr ""
+
+msgid "Triangle stress test"
+msgstr ""
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr ""
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr ""
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr ""
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr ""
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr ""
+
+msgid "3D test mode"
+msgstr ""
+
+msgid "No 3D tests match"
+msgstr ""
+
+msgid "3D TEST MODE"
+msgstr ""
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr ""
+
+msgid "Windmill valley"
+msgstr ""
+
+msgid "Low-poly night city"
+msgstr ""
+
+msgid "Floating island campfire"
+msgstr ""
+
+msgid "Alpha-cutout forest"
+msgstr ""
+
+msgid "2,000-triangle asteroid field"
+msgstr ""
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr ""
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr ""
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr ""
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr ""
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr ""
+
+msgid "Song pre-set"
+msgstr ""
+
+msgid "Start bar"
+msgstr ""
+
+msgid "End bar"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Applied when the song starts"
+msgstr ""
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr ""
+
+msgid "↑↓ select · ←→ adjust"
+msgstr ""
+
+msgid "Material & shading lab"
+msgstr ""
+
+msgid "Blend, cutout & fog order"
+msgstr ""
+
+msgid "Transform hierarchy arm"
+msgstr ""
+
+msgid "Near-plane clip corridor"
+msgstr ""
+
+msgid "Geometry edge-case torture"
+msgstr ""
+
+msgid "UV & precision stress"
+msgstr ""
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr ""
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr ""
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr ""
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr ""
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr ""
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr ""
+
+msgid "Theme colours…"
+msgstr ""
+
+msgid "Theme colours"
+msgstr ""
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr ""
+
+msgid "Reset to default"
+msgstr ""
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr ""
+
+msgid "Theme values"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "Panel opacity"
+msgstr ""
+
+msgid "Active theme: {}"
+msgstr ""
+
+msgid "Interface colours"
+msgstr ""
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Card"
+msgstr ""
+
+msgid "Control"
+msgstr ""
+
+msgid "Control hover"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "Strong border"
+msgstr ""
+
+msgid "Muted text"
+msgstr ""
+
+msgid "Accent"
+msgstr ""
+
+msgid "Accent soft"
+msgstr ""
+
+msgid "Accent ink"
+msgstr ""
+
+msgid "Info blue"
+msgstr ""
+
+msgid "Table header"
+msgstr ""
+
+msgid "Alternate row"
+msgstr ""
+
+msgid "Selected"
+msgstr ""
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr ""
+
+msgid "Default theme restored"
+msgstr ""
+
+msgid "Enter a preset name"
+msgstr ""
+
+msgid "Preset limit reached (30)."
+msgstr ""
+
+msgid "Saved preset {}"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "DontreeCrab Tech Demo"
+msgstr ""
+
+msgid "3D demo mode"
+msgstr ""
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr ""
+
+msgid "No 3D demo matches"
+msgstr ""
+
+msgid "3D DEMO MODE"
+msgstr ""
+
+msgid "Mountain forest"
+msgstr ""
+
+msgid "Village"
+msgstr ""
+
+msgid "River & waterfall"
+msgstr ""
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr ""
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr ""
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
 msgstr ""

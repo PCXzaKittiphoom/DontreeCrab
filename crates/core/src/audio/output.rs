@@ -2,6 +2,102 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex, OnceLock};
 
+/// Flush-to-zero / denormals-are-zero guard for the audio callback.
+///
+/// A biquad, compressor or reverb tail decaying toward silence can spend many
+/// blocks in the denormal range, where x86 floating-point arithmetic slows down
+/// by orders of magnitude. Soloing or muting many strips at once leaves their
+/// EQ/compressor/filter states running on silence and triggers exactly that
+/// audio-thread stall. The guard enables FTZ and DAZ for the current callback
+/// and restores the previous FPU state when it ends.
+mod denormal {
+    #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+    mod imp {
+        #![allow(deprecated)]
+
+        #[cfg(target_arch = "x86")]
+        use core::arch::x86::{_mm_getcsr, _mm_setcsr};
+        #[cfg(target_arch = "x86_64")]
+        use core::arch::x86_64::{_mm_getcsr, _mm_setcsr};
+
+        const FTZ: u32 = 1 << 15;
+        const DAZ: u32 = 1 << 6;
+
+        pub(crate) struct Guard {
+            previous: u32,
+        }
+
+        impl Guard {
+            #[inline]
+            pub(crate) fn new() -> Self {
+                #[allow(deprecated)]
+                let previous = unsafe { _mm_getcsr() };
+                #[allow(deprecated)]
+                unsafe {
+                    _mm_setcsr(previous | FTZ | DAZ);
+                }
+                Guard { previous }
+            }
+        }
+
+        impl Drop for Guard {
+            #[inline]
+            fn drop(&mut self) {
+                #[allow(deprecated)]
+                unsafe {
+                    _mm_setcsr(self.previous);
+                }
+            }
+        }
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    mod imp {
+        const FZ: u64 = 1 << 24;
+
+        pub(crate) struct Guard {
+            previous: u64,
+        }
+
+        impl Guard {
+            #[inline]
+            pub(crate) fn new() -> Self {
+                let previous: u64;
+                unsafe {
+                    core::arch::asm!("mrs {}, fpcr", out(reg) previous, options(nomem, nostack));
+                    core::arch::asm!("msr fpcr, {}", in(reg) previous | FZ, options(nomem, nostack));
+                }
+                Guard { previous }
+            }
+        }
+
+        impl Drop for Guard {
+            #[inline]
+            fn drop(&mut self) {
+                unsafe {
+                    core::arch::asm!("msr fpcr, {}", in(reg) self.previous, options(nomem, nostack));
+                }
+            }
+        }
+    }
+
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "x86", target_arch = "aarch64")))]
+    mod imp {
+        pub(crate) struct Guard;
+
+        impl Guard {
+            #[inline]
+            pub(crate) fn new() -> Self {
+                Guard
+            }
+        }
+    }
+
+    pub(crate) use imp::Guard as DenormalGuard;
+}
+
+use denormal::DenormalGuard;
+
 /// Callback diagnostics are formatted in the audio thread but printed by a
 /// helper thread; writing to stderr from a real-time callback can block long
 /// enough to glitch the stream.
@@ -22,6 +118,7 @@ use anyhow::{Context, Result, bail};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{SampleFormat, SupportedStreamConfig};
 
+use super::MIXER_OUTPUT_CHANNELS;
 use super::player::{Command, Player, SongLoad};
 
 pub struct AudioHandle {
@@ -92,6 +189,10 @@ pub struct OutputOptions {
     pub line_devices: Vec<String>,
     /// Index in `line_devices` that belongs to the main output device.
     pub main_line: Option<usize>,
+    /// Output channels the main stream should open (8 for a 7.1 device).
+    pub main_channels: u16,
+    /// Output channels each direct line device should open (8 for 7.1).
+    pub line_channels: Vec<u16>,
 }
 
 /// Resolved per-row output routing: the device list plus the line index and
@@ -106,6 +207,10 @@ pub struct OutputLinePlan {
     pub render_device: Option<String>,
     /// Index in `devices` that is the main output device.
     pub main_line: Option<usize>,
+    /// Whether the main stream must open 8 channels for a surround line.
+    pub main_channels: u16,
+    /// Channel count each line device needs in `devices` order.
+    pub line_channels: Vec<u16>,
     pub strip_lines: Vec<u8>,
     pub strip_modes: Vec<u8>,
     pub bus_lines: Vec<u8>,
@@ -241,7 +346,7 @@ where
     let device_fallback = wanted.is_some_and(|id| opened_id.as_deref() != Some(id));
     let host_name = host.id().name().to_owned();
 
-    let config = choose_config(&device, options.sample_rate, 2)?;
+    let config = choose_config(&device, options.sample_rate, options.main_channels)?;
     let sample_rate = config.sample_rate();
     let actual_channels = config.channels();
     // The UI offers millisecond presets, which must become frames at the rate
@@ -274,17 +379,25 @@ where
     let pipes = Arc::new(LinePipes::new(line_devices.len()));
     let mut line_streams = Vec::new();
     let mut line_errors = Vec::new();
+    let requested_main_channels = options.main_channels.max(2);
+    if requested_main_channels > 2 && actual_channels < requested_main_channels {
+        line_errors.push(format!(
+            "{device_name}: does not support {requested_main_channels}-channel (7.1) output at {sample_rate} Hz; using stereo"
+        ));
+    }
     let mut failed = vec![false; line_devices.len()];
     for (index, id) in line_devices.iter().enumerate() {
         if Some(index) == main_line {
             continue;
         }
+        let required_channels = options.line_channels.get(index).copied().unwrap_or(2);
         match open_line_stream(
             &host,
             id,
             sample_rate,
             Arc::clone(&pipes),
             index,
+            required_channels,
             (requested_frames > 0).then_some(requested_frames.max(32)),
         ) {
             Ok(stream) => line_streams.push(stream),
@@ -361,11 +474,31 @@ fn promote_audio_thread_once() {
         let mut task = 0u32;
         // SAFETY: `name` is a valid NUL-terminated wide string that lives for
         // the call, and `task` is a valid out-pointer.
-        unsafe {
+        let handle = unsafe {
             windows_sys::Win32::System::Threading::AvSetMmThreadCharacteristicsW(
                 name.as_ptr(),
                 &mut task,
-            );
+            )
+        };
+        if handle.is_null() {
+            // MMCSS can be unavailable (disabled service, restricted VM,
+            // some audio drivers). Fall back to a high thread priority so the
+            // callback still beats GUI work.
+            unsafe {
+                windows_sys::Win32::System::Threading::SetThreadPriority(
+                    windows_sys::Win32::System::Threading::GetCurrentThread(),
+                    windows_sys::Win32::System::Threading::THREAD_PRIORITY_TIME_CRITICAL,
+                );
+            }
+        } else {
+            // Pro Audio class alone is not enough: explicitly raise the
+            // priority so a busy UI thread cannot delay the callback.
+            unsafe {
+                windows_sys::Win32::System::Threading::AvSetMmThreadPriority(
+                    handle,
+                    windows_sys::Win32::System::Threading::AVRT_PRIORITY_CRITICAL,
+                );
+            }
         }
     });
 }
@@ -374,7 +507,7 @@ fn promote_audio_thread_once() {
 fn promote_audio_thread_once() {}
 
 /// Per-device queues produced by the main stream and consumed by the extra
-/// output streams. Values are interleaved stereo frames.
+/// output streams. Values are interleaved 8-channel (7.1) frames.
 ///
 /// Each queue has exactly one producer (the main callback) and one consumer
 /// (the line callback). The mutexes protect the `rtrb` ends only from being
@@ -391,6 +524,14 @@ struct LinePipes {
     underruns: Vec<AtomicU64>,
 }
 
+/// Target queue depth in frames. Sized for three missed 10 ms callbacks:
+/// two streams on the same interface can starve each other for ~30 ms, and a
+/// shallower queue turns that into dropouts.
+const LINE_PREFILL_FRAMES: usize = 3_072;
+/// Ring capacity in f32 samples: same 16 384-frame depth as the earlier stereo
+/// queue, expanded to 8 channels per frame.
+const LINE_QUEUE_SAMPLES: usize = 16_384 * MIXER_OUTPUT_CHANNELS;
+
 /// Fractional reader used to follow a line device's clock. A tiny rate
 /// correction keeps the queue near its target depth. It keeps one frame of
 /// look-ahead so interpolation never has to read ahead in the queue.
@@ -398,26 +539,20 @@ struct LinePipes {
 struct LineReader {
     frac: f64,
     step: f64,
-    current: Option<(f32, f32)>,
-    next: Option<(f32, f32)>,
+    current: Option<[f32; MIXER_OUTPUT_CHANNELS]>,
+    next: Option<[f32; MIXER_OUTPUT_CHANNELS]>,
     /// Last output frame, held and faded when the queue runs dry so a late
     /// main callback is a short dip instead of a hard click.
-    last_left: f32,
-    last_right: f32,
+    last: [f32; MIXER_OUTPUT_CHANNELS],
 }
 
 impl LinePipes {
     fn new(lines: usize) -> Self {
-        // Leave room for about 370 ms, and enough prefill for three missed
-        // 10 ms callbacks. Two streams on the same interface can starve each
-        // other for ~30 ms; a shallower queue turns that into dropouts.
-        const PREFILL: usize = 3_072;
         let mut producers = Vec::with_capacity(lines);
         let mut consumers = Vec::with_capacity(lines);
         for _ in 0..lines {
-            let (mut producer, consumer) = rtrb::RingBuffer::new(32_768);
-            for _ in 0..PREFILL {
-                let _ = producer.push(0.0);
+            let (mut producer, consumer) = rtrb::RingBuffer::new(LINE_QUEUE_SAMPLES);
+            for _ in 0..LINE_PREFILL_FRAMES * MIXER_OUTPUT_CHANNELS {
                 let _ = producer.push(0.0);
             }
             producers.push(Mutex::new(producer));
@@ -439,7 +574,7 @@ impl LinePipes {
         self.consumers
             .get(line)
             .and_then(|queue| queue.try_lock().ok())
-            .map(|queue| queue.slots() / 2)
+            .map(|queue| queue.slots() / MIXER_OUTPUT_CHANNELS)
             .unwrap_or(0)
     }
 
@@ -468,40 +603,39 @@ impl LinePipes {
         }
     }
 
-    fn push(&self, line: usize, left: &[f32], right: &[f32], frames: usize) {
+    /// Publishes planar 8-channel frames for one line to its device stream.
+    fn push(&self, line: usize, channels: &[&[f32]; MIXER_OUTPUT_CHANNELS], frames: usize) {
         let Some(queue) = self.producers.get(line) else {
             return;
         };
         let Ok(mut queue) = queue.lock() else {
             return;
         };
-        let available = queue.slots() / 2;
+        let available = queue.slots() / MIXER_OUTPUT_CHANNELS;
         for index in 0..frames.min(available) {
-            let _ = queue.push(left.get(index).copied().unwrap_or(0.0));
-            let _ = queue.push(right.get(index).copied().unwrap_or(0.0));
+            for source in channels {
+                let _ = queue.push(source.get(index).copied().unwrap_or(0.0));
+            }
         }
     }
 
     fn read(
         &self,
         line: usize,
-        left: &mut [f32],
-        right: &mut [f32],
+        out: &mut [[f32; MIXER_OUTPUT_CHANNELS]],
         frames: usize,
         reader: &mut LineReader,
     ) {
         let Some(queue) = self.consumers.get(line) else {
-            left[..frames].fill(0.0);
-            right[..frames].fill(0.0);
+            out[..frames].fill([0.0; MIXER_OUTPUT_CHANNELS]);
             return;
         };
         let Ok(mut queue) = queue.lock() else {
-            left[..frames].fill(0.0);
-            right[..frames].fill(0.0);
+            out[..frames].fill([0.0; MIXER_OUTPUT_CHANNELS]);
             return;
         };
-        let target = 3_072.0_f64;
-        let depth = (queue.slots() / 2) as f64;
+        let target = LINE_PREFILL_FRAMES as f64;
+        let depth = (queue.slots() / MIXER_OUTPUT_CHANNELS) as f64;
         let error = depth - target;
         let step = (1.0 + (error * 0.00002).clamp(-0.002, 0.002)).clamp(0.998, 1.002);
         reader.step = step;
@@ -512,31 +646,33 @@ impl LinePipes {
             }
             if reader.current.is_none() {
                 underrun += 1;
-                hold_last(reader, &mut left[index], &mut right[index]);
+                hold_last(reader, &mut out[index]);
                 continue;
             }
             if reader.next.is_none() {
                 reader.next = pop_frame(&mut queue);
             }
-            let Some((left0, right0)) = reader.current else {
+            let Some(current) = reader.current else {
                 underrun += 1;
-                hold_last(reader, &mut left[index], &mut right[index]);
+                hold_last(reader, &mut out[index]);
                 continue;
             };
-            let Some((left1, right1)) = reader.next else {
+            let Some(next) = reader.next else {
                 // A single frame is not enough to interpolate; wait for the
                 // next main callback instead of reusing stale audio.
                 reader.current = None;
                 reader.frac = 0.0;
                 underrun += 1;
-                hold_last(reader, &mut left[index], &mut right[index]);
+                hold_last(reader, &mut out[index]);
                 continue;
             };
             let t = reader.frac as f32;
-            left[index] = left0 + (left1 - left0) * t;
-            right[index] = right0 + (right1 - right0) * t;
-            reader.last_left = left[index];
-            reader.last_right = right[index];
+            let mut frame = [0.0_f32; MIXER_OUTPUT_CHANNELS];
+            for channel in 0..MIXER_OUTPUT_CHANNELS {
+                frame[channel] = current[channel] + (next[channel] - current[channel]) * t;
+            }
+            out[index] = frame;
+            reader.last = frame;
             reader.frac += step;
             if reader.frac >= 1.0 {
                 reader.current = reader.next.take();
@@ -554,26 +690,25 @@ impl LinePipes {
     }
 }
 
-/// Pop one interleaved stereo frame from a line queue.
-fn pop_frame(queue: &mut rtrb::Consumer<f32>) -> Option<(f32, f32)> {
-    let left = queue.pop().ok()?;
-    let right = queue.pop().unwrap_or(left);
-    Some((left, right))
+/// Pop one interleaved 8-channel frame from a line queue.
+fn pop_frame(queue: &mut rtrb::Consumer<f32>) -> Option<[f32; MIXER_OUTPUT_CHANNELS]> {
+    let mut frame = [0.0_f32; MIXER_OUTPUT_CHANNELS];
+    for sample in &mut frame {
+        *sample = queue.pop().ok()?;
+    }
+    Some(frame)
 }
 
 /// Hold the last frame with a short decay instead of dropping straight to
 /// zero, so a missed callback sounds like a tiny dip rather than a click.
-fn hold_last(reader: &mut LineReader, left: &mut f32, right: &mut f32) {
-    reader.last_left *= 0.9995;
-    reader.last_right *= 0.9995;
-    if reader.last_left.abs() < 1e-5 {
-        reader.last_left = 0.0;
+fn hold_last(reader: &mut LineReader, out: &mut [f32; MIXER_OUTPUT_CHANNELS]) {
+    for sample in &mut reader.last {
+        *sample *= 0.9995;
+        if sample.abs() < 1e-5 {
+            *sample = 0.0;
+        }
     }
-    if reader.last_right.abs() < 1e-5 {
-        reader.last_right = 0.0;
-    }
-    *left = reader.last_left;
-    *right = reader.last_right;
+    *out = reader.last;
 }
 fn select_exact_device(host: &cpal::Host, wanted: &str) -> Option<cpal::Device> {
     let devices = host.output_devices().ok()?;
@@ -585,9 +720,20 @@ fn select_exact_device(host: &cpal::Host, wanted: &str) -> Option<cpal::Device> 
     None
 }
 
-/// Pick a stereo (or, failing that, mono) config at the main stream's rate.
-fn choose_line_config(device: &cpal::Device, sample_rate: u32) -> Option<SupportedStreamConfig> {
-    choose_config_for(device, sample_rate, 2).or_else(|| choose_config_for(device, sample_rate, 1))
+/// Pick a supported config at the main stream's rate: 8 channels for a line
+/// that uses 7.1 surround placements, otherwise stereo (or, failing that,
+/// mono).
+fn choose_line_config(
+    device: &cpal::Device,
+    sample_rate: u32,
+    required_channels: u16,
+) -> Option<SupportedStreamConfig> {
+    if required_channels > 2 {
+        choose_config_for(device, sample_rate, required_channels)
+    } else {
+        choose_config_for(device, sample_rate, 2)
+            .or_else(|| choose_config_for(device, sample_rate, 1))
+    }
 }
 
 fn open_line_stream(
@@ -596,12 +742,21 @@ fn open_line_stream(
     sample_rate: u32,
     pipes: Arc<LinePipes>,
     line: usize,
+    required_channels: u16,
     buffer_frames: Option<u32>,
 ) -> Result<cpal::Stream> {
     let device = select_exact_device(host, device_id)
         .with_context(|| format!("output device {device_id} was not found"))?;
-    let config = choose_line_config(&device, sample_rate)
-        .with_context(|| format!("output device {device_id} does not support {sample_rate} Hz"))?;
+    let config = choose_line_config(&device, sample_rate, required_channels)
+        .with_context(|| {
+            if required_channels > 2 {
+                format!(
+                    "output device {device_id} does not support {required_channels}-channel (7.1) output at {sample_rate} Hz"
+                )
+            } else {
+                format!("output device {device_id} does not support {sample_rate} Hz")
+            }
+        })?;
     if std::env::var_os("DONTREECRAB_AUDIO_TIMING").is_some() {
         eprintln!(
             "audio: line {} opened at {} Hz, {} channel(s), buffer {:?}",
@@ -828,6 +983,58 @@ fn build_stream(
     Ok(stream)
 }
 
+/// Maps one 7.1 line frame to a stream with `channels` channels. Streams with
+/// 8 or more channels receive the standard order FL, FR, FC, SW, RL, RR, SL,
+/// SR. A stereo or mono stream folds the surround channels to the front pair
+/// so audio is not lost on a device without 7.1 support.
+fn downmix_output_frame(
+    source: &[f32; MIXER_OUTPUT_CHANNELS],
+    channels: usize,
+) -> [f32; MIXER_OUTPUT_CHANNELS] {
+    if channels >= MIXER_OUTPUT_CHANNELS {
+        return *source;
+    }
+    let mut out = [0.0_f32; MIXER_OUTPUT_CHANNELS];
+    if channels <= 1 {
+        out[0] = 0.5 * (source[0] + source[1])
+            + 0.25 * (source[2] + source[3] + source[4] + source[5] + source[6] + source[7]);
+    } else {
+        out[0] = source[0] + source[2] + source[3] + source[4] + source[6];
+        out[1] = source[1] + source[2] + source[3] + source[5] + source[7];
+    }
+    out
+}
+
+fn write_output_frame<T, F>(frame: &mut [T], source: &[f32; MIXER_OUTPUT_CHANNELS], convert: &F)
+where
+    T: cpal::SizedSample,
+    F: Fn(f32) -> T,
+{
+    let channels = frame.len();
+    if channels == 0 {
+        return;
+    }
+    let mixed = downmix_output_frame(source, channels);
+    if channels == 1 {
+        frame[0] = convert(mixed[0]);
+        return;
+    }
+    frame[0] = convert(mixed[0]);
+    frame[1] = convert(mixed[1]);
+    if channels >= MIXER_OUTPUT_CHANNELS {
+        for (channel, sample) in mixed.iter().enumerate().skip(2) {
+            frame[channel] = convert(*sample);
+        }
+        for sample in &mut frame[MIXER_OUTPUT_CHANNELS..] {
+            *sample = convert(0.0);
+        }
+    } else {
+        for sample in &mut frame[2..] {
+            *sample = convert(0.0);
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn make_stream<T, F>(
     device: &cpal::Device,
@@ -848,6 +1055,7 @@ where
 {
     let mut left = vec![0.0f32; 4096];
     let mut right = vec![0.0f32; 4096];
+    let mut mix = vec![[0.0f32; MIXER_OUTPUT_CHANNELS]; 4096];
     // Detect a line device whose stream is not consuming audio. If it stays
     // silent for about a second, its bus is folded into master and the queue
     // is dropped so the tail cannot appear as a burst when playback stops.
@@ -871,6 +1079,7 @@ where
     let stream = device.build_output_stream(
         config,
         move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
+            let _denormals = DenormalGuard::new();
             promote_audio_thread_once();
             let callback_started = timing.then(std::time::Instant::now);
             if let Some(started) = callback_started {
@@ -890,17 +1099,27 @@ where
                 left.resize(frames, 0.0);
                 right.resize(frames, 0.0);
             }
+            if mix.len() < frames {
+                mix.resize(frames, [0.0; MIXER_OUTPUT_CHANNELS]);
+            }
             player.fill(&mut left[..frames], &mut right[..frames]);
             position.store(player.position_us(), Ordering::Relaxed);
 
-            // Direct buses are mixed into this stream when they belong to the
-            // main device or when their device could not be opened. All other
-            // buses are published to their extra device stream.
-            let (line_count, line_left, line_right) = player.direct_outputs();
+            // Start with the master stereo mix on the front pair, then fold in
+            // the direct lines that this stream owns or has to fall back to.
+            for index in 0..frames {
+                mix[index] = [0.0; MIXER_OUTPUT_CHANNELS];
+                mix[index][0] = left[index];
+                mix[index][1] = right[index];
+            }
+
+            // Direct buses stay in this stream (on their mapped 7.1 channels)
+            // when they belong to the main device, failed to open, or stalled.
+            // All other buses are published to their extra device stream.
+            let (line_count, _line_frames, line_data) = player.direct_outputs();
+            let stride = frames;
             let lines = line_count.min(pipes.len());
             for line in 0..lines {
-                let start = line * frames;
-                let end = start + frames;
                 let failed_line = failed.get(line).copied().unwrap_or(false);
                 let has_stream = !failed_line && main_line != Some(line);
                 if has_stream {
@@ -926,14 +1145,21 @@ where
                     }
                 }
                 if failed_line || main_line == Some(line) || stalled[line] {
-                    for index in 0..frames {
-                        left[index] += line_left.get(start + index).copied().unwrap_or(0.0);
-                        right[index] += line_right.get(start + index).copied().unwrap_or(0.0);
+                    for channel in 0..MIXER_OUTPUT_CHANNELS {
+                        let start = (line * MIXER_OUTPUT_CHANNELS + channel) * stride;
+                        if let Some(source) = line_data.get(start..start + frames) {
+                            for index in 0..frames {
+                                mix[index][channel] += source[index];
+                            }
+                        }
                     }
-                } else if let (Some(line_l), Some(line_r)) =
-                    (line_left.get(start..end), line_right.get(start..end))
-                {
-                    pipes.push(line, line_l, line_r, frames);
+                } else {
+                    let channel_slices: [&[f32]; MIXER_OUTPUT_CHANNELS] =
+                        std::array::from_fn(|channel| {
+                            let start = (line * MIXER_OUTPUT_CHANNELS + channel) * stride;
+                            line_data.get(start..start + frames).unwrap_or(&[])
+                        });
+                    pipes.push(line, &channel_slices, frames);
                 }
             }
 
@@ -941,21 +1167,23 @@ where
                 max_callback = max_callback.max(started.elapsed());
                 if report_at.elapsed() >= std::time::Duration::from_secs(5) {
                     report_at = std::time::Instant::now();
-                    let peak = left[..frames]
+                    let peak = mix[..frames]
                         .iter()
-                        .chain(&right[..frames])
+                        .flatten()
                         .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
                     let line_peaks: Vec<f32> = (0..pipes.len())
                         .map(|line| {
-                            let start = line * frames;
-                            let end = start + frames;
-                            match (line_left.get(start..end), line_right.get(start..end)) {
-                                (Some(line_left), Some(line_right)) => line_left
-                                    .iter()
-                                    .chain(line_right)
-                                    .fold(0.0_f32, |peak, sample| peak.max(sample.abs())),
-                                _ => 0.0,
+                            let mut peak = 0.0_f32;
+                            for channel in 0..MIXER_OUTPUT_CHANNELS {
+                                let start =
+                                    (line * MIXER_OUTPUT_CHANNELS + channel) * stride;
+                                if let Some(source) = line_data.get(start..start + frames) {
+                                    peak = source.iter().fold(peak, |peak, sample| {
+                                        peak.max(sample.abs())
+                                    });
+                                }
                             }
+                            peak
                         })
                         .collect();
                     let pipes_len: Vec<usize> =
@@ -1000,15 +1228,7 @@ where
             }
 
             for (index, frame) in data.chunks_exact_mut(channels).enumerate() {
-                if channels == 1 {
-                    frame[0] = convert(0.5 * (left[index] + right[index]));
-                } else {
-                    frame[0] = convert(left[index]);
-                    frame[1] = convert(right[index]);
-                    for sample in &mut frame[2..] {
-                        *sample = convert(0.0);
-                    }
-                }
+                write_output_frame(frame, &mix[index], &convert);
             }
         },
         |error| eprintln!("audio output error: {error}"),
@@ -1076,35 +1296,20 @@ where
     T: cpal::SizedSample,
     F: Fn(f32) -> T + Send + 'static,
 {
-    let mut left = vec![0.0f32; 4096];
-    let mut right = vec![0.0f32; 4096];
+    let mut frames_out = vec![[0.0f32; MIXER_OUTPUT_CHANNELS]; 4096];
     let mut reader = LineReader::default();
     let stream = device.build_output_stream(
         config,
         move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
+            let _denormals = DenormalGuard::new();
             promote_audio_thread_once();
             let frames = data.len() / channels;
-            if left.len() < frames {
-                left.resize(frames, 0.0);
-                right.resize(frames, 0.0);
+            if frames_out.len() < frames {
+                frames_out.resize(frames, [0.0; MIXER_OUTPUT_CHANNELS]);
             }
-            pipes.read(
-                line,
-                &mut left[..frames],
-                &mut right[..frames],
-                frames,
-                &mut reader,
-            );
+            pipes.read(line, &mut frames_out[..frames], frames, &mut reader);
             for (index, frame) in data.chunks_exact_mut(channels).enumerate() {
-                if channels == 1 {
-                    frame[0] = convert(0.5 * (left[index] + right[index]));
-                } else {
-                    frame[0] = convert(left[index]);
-                    frame[1] = convert(right[index]);
-                    for sample in &mut frame[2..] {
-                        *sample = convert(0.0);
-                    }
-                }
+                write_output_frame(frame, &frames_out[index], &convert);
             }
         },
         |error| eprintln!("line output error: {error}"),
@@ -1118,6 +1323,25 @@ where
 mod tests {
     use super::*;
 
+    #[cfg(any(target_arch = "x86_64", target_arch = "x86", target_arch = "aarch64"))]
+    #[test]
+    fn denormal_guard_flushes_and_restores_fpu_state() {
+        use std::hint::black_box;
+        let make = || black_box(f32::MIN_POSITIVE) * black_box(0.01_f32);
+        let without = make();
+        assert!(without > 0.0 && without < f32::MIN_POSITIVE);
+        let with = {
+            let _guard = DenormalGuard::new();
+            make()
+        };
+        assert_eq!(with, 0.0, "FTZ/DAZ did not flush the denormal");
+        let after = make();
+        assert!(
+            after > 0.0 && after < f32::MIN_POSITIVE,
+            "FPU state was not restored"
+        );
+    }
+
     #[test]
     fn output_rate_never_falls_below_16khz() {
         assert_eq!(choose_rate(8_000, 8_000, 0), None);
@@ -1130,18 +1354,48 @@ mod tests {
     }
 
     #[test]
+    fn output_frames_map_seven_point_one_and_fold_stereo() {
+        let source = [1.0_f32, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+        let mut frame = [0.0_f32; 8];
+        write_output_frame(&mut frame, &source, &|sample| sample);
+        assert_eq!(frame, source);
+        let mut stereo = [0.0_f32; 2];
+        write_output_frame(&mut stereo, &source, &|sample| sample);
+        assert_eq!(stereo, [20.0, 23.0]);
+        let mut mono = [0.0_f32; 1];
+        write_output_frame(&mut mono, &source, &|sample| sample);
+        assert!((mono[0] - 9.75).abs() < 1e-6);
+        let front = [1.0_f32, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        let mut front_stereo = [7.0_f32; 6];
+        write_output_frame(&mut front_stereo, &front, &|sample| sample);
+        assert_eq!(front_stereo, [1.0, 2.0, 0.0, 0.0, 0.0, 0.0]);
+    }
+
+    #[test]
     fn line_pipes_pass_frames_and_prefill_silence() {
         let pipes = LinePipes::new(1);
-        let left = [0.1, 0.2, 0.3, 0.4];
-        let right = [-0.1, -0.2, -0.3, -0.4];
-        pipes.push(0, &left, &right, 4);
+        let channels = [
+            [0.1_f32, 0.2, 0.3, 0.4],
+            [-0.1, -0.2, -0.3, -0.4],
+            [0.2, 0.3, 0.4, 0.5],
+            [-0.2, -0.3, -0.4, -0.5],
+            [0.3, 0.4, 0.5, 0.6],
+            [-0.3, -0.4, -0.5, -0.6],
+            [0.4, 0.5, 0.6, 0.7],
+            [-0.4, -0.5, -0.6, -0.7],
+        ];
+        let channel_slices: [&[f32]; MIXER_OUTPUT_CHANNELS] =
+            std::array::from_fn(|channel| &channels[channel][..]);
+        pipes.push(0, &channel_slices, 4);
 
-        let mut warm_left = vec![0.0; 3_072];
-        let mut warm_right = vec![0.0; 3_072];
+        let mut warm = vec![[0.0f32; MIXER_OUTPUT_CHANNELS]; LINE_PREFILL_FRAMES];
         let mut reader = LineReader::default();
-        pipes.read(0, &mut warm_left, &mut warm_right, 3_072, &mut reader);
+        pipes.read(0, &mut warm, LINE_PREFILL_FRAMES, &mut reader);
         assert!(
-            warm_left[..3_064].iter().all(|sample| *sample == 0.0),
+            warm[..LINE_PREFILL_FRAMES - 8]
+                .iter()
+                .flatten()
+                .all(|sample| *sample == 0.0),
             "the prefill should be silent"
         );
 
@@ -1149,14 +1403,17 @@ mod tests {
         // block and check that the frames come through with only interpolation
         // error.
         reader.frac = 0.0;
-        let mut out_left = [0.0; 4];
-        let mut out_right = [0.0; 4];
-        pipes.read(0, &mut out_left, &mut out_right, 3, &mut reader);
-        for (got, want) in out_left[..3].iter().zip(left.iter()) {
-            assert!((got - want).abs() < 0.001, "{got} != {want}");
-        }
-        for (got, want) in out_right[..3].iter().zip(right.iter()) {
-            assert!((got - want).abs() < 0.001, "{got} != {want}");
+        let mut out = [[0.0f32; MIXER_OUTPUT_CHANNELS]; 3];
+        pipes.read(0, &mut out, 3, &mut reader);
+        for channel in 0..MIXER_OUTPUT_CHANNELS {
+            for frame in 0..3 {
+                let got = out[frame][channel];
+                let want = channels[channel][frame];
+                assert!(
+                    (got - want).abs() < 0.001,
+                    "channel {channel} frame {frame}: {got} != {want}"
+                );
+            }
         }
     }
 }

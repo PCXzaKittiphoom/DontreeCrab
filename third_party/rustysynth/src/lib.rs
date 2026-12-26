@@ -67,11 +67,11 @@ pub use self::preset::Preset;
 pub use self::preset_region::PresetRegion;
 pub use self::sample_header::SampleHeader;
 pub use self::send_fx::SendFxSettings;
-pub use self::soundfont::SoundFont;
+pub use self::soundfont::{SoundFont, SoundFontAnalysis, SoundFontDrumStats, SoundFontPresetStats};
 pub use self::soundfont_info::SoundFontInfo;
 pub use self::soundfont_version::SoundFontVersion;
 pub use self::strip_fx::{eq_response_db, EqBand, StripFxSettings, SHELF_Q};
-pub use self::synthesizer::{Synthesizer, MIXER_METRONOME_STRIP};
+pub use self::synthesizer::{Synthesizer, MIXER_METRONOME_STRIP, MIXER_OUTPUT_CHANNELS};
 pub use self::synthesizer_settings::SynthesizerSettings;
 #[cfg(windows)]
 pub use self::vst::{dll_machine, InsertPlugin, VstPlugin, MACHINE_X64, MACHINE_X86};

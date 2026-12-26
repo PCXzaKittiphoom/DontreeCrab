@@ -55,10 +55,117 @@ pub struct ChordToWrite {
     pub text: String,
 }
 
+/// Incremental edit of one chord cell: replace `old` with `new` at `tick`.
+/// `None` means empty/new/deleted; untouched cells are not passed here so
+/// existing event kinds and events elsewhere are preserved.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ChordChange {
+    pub tick: u64,
+    pub old: Option<String>,
+    pub new: Option<String>,
+}
+
+fn normalize_chord_match(text: &str) -> String {
+    let trimmed = text.trim();
+    crate::chords::canonical_chord(trimmed)
+        .unwrap_or_else(|| trimmed.to_owned())
+        .to_ascii_lowercase()
+}
+
 /// Name of the dedicated track that carries the chord timeline. The editor
 /// finds this name on later saves so it replaces the track instead of adding
 /// duplicate copies.
 pub const CHORD_TRACK_NAME: &str = "Chords made with DontreeCrab Chord Editor";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ContainerKind {
+    Raw,
+    Mkc,
+    Cbk,
+    Mkg,
+    Gtmid,
+}
+
+fn container_kind(path: &Path) -> ContainerKind {
+    let extension = path
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(|value| value.to_ascii_lowercase());
+    match extension.as_deref() {
+        Some("mkc") => ContainerKind::Mkc,
+        Some("cbk") => ContainerKind::Cbk,
+        Some("mkg") => ContainerKind::Mkg,
+        Some("gtmid") => ContainerKind::Gtmid,
+        _ => ContainerKind::Raw,
+    }
+}
+
+fn container_name(kind: ContainerKind) -> Option<&'static str> {
+    match kind {
+        ContainerKind::Raw => None,
+        ContainerKind::Mkc => Some("MKC (.mkc)"),
+        ContainerKind::Cbk => Some("CBK (.cbk)"),
+        ContainerKind::Mkg => Some("MKG (.mkg)"),
+        ContainerKind::Gtmid => Some("GTMID (.gtmid)"),
+    }
+}
+
+/// True when `path` is a karaoke container that embeds a MIDI timeline.
+pub fn is_container(path: &Path) -> bool {
+    container_kind(path) != ContainerKind::Raw
+}
+
+/// Read the Standard MIDI File bytes of `path`.
+///
+/// MKC, CBK, MKG and GTMID packages contribute their embedded MIDI entry;
+/// raw MIDI/KAR files are read directly. The container itself is not changed.
+pub fn read_midi_bytes(path: &Path) -> Result<Vec<u8>> {
+    match container_kind(path) {
+        ContainerKind::Raw => {
+            std::fs::read(path).with_context(|| format!("reading {}", path.display()))
+        }
+        ContainerKind::Mkc => Ok(crate::mkc::read_package(path)?.midi()?.to_vec()),
+        ContainerKind::Cbk => Ok(crate::cbk::unpack(path)?.mid),
+        ContainerKind::Mkg => Ok(crate::mkg::read_package(path)?.midi()?.to_vec()),
+        ContainerKind::Gtmid => Ok(crate::gtmid::read_package(path)?.midi()?.to_vec()),
+    }
+}
+
+/// Write new MIDI bytes to `target` in the same format as `source`.
+///
+/// Raw MIDI/KAR files stay raw MIDI. For MKC, CBK, MKG and GTMID sources only
+/// the embedded MIDI entry changes: metadata, lyrics, cursor streams, audio
+/// and any custom package entries are preserved.
+pub fn write_midi_bytes(source: &Path, target: &Path, midi: &[u8], overwrite: bool) -> Result<()> {
+    let source_kind = container_kind(source);
+    let target_kind = container_kind(target);
+    if source_kind != target_kind {
+        match (container_name(source_kind), container_name(target_kind)) {
+            (Some(name), _) => bail!(
+                "{} is a {} package and must be saved as the same container format",
+                source.display(),
+                name
+            ),
+            (None, Some(name)) => bail!(
+                "{} is a MIDI/KAR file; save it as MIDI/KAR, not as a {} package",
+                source.display(),
+                name
+            ),
+            (None, None) => {}
+        }
+    }
+    guard_target(source, target, overwrite)?;
+    match source_kind {
+        ContainerKind::Raw => crate::midi_write::write_atomic(target, midi),
+        ContainerKind::Mkc => crate::mkc::rewrite_midi(source, target, midi, None, overwrite),
+        ContainerKind::Cbk => {
+            let bundle = crate::cbk::unpack(source)?;
+            crate::cbk::pack(target, &bundle.metadata, midi, &bundle.lyr, &bundle.cur)
+        }
+        ContainerKind::Mkg => crate::mkg::rewrite_midi(source, target, midi, overwrite),
+        ContainerKind::Gtmid => crate::gtmid::rewrite_midi(source, target, midi, overwrite),
+    }
+}
 
 /// Replace the chord timeline in `source` and write it to `target`.
 pub fn write_chords(
@@ -107,10 +214,204 @@ pub fn write_chords_with_transposes(
     overwrite: bool,
     transposes: &[(u64, u64, i32)],
 ) -> Result<()> {
-    guard_target(source, target, overwrite)?;
-    let bytes = std::fs::read(source).with_context(|| format!("reading {}", source.display()))?;
+    let bytes = read_midi_bytes(source)?;
     let rewritten = write_bytes(&bytes, Some(chords), kind, transposes)?;
-    crate::midi_write::write_atomic(target, &rewritten)
+    write_midi_bytes(source, target, &rewritten, overwrite)
+}
+
+/// Apply only the changed chord cells to `bytes`, preserving untouched chord
+/// events (in their original tracks/kinds) and every non-chord event.
+pub fn apply_chord_changes(
+    bytes: &[u8],
+    changes: &[ChordChange],
+    kind: ChordEventKind,
+) -> Result<Vec<u8>> {
+    let effective: Vec<&ChordChange> = changes
+        .iter()
+        .filter(|change| {
+            let old = change.old.as_deref().map(normalize_chord_match);
+            let new = change
+                .new
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(normalize_chord_match);
+            old != new
+        })
+        .collect();
+    if effective.is_empty() {
+        return Ok(bytes.to_vec());
+    }
+
+    let repaired = crate::midi::repair_altered_header(bytes);
+    let bytes = repaired.as_deref().unwrap_or(bytes);
+    let smf = Smf::parse(bytes).context("parsing the MIDI file for chord editing")?;
+    let Smf { mut header, tracks } = smf;
+    if tracks.is_empty() {
+        bail!("the MIDI file has no tracks");
+    }
+
+    let removals: Vec<(u64, String)> = effective
+        .iter()
+        .filter_map(|change| {
+            change
+                .old
+                .as_deref()
+                .map(|old| (change.tick, normalize_chord_match(old)))
+        })
+        .collect();
+    let mut additions: Vec<(u64, Vec<u8>)> = Vec::new();
+    for change in &effective {
+        if let Some(new) = change
+            .new
+            .as_deref()
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+        {
+            additions.push((change.tick, new.as_bytes().to_vec()));
+        }
+    }
+    additions.sort_by_key(|(tick, _)| *tick);
+
+    let target_track = tracks
+        .iter()
+        .position(|track| is_chord_track(track))
+        .or_else(|| {
+            tracks.iter().position(|track| {
+                let mut tick = 0u64;
+                track.iter().any(|event| {
+                    tick += u64::from(event.delta.as_int());
+                    chord_kind(&event.kind).is_some()
+                })
+            })
+        });
+
+    let name = CHORD_TRACK_NAME.as_bytes().to_vec();
+    let mut absolute: Vec<Vec<(u64, TrackEvent<'_>)>> = Vec::with_capacity(tracks.len() + 1);
+    let mut added_track = false;
+    for (track_index, track) in tracks.into_iter().enumerate() {
+        let mut events = Vec::with_capacity(track.len() + additions.len() + 4);
+        let mut tick = 0u64;
+        for event in track {
+            tick += u64::from(event.delta.as_int());
+            if matches!(event.kind, TrackEventKind::Meta(MetaMessage::EndOfTrack)) {
+                continue;
+            }
+            if let TrackEventKind::Meta(MetaMessage::Text(raw) | MetaMessage::Marker(raw)) =
+                event.kind
+            {
+                let decoded = decode(raw, EncodingChoice::Auto);
+                let normalized = normalize_chord_match(&decoded);
+                if is_chord_symbol(&decoded)
+                    && removals
+                        .iter()
+                        .any(|(remove_tick, old)| *remove_tick == tick && *old == normalized)
+                {
+                    continue;
+                }
+            }
+            events.push((tick, event));
+        }
+        if Some(track_index) == target_track && !additions.is_empty() {
+            for (tick, raw) in &additions {
+                if kind.wants_text() {
+                    events.push((
+                        *tick,
+                        TrackEvent {
+                            delta: u28::new(0),
+                            kind: TrackEventKind::Meta(MetaMessage::Text(raw.as_slice())),
+                        },
+                    ));
+                }
+                if kind.wants_marker() {
+                    events.push((
+                        *tick,
+                        TrackEvent {
+                            delta: u28::new(0),
+                            kind: TrackEventKind::Meta(MetaMessage::Marker(raw.as_slice())),
+                        },
+                    ));
+                }
+            }
+        }
+        events.sort_by_key(|(tick, _)| *tick);
+        absolute.push(events);
+    }
+    if target_track.is_none() && !additions.is_empty() {
+        let mut events: Vec<(u64, TrackEvent<'_>)> = Vec::with_capacity(additions.len() * 2 + 2);
+        events.push((
+            0,
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Meta(MetaMessage::TrackName(&name)),
+            },
+        ));
+        for (tick, raw) in &additions {
+            if kind.wants_text() {
+                events.push((
+                    *tick,
+                    TrackEvent {
+                        delta: u28::new(0),
+                        kind: TrackEventKind::Meta(MetaMessage::Text(raw.as_slice())),
+                    },
+                ));
+            }
+            if kind.wants_marker() {
+                events.push((
+                    *tick,
+                    TrackEvent {
+                        delta: u28::new(0),
+                        kind: TrackEventKind::Meta(MetaMessage::Marker(raw.as_slice())),
+                    },
+                ));
+            }
+        }
+        events.sort_by_key(|(tick, _)| *tick);
+        absolute.push(events);
+        added_track = true;
+    }
+    if added_track && header.format == midly::Format::SingleTrack {
+        header.format = midly::Format::Parallel;
+    }
+
+    let mut rewritten = Smf {
+        header,
+        tracks: Vec::with_capacity(absolute.len()),
+    };
+    for events in absolute {
+        let max_tick = events.iter().map(|(tick, _)| *tick).max().unwrap_or(0);
+        let mut track = Vec::with_capacity(events.len() + 1);
+        let mut previous = 0u64;
+        for (tick, mut event) in events {
+            let delta = tick.saturating_sub(previous).min(0x0FFF_FFFF);
+            event.delta = u28::new(delta as u32);
+            previous = tick;
+            track.push(event);
+        }
+        track.push(TrackEvent {
+            delta: u28::new(max_tick.saturating_sub(previous).min(0x0FFF_FFFF) as u32),
+            kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+        });
+        rewritten.tracks.push(track);
+    }
+    let mut out = Vec::new();
+    rewritten
+        .write_std(&mut out)
+        .context("writing the chord-edited MIDI file")?;
+    Ok(out)
+}
+
+/// Apply only changed chord cells to a file and write it to `target`.
+pub fn write_chord_changes(
+    source: &Path,
+    target: &Path,
+    changes: &[ChordChange],
+    kind: ChordEventKind,
+    overwrite: bool,
+) -> Result<()> {
+    let bytes = read_midi_bytes(source)?;
+    let rewritten = apply_chord_changes(&bytes, changes, kind)?;
+    write_midi_bytes(source, target, &rewritten, overwrite)
 }
 
 /// Remove chord events in `source` and write the result to `target`.
@@ -120,10 +421,9 @@ pub fn clear_chords(
     kind: ChordEventKind,
     overwrite: bool,
 ) -> Result<()> {
-    guard_target(source, target, overwrite)?;
-    let bytes = std::fs::read(source).with_context(|| format!("reading {}", source.display()))?;
+    let bytes = read_midi_bytes(source)?;
     let rewritten = write_bytes(&bytes, None, kind, &[])?;
-    crate::midi_write::write_atomic(target, &rewritten)
+    write_midi_bytes(source, target, &rewritten, overwrite)
 }
 
 fn guard_target(source: &Path, target: &Path, overwrite: bool) -> Result<()> {
@@ -381,8 +681,10 @@ fn chord_kind(kind: &TrackEventKind<'_>) -> Option<EventKind> {
 }
 
 /// Every chord event in a MIDI file, used to seed the editor grid.
+///
+/// MKC, CBK, MKG and GTMID packages are read through their embedded MIDI.
 pub fn read_chords(path: &Path) -> Result<Vec<ChordToWrite>> {
-    let bytes = std::fs::read(path).with_context(|| format!("reading {}", path.display()))?;
+    let bytes = read_midi_bytes(path)?;
     let repaired = crate::midi::repair_altered_header(&bytes);
     let bytes = repaired.as_deref().unwrap_or(&bytes);
     let smf = Smf::parse(bytes).context("parsing the MIDI file for chords")?;
@@ -420,6 +722,115 @@ pub fn read_chords(path: &Path) -> Result<Vec<ChordToWrite>> {
 mod tests {
     use super::*;
     use midly::{Format, Header, MidiMessage, Timing};
+
+    #[test]
+    fn incremental_chord_changes_keep_untouched_events() {
+        let header = Header::new(Format::Parallel, Timing::Metrical(96.into()));
+        let track = vec![
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Meta(MetaMessage::Text(b"C")),
+            },
+            TrackEvent {
+                delta: u28::new(96),
+                kind: TrackEventKind::Meta(MetaMessage::Text(b"G")),
+            },
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Meta(MetaMessage::Text(b"Hello")),
+            },
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Midi {
+                    channel: 0.into(),
+                    message: MidiMessage::NoteOn {
+                        key: 60.into(),
+                        vel: 100.into(),
+                    },
+                },
+            },
+            TrackEvent {
+                delta: u28::new(0),
+                kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+            },
+        ];
+        let smf = Smf {
+            header,
+            tracks: vec![track],
+        };
+        let mut bytes = Vec::new();
+        smf.write_std(&mut bytes).unwrap();
+
+        let out = apply_chord_changes(
+            &bytes,
+            &[
+                ChordChange {
+                    tick: 0,
+                    old: Some("C".to_owned()),
+                    new: Some("Am".to_owned()),
+                },
+                ChordChange {
+                    tick: 192,
+                    old: None,
+                    new: Some("F".to_owned()),
+                },
+            ],
+            ChordEventKind::Both,
+        )
+        .unwrap();
+        let doc = crate::midi::parse(&out, EncodingChoice::Auto).unwrap();
+        let chords = crate::chords::extract(&doc, EncodingChoice::Auto);
+        assert!(
+            chords
+                .iter()
+                .any(|chord| chord.tick == 0 && chord.text == "Am"),
+            "{chords:?}"
+        );
+        assert!(
+            chords
+                .iter()
+                .any(|chord| chord.tick == 96 && chord.text == "G"),
+            "{chords:?}"
+        );
+        assert!(
+            chords
+                .iter()
+                .any(|chord| chord.tick == 192 && chord.text == "F"),
+            "{chords:?}"
+        );
+        assert!(
+            !chords
+                .iter()
+                .any(|chord| chord.tick == 0 && chord.text == "C")
+        );
+        assert!(
+            doc.text_events
+                .iter()
+                .any(|event| event.tick == 96 && String::from_utf8_lossy(&event.raw) == "Hello")
+        );
+        assert!(
+            doc.events
+                .iter()
+                .any(|event| matches!(event.kind, crate::EventKind::NoteOn { .. }))
+        );
+
+        // Deleting G removes only that chord, leaving Am and F untouched.
+        let out2 = apply_chord_changes(
+            &out,
+            &[ChordChange {
+                tick: 96,
+                old: Some("G".to_owned()),
+                new: None,
+            }],
+            ChordEventKind::Both,
+        )
+        .unwrap();
+        let doc2 = crate::midi::parse(&out2, EncodingChoice::Auto).unwrap();
+        let chords2 = crate::chords::extract(&doc2, EncodingChoice::Auto);
+        assert!(!chords2.iter().any(|chord| chord.text == "G"));
+        assert!(chords2.iter().any(|chord| chord.text == "Am"));
+        assert!(chords2.iter().any(|chord| chord.text == "F"));
+    }
     use std::path::PathBuf;
 
     fn build_file() -> Vec<u8> {
@@ -950,5 +1361,243 @@ mod tests {
 
     fn chord_write_test_transpose(source: &Path, target: &Path) {
         super::write_chords_transposed(source, target, &[], ChordEventKind::Text, true, 2).unwrap();
+    }
+
+    fn synthetic_ogg_container() -> Vec<u8> {
+        // Minimal Ogg Vorbis identification page accepted by the formatter
+        // checks in MKG/GTMID (not a decodable stream).
+        let mut packet = Vec::new();
+        packet.push(1);
+        packet.extend_from_slice(b"vorbis");
+        packet.extend_from_slice(&0u32.to_le_bytes());
+        packet.push(2);
+        packet.extend_from_slice(&44_100u32.to_le_bytes());
+        packet.extend_from_slice(&0i32.to_le_bytes());
+        packet.extend_from_slice(&128_000i32.to_le_bytes());
+        packet.extend_from_slice(&0i32.to_le_bytes());
+        packet.push(0xB8);
+        packet.push(1);
+        let mut page = b"OggS".to_vec();
+        page.push(0);
+        page.push(2);
+        page.extend_from_slice(&0u64.to_le_bytes());
+        page.extend_from_slice(&0u32.to_le_bytes());
+        page.extend_from_slice(&0u32.to_le_bytes());
+        page.extend_from_slice(&1u32.to_le_bytes());
+        page.push(1);
+        page.push(packet.len() as u8);
+        page.extend_from_slice(&packet);
+        page
+    }
+
+    fn container_fixtures(dir: &Path) -> Vec<(&'static str, PathBuf)> {
+        let midi = build_file();
+        let mid_path = dir.join("source.mid");
+        std::fs::write(&mid_path, &midi).unwrap();
+
+        let mkc = dir.join("source.mkc");
+        crate::mkc::pack_song(&mid_path, &mkc, true).unwrap();
+
+        let cbk = dir.join("source.cbk");
+        let mut metadata = crate::cbk::CbkMetadata::default();
+        metadata.code = "TEST01".to_owned();
+        metadata.title = "Test Song".to_owned();
+        metadata.artist = "Artist".to_owned();
+        metadata.tempo_key = "C".to_owned();
+        metadata.bpm = 120;
+        let lyr = b"Test Song\nArtist\nC\n\nHello\n".to_vec();
+        let cur = vec![0xFFu8, 0xFF];
+        crate::cbk::pack(&cbk, &metadata, &midi, &lyr, &cur).unwrap();
+
+        let ogg_path = dir.join("audio.ogg");
+        std::fs::write(&ogg_path, synthetic_ogg_container()).unwrap();
+        let mkg = dir.join("source.mkg");
+        crate::mkg::pack_song(
+            &mid_path,
+            &ogg_path,
+            &mkg,
+            None,
+            true,
+            &crate::LoadOptions::default(),
+        )
+        .unwrap();
+
+        let gtmid = dir.join("source.gtmid");
+        crate::gtmid::pack_song_slots(
+            &mid_path,
+            &[Some(ogg_path.clone()), None, None],
+            &gtmid,
+            true,
+            &crate::LoadOptions::default(),
+        )
+        .unwrap();
+
+        vec![("mkc", mkc), ("cbk", cbk), ("mkg", mkg), ("gtmid", gtmid)]
+    }
+
+    #[test]
+    fn containers_expose_and_preserve_their_package_contents() {
+        let dir = temp_dir("containers");
+        let midi = build_file();
+        for (name, source) in container_fixtures(&dir) {
+            assert_eq!(read_midi_bytes(&source).unwrap(), midi, "{name} read");
+            let target = dir.join(format!("saved.{name}"));
+            write_chords(
+                &source,
+                &target,
+                &[
+                    ChordToWrite {
+                        tick: 0,
+                        text: "Dm".to_owned(),
+                    },
+                    ChordToWrite {
+                        tick: 96,
+                        text: "Am".to_owned(),
+                    },
+                ],
+                ChordEventKind::Text,
+                true,
+            )
+            .unwrap();
+            let rewritten = read_midi_bytes(&target).unwrap();
+            assert_ne!(rewritten, midi, "{name} MIDI was not replaced");
+            let chords = read_chords(&target).unwrap();
+            assert_eq!(
+                chords,
+                vec![
+                    ChordToWrite {
+                        tick: 0,
+                        text: "Dm".to_owned(),
+                    },
+                    ChordToWrite {
+                        tick: 96,
+                        text: "Am".to_owned(),
+                    },
+                ],
+                "{name} chords"
+            );
+
+            match name {
+                "mkc" => {
+                    let before = crate::mkc::read_package(&source).unwrap();
+                    let after = crate::mkc::read_package(&target).unwrap();
+                    assert_eq!(
+                        serde_json::to_value(before.manifest().unwrap()).unwrap(),
+                        serde_json::to_value(after.manifest().unwrap()).unwrap()
+                    );
+                    assert_eq!(
+                        before.entries.get("lyrics.json"),
+                        after.entries.get("lyrics.json")
+                    );
+                    assert_eq!(
+                        before.entries.get("lyrics.txt"),
+                        after.entries.get("lyrics.txt")
+                    );
+                    assert_eq!(after.midi().unwrap(), rewritten.as_slice());
+                }
+                "cbk" => {
+                    let before = crate::cbk::unpack(&source).unwrap();
+                    let after = crate::cbk::unpack(&target).unwrap();
+                    assert_eq!(before.metadata, after.metadata);
+                    assert_eq!(after.mid, rewritten);
+                    assert_eq!(before.lyr, after.lyr);
+                    assert_eq!(before.cur, after.cur);
+                }
+                "mkg" => {
+                    let before = crate::mkg::read_package(&source).unwrap();
+                    let after = crate::mkg::read_package(&target).unwrap();
+                    assert_eq!(before.manifest().unwrap(), after.manifest().unwrap());
+                    assert_eq!(before.audio().unwrap(), after.audio().unwrap());
+                    assert_eq!(
+                        before.entries.get("lyrics.json"),
+                        after.entries.get("lyrics.json")
+                    );
+                    assert_eq!(
+                        before.entries.get("lyrics.txt"),
+                        after.entries.get("lyrics.txt")
+                    );
+                    assert_eq!(after.midi().unwrap(), rewritten.as_slice());
+                }
+                "gtmid" => {
+                    let before = crate::gtmid::read_package(&source).unwrap();
+                    let after = crate::gtmid::read_package(&target).unwrap();
+                    assert_eq!(before.manifest().unwrap(), after.manifest().unwrap());
+                    let before_audio: Vec<_> = before
+                        .audio_slots()
+                        .unwrap()
+                        .into_iter()
+                        .map(|(_, bytes)| bytes.to_vec())
+                        .collect();
+                    let after_audio: Vec<_> = after
+                        .audio_slots()
+                        .unwrap()
+                        .into_iter()
+                        .map(|(_, bytes)| bytes.to_vec())
+                        .collect();
+                    assert_eq!(before_audio, after_audio);
+                    assert_eq!(before.lyrics_text().unwrap(), after.lyrics_text().unwrap());
+                    assert_eq!(after.midi().unwrap(), rewritten.as_slice());
+                }
+                _ => unreachable!(),
+            }
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn containers_can_be_overwritten_in_place() {
+        let dir = temp_dir("containers-inplace");
+        for (name, source) in container_fixtures(&dir) {
+            write_chords(
+                &source,
+                &source,
+                &[ChordToWrite {
+                    tick: 0,
+                    text: "Em".to_owned(),
+                }],
+                ChordEventKind::Text,
+                false,
+            )
+            .unwrap_or_else(|error| panic!("{name} in-place save failed: {error:#}"));
+            assert_eq!(
+                read_chords(&source).unwrap(),
+                vec![ChordToWrite {
+                    tick: 0,
+                    text: "Em".to_owned(),
+                }],
+                "{name}"
+            );
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn container_extension_must_match_the_source() {
+        let dir = temp_dir("containers-extension");
+        let fixtures = container_fixtures(&dir);
+        let mkg = fixtures
+            .iter()
+            .find(|(name, _)| *name == "mkg")
+            .unwrap()
+            .1
+            .clone();
+        let target = dir.join("wrong.mid");
+        let error = write_chords(&mkg, &target, &[], ChordEventKind::Text, true).unwrap_err();
+        assert!(format!("{error:#}").contains("MKG"), "{error:#}");
+        assert!(!target.exists());
+
+        // A raw MIDI/KAR source cannot be written as a container format.
+        let raw = dir.join("raw.mid");
+        std::fs::write(&raw, build_file()).unwrap();
+        let error = write_chords(
+            &raw,
+            &dir.join("wrong.mkg"),
+            &[],
+            ChordEventKind::Text,
+            true,
+        )
+        .unwrap_err();
+        assert!(format!("{error:#}").contains("MKG"), "{error:#}");
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }

@@ -312,6 +312,10 @@ pub struct Vst3Insert {
     uid: String,
     /// Size learned at load time; the live editor reports its own size later.
     editor_size: (i32, i32),
+    /// Cached at load time so opening an editor never creates a throwaway
+    /// probe view just to ask whether it can resize (Waves' WaveShell is
+    /// fragile about repeated create/release of views).
+    editor_can_resize: bool,
     has_editor: bool,
     /// True for a VSTi instrument (no audio input, MIDI-driven).
     instrument: bool,
@@ -466,6 +470,7 @@ impl Vst3Insert {
                 .collect()
         };
         let editor_size = plugin.get_editor_size().unwrap_or((480, 360));
+        let editor_can_resize = plugin.editor_can_resize();
         let latency_samples = plugin.latency_samples() as usize;
         let (input_channels, output_channels) = main_bus_channels(&plugin);
         let buffers = AudioBuffers::new(
@@ -479,6 +484,7 @@ impl Vst3Insert {
             vendor: info.vendor,
             uid: info.uid,
             editor_size,
+            editor_can_resize,
             has_editor: info.has_gui,
             instrument: role == PluginRole::Instrument,
             isolated,
@@ -549,6 +555,10 @@ impl Vst3Insert {
         self.state
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    fn try_lock(&self) -> Option<std::sync::MutexGuard<'_, Vst3State>> {
+        self.state.try_lock().ok()
     }
 
     pub fn vendor(&self) -> &str {
@@ -678,8 +688,10 @@ impl InsertPlugin for Vst3Insert {
         self.latency_samples.load(Ordering::Relaxed)
     }
 
+    /// VST3 editors run on the loader/editor thread that owns their host
+    /// window, so opening one never attaches the view on the UI thread.
     fn needs_main_thread_editor(&self) -> bool {
-        true
+        false
     }
 
     fn set_editor_bounds(&self, width: i32, height: i32) {
@@ -729,10 +741,14 @@ impl InsertPlugin for Vst3Insert {
 
     fn editor_can_resize(&self) -> bool {
         let state = self.lock();
-        let Some(plugin) = state.plugin.as_ref() else {
-            return false;
-        };
-        plugin.attached_editor_can_resize().unwrap_or(false) || plugin.editor_can_resize()
+        if let Some(plugin) = state.plugin.as_ref() {
+            if let Some(resizable) = plugin.attached_editor_can_resize() {
+                return resizable;
+            }
+        }
+        // Never ask the plug-in to create a temporary view just to answer
+        // this: the load-time answer is cached instead.
+        self.editor_can_resize
     }
 
     fn process(&self, left: &mut [f32], right: &mut [f32]) {
@@ -868,14 +884,14 @@ impl InsertPlugin for Vst3Insert {
         let Some(plugin) = state.plugin.as_ref() else {
             return self.editor_size;
         };
-        // An attached editor reports its live size; the load-time value is only
-        // a guess (an isolated host cannot instantiate a view before the window
-        // exists).
+        // An attached editor reports its live size. Without one, return the
+        // size learned at load time instead of asking the controller for a
+        // throwaway probe view (repeated view create/release crashes some
+        // WaveShell versions when the editor is reopened).
         plugin
             .attached_editor_size()
             .ok()
             .flatten()
-            .or_else(|| plugin.get_editor_size().ok())
             .unwrap_or(self.editor_size)
     }
 
@@ -1003,7 +1019,11 @@ impl InsertPlugin for Vst3Insert {
             // the app hanging.
             return;
         }
-        let mut state = self.lock();
+        // Skip this tick when the audio callback owns the plug-in; never make
+        // the render thread wait for editor servicing.
+        let Some(mut state) = self.try_lock() else {
+            return;
+        };
         let Some(plugin) = state.plugin.as_mut() else {
             return;
         };
@@ -1049,7 +1069,11 @@ impl InsertPlugin for Vst3Insert {
     }
 
     fn parameters(&self) -> Vec<f32> {
-        let state = self.lock();
+        // The periodic UI snapshot must not block the audio thread; skip this
+        // round when the render callback is inside the plug-in.
+        let Some(state) = self.try_lock() else {
+            return Vec::new();
+        };
         let Some(plugin) = state.plugin.as_ref() else {
             return Vec::new();
         };

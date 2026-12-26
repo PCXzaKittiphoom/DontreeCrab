@@ -102,10 +102,56 @@ pub struct Library {
     search_cache: std::cell::RefCell<Option<Vec<SearchEntry>>>,
 }
 
+/// Which song field the search popup filters on. Tab cycles through these.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum SearchField {
+    /// Code, file name, title and artist (the normal search).
+    #[default]
+    All,
+    /// Song file name only.
+    FileName,
+    /// Song title only.
+    Title,
+    /// Artist / singer only.
+    Artist,
+}
+
+impl SearchField {
+    /// Next field in the search popup's Tab cycle.
+    pub fn next(self) -> Self {
+        match self {
+            Self::All => Self::FileName,
+            Self::FileName => Self::Title,
+            Self::Title => Self::Artist,
+            Self::Artist => Self::All,
+        }
+    }
+}
+
 /// One row of the in-memory search cache.
 struct SearchEntry {
-    key: String,
+    code_key: String,
+    file_key: String,
+    title_key: String,
+    artist_key: String,
     hit: LyricHit,
+}
+
+impl SearchEntry {
+    /// True when every word appears in the requested field(s), in any order.
+    fn matches(&self, field: SearchField, words: &[String]) -> bool {
+        match field {
+            SearchField::All => words.iter().all(|word| {
+                self.code_key.contains(word)
+                    || self.file_key.contains(word)
+                    || self.title_key.contains(word)
+                    || self.artist_key.contains(word)
+            }),
+            SearchField::FileName => words.iter().all(|word| self.file_key.contains(word)),
+            SearchField::Title => words.iter().all(|word| self.title_key.contains(word)),
+            SearchField::Artist => words.iter().all(|word| self.artist_key.contains(word)),
+        }
+    }
 }
 
 impl Library {
@@ -504,6 +550,17 @@ impl Library {
     /// tone marks (or Latin without accents) still finds the song. The rows are
     /// cached in memory once, which keeps repeated typing instant.
     pub fn search(&self, query: &str, limit: usize) -> Result<Vec<LyricHit>> {
+        self.search_field(query, SearchField::All, limit)
+    }
+
+    /// Find songs restricted to one field (`file_name`, `title`, `artist`),
+    /// with the same word matching and accent folding as [`Self::search`].
+    pub fn search_field(
+        &self,
+        query: &str,
+        field: SearchField,
+        limit: usize,
+    ) -> Result<Vec<LyricHit>> {
         let words: Vec<String> = search_key(query)
             .split_whitespace()
             .map(str::to_owned)
@@ -521,7 +578,7 @@ impl Library {
         };
         Ok(entries
             .iter()
-            .filter(|entry| words.iter().all(|word| entry.key.contains(word)))
+            .filter(|entry| entry.matches(field, &words))
             .take(limit)
             .map(|entry| entry.hit.clone())
             .collect())
@@ -547,16 +604,15 @@ impl Library {
             let tempo: Option<f64> = row.get(7)?;
             let bars: Option<u32> = row.get(8)?;
             let preview: String = row.get(9)?;
-            let mut key = String::with_capacity(file_name.len() + title.len() + artist.len() + 32);
-            key.push_str(&search_key(&code));
-            key.push(' ');
-            key.push_str(&search_key(&file_name));
-            key.push(' ');
-            key.push_str(&search_key(&title));
-            key.push(' ');
-            key.push_str(&search_key(&artist));
+            let code_key = search_key(&code);
+            let file_key = search_key(&file_name);
+            let title_key = search_key(&title);
+            let artist_key = search_key(&artist);
             Ok(SearchEntry {
-                key,
+                code_key,
+                file_key,
+                title_key,
+                artist_key,
                 hit: LyricHit {
                     code,
                     format,
@@ -966,9 +1022,10 @@ fn is_song_for_kind(path: &Path, kind: &str) -> bool {
         "mkg" => extension == "mkg",
         "gtmid" => extension == "gtmid",
         "mp3" => extension == "mp3",
+        "mp4" => extension == "mp4",
         _ => matches!(
             extension.as_str(),
-            "kar" | "mid" | "midi" | "mkc" | "cbk" | "mkg" | "gtmid" | "mp3"
+            "kar" | "mid" | "midi" | "mkc" | "cbk" | "mkg" | "gtmid" | "mp3" | "mp4"
         ),
     }
 }
@@ -1004,14 +1061,16 @@ pub fn record_from_song(path: &Path, song: &Song, kind: &str) -> SongRecord {
         SourceFormat::Cbk => "cbk",
         SourceFormat::Mkg => "mkg",
         SourceFormat::Mp3 => "mp3",
+        SourceFormat::Mp4 => "mp4",
         SourceFormat::Gtmid => "gtmid",
     };
     let format = match kind {
-        "ncn" | "kmid" | "kar" | "mkc" | "cbk" | "mkg" | "gtmid" => kind,
+        "ncn" | "kmid" | "kar" | "mkc" | "cbk" | "mkg" | "gtmid" | "mp4" => kind,
         _ => detected,
     };
     let (language, vocal_channel) = match format {
         "ncn" | "kar" | "cbk" => (Some("th".to_owned()), Some(9)),
+        "mp4" => (song.language.clone(), song.vocal_channel),
         "kmid" | "mkc" | "mkg" | "gtmid" => (song.language.clone(), song.vocal_channel),
         _ => (None, None),
     };
@@ -1126,6 +1185,14 @@ mod tests {
     }
 
     #[test]
+    fn mp4_kind_accepts_only_mp4_files() {
+        assert!(is_song_for_kind(Path::new("song.mp4"), "mp4"));
+        assert!(!is_song_for_kind(Path::new("song.m4a"), "mp4"));
+        assert!(!is_song_for_kind(Path::new("song.m4a"), ""));
+        assert!(is_song_for_kind(Path::new("song.mp4"), ""));
+    }
+
+    #[test]
     fn relinks_a_missing_song_to_a_new_file() {
         let mut library = Library::open_in_memory().unwrap();
         let mut song = record("1001");
@@ -1176,6 +1243,69 @@ mod tests {
             assert_eq!(hits[0].code, "1001");
             assert_eq!(hits[0].preview, "preview");
         }
+    }
+
+    #[test]
+    fn searches_individual_fields() {
+        let mut library = Library::open_in_memory().unwrap();
+        let mut song = record("1001");
+        song.file_name = "unique-file.mid".to_owned();
+        song.title = "Only A Title".to_owned();
+        song.artist = "Some Singer".to_owned();
+        library.insert_records(&[song]).unwrap();
+
+        // File name search finds only the file name, not the title/artist.
+        assert_eq!(
+            library
+                .search_field("unique", SearchField::FileName, 10)
+                .unwrap()
+                .len(),
+            1
+        );
+        assert!(
+            library
+                .search_field("Title", SearchField::FileName, 10)
+                .unwrap()
+                .is_empty()
+        );
+        // Title search finds the title only.
+        assert_eq!(
+            library
+                .search_field("title", SearchField::Title, 10)
+                .unwrap()
+                .len(),
+            1
+        );
+        assert!(
+            library
+                .search_field("unique", SearchField::Title, 10)
+                .unwrap()
+                .is_empty()
+        );
+        // Artist search finds the singer only.
+        assert_eq!(
+            library
+                .search_field("singer", SearchField::Artist, 10)
+                .unwrap()
+                .len(),
+            1
+        );
+        assert!(
+            library
+                .search_field("title", SearchField::Artist, 10)
+                .unwrap()
+                .is_empty()
+        );
+        // The default search still covers every field.
+        for query in ["unique", "title", "singer", "1001"] {
+            assert_eq!(library.search(query, 10).unwrap().len(), 1, "{query}");
+        }
+        // Tab cycle order: All -> FileName -> Title -> Artist -> All.
+        assert_eq!(SearchField::default(), SearchField::All);
+        assert_eq!(SearchField::All.next(), SearchField::FileName);
+        assert_eq!(SearchField::FileName.next(), SearchField::Title);
+        assert_eq!(SearchField::Title.next(), SearchField::Artist);
+        assert_eq!(SearchField::Artist.next(), SearchField::All);
     }
 
     #[test]

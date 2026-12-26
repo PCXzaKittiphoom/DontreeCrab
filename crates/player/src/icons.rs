@@ -42,6 +42,7 @@ pub enum Icon {
     Monitor,
     Search,
     Timer,
+    Keyboard,
 }
 
 impl Icon {
@@ -81,6 +82,7 @@ impl Icon {
             Self::Monitor => "\u{e11d}",
             Self::Search => "\u{e151}",
             Self::Timer => "\u{e1e0}",
+            Self::Keyboard => "\u{e284}",
         }
     }
 

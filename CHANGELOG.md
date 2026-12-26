@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0
+
+Major feature release since 0.2.2. See
+[docs/release-notes-0.3.0.md](docs/release-notes-0.3.0.md) for the full notes.
+
+- **Backgrounds**: image slideshow, looping video (MP4/WebM through bundled
+  FFmpeg), MP4 song video auto-background, DMX stage-light visualizer and the
+  Drum Kit vector visualizer with optional Percussion and Thai chab/ching
+  table, all shared by the main window, secondary display and previews.
+- **Theme colours** window with 12 built-in dark/light themes, user presets,
+  18 semantic colours, corner radius and panel opacity; light themes style the
+  whole UI including native title bars and icon tinting.
+- **Lyrics Editor** and **MP4 Metadata Editor** tools, plus the
+  **dontreecrab-decoder** crate and Chord Editor container/Live-MIDI updates.
+- **MP4** audio playback with its own mixer strip and metadata, and the
+  **MKP** song pack format and importer.
+- **Remote control** web UI over LAN with Playback, Search/Playlist, MIDI
+  Controller, Tools and Mixer pages and optional PIN login.
+- Mixer improvements (pan controls, channel FX presets, Drum Humanize,
+  per-channel SoundFont, meter colours/afterglow, custom strip icons, 7.1
+  output placements), UI redesigns, update check on every launch and
+  VST/startup stability fixes.
+- Hidden low-poly 3D test scenes (`3dtest`) and tech demo (`3d_demo`).
+
+
 ## 0.2.2
 
 Fixes the Windows 10 startup (static C runtime, OpenGL fallback, visible

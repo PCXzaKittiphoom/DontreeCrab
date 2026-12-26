@@ -1,0 +1,21 @@
+[package]
+name = "mp4-metadata"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "DontreeCrab MP4 Metadata Editor - edit audio metadata for MP4 files"
+
+[[bin]]
+name = "mp4-metadata"
+path = "src/main.rs"
+
+[dependencies]
+karaoke_player = { path = "../../core" }
+eframe.workspace = true
+rfd.workspace = true
+anyhow.workspace = true
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1"

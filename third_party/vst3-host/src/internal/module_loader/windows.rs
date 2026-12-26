@@ -8,11 +8,50 @@
 
 use super::{ModuleLoader, VstModule};
 use crate::error::{Error, Result};
-use std::path::Path;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 use vst3::Steinberg::IPluginFactory;
 
 #[cfg(target_os = "windows")]
 use libloading::{Library, Symbol};
+
+/// Per-module instance count. `InitDll` runs once when the first instance
+/// loads and `ExitDll` only when the last instance unloads. WaveShell keeps
+/// shared module globals, so calling ExitDll for one of two live Waves
+/// plug-ins tears down state the other one still uses.
+fn module_refs() -> &'static Mutex<HashMap<PathBuf, usize>> {
+    static REFS: OnceLock<Mutex<HashMap<PathBuf, usize>>> = OnceLock::new();
+    REFS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn acquire_module_ref(key: &Path) -> bool {
+    let mut map = module_refs()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let count = map.entry(key.to_path_buf()).or_insert(0);
+    let first = *count == 0;
+    *count += 1;
+    first
+}
+
+fn release_module_ref(key: &Path) -> bool {
+    let mut map = module_refs()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let last = match map.get_mut(key) {
+        Some(count) if *count > 1 => {
+            *count -= 1;
+            false
+        }
+        Some(_) => {
+            map.remove(key);
+            true
+        }
+        None => true,
+    };
+    last
+}
 
 /// Function signature for InitDll
 type InitDllFunc = unsafe extern "C" fn() -> bool;
@@ -31,6 +70,8 @@ pub struct WindowsModule {
     library: Library,
     /// Path to the module
     path: std::path::PathBuf,
+    /// Canonical key used by the module refcount map.
+    key: PathBuf,
     /// ExitDll function pointer (for cleanup, if present)
     exit_dll: Option<Symbol<'static, ExitDllFunc>>,
     /// GetPluginFactory function pointer
@@ -106,6 +147,8 @@ impl WindowsModule {
                 Error::PluginLoadFailed(detail)
             })?;
             log::debug!("DLL loaded successfully");
+            let key = std::fs::canonicalize(&binary).unwrap_or_else(|_| binary.clone());
+            let first_instance = acquire_module_ref(&key);
 
             // Step 2: Try to get InitDll function (OPTIONAL).
             // Note: `library.get` returns `libloading::Result`, not the crate's `Result`
@@ -115,14 +158,17 @@ impl WindowsModule {
             match init_dll_result {
                 Ok(init_dll) => {
                     log::debug!("InitDll function found, calling it...");
-                    let init_result = init_dll();
-                    if init_result {
-                        log::debug!("InitDll called successfully");
-                    } else {
-                        log::warn!("InitDll returned false");
-                        return Err(Error::PluginLoadFailed(
-                            "InitDll function returned false".to_string(),
-                        ));
+                    if first_instance {
+                        let init_result = init_dll();
+                        if init_result {
+                            log::debug!("InitDll called successfully");
+                        } else {
+                            log::warn!("InitDll returned false");
+                            release_module_ref(&key);
+                            return Err(Error::PluginLoadFailed(
+                                "InitDll function returned false".to_string(),
+                            ));
+                        }
                     }
                 }
                 Err(_) => {
@@ -151,11 +197,16 @@ impl WindowsModule {
 
             // Step 4: Get GetPluginFactory function (REQUIRED)
             log::debug!("Step 4: Getting GetPluginFactory function...");
-            let get_factory_fn = library
-                .get::<GetPluginFactoryFunc>(b"GetPluginFactory")
-                .map_err(|e| {
-                    Error::PluginLoadFailed(format!("Failed to find GetPluginFactory: {}", e))
-                })?;
+            let get_factory_fn = match library.get::<GetPluginFactoryFunc>(b"GetPluginFactory") {
+                Ok(function) => function,
+                Err(e) => {
+                    release_module_ref(&key);
+                    return Err(Error::PluginLoadFailed(format!(
+                        "Failed to find GetPluginFactory: {}",
+                        e
+                    )));
+                }
+            };
 
             log::debug!("GetPluginFactory function found");
 
@@ -170,6 +221,7 @@ impl WindowsModule {
             Ok(WindowsModule {
                 library,
                 path: path.to_path_buf(),
+                key,
                 exit_dll,
                 get_factory_fn,
             })
@@ -199,14 +251,18 @@ impl Drop for WindowsModule {
         unsafe {
             log::debug!("=== Windows VST3 MODULE CLEANUP START ===");
 
-            // Step 1: Call ExitDll if available
-            if let Some(exit_dll) = self.exit_dll.take() {
-                log::debug!("Calling ExitDll...");
-                let exit_result = exit_dll();
-                if exit_result {
-                    log::debug!("ExitDll called successfully");
-                } else {
-                    log::warn!("ExitDll returned false");
+            // Only the final instance of a module calls ExitDll; another
+            // live instance (for example a second Waves plug-in from the same
+            // WaveShell) still relies on the module's shared state.
+            if release_module_ref(&self.key) {
+                if let Some(exit_dll) = self.exit_dll.take() {
+                    log::debug!("Calling ExitDll...");
+                    let exit_result = exit_dll();
+                    if exit_result {
+                        log::debug!("ExitDll called successfully");
+                    } else {
+                        log::warn!("ExitDll returned false");
+                    }
                 }
             }
 

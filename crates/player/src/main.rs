@@ -16,11 +16,21 @@ use karaoke_player::text::EncodingChoice;
 use karaoke_player::{EventKind, LoadOptions, SourceFormat, load, soundfont};
 
 mod assoc;
+mod auto_mix;
+mod bass;
 mod displays;
+mod dmx;
+mod drums;
 mod fonts;
 mod gui;
 mod icons;
+mod remote;
+mod scene3d_demo;
+mod scene3d_test;
+mod slideshow;
+mod stock_ui;
 mod update;
+mod video_background;
 #[cfg(windows)]
 mod vst_editor;
 
@@ -605,6 +615,7 @@ fn format_name(format: SourceFormat) -> &'static str {
         SourceFormat::Mkg => "MKG (Midi Karaoke OGG)",
         SourceFormat::Gtmid => "GTMID (Guitar live OGG)",
         SourceFormat::Mp3 => "MP3 (karaoke audio)",
+        SourceFormat::Mp4 => "MP4 (audio with metadata)",
     }
 }
 

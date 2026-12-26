@@ -8,17 +8,14 @@ use std::sync::Arc;
 use std::sync::mpsc::{Receiver, TryRecvError};
 
 use eframe::egui;
-use egui::{Align, Color32, Layout, RichText};
+use egui::{Align, Layout, RichText};
 use karaoke_player::i18n::{self, tr, tr_args};
 use karaoke_player::native_dialog::dialog_on_top;
 use karaoke_player::text::EncodingChoice;
 use karaoke_player::{LoadOptions, cbk, mkc};
 
-const ACCENT: Color32 = Color32::from_rgb(64, 148, 255);
-const FG: Color32 = Color32::from_gray(228);
-const DIM: Color32 = Color32::from_gray(132);
-const ERROR: Color32 = Color32::from_rgb(255, 120, 120);
-const SUCCESS: Color32 = Color32::from_rgb(128, 210, 158);
+/// Shared dark converter theme; MKC / CBK uses the blue accent.
+pub mod theme;
 
 /// Encodings offered for the source lyrics, in menu order.
 const ENCODINGS: &[EncodingChoice] = &[
@@ -385,36 +382,33 @@ fn encoding_label(choice: EncodingChoice) -> String {
 }
 
 pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
+    let p = &theme::MKC;
+    theme::apply_theme(ui, p);
     ui.set_width(ui.available_width());
-    ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
+    ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
 
-    ui.horizontal(|ui| {
-        ui.label(RichText::new("MKC / CBK").size(28.0).strong().color(ACCENT));
-        ui.add_space(2.0);
-        ui.vertical(|ui| {
-            ui.label(
-                RichText::new(tr("Karaoke to MKC or CBK"))
-                    .size(16.0)
-                    .strong(),
-            );
-            ui.label(
-                RichText::new(tr(
-                    "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file.",
-                ))
-                .size(10.5)
-                .color(DIM),
-            );
-        });
-    });
-    ui.add_space(4.0);
+    theme::page_header(
+        ui,
+        p,
+        "MKC / CBK",
+        &tr("Karaoke to MKC or CBK"),
+        &tr(
+            "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file.",
+        ),
+    );
+    ui.add_space(8.0);
 
-    card(ui, |ui| {
+    theme::card(ui, p, |ui| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new(tr("Output format")).size(12.5).strong());
-            ui.add_space(8.0);
+            theme::section_title(ui, p, &tr("Output format"));
+            ui.add_space(4.0);
             ui.add_enabled_ui(!w.busy, |ui| {
-                ui.radio_value(&mut w.target, ConvertTarget::Mkc, "MKC");
-                ui.radio_value(&mut w.target, ConvertTarget::Cbk, "CBK");
+                if theme::radio(ui, p, w.target == ConvertTarget::Mkc, "MKC").clicked() {
+                    w.target = ConvertTarget::Mkc;
+                }
+                if theme::radio(ui, p, w.target == ConvertTarget::Cbk, "CBK").clicked() {
+                    w.target = ConvertTarget::Cbk;
+                }
             });
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 ui.label(
@@ -423,43 +417,43 @@ pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
                         ConvertTarget::Cbk => "MIDI + LYR + CUR",
                     })
                     .size(10.5)
-                    .color(DIM),
+                    .color(p.muted),
                 );
             });
         });
     });
+    ui.add_space(8.0);
 
-    card(ui, |ui| {
+    theme::card(ui, p, |ui| {
         ui.horizontal(|ui| {
-            ui.label(
-                RichText::new(tr("Source karaoke files"))
-                    .size(12.5)
-                    .strong(),
-            );
+            theme::section_title(ui, p, &tr("Source karaoke files"));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui
-                    .add_enabled(!w.busy, egui::Button::new(tr("Choose folder")))
-                    .clicked()
-                {
-                    w.intents.push(MkcIntent::PickInputFolder);
-                }
-                if ui
-                    .add_enabled(!w.busy, egui::Button::new(tr("Choose file")))
-                    .clicked()
-                {
-                    w.intents.push(MkcIntent::PickInputFile);
-                }
+                ui.add_enabled_ui(!w.busy, |ui| {
+                    if theme::dark_button(ui, p, &tr("Choose folder"), egui::vec2(108.0, 26.0))
+                        .clicked()
+                    {
+                        w.intents.push(MkcIntent::PickInputFolder);
+                    }
+                    if theme::dark_button(ui, p, &tr("Choose file"), egui::vec2(100.0, 26.0))
+                        .clicked()
+                    {
+                        w.intents.push(MkcIntent::PickInputFile);
+                    }
+                });
             });
         });
+        ui.add_space(8.0);
         path_field(
             ui,
+            p,
             w.input.as_deref(),
             &tr("No karaoke file or folder selected"),
         );
+        ui.add_space(8.0);
         // Legacy source files (Shift-JIS, GBK, EUC-KR, ...) need the right
         // decoder before their lyrics can be stored as UTF-8 in the package.
         ui.horizontal(|ui| {
-            ui.label(RichText::new(tr("Text encoding")).size(11.5).color(DIM));
+            ui.label(RichText::new(tr("Text encoding")).size(11.5).color(p.muted));
             ui.add_enabled_ui(!w.busy, |ui| {
                 egui::ComboBox::from_id_salt("mkc_source_encoding")
                     .selected_text(RichText::new(encoding_label(w.encoding)).size(11.5))
@@ -476,31 +470,37 @@ pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
             ));
         });
         if w.input.as_ref().is_some_and(|path| path.is_dir()) {
-            ui.checkbox(&mut w.recursive, tr("Include subfolders"));
+            ui.add_space(6.0);
+            theme::checkbox(ui, p, &mut w.recursive, &tr("Include subfolders"));
         }
     });
+    ui.add_space(8.0);
 
-    card(ui, |ui| {
+    theme::card(ui, p, |ui| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new(tr("Output base folder")).size(12.5).strong());
+            theme::section_title(ui, p, &tr("Output base folder"));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui
-                    .add_enabled(!w.busy, egui::Button::new(tr("Browse")))
-                    .clicked()
-                {
-                    w.intents.push(MkcIntent::PickOutputFolder);
-                }
+                ui.add_enabled_ui(!w.busy, |ui| {
+                    if theme::dark_button(ui, p, &tr("Browse"), egui::vec2(88.0, 26.0)).clicked() {
+                        w.intents.push(MkcIntent::PickOutputFolder);
+                    }
+                });
             });
         });
+        ui.add_space(8.0);
         path_field(
             ui,
+            p,
             w.output.as_deref(),
             &match w.target {
                 ConvertTarget::Mkc => tr("Files will be created under the MKC prefix folder"),
                 ConvertTarget::Cbk => tr("Files will be created under the CBK prefix folder"),
             },
         );
-        ui.checkbox(
+        ui.add_space(6.0);
+        theme::checkbox(
+            ui,
+            p,
             &mut w.overwrite,
             &match w.target {
                 ConvertTarget::Mkc => tr("Overwrite existing .mkc files"),
@@ -508,6 +508,7 @@ pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
             },
         );
     });
+    ui.add_space(8.0);
 
     ui.horizontal(|ui| {
         let ready = !w.busy && w.input.is_some() && w.output.is_some();
@@ -515,81 +516,85 @@ pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
             ConvertTarget::Mkc => tr("Convert to MKC"),
             ConvertTarget::Cbk => tr("Convert to CBK"),
         };
-        let convert = egui::Button::new(
-            RichText::new(convert_label)
-                .size(14.0)
-                .strong()
-                .color(Color32::from_gray(12)),
-        )
-        .fill(ACCENT)
-        .corner_radius(8)
-        .min_size(egui::vec2(166.0, 36.0));
-        if ui.add_enabled(ready, convert).clicked() {
+        let convert = ui
+            .add_enabled_ui(ready, |ui| {
+                theme::primary_button(ui, p, &convert_label, egui::vec2(170.0, 36.0))
+            })
+            .inner;
+        if convert.clicked() {
             w.start();
         }
+        ui.add_space(4.0);
         if w.busy {
-            ui.add(
-                egui::ProgressBar::new(w.progress)
-                    .desired_width(ui.available_width() - 8.0)
-                    .show_percentage(),
-            );
+            let width = (ui.available_width() - 8.0).max(120.0);
+            theme::progress_bar(ui, p, w.progress, width);
         } else if let Some(status) = &w.status {
-            ui.label(RichText::new(status).size(11.5).color(DIM));
+            ui.label(RichText::new(status).size(11.5).color(p.muted));
         }
     });
 
     if let Some(error) = &w.error {
-        ui.label(RichText::new(error).size(11.0).color(ERROR));
+        ui.add_space(6.0);
+        ui.label(RichText::new(error).size(11.5).color(p.error));
     }
 
-    card(ui, |ui| {
+    ui.add_space(8.0);
+    let mut clear = false;
+    theme::card(ui, p, |ui| {
         ui.horizontal(|ui| {
-            ui.set_min_height(20.0);
-            ui.label(RichText::new(tr("Log")).size(12.5).strong());
+            ui.set_min_height(24.0);
+            theme::section_title(ui, p, &tr("Log"));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui
-                    .add_enabled(!w.log.is_empty() && !w.busy, egui::Button::new(tr("Clear")))
-                    .clicked()
-                {
-                    w.log.clear();
-                }
+                ui.add_enabled_ui(!w.log.is_empty() && !w.busy, |ui| {
+                    if theme::dark_button(ui, p, &tr("Clear"), egui::vec2(68.0, 24.0)).clicked() {
+                        clear = true;
+                    }
+                });
             });
         });
+        ui.add_space(6.0);
         // Fixed height so the log never pushes the page around when the
         // window is resized or a long batch runs.
-        let height = 88.0;
-        // Virtualised rows: a 4 GB library can produce thousands of log lines,
-        // and laying them all out every frame froze the window.
-        let rows = w.log.len().max(1);
-        egui::ScrollArea::vertical()
-            .id_salt("mkc_log")
-            .max_height(height)
-            .min_scrolled_height(height)
-            .auto_shrink([false, false])
-            .stick_to_bottom(true)
-            .show_rows(ui, 16.0, rows, |ui, range| {
-                if w.log.is_empty() {
-                    ui.label(
-                        RichText::new(tr("Ready when you are."))
-                            .size(11.0)
-                            .color(DIM),
-                    );
-                    return;
-                }
-                for line in &w.log[range] {
-                    ui.add(
-                        egui::Label::new(
-                            RichText::new(&line.text)
-                                .monospace()
-                                .size(10.5)
-                                .color(if line.error { ERROR } else { SUCCESS }),
+        let height = 80.0;
+        theme::input_frame(ui, p, |ui| {
+            // Virtualised rows: a 4 GB library can produce thousands of log lines,
+            // and laying them all out every frame froze the window.
+            let rows = w.log.len().max(1);
+            egui::ScrollArea::vertical()
+                .id_salt("mkc_log")
+                .max_height(height)
+                .min_scrolled_height(height)
+                .auto_shrink([false, false])
+                .stick_to_bottom(true)
+                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
+                .show_rows(ui, 16.0, rows, |ui, range| {
+                    if w.log.is_empty() {
+                        ui.label(
+                            RichText::new(tr("Ready when you are."))
+                                .size(11.0)
+                                .color(p.muted),
+                        );
+                        return;
+                    }
+                    for line in &w.log[range] {
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(&line.text)
+                                    .monospace()
+                                    .size(10.5)
+                                    .color(if line.error { p.error } else { p.success }),
+                            )
+                            .truncate(),
                         )
-                        .truncate(),
-                    )
-                    .on_hover_text(&line.text);
-                }
-            });
+                        .on_hover_text(&line.text);
+                    }
+                });
+        });
     });
+    if clear {
+        w.log.clear();
+    }
+    ui.add_space(8.0);
 
     ui.label(
         RichText::new(match w.target {
@@ -597,40 +602,21 @@ pub fn mkc_window_ui(ui: &mut egui::Ui, w: &mut MkcWindow) {
             ConvertTarget::Cbk => "CBK v1  ·  MIDI + LYR + CUR in one file",
         })
         .size(10.0)
-        .color(DIM),
+        .color(p.muted),
     );
 }
 
-fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
-    egui::Frame::NONE
-        .fill(Color32::from_gray(17))
-        .stroke(egui::Stroke::new(1.0, Color32::from_gray(52)))
-        .corner_radius(egui::CornerRadius::same(10))
-        .inner_margin(egui::Margin::symmetric(14, 12))
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            add(ui);
-        });
-}
-
-fn path_field(ui: &mut egui::Ui, path: Option<&Path>, placeholder: &str) {
-    let (text, color) = match path {
-        Some(path) => (path.display().to_string(), FG),
-        None => (placeholder.to_owned(), DIM),
+fn path_field(ui: &mut egui::Ui, p: &theme::Palette, path: Option<&Path>, placeholder: &str) {
+    let (text, is_placeholder) = match path {
+        Some(path) => (path.display().to_string(), false),
+        None => (placeholder.to_owned(), true),
     };
-    let full = text.clone();
-    egui::Frame::NONE
-        .fill(Color32::from_gray(11))
-        .stroke(egui::Stroke::new(1.0, Color32::from_gray(48)))
-        .corner_radius(egui::CornerRadius::same(6))
-        .inner_margin(egui::Margin::symmetric(10, 7))
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(RichText::new(text).monospace().size(11.0).color(color))
-                .on_hover_text(full);
-        });
+    let width = ui.available_width();
+    let response = theme::path_box(ui, p, width, &text, is_placeholder);
+    if !is_placeholder {
+        response.on_hover_text(text);
+    }
 }
-
 struct MkcApp {
     window: MkcWindow,
 }
@@ -647,11 +633,16 @@ impl eframe::App for MkcApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.window.poll();
-        ui.painter()
-            .rect_filled(ui.max_rect(), 0.0, Color32::from_rgb(8, 8, 8));
+        let p = &theme::MKC;
+        theme::apply_theme(ui, p);
+        ui.painter().rect_filled(ui.max_rect(), 0.0, p.bg);
         egui::Frame::NONE
             .inner_margin(egui::Margin::symmetric(20, 18))
-            .show(ui, |ui| mkc_window_ui(ui, &mut self.window));
+            .show(ui, |ui| {
+                egui::ScrollArea::vertical()
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| mkc_window_ui(ui, &mut self.window));
+            });
         self.window.handle_intents(&ctx);
         if self.window.busy {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
@@ -772,21 +763,8 @@ fn install_fonts(ctx: &egui::Context) {
 }
 
 fn install_style(ctx: &egui::Context) {
+    theme::install_style(ctx, &theme::MKC);
     ctx.all_styles_mut(|style| {
-        style.visuals = egui::Visuals::dark();
-        style.visuals.panel_fill = Color32::from_rgb(8, 8, 8);
-        style.visuals.window_fill = Color32::from_rgb(12, 12, 12);
-        style.visuals.faint_bg_color = Color32::from_gray(22);
-        style.visuals.extreme_bg_color = Color32::from_gray(8);
-        style.visuals.widgets.inactive.bg_fill = Color32::from_gray(26);
-        style.visuals.widgets.inactive.weak_bg_fill = Color32::from_gray(26);
-        style.visuals.widgets.hovered.bg_fill = Color32::from_gray(42);
-        style.visuals.widgets.hovered.weak_bg_fill = Color32::from_gray(42);
-        style.visuals.widgets.active.bg_fill = Color32::from_gray(54);
-        style.visuals.widgets.active.weak_bg_fill = Color32::from_gray(54);
-        style.visuals.selection.bg_fill = Color32::from_rgba_unmultiplied(64, 148, 255, 96);
-        style.visuals.selection.stroke = egui::Stroke::new(1.0, ACCENT);
-        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
         style.text_styles.insert(
             egui::TextStyle::Body,
             egui::FontId::new(13.0, egui::FontFamily::Proportional),
@@ -977,5 +955,47 @@ mod tests {
         assert!(window.error.is_none(), "{:?}", window.error);
 
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn mkc_page_renders_with_theme() {
+        let ctx = egui::Context::default();
+        let mut raw = egui::RawInput::default();
+        raw.screen_rect = Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO,
+            egui::vec2(800.0, 640.0),
+        ));
+        let dir =
+            std::env::temp_dir().join(format!("dontreecrab-mkc-gui-render-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut window = MkcWindow::default();
+        window.set_input(dir.clone());
+        window.set_output(PathBuf::from(r"C:\Songs\out"));
+        window.busy = true;
+        window.progress = 0.42;
+        window.log.push(LogLine {
+            text: "demo.mid  →  MKC/demo.mkc (1234 bytes)".to_owned(),
+            error: false,
+        });
+        let mut output = ctx.run_ui(raw, |ui| {
+            egui::CentralPanel::default()
+                .frame(
+                    egui::Frame::NONE
+                        .fill(theme::MKC.bg)
+                        .inner_margin(egui::Margin::symmetric(20, 18)),
+                )
+                .show(ui, |ui| mkc_window_ui(ui, &mut window));
+        });
+        assert!(!output.shapes.is_empty());
+        for clipped in &output.shapes {
+            let rect = clipped.shape.visual_bounding_rect();
+            assert!(
+                !rect.is_finite()
+                    || (rect.left() >= -1.0 && rect.right() <= 801.0 && rect.bottom() <= 641.0),
+                "MKC page overflows: {rect:?}"
+            );
+        }
+        output.textures_delta.clear();
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

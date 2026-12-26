@@ -90,6 +90,9 @@ pub fn load(path: &Path, opts: &LoadOptions) -> Result<Song> {
     if extension == "mp3" || opts.format == Some(SourceFormat::Mp3) {
         return crate::mp3::load_song(path);
     }
+    if extension == "mp4" || opts.format == Some(SourceFormat::Mp4) {
+        return crate::mp4::load_song(path);
+    }
     if extension == "cbk" || opts.format == Some(SourceFormat::Cbk) {
         return load_cbk(path, opts);
     }

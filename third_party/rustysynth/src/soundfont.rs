@@ -12,6 +12,36 @@ use crate::soundfont_info::SoundFontInfo;
 use crate::soundfont_parameters::SoundFontParameters;
 use crate::soundfont_sampledata::SoundFontSampleData;
 
+/// Measured SoundFont preset characteristics used by Auto Mix.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct SoundFontPresetStats {
+    pub bank: i32,
+    pub program: i32,
+    pub peak: f32,
+    pub rms: f32,
+    pub low: f32,
+    pub mid: f32,
+    pub high: f32,
+}
+
+/// Measured SoundFont drum-key characteristics used by Auto Mix.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct SoundFontDrumStats {
+    pub peak: f32,
+    pub rms: f32,
+    pub low: f32,
+    pub mid: f32,
+    pub high: f32,
+}
+
+/// Result of analyzing a SoundFont on demand (outside the audio callback).
+#[derive(Clone, Debug, Default)]
+pub struct SoundFontAnalysis {
+    pub presets: Vec<SoundFontPresetStats>,
+    /// One entry per MIDI drum key (0..128).
+    pub drums: Vec<SoundFontDrumStats>,
+}
+
 /// Reperesents a SoundFont.
 #[derive(Debug)]
 #[non_exhaustive]
@@ -208,6 +238,186 @@ impl SoundFont {
     /// Gets the instruments of the SoundFont.
     pub fn get_instruments(&self) -> &[Instrument] {
         &self.instruments[..]
+    }
+
+    /// Measures every instrument once and aggregates per-preset and per-drum
+    /// peak/RMS plus a rough low/mid/high spectral balance. This runs on the
+    /// caller's thread (Auto Mix runs it on a worker), never on the audio
+    /// callback.
+    pub fn analyze(&self) -> SoundFontAnalysis {
+        #[derive(Clone, Copy, Default)]
+        struct InstrumentStats {
+            peak: f32,
+            rms: f32,
+            low: f32,
+            mid: f32,
+            high: f32,
+        }
+        let mut instrument_stats = vec![InstrumentStats::default(); self.instruments.len()];
+        let workers = std::thread::available_parallelism()
+            .map(|count| count.get())
+            .unwrap_or(1)
+            .clamp(1, 8)
+            .min(self.instruments.len().max(1));
+        let chunk = self.instruments.len().div_ceil(workers).max(1);
+        let instruments = &self.instruments;
+        let wave_data = &self.wave_data;
+        std::thread::scope(|scope| {
+            for (instrument_chunk, stats_chunk) in instruments
+                .chunks(chunk)
+                .zip(instrument_stats.chunks_mut(chunk))
+            {
+                scope.spawn(move || {
+                    for (instrument, slot) in instrument_chunk.iter().zip(stats_chunk.iter_mut()) {
+                        let mut peak = 0.0_f32;
+                        let mut rms = 0.0_f32;
+                        let mut low_acc = 0.0_f64;
+                        let mut mid_acc = 0.0_f64;
+                        let mut high_acc = 0.0_f64;
+                        let mut weight_acc = 0.0_f64;
+                        for region in &instrument.regions {
+                            let start = region.get_sample_start().max(0) as usize;
+                            let end =
+                                region.get_sample_end().max(0).min(wave_data.len() as i32) as usize;
+                            if start >= end {
+                                continue;
+                            }
+                            let samples = &wave_data[start..end];
+                            let mut sum_sq = 0.0_f64;
+                            let mut crossings = 0_u64;
+                            let mut previous = samples[0];
+                            for &raw in samples {
+                                let value = f32::from(raw) / 32768.0;
+                                peak = peak.max(value.abs());
+                                sum_sq += (value as f64) * (value as f64);
+                                if (raw >= 0) != (previous >= 0) {
+                                    crossings += 1;
+                                }
+                                previous = raw;
+                            }
+                            let count = samples.len().max(1) as f64;
+                            let region_rms = (sum_sq / count).sqrt() as f32;
+                            let sample_rate = f64::from(region.sample_sample_rate.max(1));
+                            let zcr_hz = crossings as f64 * sample_rate / (2.0 * count);
+                            let t = if zcr_hz > 60.0 {
+                                ((zcr_hz / 60.0).log2() / (8000.0_f64 / 60.0).log2())
+                                    .clamp(0.0, 1.0)
+                            } else {
+                                0.0
+                            };
+                            let low = (1.0 - t) * (1.0 - t);
+                            let high = t * t;
+                            let mid = (1.0 - low - high).max(0.0);
+                            let weight = count * f64::from(region_rms.max(1e-4));
+                            rms = rms.max(region_rms);
+                            low_acc += low * weight;
+                            mid_acc += mid * weight;
+                            high_acc += high * weight;
+                            weight_acc += weight;
+                        }
+                        if weight_acc > 0.0 {
+                            low_acc /= weight_acc;
+                            mid_acc /= weight_acc;
+                            high_acc /= weight_acc;
+                        }
+                        *slot = InstrumentStats {
+                            peak,
+                            rms,
+                            low: low_acc as f32,
+                            mid: mid_acc as f32,
+                            high: high_acc as f32,
+                        };
+                    }
+                });
+            }
+        });
+
+        let mut presets = Vec::with_capacity(self.presets.len());
+        for preset in &self.presets {
+            let mut peak = 0.0_f32;
+            let mut rms = 0.0_f32;
+            let mut low_acc = 0.0_f64;
+            let mut mid_acc = 0.0_f64;
+            let mut high_acc = 0.0_f64;
+            let mut weight_acc = 0.0_f64;
+            for region in &preset.regions {
+                let Some(stats) = instrument_stats.get(region.get_instrument_id()) else {
+                    continue;
+                };
+                if stats.peak <= 0.0 {
+                    continue;
+                }
+                let weight = f64::from(stats.rms.max(1e-4));
+                peak = peak.max(stats.peak);
+                rms = rms.max(stats.rms);
+                low_acc += f64::from(stats.low) * weight;
+                mid_acc += f64::from(stats.mid) * weight;
+                high_acc += f64::from(stats.high) * weight;
+                weight_acc += weight;
+            }
+            if weight_acc > 0.0 {
+                low_acc /= weight_acc;
+                mid_acc /= weight_acc;
+                high_acc /= weight_acc;
+            }
+            presets.push(SoundFontPresetStats {
+                bank: preset.get_bank_number(),
+                program: preset.get_patch_number(),
+                peak,
+                rms,
+                low: low_acc as f32,
+                mid: mid_acc as f32,
+                high: high_acc as f32,
+            });
+        }
+
+        let mut drums = vec![SoundFontDrumStats::default(); 128];
+        for (key, slot) in drums.iter_mut().enumerate() {
+            let key_i = key as i32;
+            let mut peak = 0.0_f32;
+            let mut rms = 0.0_f32;
+            let mut low_acc = 0.0_f64;
+            let mut mid_acc = 0.0_f64;
+            let mut high_acc = 0.0_f64;
+            let mut weight_acc = 0.0_f64;
+            for preset in &self.presets {
+                if preset.get_bank_number() < 128 {
+                    continue;
+                }
+                for region in &preset.regions {
+                    if key_i < region.get_key_range_start() || key_i > region.get_key_range_end() {
+                        continue;
+                    }
+                    let Some(stats) = instrument_stats.get(region.get_instrument_id()) else {
+                        continue;
+                    };
+                    if stats.peak <= 0.0 {
+                        continue;
+                    }
+                    let weight = f64::from(stats.rms.max(1e-4));
+                    peak = peak.max(stats.peak);
+                    rms = rms.max(stats.rms);
+                    low_acc += f64::from(stats.low) * weight;
+                    mid_acc += f64::from(stats.mid) * weight;
+                    high_acc += f64::from(stats.high) * weight;
+                    weight_acc += weight;
+                }
+            }
+            if weight_acc > 0.0 {
+                low_acc /= weight_acc;
+                mid_acc /= weight_acc;
+                high_acc /= weight_acc;
+            }
+            *slot = SoundFontDrumStats {
+                peak,
+                rms,
+                low: low_acc as f32,
+                mid: mid_acc as f32,
+                high: high_acc as f32,
+            };
+        }
+
+        SoundFontAnalysis { presets, drums }
     }
 }
 

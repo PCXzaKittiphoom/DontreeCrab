@@ -21,6 +21,7 @@
 
 pub mod audio;
 pub mod cbk;
+pub mod channel_preset;
 pub mod chord_detect;
 pub mod chord_write;
 pub mod chords;
@@ -36,13 +37,16 @@ pub mod midi;
 pub mod midi_write;
 pub mod mkc;
 pub mod mkg;
+pub mod mkp;
 pub mod model;
 pub mod mp3;
+pub mod mp4;
 pub mod native_dialog;
 pub mod ncn;
 pub mod playlist;
 #[cfg(windows)]
 pub mod plugin_scan;
+pub mod rhythm;
 pub mod script;
 pub mod settings;
 pub mod soundfont;

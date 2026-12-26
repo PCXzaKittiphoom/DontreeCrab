@@ -32,6 +32,10 @@ pub const MIXER_SEND_COUNT: usize = 4;
 /// Number of routable hardware output line groups (master excluded).
 pub const MIXER_OUTPUT_LINES: usize = 8;
 
+/// Number of mono channels in each direct output line group (7.1 surround:
+/// FL, FR, FC, LFE/SW, RL, RR, SL, SR).
+pub const MIXER_OUTPUT_CHANNELS: usize = 8;
+
 /// Channel strip that receives the metronome notes. It sits right after the
 /// song strips; keep it in sync with `MIXER_STRIPS` in the player.
 pub const MIXER_METRONOME_STRIP: usize = 37;
@@ -43,9 +47,13 @@ pub const MIXER_MKG_STRIP: usize = 38;
 /// Channel strip that receives decoded MP3 audio.
 pub const MIXER_MP3_STRIP: usize = 39;
 
-/// Channel strip that receives one-shot sound effects. It is the last utility
-/// channel strip.
+/// Channel strip that receives one-shot sound effects.
 pub const MIXER_SFX_STRIP: usize = 40;
+
+/// Channel strip that receives decoded MP4 audio. It is appended after
+/// the GTMID layers so every historical strip index stays unchanged; the
+/// player's mixer displays it after the MP3 strip.
+pub const MIXER_MP4_STRIP: usize = 60;
 
 /// First channel strip used by the 16 VSTi instruments.
 pub const MIXER_VSTI_STRIP_BASE: usize = 41;
@@ -71,6 +79,52 @@ fn pan_gains(pan: f32) -> (f32, f32) {
         (1.0 - pan.max(0.0)).clamp(0.0, 1.0),
         (1.0 + pan.min(0.0)).clamp(0.0, 1.0),
     )
+}
+
+/// Output channel pair for a placement mode. `None` as the second channel
+/// means both stereo sides are folded to mono on the first channel.
+fn output_mode_channels(mode: u8) -> (usize, Option<usize>) {
+    match mode {
+        0 => (0, Some(1)), // Stereo Front (FL+FR)
+        1 => (0, None),    // Mono Front Left (FL)
+        2 => (1, None),    // Mono Front Right (FR)
+        3 => (4, Some(5)), // Stereo Rear (RL+RR)
+        4 => (4, None),    // Mono Rear Left (RL)
+        5 => (5, None),    // Mono Rear Right (RR)
+        6 => (2, Some(3)), // Stereo Center/Sub (FC+SW)
+        7 => (2, None),    // Mono Center (FC)
+        8 => (3, None),    // Mono Subwoofer (SW)
+        9 => (6, Some(7)), // Stereo Side (SL+SR)
+        10 => (6, None),   // Mono Side Left (SL)
+        11 => (7, None),   // Mono Side Right (SR)
+        _ => (0, Some(1)),
+    }
+}
+
+/// Adds one post-insert stereo signal to a direct output line group.
+fn mix_output_line(
+    output: &mut [f32],
+    block_size: usize,
+    line: usize,
+    mode: u8,
+    left: &[f32],
+    right: &[f32],
+) {
+    let (first, second) = output_mode_channels(mode);
+    let base = line * MIXER_OUTPUT_CHANNELS;
+    if let Some(second) = second {
+        let first_offset = (base + first) * block_size;
+        let second_offset = (base + second) * block_size;
+        for index in 0..block_size {
+            output[first_offset + index] += left[index];
+            output[second_offset + index] += right[index];
+        }
+    } else {
+        let offset = (base + first) * block_size;
+        for index in 0..block_size {
+            output[offset + index] += 0.5 * (left[index] + right[index]);
+        }
+    }
 }
 
 /// Clamps bus routes to the valid range and breaks any routing cycle.
@@ -272,9 +326,9 @@ pub struct Synthesizer {
     output_send_modes: [u8; MIXER_SEND_COUNT],
     /// Number of active line groups (0 = everything on master).
     output_line_count: usize,
-    /// Stereo signal for each line group, after the channel insert chain.
-    output_line_left: Vec<f32>,
-    output_line_right: Vec<f32>,
+    /// Planar 8-channel signal for each line group, after the channel insert
+    /// chain. Layout: `(line * MIXER_OUTPUT_CHANNELS + channel) * block_size`.
+    output_line_data: Vec<f32>,
 
     channels: Vec<Channel>,
 
@@ -298,6 +352,16 @@ pub struct Synthesizer {
     metronome_notes: [bool; 128],
     /// Linear gain for each mixer strip.
     mixer_gains: [f32; MIXER_STRIP_COUNT],
+    /// Last rendered mixer values used to ramp gain and pan changes
+    /// click-free across one block (solo, mute, faders, bus/send changes).
+    mixer_gains_prev: [f32; MIXER_STRIP_COUNT],
+    mixer_bus_gains_prev: [f32; MIXER_BUS_COUNT],
+    mixer_send_volumes_prev: [f32; MIXER_SEND_COUNT],
+    mixer_bus_pans_prev: [f32; MIXER_BUS_COUNT],
+    mixer_send_pans_prev: [f32; MIXER_SEND_COUNT],
+    master_gain_prev: f32,
+    master_pan_prev: f32,
+    mixer_ramp_primed: bool,
     /// Per-note drum detune in semitones (indexed by MIDI key).
     drum_tuning: [f32; 128],
     /// Apply the SoundFont's Auto Balance gains to new voices.
@@ -331,6 +395,8 @@ pub struct Synthesizer {
     /// Decoded MP3 frames waiting for the next render blocks.
     external_left: Vec<f32>,
     external_right: Vec<f32>,
+    /// Target mixer strip for the queued external audio (MP3 or MP4).
+    external_strip: usize,
     /// Decoded MKG Ogg frames waiting for the next render blocks.
     mkg_left: Vec<f32>,
     mkg_right: Vec<f32>,
@@ -449,8 +515,10 @@ impl Synthesizer {
             output_send_lines: [0; MIXER_SEND_COUNT],
             output_send_modes: [0; MIXER_SEND_COUNT],
             output_line_count: 0,
-            output_line_left: vec![0.0; settings.block_size * MIXER_OUTPUT_LINES],
-            output_line_right: vec![0.0; settings.block_size * MIXER_OUTPUT_LINES],
+            output_line_data: vec![
+                0.0;
+                settings.block_size * MIXER_OUTPUT_LINES * MIXER_OUTPUT_CHANNELS
+            ],
             channels,
             voices,
             block_left,
@@ -462,6 +530,14 @@ impl Synthesizer {
             mixer_drum_strip: [u8::MAX; 128],
             metronome_notes: [false; 128],
             mixer_gains: [1.0; MIXER_STRIP_COUNT],
+            mixer_gains_prev: [1.0; MIXER_STRIP_COUNT],
+            mixer_bus_gains_prev: [1.0; MIXER_BUS_COUNT],
+            mixer_send_volumes_prev: [1.0; MIXER_SEND_COUNT],
+            mixer_bus_pans_prev: [0.0; MIXER_BUS_COUNT],
+            mixer_send_pans_prev: [0.0; MIXER_SEND_COUNT],
+            master_gain_prev: 0.5,
+            master_pan_prev: 0.0,
+            mixer_ramp_primed: false,
             drum_tuning: [0.0; 128],
             auto_balance: false,
             mixer_buses: [0; MIXER_STRIP_COUNT],
@@ -488,6 +564,7 @@ impl Synthesizer {
             instruments: std::array::from_fn(|_| InstrumentSlot::default()),
             external_left: Vec::new(),
             external_right: Vec::new(),
+            external_strip: MIXER_MP3_STRIP,
             mkg_left: Vec::new(),
             mkg_right: Vec::new(),
             gtmid_left: std::array::from_fn(|_| Vec::new()),
@@ -589,8 +666,11 @@ impl Synthesizer {
 
     /// Routes mixer strips, Insert buses and effect send returns to hardware
     /// output devices. `0` means the master mix; `1..=line_count` selects one
-    /// of the direct device buses. Modes are 0 = stereo, 1 = mono left,
-    /// 2 = mono right. Extra entries in the slices are ignored.
+    /// of the direct device buses. Modes are 0 = stereo front, 1 = mono front
+    /// left, 2 = mono front right, 3 = stereo rear, 4 = mono rear left,
+    /// 5 = mono rear right, 6 = stereo centre/sub, 7 = mono centre,
+    /// 8 = mono subwoofer, 9 = stereo side, 10 = mono side left, 11 = mono
+    /// side right. Extra entries in the slices are ignored.
     pub fn set_output_routing(
         &mut self,
         strip_lines: &[u8],
@@ -604,7 +684,7 @@ impl Synthesizer {
         let line_count = line_count.min(MIXER_OUTPUT_LINES) as u8;
         self.output_line_count = line_count as usize;
         let clamp = |value: u8| value.min(line_count);
-        let mode = |value: Option<&u8>| value.copied().unwrap_or(0).min(2);
+        let mode = |value: Option<&u8>| value.copied().unwrap_or(0).min(11);
         self.output_strip_lines =
             std::array::from_fn(|index| strip_lines.get(index).copied().map(clamp).unwrap_or(0));
         self.output_strip_modes = std::array::from_fn(|index| mode(strip_modes.get(index)));
@@ -914,20 +994,21 @@ impl Synthesizer {
     ///
     /// The output buffers for the left and right must be the same length.
     pub fn render(&mut self, left: &mut [f32], right: &mut [f32]) {
-        self.render_with_lines(left, right, &mut [], &mut []);
+        self.render_with_lines(left, right, &mut []);
     }
 
     /// Renders the master stereo mix and the direct line groups.
     ///
-    /// `line_left` and `line_right` are flat, group-major buffers with
-    /// `output_line_count() * left.len()` values. Passing empty slices renders
-    /// the line groups internally but does not copy them out.
+    /// `line_data` is a flat, group-major buffer of planarly packed 8-channel
+    /// frames with `output_line_count() * MIXER_OUTPUT_CHANNELS * left.len()`
+    /// values. Layout: `(line * MIXER_OUTPUT_CHANNELS + channel) * left.len()
+    /// + frame`. Passing an empty slice renders the line groups internally but
+    /// does not copy them out.
     pub fn render_with_lines(
         &mut self,
         left: &mut [f32],
         right: &mut [f32],
-        line_left: &mut [f32],
-        line_right: &mut [f32],
+        line_data: &mut [f32],
     ) {
         if left.len() != right.len() {
             panic!("The output buffers for the left and right must be the same length.");
@@ -935,8 +1016,8 @@ impl Synthesizer {
 
         let left_length = left.len();
         let line_count = self.output_line_count.min(MIXER_OUTPUT_LINES);
-        let line_length = left_length * line_count;
-        let copy_lines = line_left.len() >= line_length && line_right.len() >= line_length;
+        let line_length = left_length * MIXER_OUTPUT_CHANNELS;
+        let copy_lines = line_data.len() >= line_length * line_count;
 
         let mut wrote = 0;
         while wrote < left_length {
@@ -955,12 +1036,13 @@ impl Synthesizer {
             }
             if copy_lines {
                 for line in 0..line_count {
-                    let src = line * self.block_size + self.block_read;
-                    let dst = line * left_length + wrote;
-                    line_left[dst..dst + rem]
-                        .copy_from_slice(&self.output_line_left[src..src + rem]);
-                    line_right[dst..dst + rem]
-                        .copy_from_slice(&self.output_line_right[src..src + rem]);
+                    for channel in 0..MIXER_OUTPUT_CHANNELS {
+                        let src = ((line * MIXER_OUTPUT_CHANNELS + channel) * self.block_size)
+                            + self.block_read;
+                        let dst = (line * MIXER_OUTPUT_CHANNELS + channel) * left_length + wrote;
+                        line_data[dst..dst + rem]
+                            .copy_from_slice(&self.output_line_data[src..src + rem]);
+                    }
                 }
             }
 
@@ -979,8 +1061,7 @@ impl Synthesizer {
 
         self.block_left.fill(0_f32);
         self.block_right.fill(0_f32);
-        self.output_line_left.fill(0_f32);
-        self.output_line_right.fill(0_f32);
+        self.output_line_data.fill(0_f32);
         self.bypass_left.fill(0_f32);
         self.bypass_right.fill(0_f32);
         self.bus_left.fill(0_f32);
@@ -990,20 +1071,35 @@ impl Synthesizer {
         self.strip_left.fill(0_f32);
         self.strip_right.fill(0_f32);
         self.strip_active = [false; MIXER_STRIP_COUNT];
+        if !self.mixer_ramp_primed {
+            self.mixer_gains_prev = self.mixer_gains;
+            self.mixer_bus_gains_prev = self.mixer_bus_gains;
+            self.mixer_send_volumes_prev = self.mixer_send_volumes;
+            self.mixer_bus_pans_prev = self.mixer_bus_pans;
+            self.mixer_send_pans_prev = self.mixer_send_pans;
+            self.master_gain_prev = if self.master_mute {
+                0.0
+            } else {
+                self.master_volume
+            };
+            self.master_pan_prev = self.master_pan;
+            self.mixer_ramp_primed = true;
+        }
 
-        // Decoded MP3 audio enters its own strip before the fader, EQ,
-        // sends and bus routing are applied, so it behaves like an
-        // instrument channel and reaches the master EQ/spectrum too.
+        // Decoded audio enters its own strip before the fader, EQ, sends and
+        // bus routing are applied, so it behaves like an instrument channel
+        // and reaches the master EQ/spectrum too.
         let external = self.external_left.len().min(self.block_size);
         if external > 0 {
-            let offset = MIXER_MP3_STRIP * self.block_size;
+            let strip = self.external_strip.min(MIXER_STRIP_COUNT - 1);
+            let offset = strip * self.block_size;
             self.strip_left[offset..offset + external]
                 .copy_from_slice(&self.external_left[..external]);
             self.strip_right[offset..offset + external]
                 .copy_from_slice(&self.external_right[..external]);
             self.external_left.drain(..external);
             self.external_right.drain(..external);
-            self.strip_active[MIXER_MP3_STRIP] = true;
+            self.strip_active[strip] = true;
         }
 
         // MKG full-mix audio has its own strip so it can be mixed separately
@@ -1188,9 +1284,12 @@ impl Synthesizer {
 
         // Sanitize the bus graph for this block. The setter already does it,
         // but a defensive copy keeps a malformed route from looping.
+        // Fixed-size storage keeps render_block allocation-free on the audio
+        // thread (this runs every 256 frames).
         let mut bus_routes = self.mixer_bus_routes;
         sanitize_bus_routes(&mut bus_routes);
-        let mut children: [Vec<usize>; MIXER_BUS_COUNT] = std::array::from_fn(|_| Vec::new());
+        let mut children = [[0usize; MIXER_BUS_COUNT]; MIXER_BUS_COUNT];
+        let mut child_count = [0usize; MIXER_BUS_COUNT];
         let mut bus_used = [false; MIXER_BUS_COUNT];
         for strip in 0..MIXER_STRIP_COUNT {
             let route = self.mixer_buses[strip] as usize;
@@ -1201,42 +1300,60 @@ impl Synthesizer {
         for bus in 0..MIXER_BUS_COUNT {
             let target = bus_routes[bus] as usize;
             if (1..=MIXER_BUS_COUNT).contains(&target) {
-                children[target - 1].push(bus);
+                let parent = target - 1;
+                let count = child_count[parent];
+                if count < MIXER_BUS_COUNT {
+                    children[parent][count] = bus;
+                    child_count[parent] = count + 1;
+                }
             }
         }
 
         // A bus that feeds another bus must be rendered first.
         fn visit_bus(
             bus: usize,
-            children: &[Vec<usize>; MIXER_BUS_COUNT],
+            children: &[[usize; MIXER_BUS_COUNT]; MIXER_BUS_COUNT],
+            child_count: &[usize; MIXER_BUS_COUNT],
             visited: &mut [bool; MIXER_BUS_COUNT],
-            order: &mut Vec<usize>,
+            order: &mut [usize; MIXER_BUS_COUNT],
+            order_len: &mut usize,
         ) {
             if visited[bus] {
                 return;
             }
             visited[bus] = true;
-            for &child in &children[bus] {
-                visit_bus(child, children, visited, order);
+            for &child in &children[bus][..child_count[bus]] {
+                visit_bus(child, children, child_count, visited, order, order_len);
             }
-            order.push(bus);
+            if *order_len < MIXER_BUS_COUNT {
+                order[*order_len] = bus;
+                *order_len += 1;
+            }
         }
         let mut visited = [false; MIXER_BUS_COUNT];
-        let mut bus_order = Vec::with_capacity(MIXER_BUS_COUNT);
+        let mut bus_order = [0usize; MIXER_BUS_COUNT];
+        let mut bus_order_len = 0usize;
         for bus in 0..MIXER_BUS_COUNT {
-            visit_bus(bus, &children, &mut visited, &mut bus_order);
+            visit_bus(
+                bus,
+                &children,
+                &child_count,
+                &mut visited,
+                &mut bus_order,
+                &mut bus_order_len,
+            );
         }
 
         let mut bus_input_latency = [0usize; MIXER_BUS_COUNT];
         let mut bus_output_latency = [0usize; MIXER_BUS_COUNT];
-        for &bus in &bus_order {
+        for &bus in &bus_order[..bus_order_len] {
             let mut input = 0usize;
             for strip in 0..MIXER_STRIP_COUNT {
                 if self.mixer_buses[strip] as usize == bus + 1 {
                     input = input.max(strip_latency[strip]);
                 }
             }
-            for &child in &children[bus] {
+            for &child in &children[bus][..child_count[bus]] {
                 if bus_used[child] {
                     bus_used[bus] = true;
                     input = input.max(bus_output_latency[child]);
@@ -1383,8 +1500,11 @@ impl Synthesizer {
                 continue;
             }
             let offset = source * self.block_size;
-            let gain = self.mixer_gains[source];
+            let gain_start = self.mixer_gains_prev[source];
+            let gain_end = self.mixer_gains[source];
+            let gain_step = (gain_end - gain_start) * self.inverse_block_size;
             for index in 0..self.block_size {
+                let gain = gain_start + gain_step * (index + 1) as f32;
                 self.sidechain_detectors[offset + index] = (self.strip_left[offset + index]
                     + self.strip_right[offset + index])
                     * 0.5
@@ -1421,14 +1541,24 @@ impl Synthesizer {
             }
             let offset = strip * self.block_size;
             let end = offset + self.block_size;
-            let gain = self.mixer_gains[strip];
+            let gain_start = self.mixer_gains_prev[strip];
+            let gain_end = self.mixer_gains[strip];
+            let gain_step = (gain_end - gain_start) * self.inverse_block_size;
             let bus = self.mixer_buses[strip];
             let levels = self.mixer_strip_sends[strip];
             let left = &mut self.strip_left[offset..end];
             let right = &mut self.strip_right[offset..end];
-            for index in 0..self.block_size {
-                left[index] *= gain;
-                right[index] *= gain;
+            if (gain_end - gain_start).abs() < 1e-6 {
+                for index in 0..self.block_size {
+                    left[index] *= gain_end;
+                    right[index] *= gain_end;
+                }
+            } else {
+                for index in 0..self.block_size {
+                    let gain = gain_start + gain_step * (index + 1) as f32;
+                    left[index] *= gain;
+                    right[index] *= gain;
+                }
             }
             let sidechain_source = self.strip_fx[strip].sidechain_source();
             let sidechain = sidechain_source.and_then(|source| {
@@ -1476,28 +1606,15 @@ impl Synthesizer {
                 self.strip_master_delay[strip].process(&mut self.pdc_left, &mut self.pdc_right);
                 let line = self.output_strip_lines[strip] as usize;
                 if line > 0 && line <= self.output_line_count {
-                    let line_offset = (line - 1) * self.block_size;
-                    let target_left =
-                        &mut self.output_line_left[line_offset..line_offset + self.block_size];
-                    let target_right =
-                        &mut self.output_line_right[line_offset..line_offset + self.block_size];
                     let mode = self.output_strip_modes[strip];
-                    for index in 0..self.block_size {
-                        match mode {
-                            1 => {
-                                let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                                target_left[index] += mono;
-                            }
-                            2 => {
-                                let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                                target_right[index] += mono;
-                            }
-                            _ => {
-                                target_left[index] += self.pdc_left[index];
-                                target_right[index] += self.pdc_right[index];
-                            }
-                        }
-                    }
+                    mix_output_line(
+                        &mut self.output_line_data,
+                        self.block_size,
+                        line - 1,
+                        mode,
+                        &self.pdc_left,
+                        &self.pdc_right,
+                    );
                 } else {
                     for index in 0..self.block_size {
                         self.block_left[index] += self.pdc_left[index];
@@ -1534,7 +1651,7 @@ impl Synthesizer {
         }
 
         let mut bus_spectrum_ready = false;
-        for &bus in &bus_order {
+        for &bus in &bus_order[..bus_order_len] {
             let offset = bus * self.block_size;
             let end = offset + self.block_size;
             let sidechain_source = self.bus_fx[bus].sidechain_source();
@@ -1549,12 +1666,21 @@ impl Synthesizer {
                 &mut self.bus_right[offset..end],
                 sidechain,
             );
-            let gain = self.mixer_bus_gains[bus];
-            let (pan_left, pan_right) = pan_gains(self.mixer_bus_pans[bus]);
+            let gain_start = self.mixer_bus_gains_prev[bus];
+            let gain_end = self.mixer_bus_gains[bus];
+            let gain_step = (gain_end - gain_start) * self.inverse_block_size;
+            let (pan_start_l, pan_start_r) = pan_gains(self.mixer_bus_pans_prev[bus]);
+            let (pan_end_l, pan_end_r) = pan_gains(self.mixer_bus_pans[bus]);
+            let pan_step_l = (pan_end_l - pan_start_l) * self.inverse_block_size;
+            let pan_step_r = (pan_end_r - pan_start_r) * self.inverse_block_size;
             let mut peak = 0.0_f32;
             let mut peak_left = 0.0_f32;
             let mut peak_right = 0.0_f32;
             for index in 0..self.block_size {
+                let t = (index + 1) as f32;
+                let gain = gain_start + gain_step * t;
+                let pan_left = pan_start_l + pan_step_l * t;
+                let pan_right = pan_start_r + pan_step_r * t;
                 let left = self.bus_left[offset + index] * gain * pan_left;
                 let right = self.bus_right[offset + index] * gain * pan_right;
                 if spectrum_target == Some((1, bus)) {
@@ -1614,28 +1740,15 @@ impl Synthesizer {
                 self.bus_master_delay[bus].process(&mut self.pdc_left, &mut self.pdc_right);
                 let line = self.output_bus_lines[bus] as usize;
                 if line > 0 && line <= self.output_line_count {
-                    let line_offset = (line - 1) * self.block_size;
-                    let target_left =
-                        &mut self.output_line_left[line_offset..line_offset + self.block_size];
-                    let target_right =
-                        &mut self.output_line_right[line_offset..line_offset + self.block_size];
                     let mode = self.output_bus_modes[bus];
-                    for index in 0..self.block_size {
-                        match mode {
-                            1 => {
-                                let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                                target_left[index] += mono;
-                            }
-                            2 => {
-                                let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                                target_right[index] += mono;
-                            }
-                            _ => {
-                                target_left[index] += self.pdc_left[index];
-                                target_right[index] += self.pdc_right[index];
-                            }
-                        }
-                    }
+                    mix_output_line(
+                        &mut self.output_line_data,
+                        self.block_size,
+                        line - 1,
+                        mode,
+                        &self.pdc_left,
+                        &self.pdc_right,
+                    );
                 } else {
                     for index in 0..self.block_size {
                         self.block_left[index] += self.pdc_left[index];
@@ -1671,11 +1784,20 @@ impl Synthesizer {
                 &mut self.send_right[offset..end],
                 sidechain,
             );
-            let gain = self.mixer_send_volumes[send];
-            let (pan_left, pan_right) = pan_gains(self.mixer_send_pans[send]);
+            let gain_start = self.mixer_send_volumes_prev[send];
+            let gain_end = self.mixer_send_volumes[send];
+            let gain_step = (gain_end - gain_start) * self.inverse_block_size;
+            let (pan_start_l, pan_start_r) = pan_gains(self.mixer_send_pans_prev[send]);
+            let (pan_end_l, pan_end_r) = pan_gains(self.mixer_send_pans[send]);
+            let pan_step_l = (pan_end_l - pan_start_l) * self.inverse_block_size;
+            let pan_step_r = (pan_end_r - pan_start_r) * self.inverse_block_size;
             let is_spectrum_target = spectrum_target == Some((2, send));
             let mut peak = 0.0_f32;
             for index in 0..self.block_size {
+                let t = (index + 1) as f32;
+                let gain = gain_start + gain_step * t;
+                let pan_left = pan_start_l + pan_step_l * t;
+                let pan_right = pan_start_r + pan_step_r * t;
                 let left = self.send_left[offset + index] * gain * pan_left;
                 let right = self.send_right[offset + index] * gain * pan_right;
                 if is_spectrum_target {
@@ -1700,28 +1822,15 @@ impl Synthesizer {
             self.send_master_delay[send].process(&mut self.pdc_left, &mut self.pdc_right);
             let line = self.output_send_lines[send] as usize;
             if line > 0 && line <= self.output_line_count {
-                let line_offset = (line - 1) * self.block_size;
-                let target_left =
-                    &mut self.output_line_left[line_offset..line_offset + self.block_size];
-                let target_right =
-                    &mut self.output_line_right[line_offset..line_offset + self.block_size];
                 let mode = self.output_send_modes[send];
-                for index in 0..self.block_size {
-                    match mode {
-                        1 => {
-                            let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                            target_left[index] += mono;
-                        }
-                        2 => {
-                            let mono = 0.5 * (self.pdc_left[index] + self.pdc_right[index]);
-                            target_right[index] += mono;
-                        }
-                        _ => {
-                            target_left[index] += self.pdc_left[index];
-                            target_right[index] += self.pdc_right[index];
-                        }
-                    }
-                }
+                mix_output_line(
+                    &mut self.output_line_data,
+                    self.block_size,
+                    line - 1,
+                    mode,
+                    &self.pdc_left,
+                    &self.pdc_right,
+                );
             } else {
                 for index in 0..self.block_size {
                     self.block_left[index] += self.pdc_left[index];
@@ -1856,18 +1965,36 @@ impl Synthesizer {
         // Master insert chain, then the master pan, mute and fader.
         self.master_fx
             .process(&mut self.block_left[..], &mut self.block_right[..]);
-        let (pan_left, pan_right) = pan_gains(self.master_pan);
-        let gain = if self.master_mute {
+        let gain_end = if self.master_mute {
             0.0
         } else {
             self.master_volume
         };
-        for sample in self.block_left.iter_mut() {
+        let gain_start = self.master_gain_prev;
+        let gain_step = (gain_end - gain_start) * self.inverse_block_size;
+        let (pan_start_l, pan_start_r) = pan_gains(self.master_pan_prev);
+        let (pan_end_l, pan_end_r) = pan_gains(self.master_pan);
+        let pan_step_l = (pan_end_l - pan_start_l) * self.inverse_block_size;
+        let pan_step_r = (pan_end_r - pan_start_r) * self.inverse_block_size;
+        for (index, sample) in self.block_left.iter_mut().enumerate() {
+            let t = (index + 1) as f32;
+            let gain = gain_start + gain_step * t;
+            let pan_left = pan_start_l + pan_step_l * t;
             *sample *= gain * pan_left;
         }
-        for sample in self.block_right.iter_mut() {
+        for (index, sample) in self.block_right.iter_mut().enumerate() {
+            let t = (index + 1) as f32;
+            let gain = gain_start + gain_step * t;
+            let pan_right = pan_start_r + pan_step_r * t;
             *sample *= gain * pan_right;
         }
+        self.mixer_gains_prev = self.mixer_gains;
+        self.mixer_bus_gains_prev = self.mixer_bus_gains;
+        self.mixer_send_volumes_prev = self.mixer_send_volumes;
+        self.mixer_bus_pans_prev = self.mixer_bus_pans;
+        self.mixer_send_pans_prev = self.mixer_send_pans;
+        self.master_gain_prev = gain_end;
+        self.master_pan_prev = self.master_pan;
 
         // The master strip can feed the spectrum of its own EQ graph.
         if spectrum_target == Some((3, 0)) {
@@ -2071,9 +2198,6 @@ impl Synthesizer {
 
     /// Replaces the VST2 insert chain of one effect send.
     pub fn set_send_plugins(&mut self, send: usize, plugins: Vec<Arc<dyn InsertPlugin>>) {
-        for plugin in &plugins {
-            plugin.prepare(self.sample_rate as f32, self.block_size);
-        }
         if let Some(fx) = self.send_fx.get_mut(send) {
             fx.strip.plugins = plugins;
         }
@@ -2086,9 +2210,6 @@ impl Synthesizer {
 
     /// Replaces the VST2 insert chain of the master strip.
     pub fn set_master_plugins(&mut self, plugins: Vec<Arc<dyn InsertPlugin>>) {
-        for plugin in &plugins {
-            plugin.prepare(self.sample_rate as f32, self.block_size);
-        }
         self.master_fx.plugins = plugins;
     }
 
@@ -2118,9 +2239,6 @@ impl Synthesizer {
 
     /// Replaces the VST2 insert chain of one mixer strip.
     pub fn set_strip_plugins(&mut self, strip: usize, plugins: Vec<Arc<dyn InsertPlugin>>) {
-        for plugin in &plugins {
-            plugin.prepare(self.sample_rate as f32, self.block_size);
-        }
         if let Some(fx) = self.strip_fx.get_mut(strip) {
             fx.plugins = plugins;
         }
@@ -2129,9 +2247,6 @@ impl Synthesizer {
     /// Loads or removes one VSTi instrument.
     pub fn set_instrument(&mut self, slot: usize, plugin: Option<Arc<dyn InsertPlugin>>) {
         if let Some(instrument) = self.instruments.get_mut(slot) {
-            if let Some(plugin) = &plugin {
-                plugin.prepare(self.sample_rate as f32, self.block_size);
-            }
             instrument.plugin = plugin;
             instrument.events.clear();
         }
@@ -2212,9 +2327,6 @@ impl Synthesizer {
 
     /// Replaces the VST2 insert chain of one Insert bus.
     pub fn set_bus_plugins(&mut self, bus: usize, plugins: Vec<Arc<dyn InsertPlugin>>) {
-        for plugin in &plugins {
-            plugin.prepare(self.sample_rate as f32, self.block_size);
-        }
         if let Some(fx) = self.bus_fx.get_mut(bus) {
             fx.plugins = plugins;
         }
@@ -2232,7 +2344,15 @@ impl Synthesizer {
     /// The samples are mixed into the strip on the next render blocks, before
     /// its fader, EQ, sends and bus routing run.
     pub fn push_external_stereo(&mut self, left: &[f32], right: &[f32]) {
+        self.push_external_stereo_to(MIXER_MP3_STRIP, left, right);
+    }
+
+    /// Queues decoded stereo audio for a chosen strip (MP3 or MP4).
+    pub fn push_external_stereo_to(&mut self, strip: usize, left: &[f32], right: &[f32]) {
         let frames = left.len().min(right.len());
+        if self.external_left.is_empty() {
+            self.external_strip = strip.min(MIXER_STRIP_COUNT - 1);
+        }
         self.external_left.extend_from_slice(&left[..frames]);
         self.external_right.extend_from_slice(&right[..frames]);
     }
@@ -2265,6 +2385,7 @@ impl Synthesizer {
     pub fn clear_external(&mut self) {
         self.external_left.clear();
         self.external_right.clear();
+        self.external_strip = MIXER_MP3_STRIP;
         self.mkg_left.clear();
         self.mkg_right.clear();
         for slot in 0..MIXER_GTMID_LAYERS {

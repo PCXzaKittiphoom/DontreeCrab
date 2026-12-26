@@ -1,0 +1,30 @@
+[package]
+name = "lyrics-editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "DontreeCrab Lyrics Editor - edit KMID lyrics, timings and metadata"
+
+[[bin]]
+name = "lyrics-editor"
+path = "src/main.rs"
+
+[dependencies]
+karaoke_player = { path = "../../core" }
+eframe.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+directories.workspace = true
+encoding_rs.workspace = true
+rustysynth.workspace = true
+unicode-segmentation.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+flate2.workspace = true
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1"

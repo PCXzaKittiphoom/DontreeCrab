@@ -1,0 +1,8061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DontreeCrab 0.3.0\n"
+"Language: ja\n"
+"Language-Name: 日本語\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Prev"
+msgstr "前へ"
+
+msgid "Previous playlist entry"
+msgstr "前のプレイリスト エントリ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Next playlist entry"
+msgstr "次のプレイリスト エントリ"
+
+msgid "Repeat"
+msgstr "リピート"
+
+msgid "Repeat playlist (Ctrl+R)"
+msgstr "プレイリストを繰り返す (Ctrl+R)"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Playlist is empty\nright-click to add songs"
+msgstr "プレイリストが空です\n右クリックして曲を追加します"
+
+msgid "SETTINGS"
+msgstr "設定"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Bundled SoundFont"
+msgstr "同梱のSoundFont"
+
+msgid "File format (with permission)"
+msgstr "ファイル形式（許可を得て）"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Player"
+msgstr "プレーヤー"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Currently active SoundFont"
+msgstr "現在活動中 SoundFont"
+
+msgid "No SoundFont"
+msgstr "SoundFont なし"
+
+msgid "No SoundFont loaded"
+msgstr "SoundFont がロードされていません"
+
+msgid "Browse for a SoundFont"
+msgstr "SoundFont を参照します"
+
+msgid "MIDI Effects"
+msgstr "MIDIエフェクト"
+
+msgid "Polyphony"
+msgstr "同時発音数"
+
+msgid "voices"
+msgstr "ボイス"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Font size"
+msgstr "フォントサイズ"
+
+msgid "Edge size"
+msgstr "エッジサイズ"
+
+msgid "Distance"
+msgstr "距離"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "No external font"
+msgstr "外部フォントがありません"
+
+msgid "Choose an external lyric font"
+msgstr "外部歌詞フォントを選択する"
+
+msgid "Lyric"
+msgstr "歌詞"
+
+msgid "Edge"
+msgstr "エッジ"
+
+msgid "Cursor"
+msgstr "カーソル"
+
+msgid "Display Time"
+msgstr "表示時間"
+
+msgid "Indicator"
+msgstr "インジケーター"
+
+msgid "Playlist"
+msgstr "プレイリスト"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "System default"
+msgstr "システムのデフォルト"
+
+msgid "Setting"
+msgstr "設定"
+
+msgid "Song info"
+msgstr "楽曲情報"
+
+msgid "Bar & beat"
+msgstr "小節＆拍"
+
+msgid "Clock"
+msgstr "時計"
+
+msgid "Confirm exit"
+msgstr "終了の確認"
+
+msgid "Delete played songs"
+msgstr "再生した曲を削除する"
+
+msgid "Play immediately"
+msgstr "すぐに再生"
+
+msgid "Automatically play"
+msgstr "自動再生"
+
+msgid "Musical interval"
+msgstr "音程"
+
+msgid "Background Color"
+msgstr "背景色"
+
+msgid "Preview monitor"
+msgstr "プレビューモニター"
+
+msgid "NEXT >>>"
+msgstr "次へ >>>"
+
+msgid "BACK <<<"
+msgstr "戻る <<<"
+
+msgid "PAUSE"
+msgstr "一時停止"
+
+msgid "PLAY"
+msgstr "再生"
+
+msgid "STOP"
+msgstr "停止"
+
+msgid "OFF"
+msgstr "オフ"
+
+msgid "ON"
+msgstr "オン"
+
+msgid "MELO [{}]"
+msgstr "メロ[{}]"
+
+msgid "UI [{}%]"
+msgstr "UI [{}%]"
+
+msgid "FONT [{}%]"
+msgstr "フォント [{}%]"
+
+msgid "VOL [{}]"
+msgstr "音量 [{}]"
+
+msgid "Untitled"
+msgstr "無題"
+
+msgid "No song loaded"
+msgstr "曲がロードされていません"
+
+msgid "Play/Pause (F5)"
+msgstr "再生/一時停止 (F5)"
+
+msgid "Stop (F6)"
+msgstr "停止(F6)"
+
+msgid "MIDI Common"
+msgstr "MIDI 共通"
+
+msgid "KAR  ·  {} BPM  ·  {} lines"
+msgstr "KAR · {} BPM · {} ライン"
+
+msgid "NCN  ·  {} BPM  ·  {} lines"
+msgstr "NCN · {} BPM · {} ライン"
+
+msgid "KMID  ·  {} BPM  ·  {} lines"
+msgstr "KMID · {} BPM · {} ライン"
+
+msgid "Song Player  ›"
+msgstr "ソングプレーヤー ›"
+
+msgid "Exit fullscreen"
+msgstr "全画面表示を終了する"
+
+msgid "Fullscreen"
+msgstr "フルスクリーン"
+
+msgid "Minimize"
+msgstr "最小化する"
+
+msgid "Show cursor"
+msgstr "カーソルを表示"
+
+msgid "Hide cursor"
+msgstr "カーソルを隠す"
+
+msgid "Hide playlist"
+msgstr "プレイリストを非表示にする"
+
+msgid "Show playlist"
+msgstr "プレイリストを表示する"
+
+msgid "Setting…"
+msgstr "設定…"
+
+msgid "Exit"
+msgstr "終了"
+
+msgid "Remove from playlist"
+msgstr "プレイリストから削除"
+
+msgid "Add files…"
+msgstr "ファイルを追加…"
+
+msgid "Add folder…"
+msgstr "フォルダを追加…"
+
+msgid "Import playlist…"
+msgstr "プレイリストをインポート…"
+
+msgid "Export playlist…"
+msgstr "プレイリストをエクスポート…"
+
+msgid "Exit DontreeCrab?"
+msgstr "DontreeCrab を終了しますか?"
+
+msgid "Are you sure you want to close the player?"
+msgstr "プレーヤーを閉じてもよろしいですか?"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Song"
+msgstr "歌"
+
+msgid "Artist"
+msgstr "アーティスト"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Key"
+msgstr "キー"
+
+msgid "Gender"
+msgstr "性別"
+
+msgid "Karaoke"
+msgstr "カラオケ"
+
+msgid "Playlist JSON"
+msgstr "プレイリストJSON"
+
+msgid "All files"
+msgstr "すべてのファイル"
+
+msgid "Open file…"
+msgstr "ファイルを開く…"
+
+msgid "Repeat: On"
+msgstr "リピート: オン"
+
+msgid "Repeat: Off"
+msgstr "リピート：オフ"
+
+msgid "Clear playlist"
+msgstr "プレイリストをクリアする"
+
+msgid "Text visibility"
+msgstr "テキストの可視性"
+
+msgid "Cursor visibility"
+msgstr "カーソルの可視性"
+
+msgid "Lyric depth"
+msgstr "歌詞の深さ"
+
+msgid "0% = brightest, 50% = dimmest"
+msgstr "0% = 最も明るい、50% = 最も暗い"
+
+msgid "Center"
+msgstr "中央"
+
+msgid "Upper"
+msgstr "上段"
+
+msgid "Lower"
+msgstr "下段"
+
+msgid "Modern Upper"
+msgstr "モダン（上段）"
+
+msgid "Legacy Cursor"
+msgstr "従来のカーソル"
+
+msgid "Regular"
+msgstr "標準"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid " KEY : {} "
+msgstr " キー : {} "
+
+msgid "About"
+msgstr "について"
+
+msgid "Software Composer"
+msgstr "ソフトウェア作者"
+
+msgid "Tools Used"
+msgstr "使用したツール"
+
+msgid "License"
+msgstr "ライセンス"
+
+msgid "Created"
+msgstr "作成されました"
+
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "DontreeCrab にバンドルされています: Sarabun/E1234 (OFL-1.1)、Lucide (ISC)、Noto Sans JP/KR/SC/Lao (OFL-1.1)、egui デフォルト フォント、microGM SoundFont (WTFPL 2.0)、および別個のサイドカーとしての FFmpeg (LGPL-3.0 以降)。完全なリストについては、サードパーティの通知を参照してください。"
+
+msgid "Third-party notices"
+msgstr "第三者からの通知"
+
+msgid "QR code generation"
+msgstr "QRコードの生成"
+
+msgid "Background video / MP4 preview"
+msgstr "背景ビデオ / MP4 プレビュー"
+
+msgid "Built with"
+msgstr "で構築"
+
+msgid "Hardware"
+msgstr "ハードウェア"
+
+msgid "Licenses"
+msgstr "ライセンス"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "No telemetry. Works offline."
+msgstr "テレメトリーはありません。オフラインでも動作します。"
+
+msgid "Tool"
+msgstr "ツール"
+
+msgid "Used for"
+msgstr "用途"
+
+msgid "AI coding assistant"
+msgstr "AIコーディングアシスタント"
+
+msgid "Provider terms"
+msgstr "プロバイダー規約"
+
+msgid "Development environment"
+msgstr "開発環境"
+
+msgid "Programming language"
+msgstr "プログラミング言語"
+
+msgid "GUI and rendering"
+msgstr "GUIとレンダリング"
+
+msgid "Audio output"
+msgstr "音声出力"
+
+msgid "SoundFont synthesis"
+msgstr "SoundFont合成"
+
+msgid "MIDI parsing"
+msgstr "MIDI解析"
+
+msgid "Configuration and JSON"
+msgstr "構成とJSON"
+
+msgid "KMID decompression"
+msgstr "KMID 解凍"
+
+msgid "KMID XML parsing"
+msgstr "KMID XML 解析"
+
+msgid "Text encoding"
+msgstr "テキストエンコーディング"
+
+msgid "Command-line interface"
+msgstr "コマンドラインインターフェース"
+
+msgid "Native file dialogs"
+msgstr "ネイティブファイルダイアログ"
+
+msgid "Config paths"
+msgstr "構成パス"
+
+msgid "UI / lyric font"
+msgstr "UI・歌詞フォント"
+
+msgid "Clock font"
+msgstr "時計フォント"
+
+msgid "Icons"
+msgstr "アイコン"
+
+msgid "UI fallback fonts"
+msgstr "UI フォールバック フォント"
+
+msgid "Application license: MIT"
+msgstr "アプリケーションライセンス: MIT"
+
+msgid "Starting DontreeCrab"
+msgstr "DontreeCrab を開始します"
+
+msgid "Loading SoundFont"
+msgstr "SoundFontを読み込み中"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "SoundFont not loaded"
+msgstr "SoundFont がロードされていません"
+
+msgid "No SoundFont found"
+msgstr "SoundFont が見つかりません"
+
+msgid "Open Settings → SoundFont to choose one"
+msgstr "設定 → SoundFont を開いていずれかを選択します"
+
+msgid "SoundFont loader stopped unexpectedly"
+msgstr "SoundFont ローダーが予期せず停止しました"
+
+msgid "Important notice"
+msgstr "重要なお知らせ"
+
+msgid "Things to know"
+msgstr "知っておくべきこと"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab は単なる MIDI プレーヤーであり、自分で作成した、またはその他の方法で使用する資格のある MIDI コンテンツを対象としています。\n\n当社は、EMK & XMK (eXtreme Karaoke)、SIB & SIBKL (SIB/SIBK Karaoke)、SMK & SMKL & SMD (Sonic Karaoke) など、法律でコピー保護または制限されている商用カラオケ形式の読み取り、変換、再生、コピー、またはサポートを目的としたこのコードベースの使用や、著作権の許可なく曲ライブラリを再生、変換、コピー、配布するためにファイル保護を解読または回避するプログラムの使用をサポートまたは承諾しません。所有者たち。\n\nこのようなサポートを要求するイシューやプル リクエストは直ちに拒否されます。これらの目的でこのソフトウェアを使用または変更する人は、自身の行為に対して単独で責任を負います。開発者と貢献者は一切の責任を負いません。\n\nこのソフトウェアは、MIT ライセンスに記載されているように、保証なしで「現状のまま」提供されます。この通知は法的アドバイスではありません。あなたの国の法律を確認してください。"
+
+msgid "Song Data"
+msgstr "ソングデータ"
+
+msgid "Databases used"
+msgstr "使用されるデータベース"
+
+msgid "SQLite"
+msgstr "SQLite"
+
+msgid "dBase (Legacy)"
+msgstr "dBase (レガシー)"
+
+msgid "Database file"
+msgstr "データベースファイル"
+
+msgid "Not selected"
+msgstr "未選択"
+
+msgid "Database file not found"
+msgstr "データベースファイルが見つかりません"
+
+msgid "File type"
+msgstr "ファイルの種類"
+
+msgid "Folder path"
+msgstr "フォルダーパス"
+
+msgid "NCN MIDI"
+msgstr "NCNMIDI"
+
+msgid "KMID MIDI"
+msgstr "KMID MIDI"
+
+msgid "KAR MIDI"
+msgstr "KAR MIDI"
+
+msgid "MKC MIDI"
+msgstr "MKC MIDI"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Restore folder paths?"
+msgstr "フォルダーのパスを復元しますか?"
+
+msgid "This resets folder paths to the default folders inside the program folder. Songs and the database are not deleted."
+msgstr "これにより、フォルダー パスがプログラム フォルダー内のデフォルトのフォルダーにリセットされます。曲やデータベースは削除されません。"
+
+msgid "Choose folder"
+msgstr "フォルダーを選択してください"
+
+msgid "No folder selected"
+msgstr "フォルダが選択されていません"
+
+msgid "Songs are indexed from these folders when you press Scan."
+msgstr "[スキャン] を押すと、これらのフォルダーから曲のインデックスが作成されます。"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Add a song"
+msgstr "曲を追加する"
+
+msgid "Create a database"
+msgstr "データベースを作成する"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "No songs yet. Press Create a database."
+msgstr "まだ曲がありません。 「データベースの作成」を押します。"
+
+msgid "Choose at least one folder first"
+msgstr "最初に少なくとも 1 つのフォルダーを選択してください"
+
+msgid "The database scan stopped unexpectedly"
+msgstr "データベース スキャンが予期せず停止しました"
+
+msgid "Scanned {} songs ({} duplicates, {} skipped)"
+msgstr "{} 曲をスキャンしました（{} 個が重複、{} 個がスキップされました）"
+
+msgid "File not found"
+msgstr "ファイルが見つかりません"
+
+msgid "{} songs · {} duplicates · {} skipped"
+msgstr "{} 曲 · {} 重複 · {} スキップ"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Search songs"
+msgstr "曲を検索する"
+
+msgid "Code, song or artist"
+msgstr "コード、曲、またはアーティスト"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "No songs match your search."
+msgstr "検索に一致する曲はありません。"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Found {} songs"
+msgstr "{} 曲見つかりました"
+
+msgid "Added {} songs ({} skipped)"
+msgstr "{} 曲を追加しました（{} はスキップされました）"
+
+msgid "Select at least one song"
+msgstr "少なくとも 1 曲を選択してください"
+
+msgid "The folder scan stopped unexpectedly"
+msgstr "フォルダーのスキャンが予期せず停止しました"
+
+msgid "The import stopped unexpectedly"
+msgstr "インポートが予期せず停止しました"
+
+msgid "Open a folder to add songs."
+msgstr "フォルダーを開いて曲を追加します。"
+
+msgid "No songs match the filter."
+msgstr "フィルターに一致する曲がありません。"
+
+msgid "Search lyrics"
+msgstr "歌詞を検索する"
+
+msgid "No matching lyric"
+msgstr "一致する歌詞がありません"
+
+msgid "No lyrics in this song"
+msgstr "この曲には歌詞がありません"
+
+msgid "Type lyrics to find a song"
+msgstr "歌詞を入力して曲を検索する"
+
+msgid "No songs match those lyrics"
+msgstr "その歌詞に合う曲はない"
+
+msgid "Syncing lyrics"
+msgstr "歌詞を同期中"
+
+msgid "Enter to play"
+msgstr "Enter で再生"
+
+msgid "Type to find a song"
+msgstr "入力して曲を検索します"
+
+msgid "Added to playlist"
+msgstr "プレイリストに追加されました"
+
+msgid "Check missing"
+msgstr "チェックがありません"
+
+msgid "Check missing files"
+msgstr "不足しているファイルを確認する"
+
+msgid "{} songs · {} unchanged · {} duplicates · {} skipped"
+msgstr "{} 曲 · {} 変更なし · {} 重複 · {} スキップ"
+
+msgid "{} missing · {} restored"
+msgstr "{} が見つかりません · {} が復元されました"
+
+msgid "Compact"
+msgstr "コンパクト"
+
+msgid "Rebuild the database file and reclaim space"
+msgstr "データベース ファイルを再構築し、スペースを再利用する"
+
+msgid "Database {} → {}"
+msgstr "データベース {} → {}"
+
+msgid "Database check failed"
+msgstr "データベースチェックに失敗しました"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Save a copy of the database to the backups folder"
+msgstr "データベースのコピーをバックアップ フォルダーに保存します。"
+
+msgid "Backup saved ({})"
+msgstr "バックアップが保存されました ({})"
+
+msgid "Loading the library..."
+msgstr "ライブラリをロードしています..."
+
+msgid "Search Popup"
+msgstr "検索ポップアップ"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Position"
+msgstr "ポジション"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Top"
+msgstr "トップへ"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "No songs match that search"
+msgstr "検索に一致する曲はありません"
+
+msgid "MIDI"
+msgstr "MIDI"
+
+msgid "MIDI Out"
+msgstr "MIDI出力"
+
+msgid "Lock bass voice"
+msgstr "ロックベースボイス"
+
+msgid "Lock drum kit"
+msgstr "ロックドラムキット"
+
+msgid "Lock kick"
+msgstr "ロックキック"
+
+msgid "Lock snare"
+msgstr "ロックスネア"
+
+msgid "Reset MIDI"
+msgstr "MIDIをリセット"
+
+msgid "Split voice"
+msgstr "スプリットボイス"
+
+msgid "Split voice is not available yet"
+msgstr "スプリットボイスはまだ利用できません"
+
+msgid "Metronome"
+msgstr "メトロノーム"
+
+msgid "Enable"
+msgstr "有効にする"
+
+msgid "First beat"
+msgstr "最初のビート"
+
+msgid "Other beats"
+msgstr "その他のビート"
+
+msgid "Instrument"
+msgstr "楽器"
+
+msgid "Bank"
+msgstr "銀行"
+
+msgid "Pan"
+msgstr "パン"
+
+msgid "Reverb"
+msgstr "リバーブ"
+
+msgid "Room size"
+msgstr "部屋の広さ"
+
+msgid "Reverb time"
+msgstr "リバーブタイム"
+
+msgid "Pre-delay"
+msgstr "プリディレイ"
+
+msgid "Mix"
+msgstr "ミックス"
+
+msgid "Damp"
+msgstr "湿った"
+
+msgid "Feedback"
+msgstr "フィードバック"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Delay"
+msgstr "遅延"
+
+msgid "Chorus"
+msgstr "コーラス"
+
+msgid "Drum bank fixed"
+msgstr "ドラムバンクを修正しました"
+
+msgid "Change key"
+msgstr "キーを変更する"
+
+msgid "Raise semitone [1+]"
+msgstr "半音上げる [1+]"
+
+msgid "Lower semitone [1-]"
+msgstr "半音下 [1-]"
+
+msgid "Raise octave [12+]"
+msgstr "オクターブを上げる [12+]"
+
+msgid "Lower octave [12-]"
+msgstr "オクターブ下 [12-]"
+
+msgid "Reset key"
+msgstr "キーをリセット"
+
+msgid "Lock MIDI values"
+msgstr "MIDI値をロックする"
+
+msgid "Unlock MIDI values"
+msgstr "MIDI値のロックを解除する"
+
+msgid "MIDI Editor"
+msgstr "MIDIエディター"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Reset the song data folders to their defaults?"
+msgstr "曲データのフォルダーをデフォルトに戻しますか?"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Midi Track Editor"
+msgstr "MIDIトラックエディター"
+
+msgid "Track Name"
+msgstr "トラック名"
+
+msgid "Patch Name"
+msgstr "パッチ名"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save As"
+msgstr "名前を付けて保存"
+
+msgid "Save MIDI"
+msgstr "MIDIの保存"
+
+msgid "Overwrite the original file?"
+msgstr "元のファイルを上書きしますか?"
+
+msgid "Overwrite"
+msgstr "上書き"
+
+msgid "An existing file will be overwritten. Continue?"
+msgstr "既存のファイルは上書きされます。続く？"
+
+msgid "This file is outside the song folders."
+msgstr "このファイルはソングフォルダーの外にあります。"
+
+msgid "The original file outside the song folders will be overwritten. Continue?"
+msgstr "ソングフォルダー外にある元のファイルは上書きされます。続く？"
+
+msgid "Saved"
+msgstr "保存されました"
+
+msgid "Could not save the MIDI file: {}"
+msgstr "MIDI ファイルを保存できませんでした: {}"
+
+msgid "No song is loaded"
+msgstr "曲が読み込まれていません"
+
+msgid "Track {}"
+msgstr "トラック {}"
+
+msgid "This track has no MIDI channel"
+msgstr "このトラックには MIDI チャンネルがありません"
+
+msgid "Saved, but the song database could not be updated: {}"
+msgstr "保存されましたが、曲データベースを更新できませんでした: {}"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "Song title"
+msgstr "曲名"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Enter a file name"
+msgstr "ファイル名を入力してください"
+
+msgid "Saved as {}"
+msgstr "{} として保存されました"
+
+msgid "Could not save as"
+msgstr "として保存できませんでした"
+
+msgid "The NCN lyric/cursor files are missing"
+msgstr "NCN 歌詞/カーソル ファイルがありません"
+
+msgid "Delete songs"
+msgstr "曲を削除する"
+
+msgid "Delete the selected songs?"
+msgstr "選択した曲を削除しますか?"
+
+msgid "{} selected"
+msgstr "{} が選択されました"
+
+msgid "Delete from folder also removes the files from disk."
+msgstr "フォルダーから削除すると、ディスクからもファイルが削除されます。"
+
+msgid "Delete from folder"
+msgstr "フォルダから削除"
+
+msgid "Remove from database"
+msgstr "データベースから削除"
+
+msgid "Delete {} songs…"
+msgstr "{} 曲を削除…"
+
+msgid "Delete…"
+msgstr "削除…"
+
+msgid "Remove from the database or delete the files"
+msgstr "データベースから削除するか、ファイルを削除します"
+
+msgid "Deleted {} songs"
+msgstr "{} 曲を削除しました"
+
+msgid "Removed {} songs from the database"
+msgstr "{} 曲をデータベースから削除しました"
+
+msgid "MKC Converter"
+msgstr "MKCコンバーター"
+
+msgid "Choose file"
+msgstr "ファイルを選択してください"
+
+msgid "Include subfolders"
+msgstr "サブフォルダーを含める"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Thai (Windows-874)"
+msgstr "タイ語 (Windows-874)"
+
+msgid "Japanese (Shift-JIS)"
+msgstr "日本語（シフトJIS）"
+
+msgid "Chinese (GB18030)"
+msgstr "中国語 (GB18030)"
+
+msgid "Chinese (Big5)"
+msgstr "中国語 (Big5)"
+
+msgid "Korean (EUC-KR)"
+msgstr "韓国語 (EUC-KR)"
+
+msgid "Vietnamese (Windows-1258)"
+msgstr "ベトナム語 (Windows-1258)"
+
+msgid "Cyrillic (Windows-1251)"
+msgstr "キリル文字 (Windows-1251)"
+
+msgid "Latin-1"
+msgstr "ラテン-1"
+
+msgid "Auto tries UTF-8, then Shift-JIS, then Thai (Windows-874)"
+msgstr "自動では UTF-8、次に Shift-JIS、次にタイ語 (Windows-874) が試行されます。"
+
+msgid "Browse"
+msgstr "閲覧する"
+
+msgid "Choose where the .mkc files should go"
+msgstr ".mkc ファイルの保存場所を選択してください"
+
+msgid "Overwrite existing .mkc files"
+msgstr "既存の .mkc ファイルを上書きする"
+
+msgid "Convert to MKC"
+msgstr "MKCに変換"
+
+msgid "Converting…"
+msgstr "変換中…"
+
+msgid "Looking for karaoke songs…"
+msgstr "カラオケ曲を探しています…"
+
+msgid "Scanning… {} song(s) found"
+msgstr "スキャン中… {} 曲見つかりました"
+
+msgid "Converted {} song(s)"
+msgstr "{} 曲を変換しました"
+
+msgid "Converted {} song(s), {} failed"
+msgstr "{} 曲を変換しましたが、{} 回失敗しました"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "Ready when you are."
+msgstr "いつでも準備完了です。"
+
+msgid "Conversion stopped unexpectedly"
+msgstr "変換が予期せず停止しました"
+
+msgid "Karaoke to MKC"
+msgstr "カラオケからMKCへ"
+
+msgid "Source karaoke files"
+msgstr "ソースカラオケファイル"
+
+msgid "No karaoke file or folder selected"
+msgstr "カラオケ ファイルまたはフォルダーが選択されていません"
+
+msgid "Choose a karaoke file or folder first"
+msgstr "最初にカラオケファイルまたはフォルダーを選択してください"
+
+msgid "Choose an output base folder first"
+msgstr "最初に出力ベースフォルダーを選択してください"
+
+msgid "Output base folder"
+msgstr "出力ベースフォルダー"
+
+msgid "Files will be created under the MKC prefix folder"
+msgstr "ファイルは MKC プレフィックス フォルダーの下に作成されます"
+
+msgid "Choose a karaoke file"
+msgstr "カラオケファイルを選択してください"
+
+msgid "Choose output base folder"
+msgstr "出力ベースフォルダーを選択してください"
+
+msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr "MKC · {} BPM · {} ライン"
+
+msgid "Chord Editor"
+msgstr "コードエディター"
+
+msgid "Play / Pause (F5)"
+msgstr "再生/一時停止(F5)"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Analyse chords"
+msgstr "コードを分析する"
+
+msgid "Save / clear"
+msgstr "保存/クリア"
+
+msgid "Open…"
+msgstr "開く…"
+
+msgid "Save events as"
+msgstr "イベントに名前を付けて保存"
+
+msgid "Text Event"
+msgstr "テキストイベント"
+
+msgid "Marker"
+msgstr "マーカー"
+
+msgid "Both"
+msgstr "両方"
+
+msgid "Save As…"
+msgstr "名前を付けて保存…"
+
+msgid "Clear chords…"
+msgstr "クリアなコード…"
+
+msgid "Analyse by"
+msgstr "分析方法"
+
+msgid "Whole bar"
+msgstr "バー全体"
+
+msgid "Half bar"
+msgstr "ハーフバー"
+
+msgid "Each beat"
+msgstr "それぞれのビート"
+
+msgid "Include 7th chords"
+msgstr "セブンスコードを含める"
+
+msgid "Channels…"
+msgstr "チャンネル…"
+
+msgid "Analyse song…"
+msgstr "曲を分析して…"
+
+msgid "Choose SoundFont…"
+msgstr "SoundFontを選択してください…"
+
+msgid "Follow player"
+msgstr "プレーヤーに従う"
+
+msgid "Save over this file?"
+msgstr "このファイルを上書き保存しますか?"
+
+msgid "Clear chords"
+msgstr "クリアなコード"
+
+msgid "Clear which chord events?"
+msgstr "どのコードイベントをクリアしますか?"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "実際のコード記号のみが削除されます。歌詞やその他のテキストは残ります。"
+
+msgid "Automatic chord analysis"
+msgstr "自動コード分析"
+
+msgid "one chord per bar"
+msgstr "小節ごとに 1 つのコード"
+
+msgid "two chords per bar"
+msgstr "小節ごとに 2 つのコード"
+
+msgid "one chord per beat"
+msgstr "ビートごとに 1 つのコード"
+
+msgid "Overwrite the chord grid?"
+msgstr "コードグリッドを上書きしますか?"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "分析では、{} が書き込まれ、グリッド内にすでに存在するコードが置き換えられます。"
+
+msgid "Analyse"
+msgstr "分析する"
+
+msgid "Channels for chord analysis"
+msgstr "コード分析用のチャンネル"
+
+msgid "Channels used to guess chords"
+msgstr "コードを推測するために使用されるチャンネル"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "チャンネル 10 はドラムなので、常に除外されます。"
+
+msgid "Bars {}-{}"
+msgstr "バー {}-{}"
+
+msgid "Seek - {}"
+msgstr "シーク - {}"
+
+msgid "audio: {}"
+msgstr "音声: {}"
+
+msgid "\"{}\" is not a chord"
+msgstr "「{}」はコードではありません"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "{} 個のコードを {} に保存しました"
+
+msgid "Chords cleared"
+msgstr "コードがクリアされました"
+
+msgid "Automatic chord analysis finished"
+msgstr "自動コード解析が完了しました"
+
+msgid "File opened"
+msgstr "ファイルが開かれました"
+
+msgid "SoundFont loaded"
+msgstr "SoundFont がロードされました"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "SoundFont が見つかりません。設定でいずれかを選択してください"
+
+msgid "Unsaved chord changes"
+msgstr "保存されていないコード変更"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "コードグリッドに未保存の変更があります。別のファイルを開くと、それらのファイルは失われます。"
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "コードグリッドに未保存の変更があります。とにかくプログラムを閉じますか?"
+
+msgid "Discard"
+msgstr "廃棄する"
+
+msgid "Overwrites the grid with {}."
+msgstr "グリッドを {} で上書きします。"
+
+msgid "Play (F5)"
+msgstr "再生 (F5)"
+
+msgid "Pause (F5)"
+msgstr "一時停止(F5)"
+
+msgid "Playback finished"
+msgstr "再生が終了しました"
+
+msgid "Tuner"
+msgstr "チューナー"
+
+msgid "Tune the drum sounds"
+msgstr "ドラムサウンドをチューニングする"
+
+msgid "Insert"
+msgstr "挿入"
+
+msgid "Insert bus page"
+msgstr "バスページを挿入"
+
+msgid "Back to instruments"
+msgstr "楽器の話に戻る"
+
+msgid "INST"
+msgstr "インスト"
+
+msgid "Master"
+msgstr "マスター"
+
+msgid "Double-click to rename"
+msgstr "ダブルクリックして名前を変更します"
+
+msgid "Bus {}"
+msgstr "バス{}"
+
+msgid "MELO"
+msgstr "メロ"
+
+msgid "ALL"
+msgstr "すべて"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Tune up"
+msgstr "チューンアップ"
+
+msgid "Tune down"
+msgstr "チューニングを下げる"
+
+msgid "E.Piano"
+msgstr "E.ピアノ"
+
+msgid "Chro"
+msgstr "クロ"
+
+msgid "Accord"
+msgstr "アコード"
+
+msgid "Synth"
+msgstr "シンセサイザー"
+
+msgid "S.Bass"
+msgstr "S.バス"
+
+msgid "A.Guitar"
+msgstr "A.ギター"
+
+msgid "C.Guitar"
+msgstr "C.ギター"
+
+msgid "G.Jazz"
+msgstr "G.ジャズ"
+
+msgid "G.Over"
+msgstr "G.オーバー"
+
+msgid "G.Dist"
+msgstr "G.距離"
+
+msgid "Violin"
+msgstr "ヴァイオリン"
+
+msgid "Choir"
+msgstr "合唱団"
+
+msgid "Trumpet"
+msgstr "トランペット"
+
+msgid "Sax"
+msgstr "サックス"
+
+msgid "Perc"
+msgstr "パーク"
+
+msgid "FX"
+msgstr "FX"
+
+msgid "H.Tom"
+msgstr "H.トム"
+
+msgid "M.Tom"
+msgstr "M.トム"
+
+msgid "F.Tom"
+msgstr "F.トム"
+
+msgid "Cow"
+msgstr "牛"
+
+msgid "Conga.B"
+msgstr "コンガB"
+
+msgid "Hand.P"
+msgstr "Hand.P"
+
+msgid "Misc.P"
+msgstr "その他P"
+
+msgid "Ching"
+msgstr "チン"
+
+msgid "Chap"
+msgstr "チャップ"
+
+msgid "Acoustic Bass Drum"
+msgstr "アコースティックバスドラム"
+
+msgid "Electric Bass Drum"
+msgstr "エレクトリックバスドラム"
+
+msgid "Side Stick"
+msgstr "サイドスティック"
+
+msgid "Drum sticks"
+msgstr "ドラムスティック"
+
+msgid "Metronome Bell"
+msgstr "メトロノームベル"
+
+msgid "Acoustic Snare"
+msgstr "アコースティックスネア"
+
+msgid "Electric Snare"
+msgstr "エレクトリックスネア"
+
+msgid "High Tom"
+msgstr "ハイトム"
+
+msgid "High-Mid Tom"
+msgstr "ハイミッドタム"
+
+msgid "Low-Mid Tom"
+msgstr "ローミッドタム"
+
+msgid "Low Tom"
+msgstr "ロートム"
+
+msgid "High Floor Tom"
+msgstr "高層階のトム"
+
+msgid "Low Floor Tom"
+msgstr "低床トム"
+
+msgid "High Bongo"
+msgstr "ハイボンゴ"
+
+msgid "Low Bongo"
+msgstr "ローボンゴ"
+
+msgid "Mute High Conga"
+msgstr "ミュート ハイ コンガ"
+
+msgid "Open High Conga"
+msgstr "オープンハイコンガ"
+
+msgid "Low Conga"
+msgstr "ローコンガ"
+
+msgid "Brass"
+msgstr "真鍮"
+
+msgid "Ethnic"
+msgstr "エスニック"
+
+msgid "Reed"
+msgstr "リード"
+
+msgid "Pipe"
+msgstr "パイプ"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Open Insert / Send"
+msgstr "開く 挿入/送信"
+
+msgid "Drag to set the send level"
+msgstr "ドラッグしてセンドレベルを設定します"
+
+msgid "Route this strip to an Insert bus"
+msgstr "このストリップをインサートバスにルーティングします"
+
+msgid "Effect send"
+msgstr "エフェクトセンド"
+
+msgid "Parametric EQ"
+msgstr "パラメトリックEQ"
+
+msgid "Compressor"
+msgstr "コンプレッサー"
+
+msgid "Freq."
+msgstr "周波数"
+
+msgid "Gain"
+msgstr "ゲイン"
+
+msgid "Q"
+msgstr "Q"
+
+msgid "Low"
+msgstr "低い"
+
+msgid "L-Mid"
+msgstr "L-ミッド"
+
+msgid "H-Mid"
+msgstr "H-ミッド"
+
+msgid "High"
+msgstr "高"
+
+msgid "Low Cut"
+msgstr "ローカット"
+
+msgid "High Cut"
+msgstr "ハイカット"
+
+msgid "Threshold"
+msgstr "しきい値"
+
+msgid "Attack"
+msgstr "攻撃"
+
+msgid "Ratio"
+msgstr "比率"
+
+msgid "Release"
+msgstr "リリース"
+
+msgid "Plugin"
+msgstr "プラグイン"
+
+msgid "Low Shelf"
+msgstr "ローシェルフ"
+
+msgid "High Shelf"
+msgstr "ハイシェルフ"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "プラグインスロット (VST2 - 32/64 ビット)"
+
+msgid "Bypass all"
+msgstr "すべてバイパス"
+
+msgid "Scroll to move up or down"
+msgstr "スクロールして上または下に移動します"
+
+msgid "Add a VST2 plugin"
+msgstr "VST2プラグインを追加する"
+
+msgid "Integrated (LUFS)"
+msgstr "統合型 (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "短期 (LUFS)"
+
+msgid "Master effects"
+msgstr "マスターエフェクト"
+
+msgid "Solo is not available on the master"
+msgstr "Solo はマスターでは利用できません"
+
+msgid "RustySynth SoundFont"
+msgstr "RustySynth SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP · {} BPM · {} ライン"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3 · {} BPM · {} ライン"
+
+msgid "MP3 Audio"
+msgstr "MP3オーディオ"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "コード[{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "輸送 [{}]"
+
+msgid "Latency"
+msgstr "レイテンシ"
+
+msgid "samples"
+msgstr "サンプル"
+
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "プラグインスロット (VST2 / VST3 / ストック)"
+
+msgid "Add VST3"
+msgstr "VST3を追加"
+
+msgid "Add a VST3 plugin"
+msgstr "VST3プラグインを追加する"
+
+msgid "Sidechain: Off"
+msgstr "サイドチェイン: オフ"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "このバスをマスターまたは別のバスにルーティングします"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "クリックして呼び出し、Shift+クリックしてこのミキサーのスナップショットを保存します"
+
+msgid "Restore the last mixer move"
+msgstr "ミキサーの最後の動きを復元する"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "この曲のオフ / オートメーションの読み取り / オートメーションの書き込み"
+
+msgid "Clear automation for this song"
+msgstr "この曲のオートメーションをクリア"
+
+msgid "UNDO"
+msgstr "元に戻す"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "VST2 または VST3 プラグインを追加する"
+
+msgid "UI scale"
+msgstr "UIスケール"
+
+msgid "Missing"
+msgstr "行方不明"
+
+msgid "Locate file…"
+msgstr "ファイルを見つけて…"
+
+msgid "Locate the missing file"
+msgstr "見つからないファイルを見つける"
+
+msgid "Point this entry at the file's new location"
+msgstr "このエントリがファイルの新しい場所を指すようにします"
+
+msgid "File relinked"
+msgstr "ファイルが再リンクされました"
+
+msgid "MP3 lyric delay"
+msgstr "MP3の歌詞の遅延"
+
+msgid "Plugin Browser"
+msgstr "プラグインブラウザ"
+
+msgid "Name or vendor"
+msgstr "名前またはベンダー"
+
+msgid "All formats"
+msgstr "すべてのフォーマット"
+
+msgid "Scan"
+msgstr "スキャン"
+
+msgid "Add folder..."
+msgstr "フォルダーを追加..."
+
+msgid "Load from file..."
+msgstr "ファイルからロード..."
+
+msgid "Scanning..."
+msgstr "スキャン中..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "まだプラグインはありません。 「スキャン」を押します。"
+
+msgid "{} plug-ins"
+msgstr "{} プラグイン"
+
+msgid "Add a plug-in folder"
+msgstr "プラグインフォルダーを追加する"
+
+msgid "Folders"
+msgstr "フォルダー"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "VSTi インストゥルメントはサポートされていません (エフェクトのみ)。"
+
+msgid "Open editor"
+msgstr "エディタを開く"
+
+msgid "Save preset..."
+msgstr "プリセットを保存..."
+
+msgid "Load preset..."
+msgstr "プリセットをロード..."
+
+msgid "Save preset"
+msgstr "プリセットの保存"
+
+msgid "Load preset"
+msgstr "プリセットをロードする"
+
+msgid "Right-click for presets"
+msgstr "右クリックしてプリセットを表示"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Redo"
+msgstr "やり直し"
+
+msgid "Apply"
+msgstr "申し込む"
+
+msgid "Chord editor"
+msgstr "コードエディター"
+
+msgid "Open the chord editor for this song"
+msgstr "この曲のコードエディタを開く"
+
+msgid "Open a song before starting the chord editor"
+msgstr "コードエディタを起動する前に曲を開いてください"
+
+msgid "Could not start the chord editor"
+msgstr "コードエディタを起動できませんでした"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "code-editor.exe が見つかりませんでした (ビルドするか、DOTREECRAB_CHORD_EDITOR を設定してください)"
+
+msgid "Transpose chords and notes"
+msgstr "コードとノートをトランスポーズする"
+
+msgid "Transpose chords and notes…"
+msgstr "コードとノートをトランスポーズ…"
+
+msgid "Semitones"
+msgstr "半音"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "{} 半音ずつ移調します"
+
+msgid "Selected range only"
+msgstr "選択した範囲のみ"
+
+msgid "Selection (shift-click)"
+msgstr "選択 (Shift キーを押しながらクリック)"
+
+msgid "Select whole song"
+msgstr "曲全体を選択"
+
+msgid "Copy selection"
+msgstr "選択範囲をコピー"
+
+msgid "Paste at selection"
+msgstr "選択範囲に貼り付け"
+
+msgid "Fill selection…"
+msgstr "選択範囲を塗りつぶします…"
+
+msgid "Fill selection"
+msgstr "塗りつぶし選択"
+
+msgid "Clear selection"
+msgstr "選択をクリア"
+
+msgid "Chord"
+msgstr "コード"
+
+msgid "Filled the selection"
+msgstr "選択範囲を埋めました"
+
+msgid "Pasted chords"
+msgstr "貼り付けたコード"
+
+msgid "Copied {} chord(s)"
+msgstr "{} 個のコードをコピーしました"
+
+msgid "Cleared {} cell(s)"
+msgstr "{} 個のセルをクリアしました"
+
+msgid "Recently played"
+msgstr "最近プレイした"
+
+msgid "Song settings…"
+msgstr "曲の設定…"
+
+msgid "Song settings"
+msgstr "曲の設定"
+
+msgid "Audio layout"
+msgstr "オーディオレイアウト"
+
+msgid "From file"
+msgstr "ファイルから"
+
+msgid "Stereo"
+msgstr "ステレオ"
+
+msgid "Dual mono"
+msgstr "デュアルモノ"
+
+msgid "Vocal side"
+msgstr "ボーカル面"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Lyric delay"
+msgstr "歌詞の遅延"
+
+msgid "Offset"
+msgstr "オフセット"
+
+msgid "Estimate from audio"
+msgstr "音声からの推定"
+
+msgid "Estimated delay"
+msgstr "予想される遅延"
+
+msgid "Clear override"
+msgstr "オーバーライドのクリア"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "デュアルモノラルのボーカルオンセットは見つかりませんでした。遅延を手動で設定します。"
+
+msgid "This file has no lyric timing."
+msgstr "このファイルには歌詞のタイミングがありません。"
+
+msgid "First-time setup"
+msgstr "初回セットアップ"
+
+msgid "Welcome to DontreeCrab"
+msgstr "DontreeCrab へようこそ"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "SoundFont とカラオケの曲を保存するフォルダーを選択します。これは後から「設定」で変更できます。"
+
+msgid "Choose a SoundFont"
+msgstr "SoundFontを選択してください"
+
+msgid "Song folders"
+msgstr "ソングフォルダー"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "プログラムの隣にあるデフォルトのフォルダーを使用するには、行をそのままにしておきます。"
+
+msgid "Not set"
+msgstr "未設定"
+
+msgid "Choose…"
+msgstr "選択してください…"
+
+msgid "Interface"
+msgstr "インターフェース"
+
+msgid "Skip for now"
+msgstr "今のところスキップしてください"
+
+msgid "Start using DontreeCrab"
+msgstr "DontreeCrab の使用を開始する"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Continue with MP3"
+msgstr "MP3 で続行"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Checking the song library…"
+msgstr "ソングライブラリをチェック中…"
+
+msgid "Restoring mixer plug-ins…"
+msgstr "ミキサープラグインを復元中…"
+
+msgid "SoundFont loading is taking too long"
+msgstr "SoundFontの読み込みに時間がかかりすぎます"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "SoundFont を選択するか、選択せずに続行します"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont ロードがタイムアウトしました"
+
+msgid "Startup"
+msgstr "スタートアップ"
+
+msgid "Show splash on startup"
+msgstr "起動時にスプラッシュを表示する"
+
+msgid "Song editing"
+msgstr "ソング編集"
+
+msgid "Selection"
+msgstr "選択"
+
+msgid "Mixer settings"
+msgstr "ミキサーの設定"
+
+msgid "Import mixer settings…"
+msgstr "ミキサー設定をインポート…"
+
+msgid "Save mixer settings…"
+msgstr "ミキサー設定を保存…"
+
+msgid "Clear all mixer settings"
+msgstr "すべてのミキサー設定をクリアします"
+
+msgid "Clear all mixer settings?"
+msgstr "すべてのミキサー設定をクリアしますか?"
+
+msgid "Clear everything"
+msgstr "すべてクリア"
+
+msgid "Import mixer settings"
+msgstr "ミキサー設定をインポートする"
+
+msgid "Save mixer settings"
+msgstr "ミキサー設定を保存する"
+
+msgid "Mixer settings file"
+msgstr "ミキサー設定ファイル"
+
+msgid "Mixer settings imported"
+msgstr "ミキサー設定をインポートしました"
+
+msgid "Mixer settings saved"
+msgstr "ミキサー設定が保存されました"
+
+msgid "All mixer settings were cleared"
+msgstr "すべてのミキサー設定がクリアされました"
+
+msgid "Could not import mixer settings"
+msgstr "ミキサー設定をインポートできませんでした"
+
+msgid "Could not save mixer settings"
+msgstr "ミキサー設定を保存できませんでした"
+
+msgid "Instrument & drum strips"
+msgstr "インストゥルメントとドラムストリップ"
+
+msgid "Show all strips"
+msgstr "すべてのストリップを表示"
+
+msgid "Only strips used in this song"
+msgstr "この曲で使用されているストリップのみ"
+
+msgid "AUTO: OFF"
+msgstr "オート：オフ"
+
+msgid "AUTO: READ"
+msgstr "自動: 読み取り"
+
+msgid "AUTO: WRITE"
+msgstr "自動: 書き込み"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "CBK バンドル"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK · {} BPM · {} ライン"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "ライブモード"
+
+msgid "MIDI mode"
+msgstr "MIDIモード"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG · {} BPM · {} ライン"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID · {} BPM · {} 行"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "選択した NCN、KMID、KAR、MKC、CBK、MKG フォルダーがクリアされます。"
+
+msgid "MKG Pack"
+msgstr "MKGパック"
+
+msgid "Midi Karaoke OGG"
+msgstr "ミディカラオケOGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: 1 つの MIDI ファイルと 1 つのフルミックス Ogg Vorbis トラック。チャンネル 10 (ドラム) は常に MIDI 側に残ります。"
+
+msgid "Choose source…"
+msgstr "ソースを選択してください…"
+
+msgid "No source"
+msgstr "ソースなし"
+
+msgid "Choose Ogg audio…"
+msgstr "Ogg オーディオを選択してください…"
+
+msgid "Ogg Vorbis"
+msgstr "オッグ・ヴォルビス"
+
+msgid "No audio"
+msgstr "音声なし"
+
+msgid "Choose output…"
+msgstr "出力を選択してください…"
+
+msgid "No output"
+msgstr "出力なし"
+
+msgid "Replaced MIDI channels"
+msgstr "置き換えられたMIDIチャンネル"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "チェックしたチャンネルはライブ モードでミュートされ、Ogg ミックスから再生されます。チャンネル 10 は常に MIDI です。"
+
+msgid "Channel 10"
+msgstr "チャンネル10"
+
+msgid "Drums (always MIDI)"
+msgstr "ドラム (常に MIDI)"
+
+msgid "Channel {}"
+msgstr "チャンネル {}"
+
+msgid "Pack .mkg"
+msgstr ".mkg をパック"
+
+msgid "Validate output"
+msgstr "出力を検証する"
+
+msgid "Output is valid"
+msgstr "出力は有効です"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "MIDI/MKC/CBKソースを選択してください"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "Ogg Vorbis ファイルを選択してください"
+
+msgid "Choose an output file"
+msgstr "出力ファイルを選択してください"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "{} を書き込みました ({} バイト、{} 歌詞行)"
+
+msgid "Song files"
+msgstr "ソングファイル"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "Audio"
+msgstr "オーディオ"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Channels 1–8"
+msgstr "チャンネル1～8"
+
+msgid "Channels 9–16"
+msgstr "チャンネル9～16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "デフォルトではチャンネルは選択されていません。オーディオを置き換える必要があるチャンネルにチェックを入れます。"
+
+msgid "Clear all"
+msgstr "すべてクリア"
+
+msgid "{} channels selected"
+msgstr "{} 個のチャンネルが選択されました"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "特撮"
+
+msgid "No sound effect loaded"
+msgstr "効果音が読み込まれていません"
+
+msgid "No sound effect loaded in this slot"
+msgstr "このスロットにはサウンドエフェクトがロードされていません"
+
+msgid "No audio output available for sound effects"
+msgstr "サウンドエフェクトに使用できるオーディオ出力がありません"
+
+msgid "Stop sound effect"
+msgstr "効果音を停止する"
+
+msgid "Working…"
+msgstr "働いています…"
+
+msgid "Rebuilding audio"
+msgstr "オーディオの再構築"
+
+msgid "The database check stopped unexpectedly"
+msgstr "データベースチェックが予期せず停止しました"
+
+msgid "Scanning plug-ins"
+msgstr "スキャンプラグイン"
+
+msgid "Scan cancelled"
+msgstr "スキャンがキャンセルされました"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "プラグインのスキャンが予期せず停止しました"
+
+msgid "Loading plug-in: {}"
+msgstr "プラグインを読み込んでいます: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "プラグインを開始しています。しばらくお待ちください..."
+
+msgid "Reading plug-in: {}"
+msgstr "読み取りプラグイン: {}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "プラグイン クラスを読んでいます。お待ちください..."
+
+msgid "Reading cancelled"
+msgstr "読み取りがキャンセルされました"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "プラグインの読み取りがタイムアウトしました。互換性がないか、ライセンスダイアログを待っている可能性があります。"
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "プラグインは、クラスの読み取り中に停止しました。"
+
+msgid "Loading cancelled"
+msgstr "読み込みがキャンセルされました"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "プラグインのロードがタイムアウトになりました。互換性がないか、ライセンスダイアログを待っている可能性があります。"
+
+msgid "Please wait, the application is still working."
+msgstr "お待ちください。アプリケーションはまだ動作中です。"
+
+msgid "Cancelling…"
+msgstr "キャンセル中…"
+
+msgid "Auto Balance"
+msgstr "オートバランス"
+
+msgid "32-bit Floating-Point"
+msgstr "32 ビット浮動小数点"
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "すべての楽器とドラムを同じピークの近くに保つので、何もクリップしません。"
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "ミキサーは 32 ビット float で実行されます。これをオフにすると、出力は 16 ビットに量子化されます。"
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} 秒"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "推奨: Ogg Vorbis 44100 Hz ステレオ、64 kbps"
+
+msgid "Audio Device"
+msgstr "オーディオデバイス"
+
+msgid "Control Panel"
+msgstr "コントロールパネル"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "コントロール パネルは ASIO デバイスでのみ使用できます。このビルドでは WASAPI 共有モードを使用します。"
+
+msgid "Sample rate (Hz)"
+msgstr "サンプルレート (Hz)"
+
+msgid "Driver"
+msgstr "ドライバー"
+
+msgid "Driver = use the device default"
+msgstr "ドライバー = デバイスのデフォルトを使用します"
+
+msgid "Buffer length"
+msgstr "バッファ長"
+
+msgid "35 ms - Performance"
+msgstr "35 ミリ秒 - パフォーマンス"
+
+msgid "80 ms - Balanced"
+msgstr "80 ミリ秒 - バランス"
+
+msgid "150 ms - Stable"
+msgstr "150ms - 安定"
+
+msgid "SoundFont error"
+msgstr "SoundFontエラー"
+
+msgid "driver default"
+msgstr "ドライバーのデフォルト"
+
+msgid "default"
+msgstr "デフォルト"
+
+msgid "No audio stream is open yet."
+msgstr "オーディオ ストリームはまだ開いていません。"
+
+msgid "Release audio device in background"
+msgstr "バックグラウンドでオーディオデバイスを解放する"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "曲が再生されておらず、ウィンドウがバックグラウンドにある場合、デバイスは 30 秒後に解放されます。"
+
+msgid "saved device was not found, using the default"
+msgstr "保存されたデバイスが見つかりませんでした。デフォルトを使用します"
+
+msgid "Audio device released while idle in the background."
+msgstr "バックグラウンドでアイドル状態の間にオーディオ デバイスが解放されました。"
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "{} フレームのオーディオ バッファはサポートされていません。ドライバーのデフォルトを使用する"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "open at"
+msgstr "にオープン"
+
+msgid "blocks of"
+msgstr "のブロック"
+
+msgid "the driver default buffer"
+msgstr "ドライバーのデフォルトバッファー"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Choose a plug-in"
+msgstr "プラグインを選択してください"
+
+msgid "Search this module"
+msgstr "このモジュールを検索"
+
+msgid "No matching plug-ins"
+msgstr "一致するプラグインがありません"
+
+msgid "This module has no effect plug-ins."
+msgstr "このモジュールにはエフェクトプラグインはありません。"
+
+msgid "not found"
+msgstr "見つからない"
+
+msgid "The plug-in was not found."
+msgstr "プラグインが見つかりませんでした。"
+
+msgid "Right-click to locate it"
+msgstr "右クリックして見つけます"
+
+msgid "Locate plug-in..."
+msgstr "プラグインを探します..."
+
+msgid "Locate plug-in"
+msgstr "プラグインを探す"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Finding plug-in: {}"
+msgstr "プラグインの検索: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "{} プラグインが見つかりませんでした"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "{} プラグインが新しいパスに移動されました"
+
+msgid "Plug-in relocated: {}"
+msgstr "プラグインが再配置されました: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "プラグインが見つかりません: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "見つかったプラグインを確認しています..."
+
+msgid "Hide Virtual Piano"
+msgstr "仮想ピアノを隠す"
+
+msgid "Show Virtual Piano"
+msgstr "バーチャルピアノを表示"
+
+msgid "Dual screen"
+msgstr "デュアルスクリーン"
+
+msgid "Single screen"
+msgstr "単一画面"
+
+msgid "Window"
+msgstr "窓"
+
+msgid "Swap screens"
+msgstr "画面を切り替える"
+
+msgid "Lyrics display"
+msgstr "歌詞表示"
+
+msgid "Chords display"
+msgstr "コード表示"
+
+msgid "Main screen"
+msgstr "メイン画面"
+
+msgid "Secondary screen"
+msgstr "セカンダリスクリーン"
+
+msgid "Both screens"
+msgstr "両方の画面"
+
+msgid "Playlist on screen 2"
+msgstr "画面 2 のプレイリスト"
+
+msgid "Search popup on screen 2"
+msgstr "画面 2 の検索ポップアップ"
+
+msgid "Karaoke Display"
+msgstr "カラオケディスプレイ"
+
+msgid "No second monitor found."
+msgstr "2 番目のモニターが見つかりません。"
+
+msgid "Playlist is empty"
+msgstr "プレイリストが空です"
+
+msgid "No results"
+msgstr "結果はありません"
+
+msgid "Search on the main window"
+msgstr "メインウィンドウで検索する"
+
+msgid "Click again to hide"
+msgstr "もう一度クリックすると非表示になります"
+
+msgid "TOP BAR [{}]"
+msgstr "トップバー [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "メトロノーム [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG（1ファイル）"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab ツール"
+
+msgid "MKC / CBK Converter"
+msgstr "MKC/CBKコンバーター"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "カラオケでMKCまたはCBKへ"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "バッチ変換: MKC は ZIP/Deflate を使用します。 CBK は NCN および CBK ソースを受け入れます。"
+
+msgid "Output format"
+msgstr "出力フォーマット"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "ファイルはCBKプレフィックスフォルダーの下に作成されます"
+
+msgid "Overwrite existing .cbk files"
+msgstr "既存の .cbk ファイルを上書きする"
+
+msgid "Convert to CBK"
+msgstr "CBKに変換"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: CBK 出力は現在、NCN および CBK ソースのみをサポートしています"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "{} 曲の変換、{} 回の変換に失敗、{} 回スキップされました"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1・MIDI + LYR + CURを1つのファイルに"
+
+msgid "NCN trio in one file"
+msgstr "NCNトリオを1つのファイルに"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "バッチ変換: MKC は ZIP/Deflate を使用します。 CBK は MIDI、歌詞、カーソルを 1 つのファイルにパックします。"
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: MP3 ソースは CBK (MIDI なし) になることはできません"
+
+msgid "Pack messages"
+msgstr "メッセージをパックする"
+
+msgid "Source: {}"
+msgstr "出典: {}"
+
+msgid "Audio: {}"
+msgstr "音声: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID（1ファイル）"
+
+msgid "Guitar live OGG"
+msgstr "ギターライブOGG"
+
+msgid "Guitar MIDI"
+msgstr "ギターMIDI"
+
+msgid "Audio {}"
+msgstr "オーディオ {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "1 つの MIDI ソースと 1 ～ 3 のギター Ogg トラック。プログラム 25 ～ 32 は自動的に置き換えられます。"
+
+msgid "Choose Ogg…"
+msgstr "オッグを選択してください…"
+
+msgid "No guitar audio"
+msgstr "ギターの音声がありません"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "GM ギター プログラムを置き換えました (修正)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "MIDI チャンネルの選択は必要ありません。ノートはプログラムチェンジによってフィルターされます。"
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "少なくとも 1 つのギター Ogg ファイルを選択してください"
+
+msgid "Add OGG file…"
+msgstr "OGG ファイルを追加…"
+
+msgid "Change OGG file…"
+msgstr "OGG ファイルを変更します…"
+
+msgid "Defaults"
+msgstr "デフォルト"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "{} を書き込みました ({} バイト、{} 個のオーディオ トラック、{} 行の歌詞)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "OK: {} ({} バイト、{} 個のオーディオ トラック、ギター プログラム 25 ～ 32)"
+
+msgid "Pack .gtmid"
+msgstr ".gtmid をパックする"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID（ギターライブOGG）"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "音声 {}: {}"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab ツール: MKG (Midi Karaoke OGG) および GTMID (Guitar MIDI) は、自分で作成した作品、またはその他の方法で使用する資格のある作品でのみ使用できます。\n\n当社は、XMK (eXtreme Karaoke)、SIBKL (SIBSIB Karaoke)、SOG (Sonic Karaoke) などの他のプログラム、または著作権所有者の許可なしにコンテンツを配布または制作するために使用されるプログラムから許可なくオーディオまたは録音をコピーまたはインポートすることを含む、このプログラムのオーディオ ファイルまたは録音の不適切な目的での使用をサポートまたは容認しません。\n\nそのような方法でそれを使用する人、またはそれらの目的のためにそれを変更する人は、自分自身の行動に対して単独で責任を負います。開発者と貢献者は一切の責任を負いません。"
+
+msgid "Don't show this again"
+msgstr "これを二度と表示しないでください"
+
+msgid "I understand"
+msgstr "分かりました"
+
+msgid "Audio decoding"
+msgstr "オーディオデコード"
+
+msgid "Time stretching"
+msgstr "タイムストレッチ"
+
+msgid "SF3 Ogg decoding"
+msgstr "SF3 Ogg デコード"
+
+msgid "Audio ring buffers"
+msgstr "オーディオリングバッファ"
+
+msgid "CBK compression"
+msgstr "CBK圧縮"
+
+msgid "Search text normalization"
+msgstr "検索テキストの正規化"
+
+msgid "Text segmentation"
+msgstr "テキストのセグメンテーション"
+
+msgid "Plug-in state"
+msgstr "プラグインの状態"
+
+msgid "VST3 hosting"
+msgstr "VST3 ホスティング"
+
+msgid "VST3 bindings"
+msgstr "VST3 バインディング"
+
+msgid "Dynamic library loading"
+msgstr "動的なライブラリのロード"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "歌詞/UIフォールバックフォント"
+
+msgid "Update check stopped unexpectedly"
+msgstr "更新チェックが予期せず停止しました"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "DontreeCrab.exe が見つかりませんでした"
+
+msgid "Could not locate the program folder"
+msgstr "プログラムフォルダーが見つかりませんでした"
+
+msgid "The update package is missing"
+msgstr "更新パッケージがありません"
+
+msgid "Version {} is available"
+msgstr "バージョン {} が利用可能です"
+
+msgid "View"
+msgstr "見る"
+
+msgid "View update"
+msgstr "更新を見る"
+
+msgid "Later"
+msgstr "後で"
+
+msgid "Program update"
+msgstr "プログラムアップデート"
+
+msgid "Current version:"
+msgstr "現在のバージョン:"
+
+msgid "Checking for updates…"
+msgstr "アップデートをチェック中…"
+
+msgid "You have the latest version"
+msgstr "最新バージョンをお持ちです"
+
+msgid "Downloading update…"
+msgstr "アップデートをダウンロード中…"
+
+msgid "Version {} is ready to install"
+msgstr "バージョン {} をインストールする準備ができています"
+
+msgid "Check GitHub for a newer build"
+msgstr "新しいビルドについては GitHub を確認してください"
+
+msgid "Download and install"
+msgstr "ダウンロードしてインストールする"
+
+msgid "Restart and install"
+msgstr "再起動してインストールする"
+
+msgid "Check for updates"
+msgstr "アップデートをチェックする"
+
+msgid "Update download"
+msgstr "アップデートのダウンロード"
+
+msgid "Update extraction"
+msgstr "更新の抽出"
+
+msgid "Update checksum"
+msgstr "チェックサムを更新する"
+
+msgid "Version comparison"
+msgstr "バージョン比較"
+
+msgid "Send message"
+msgstr "メッセージを送信する"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Type one message per line"
+msgstr "1 行に 1 つのメッセージを入力します"
+
+msgid "Display mode"
+msgstr "表示モード"
+
+msgid "Normal"
+msgstr "ノーマル"
+
+msgid "Blink"
+msgstr "まばたき"
+
+msgid "Scroll"
+msgstr "スクロール"
+
+msgid "Seconds before end"
+msgstr "終了数秒前"
+
+msgid "Message colors"
+msgstr "メッセージカラー"
+
+msgid "Normal time"
+msgstr "通常時"
+
+msgid "Blink time"
+msgstr "まばたき時間"
+
+msgid "Blink count"
+msgstr "まばたきの回数"
+
+msgid "Scroll time"
+msgstr "スクロール時間"
+
+msgid "Scroll count"
+msgstr "スクロール数"
+
+msgid "No next song in playlist"
+msgstr "プレイリストに次の曲がありません"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "次の曲: {} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "不明なアーティスト"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Play (Space)"
+msgstr "再生 (Space)"
+
+msgid "Pause (Space)"
+msgstr "一時停止（スペース）"
+
+msgid "Record (F5)"
+msgstr "録画(F5)"
+
+msgid "Show next song"
+msgstr "次の曲を表示"
+
+msgid "Choose an external font"
+msgstr "外部フォントを選択する"
+
+msgid "KMID Info"
+msgstr "KMID 情報"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "KMID 歌詞メタデータと一般的な MIDI ファイル情報を検査します。"
+
+msgid "Open MIDI / KMID…"
+msgstr "MIDI / KMID を開く…"
+
+msgid "No MIDI file selected"
+msgstr "MIDI ファイルが選択されていません"
+
+msgid "Could not read file: {}"
+msgstr "ファイルを読み取れませんでした: {}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr ".mid、.midi、または .kmid ファイルを開いて、そのメタデータを調べます。"
+
+msgid "File size"
+msgstr "ファイルサイズ"
+
+msgid "SMF format"
+msgstr "SMF形式"
+
+msgid "PPQN / division"
+msgstr "PPQN / 部門"
+
+msgid "Tracks"
+msgstr "トラック"
+
+msgid "Duration"
+msgstr "期間"
+
+msgid "KMID metadata"
+msgstr "KMID メタデータ"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Creator"
+msgstr "クリエイター"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Vocal channel"
+msgstr "ボーカルチャンネル"
+
+msgid "Time format"
+msgstr "時刻形式"
+
+msgid "KMID version"
+msgstr "KMID バージョン"
+
+msgid "Lyrics summary"
+msgstr "歌詞の概要"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} 行、{} ワード"
+
+msgid "First lyric"
+msgstr "最初の歌詞"
+
+msgid "Last lyric"
+msgstr "最後の歌詞"
+
+msgid "XML INFO fields (raw)"
+msgstr "XML INFO フィールド (生)"
+
+msgid "No INFO fields"
+msgstr "INFOフィールドはありません"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "この MIDI ファイルには KMID LyrHdr ペイロードが見つかりません。一般的な MIDI メタデータを以下に示します。"
+
+msgid "Copy / save metadata"
+msgstr "メタデータのコピー/保存"
+
+msgid "Copy JSON"
+msgstr "JSONをコピー"
+
+msgid "Save JSON…"
+msgstr "JSON を保存…"
+
+msgid "Copy XML"
+msgstr "XMLのコピー"
+
+msgid "Save XML…"
+msgstr "XML を保存…"
+
+msgid "Copy lyrics"
+msgstr "歌詞をコピーする"
+
+msgid "Save lyrics…"
+msgstr "歌詞を保存…"
+
+msgid "MIDI metadata"
+msgstr "MIDIメタデータ"
+
+msgid "Initial tempo"
+msgstr "初期テンポ"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM ({} の変化)"
+
+msgid "Time signature"
+msgstr "拍子記号"
+
+msgid "Note-ons"
+msgstr "ノートオン"
+
+msgid "Control changes"
+msgstr "コントロールチェンジ"
+
+msgid "Events"
+msgstr "イベント"
+
+msgid "Text events"
+msgstr "テキストイベント"
+
+msgid "Chord symbols"
+msgstr "コード記号"
+
+msgid "Channels"
+msgstr "チャンネル"
+
+msgid "Programs"
+msgstr "プログラム"
+
+msgid "Max tick"
+msgstr "最大ティック"
+
+msgid "Text meta events ({})"
+msgstr "テキスト メタ イベント ({})"
+
+msgid "No text meta events"
+msgstr "テキストメタイベントなし"
+
+msgid "Raw KMID XML"
+msgstr "生の KMID XML"
+
+msgid "Copied JSON to clipboard"
+msgstr "JSONをクリップボードにコピーしました"
+
+msgid "Copied XML to clipboard"
+msgstr "XMLをクリップボードにコピーしました"
+
+msgid "Copied lyrics to clipboard"
+msgstr "歌詞をクリップボードにコピーしました"
+
+msgid "Save JSON"
+msgstr "JSONを保存する"
+
+msgid "Save XML"
+msgstr "XMLの保存"
+
+msgid "Save lyrics"
+msgstr "歌詞の保存"
+
+msgid "Saved {}"
+msgstr "保存しました {}"
+
+msgid "Could not save {}: {}"
+msgstr "{} を保存できませんでした: {}"
+
+msgid "Nothing to undo"
+msgstr "元に戻すものはありません"
+
+msgid "Undid the last edit"
+msgstr "最後の編集を取り消しました"
+
+msgid "Nothing to redo"
+msgstr "やり直すことは何もありません"
+
+msgid "Redid the edit"
+msgstr "編集をやり直しました"
+
+msgid "Recording stopped"
+msgstr "録音停止"
+
+msgid "Open a KMID file first"
+msgstr "まず KMID ファイルを開きます"
+
+msgid "Playback started"
+msgstr "再生が開始されました"
+
+msgid "Playback paused"
+msgstr "再生が一時停止されました"
+
+msgid "Playback resumed"
+msgstr "再生が再開されました"
+
+msgid "Stopped"
+msgstr "停止しました"
+
+msgid "No lyrics lines"
+msgstr "歌詞のラインはありません"
+
+msgid "No words to record on the selected line"
+msgstr "選択した行に録音する単語はありません"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "行 {} から録音が開始されました — > または右矢印を押して各単語をスタンプします"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "スタンプされた行 {} 単語 {}: {}"
+
+msgid "All words stamped"
+msgstr "すべての単語がスタンプされています"
+
+msgid "Opened {}"
+msgstr "{} を開きました"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "KMID ファイルではありません (LyrHdr ペイロードが見つかりません)"
+
+msgid "Line deleted"
+msgstr "行が削除されました"
+
+msgid "Line added"
+msgstr "行を追加しました"
+
+msgid "Line updated"
+msgstr "ラインが更新されました"
+
+msgid "Unsaved lyrics changes"
+msgstr "保存されていない歌詞の変更"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "歌詞に保存されていない変更があります。別のファイルを開くと、それらのファイルは失われます。"
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "歌詞に保存されていない変更があります。とにかくプログラムを閉じますか?"
+
+msgid "Lyrics Editor"
+msgstr "歌詞エディター"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "No lyrics lines yet"
+msgstr "歌詞はまだありません"
+
+msgid "Before selected"
+msgstr "選択前"
+
+msgid "After selected"
+msgstr "選択後"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "メロディチャンネル（チャンネル9）をミュートします。"
+
+msgid "Record"
+msgstr "記録"
+
+msgid "Song data"
+msgstr "ソングデータ"
+
+msgid "Lyric preview"
+msgstr "歌詞プレビュー"
+
+msgid "Melody muted"
+msgstr "メロディーがミュートされています"
+
+msgid "Melody unmuted"
+msgstr "メロディーのミュートが解除されました"
+
+msgid "REC"
+msgstr "録音"
+
+msgid "Add lyrics"
+msgstr "歌詞を追加する"
+
+msgid "Read file"
+msgstr "ファイルの読み取り"
+
+msgid "Import text"
+msgstr "テキストをインポートする"
+
+msgid "Open lyrics text"
+msgstr "歌詞テキストを開く"
+
+msgid "No lyrics text to import"
+msgstr "インポートする歌詞テキストがありません"
+
+msgid "Imported {} lines"
+msgstr "インポートされた {} 行"
+
+msgid "Album"
+msgstr "アルバム"
+
+msgid "Author"
+msgstr "著者"
+
+msgid "Genre"
+msgstr "ジャンル"
+
+msgid "Rhythm"
+msgstr "リズム"
+
+msgid "Company"
+msgstr "会社名"
+
+msgid "Year (AD)"
+msgstr "年 (西暦)"
+
+msgid "Melody channel"
+msgstr "メロディチャンネル"
+
+msgid "Save file"
+msgstr "ファイルの保存"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Encoding"
+msgstr "エンコーディング"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr ".mid、.lyr、.cur ファイルを含む新しいフォルダーを作成します"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "編集した曲を 1 つの .mkc ファイルとしてパッケージ化します。"
+
+msgid "Save NCN"
+msgstr "NCNを保存する"
+
+msgid "Save MKC"
+msgstr "MKCを保存する"
+
+msgid "Saved NCN folder {}"
+msgstr "保存された NCN フォルダ {}"
+
+msgid "Save as KMID…"
+msgstr "KMID として保存…"
+
+msgid "Save as NCN…"
+msgstr "NCN として保存…"
+
+msgid "Save as MKC…"
+msgstr "MKC として保存…"
+
+msgid "Edit chords"
+msgstr "コードを編集する"
+
+msgid "Chord events"
+msgstr "コードイベント"
+
+msgid "No chords"
+msgstr "コードがありません"
+
+msgid "Bar {}"
+msgstr "バー{}"
+
+msgid "Clear all chords"
+msgstr "すべてのコードをクリアする"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "グリッド内のすべてのコードをクリアしますか?コード記号のみが削除されます。歌詞やその他のテキストは残ります。"
+
+msgid "Save as MP3…"
+msgstr "MP3として保存…"
+
+msgid "Save MP3"
+msgstr "MP3 を保存"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "まず KMID または MP3 ファイルを開きます"
+
+msgid "Mono left"
+msgstr "モノラル左"
+
+msgid "Mono right"
+msgstr "モノラル右"
+
+msgid "Add audio"
+msgstr "音声を追加する"
+
+msgid "Add audio file first"
+msgstr "最初に音声ファイルを追加してください"
+
+msgid "Audio file"
+msgstr "音声ファイル"
+
+msgid "Choose OGG file…"
+msgstr "OGG ファイルを選択してください…"
+
+msgid "Replaced channels"
+msgstr "置き換えられたチャンネル"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "チャンネル 10 (ドラム) は常に MIDI 側に残ります。"
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "Ogg Vorbis 44.1 kHz ステレオが必要です。"
+
+msgid "Use {} format?"
+msgstr "{} 形式を使用しますか?"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "{} を選択した後は、{} としてのみ保存できます。 KMID、NCN、MKC はロックされます。"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Save as MKG…"
+msgstr "MKG として保存…"
+
+msgid "Save as GTMID…"
+msgstr "GTMID として保存…"
+
+msgid "Save MKG"
+msgstr "MKGを保存する"
+
+msgid "Save GTMID"
+msgstr "GTMIDの保存"
+
+msgid "Playback mode"
+msgstr "再生モード"
+
+msgid "Attached {} audio"
+msgstr "{} 音声を添付しました"
+
+msgid "Warnings before saving"
+msgstr "保存前の警告"
+
+msgid "Line {} is empty"
+msgstr "行 {} が空です"
+
+msgid "Line {} has an empty word"
+msgstr "行 {} に空の単語が含まれています"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "行 {}: 単語 {} で時間が逆戻りします"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "行 {}: 単語 {} の時刻が重複しています"
+
+msgid "Line {} starts before the previous line"
+msgstr "行 {} は前の行の前から始まります"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "一部の文字は TIS-620 として保存できません。完全な互換性を得るには UTF-8 を選択してください。"
+
+msgid "Language & UI scale"
+msgstr "言語と UI スケール"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "画面上の各通知が表示される期間。"
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "デコードされた MP3 オーディオに対して歌詞をシフトします。"
+
+msgid "Show or hide parts of the player window."
+msgstr "プレーヤー ウィンドウの一部を表示または非表示にします。"
+
+msgid "Display options"
+msgstr "表示オプション"
+
+msgid "Active SoundFont and polyphony."
+msgstr "使用中のSoundFontと同時発音数。"
+
+msgid "SoundFont effects"
+msgstr "SoundFont効果"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "楽器やドラムにリバーブとコーラスを送ります。"
+
+msgid "Output device used for the main stream."
+msgstr "メインストリームで使用される出力デバイス。"
+
+msgid "Sample rate and buffer length."
+msgstr "サンプルレートとバッファ長。"
+
+msgid "Background playback"
+msgstr "バックグラウンド再生"
+
+msgid "Font size and lyric layout."
+msgstr "文字サイズと歌詞のレイアウト。"
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "カラオケの歌詞を別のフォントで表示します。"
+
+msgid "Colours"
+msgstr "色"
+
+msgid "Lyrics"
+msgstr "歌詞"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "MIDI出力、ボイスロック、メトロノーム。"
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "選択したプログラムまたはドラムノートを固定したままにします。"
+
+msgid "Click on every beat."
+msgstr "すべてのビートをクリックします。"
+
+msgid "Playlist behaviour between songs."
+msgstr "曲間のプレイリストの動作。"
+
+msgid "Key & MIDI Reset"
+msgstr "キーとMIDIのリセット"
+
+msgid "Colour or image behind the lyrics."
+msgstr "歌詞の背後にある色やイメージ。"
+
+msgid "Folders searched for each song format."
+msgstr "楽曲フォーマットごとにフォルダを検索しました。"
+
+msgid "Adjust lyric smoothness…"
+msgstr "歌詞の滑らかさを調整…"
+
+msgid "Adjust lyric smoothness"
+msgstr "歌詞の滑らかさを調整する"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "スコアリングされた歌詞の単語をより小さな部分に分割して、ハイライトがよりスムーズに移動するようにします。 100% は、すべての単語を 1 つの文字に分割します。"
+
+msgid "Smoothness"
+msgstr "滑らかさ"
+
+msgid "Adjust lyric smoothness?"
+msgstr "歌詞の滑らかさを調整しますか？"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "採点された単語は分割され、開始時間が再配分されます。これは Ctrl+Z で元に戻すことができます。"
+
+msgid "Score the lyrics first"
+msgstr "最初に歌詞を採点する"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "滑らかさを調整する前に、歌詞をスコア化する必要があります (単語の時間を計測)。"
+
+msgid "Lyrics are already smooth"
+msgstr "歌詞はすでに滑らかです"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "歌詞の滑らかさを調整しました ({} → {} ワード)"
+
+msgid "Meter colours…"
+msgstr "メーターの色…"
+
+msgid "Meter colours"
+msgstr "メーターの色"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "ミキサーとMIDIコントローラーのメーターのLEDの色を選択します。"
+
+msgid "Live preview"
+msgstr "ライブプレビュー"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "アニメーション デモでは、ミキサーおよび MIDI コントローラーのメーターと同じセグメントを使用します。頂上の部分は赤のままです。"
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "変更はミキサーと MIDI コントローラーのメーターにすぐに適用されます。"
+
+msgid "Lime"
+msgstr "ライム"
+
+msgid "Blue"
+msgstr "ブルー"
+
+msgid "Cyan"
+msgstr "シアン"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Amber"
+msgstr "アンバー"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Purple"
+msgstr "紫"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "White"
+msgstr "ホワイト"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Vendor"
+msgstr "ベンダー"
+
+msgid "Choose icon"
+msgstr "アイコンを選択"
+
+msgid "Add icon..."
+msgstr "アイコンを追加..."
+
+msgid "Add an icon image from your computer"
+msgstr "コンピュータからアイコン画像を追加する"
+
+msgid "Could not add the icon"
+msgstr "アイコンを追加できませんでした"
+
+msgid "No icons"
+msgstr "アイコンなし"
+
+msgid "Drum kit"
+msgstr "ドラムキット"
+
+msgid "SEARCH : ALL"
+msgstr "検索 : すべて"
+
+msgid "SEARCH : FILE"
+msgstr "検索: ファイル"
+
+msgid "SEARCH : TITLE"
+msgstr "検索：タイトル"
+
+msgid "SEARCH : ARTIST"
+msgstr "検索：アーティスト"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Installed fonts"
+msgstr "インストールされているフォント"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "このコンピュータにインストールされている歌詞のフォントを選択してください。"
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "このコンピュータにインストールされている送信メッセージ用のフォントを選択します。"
+
+msgid "Search fonts"
+msgstr "フォントを検索する"
+
+msgid "No fonts found"
+msgstr "フォントが見つかりません"
+
+msgid "Select a font"
+msgstr "フォントを選択してください"
+
+msgid "Use font"
+msgstr "フォントを使用する"
+
+msgid "No installed font"
+msgstr "フォントがインストールされていません"
+
+msgid "Choose an installed font"
+msgstr "インストールされているフォントを選択する"
+
+msgid "UI font"
+msgstr "UIフォント"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "このコンピュータにインストールされているフォントをインターフェイス用に選択します。"
+
+msgid "Remote control…"
+msgstr "リモコン…"
+
+msgid "Remote control"
+msgstr "リモコン"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "QR コードをスキャンするかアドレスを開いて、同じ Wi-Fi/LAN 上の携帯電話またはコンピュータからプレーヤーを制御します。"
+
+msgid "Enable remote control"
+msgstr "リモートコントロールを有効にする"
+
+msgid "Port"
+msgstr "港"
+
+msgid "Remote control error"
+msgstr "リモコンエラー"
+
+msgid "Copied"
+msgstr "コピーされました"
+
+msgid "Copy URL"
+msgstr "URLをコピー"
+
+msgid "Connected devices: {}"
+msgstr "接続されているデバイス: {}"
+
+msgid "Regenerate token"
+msgstr "トークンを再生成する"
+
+msgid "Old links stop working after changing the token"
+msgstr "トークンを変更すると古いリンクが機能しなくなります"
+
+msgid "Controller settings"
+msgstr "コントローラーの設定"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "コントローラーのPINを設定し、ログインしたデバイスを管理する"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "コントローラーとしてログインしたデバイスのみがツールとミキサーを使用できます。他のデバイスでは、再生と検索/プレイリストのみを使用できます。"
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "PINが設定されています。ツールとミキサーを使用するには、リモート デバイスでログインする必要があります。"
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "コントローラーの PIN がまだ設定されていません。すべてのリモート デバイスは、再生と検索/プレイリストのみを使用できます。"
+
+msgid "New controller PIN (6 digits)"
+msgstr "新しいコントローラーPIN (6桁)"
+
+msgid "Confirm new PIN"
+msgstr "新しいPINを確認する"
+
+msgid "Save PIN"
+msgstr "PIN を保存する"
+
+msgid "Clear PIN"
+msgstr "暗証番号をクリア"
+
+msgid "Confirm clear PIN"
+msgstr "クリア PIN の確認"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "PIN は正確に 6 桁である必要があります。"
+
+msgid "PIN confirmation does not match."
+msgstr "PIN の確認が一致しません。"
+
+msgid "PIN saved."
+msgstr "PIN が保存されました。"
+
+msgid "PIN cleared."
+msgstr "PIN がクリアされました。"
+
+msgid "Logged-in controller devices"
+msgstr "ログインしたコントローラデバイス"
+
+msgid "No controller devices are logged in."
+msgstr "コントローラデバイスがログインしていません。"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Last active"
+msgstr "最後にアクティブだった"
+
+msgid "Revoke"
+msgstr "取り消し"
+
+msgid "Log out all"
+msgstr "すべてログアウトする"
+
+msgid "Stock"
+msgstr "在庫"
+
+msgid "Stock FX Editor"
+msgstr "株式FXエディター"
+
+msgid "Unknown stock plug-in"
+msgstr "不明なストックプラグイン"
+
+msgid "Gain reduction"
+msgstr "ゲインリダクション"
+
+msgid "Preset name"
+msgstr "プリセット名"
+
+msgid "Preset saved."
+msgstr "プリセットが保存されました。"
+
+msgid "Enter a preset name."
+msgstr "プリセット名を入力します。"
+
+msgid "Could not save preset."
+msgstr "プリセットを保存できませんでした。"
+
+msgid "Frequency response"
+msgstr "周波数応答"
+
+msgid "Slot"
+msgstr "スロット"
+
+msgid "Drag points to adjust"
+msgstr "点をドラッグして調整します"
+
+msgid "Compare A/B"
+msgstr "A/Bを比較"
+
+msgid "Transfer curve"
+msgstr "伝達曲線"
+
+msgid "Decay"
+msgstr "衰退"
+
+msgid "Echoes"
+msgstr "エコー"
+
+msgid "LFO waveform"
+msgstr "LFO波形"
+
+msgid "Waveshaper"
+msgstr "ウェーブシェイパー"
+
+msgid "Stereo image"
+msgstr "ステレオ画像"
+
+msgid "Signal chain"
+msgstr "シグナルチェーン"
+
+msgid "Could not build QR code"
+msgstr "QRコードを構築できませんでした"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "Windows が要求した場合は、プライベート ネットワークのファイアウォールを通過する DontreeCrab を許可します。"
+
+msgid "Remote control is off."
+msgstr "リモコンがオフになっています。"
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "上でオンにするとアドレスとQRコードが表示されます。"
+
+msgid "1/16"
+msgstr "1/16"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4点線"
+
+msgid "1/8"
+msgstr "1/8"
+
+msgid "1/8 Dotted"
+msgstr "1/8 点線"
+
+msgid "2x"
+msgstr "2倍"
+
+msgid "4x"
+msgstr "4倍"
+
+msgid "8-bit Retro"
+msgstr "8ビットレトロ"
+
+msgid "Air Exciter"
+msgstr "エアエキサイター"
+
+msgid "Amount"
+msgstr "金額"
+
+msgid "Band-pass"
+msgstr "バンドパス"
+
+msgid "Bits"
+msgstr "ビット"
+
+msgid "Bright"
+msgstr "明るい"
+
+msgid "Bright Pop"
+msgstr "ブライトポップ"
+
+msgid "Ceiling"
+msgstr "天井"
+
+msgid "Chopper"
+msgstr "チョッパー"
+
+msgid "Classic Flanger"
+msgstr "クラシックフランジャー"
+
+msgid "Clean"
+msgstr "クリーン"
+
+msgid "Crunchy"
+msgstr "カリカリ"
+
+msgid "Cutoff"
+msgstr "カットオフ"
+
+msgid "Damping"
+msgstr "ダンピング"
+
+msgid "Dark"
+msgstr "暗い"
+
+msgid "Deep Pulse"
+msgstr "ディープパルス"
+
+msgid "Deep Sweep"
+msgstr "ディープスイープ"
+
+msgid "Depth"
+msgstr "奥行き"
+
+msgid "Downsample"
+msgstr "ダウンサンプル"
+
+msgid "Drive"
+msgstr "ドライブ"
+
+msgid "Drum Bus"
+msgstr "ドラムバス"
+
+msgid "Dub"
+msgstr "ダブ"
+
+msgid "Dynamics"
+msgstr "ダイナミクス"
+
+msgid "EQ"
+msgstr "EQ"
+
+msgid "Exciter"
+msgstr "エキサイター"
+
+msgid "Fast Pan"
+msgstr "ファストパン"
+
+msgid "Female Vocal"
+msgstr "女性ボーカル"
+
+msgid "Foldback"
+msgstr "フォールドバック"
+
+msgid "Foldback Lead"
+msgstr "フォールドバックリード"
+
+msgid "Frequency"
+msgstr "周波数"
+
+msgid "Full Mono"
+msgstr "フルモノ"
+
+msgid "Gentle"
+msgstr "優しい"
+
+msgid "Gentle 80 Hz"
+msgstr "穏やかな80Hz"
+
+msgid "Gentle Glue"
+msgstr "優しい接着剤"
+
+msgid "Gentle Tremolo"
+msgstr "ジェントルトレモロ"
+
+msgid "HPF"
+msgstr "HPF"
+
+msgid "Hall"
+msgstr "ホール"
+
+msgid "Hard Clip"
+msgstr "ハードクリップ"
+
+msgid "Hard Crunch"
+msgstr "ハードクランチ"
+
+msgid "Harsh Cymbals"
+msgstr "ハーシュシンバル"
+
+msgid "High Freq"
+msgstr "高周波"
+
+msgid "High Gain"
+msgstr "ハイゲイン"
+
+msgid "High-pass"
+msgstr "ハイパス"
+
+msgid "High-pass Clean"
+msgstr "ハイパスクリーン"
+
+msgid "Hold"
+msgstr "ホールド"
+
+msgid "IN"
+msgstr "イン"
+
+msgid "Input Gain"
+msgstr "入力ゲイン"
+
+msgid "Invert"
+msgstr "反転"
+
+msgid "Invert Phase"
+msgstr "位相を反転"
+
+msgid "Jet"
+msgstr "ジェット"
+
+msgid "L"
+msgstr "L"
+
+msgid "Lead Vocal"
+msgstr "リードボーカル"
+
+msgid "Left Focus"
+msgstr "左フォーカス"
+
+msgid "Left Only"
+msgstr "左のみ"
+
+msgid "Lo-fi"
+msgstr "ローファイ"
+
+msgid "Loud"
+msgstr "大声で"
+
+msgid "Loud Master"
+msgstr "ラウドマスター"
+
+msgid "Low Freq"
+msgstr "低周波"
+
+msgid "Low Gain"
+msgstr "ローゲイン"
+
+msgid "Low-pass"
+msgstr "ローパス"
+
+msgid "Low-pass Warmth"
+msgstr "低域の暖かさ"
+
+msgid "Makeup"
+msgstr "メイクアップ"
+
+msgid "Male Vocal"
+msgstr "男性ボーカル"
+
+msgid "Master Safe"
+msgstr "マスターセーフ"
+
+msgid "Mid Freq"
+msgstr "中周波"
+
+msgid "Mid Gain"
+msgstr "ミッドゲイン"
+
+msgid "Mid Only"
+msgstr "ミッドのみ"
+
+msgid "Mid Q"
+msgstr "ミッドQ"
+
+msgid "Mid only"
+msgstr "ミッドのみ"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Modulation"
+msgstr "変調"
+
+msgid "Mono"
+msgstr "モノラル"
+
+msgid "Mono Bass"
+msgstr "モノラルベース"
+
+msgid "Mono Bass 120 Hz"
+msgstr "モノラルバス 120Hz"
+
+msgid "Mono Sum"
+msgstr "モノサム"
+
+msgid "Narrow"
+msgstr "狭い"
+
+msgid "Negative"
+msgstr "ネガティブ"
+
+msgid "Noise Reducer"
+msgstr "ノイズリデューサー"
+
+msgid "OUT"
+msgstr "アウト"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Overdrive"
+msgstr "オーバードライブ"
+
+msgid "Oversampling"
+msgstr "オーバーサンプリング"
+
+msgid "Parallel"
+msgstr "パラレル"
+
+msgid "Phase"
+msgstr "フェーズ"
+
+msgid "Ping-Pong"
+msgstr "ピンポン"
+
+msgid "Ping-Pong 1/8"
+msgstr "ピンポン 1/8"
+
+msgid "Pivot"
+msgstr "ピボット"
+
+msgid "Plate"
+msgstr "プレート"
+
+msgid "Podcast"
+msgstr "ポッドキャスト"
+
+msgid "Presence"
+msgstr "存在感"
+
+msgid "Presence Freq"
+msgstr "存在頻度"
+
+msgid "Presence Gain"
+msgstr "プレゼンスゲイン"
+
+msgid "Punchy"
+msgstr "パンチの効いた"
+
+msgid "Punchy Drums"
+msgstr "パンチの効いたドラム"
+
+msgid "R"
+msgstr "R"
+
+msgid "Range"
+msgstr "範囲"
+
+msgid "Rate"
+msgstr "料金"
+
+msgid "Resonance"
+msgstr "共鳴"
+
+msgid "Resonant Sweep"
+msgstr "レゾナントスイープ"
+
+msgid "Room"
+msgstr "部屋"
+
+msgid "Safe Master"
+msgstr "セーフマスター"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Side Gain"
+msgstr "サイドゲイン"
+
+msgid "Side Only"
+msgstr "サイドのみ"
+
+msgid "Side only"
+msgstr "サイドのみ"
+
+msgid "Sidechain"
+msgstr "サイドチェーン"
+
+msgid "Sidechain Duck"
+msgstr "サイドチェーンダック"
+
+msgid "Sidechain Mix"
+msgstr "サイドチェーンミックス"
+
+msgid "Sine"
+msgstr "正弦波"
+
+msgid "Slapback"
+msgstr "スラップバック"
+
+msgid "Slow Pan"
+msgstr "スローパン"
+
+msgid "Smile"
+msgstr "笑顔"
+
+msgid "Soft Attack"
+msgstr "ソフトアタック"
+
+msgid "Soft Ballad"
+msgstr "ソフトバラード"
+
+msgid "Soft Clip"
+msgstr "ソフトクリップ"
+
+msgid "Soft Noise Floor"
+msgstr "ソフトノイズフロア"
+
+msgid "Special"
+msgstr "スペシャル"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Square"
+msgstr "正方形"
+
+msgid "Stereo 1/4"
+msgstr "ステレオ1/4"
+
+msgid "Stereo Phase"
+msgstr "ステレオフェーズ"
+
+msgid "Stereo Wobble"
+msgstr "ステレオウォブル"
+
+msgid "Sub Boost"
+msgstr "サブブースト"
+
+msgid "Subtle"
+msgstr "微妙な"
+
+msgid "Subtle Drive"
+msgstr "微妙なドライブ"
+
+msgid "Subtle Grit"
+msgstr "微妙な砂利"
+
+msgid "Sustain"
+msgstr "サステイン"
+
+msgid "Sustain Boost"
+msgstr "サスティンブースト"
+
+msgid "Swap L/R"
+msgstr "L/Rを入れ替える"
+
+msgid "Sync"
+msgstr "同期"
+
+msgid "Tape"
+msgstr "テープ"
+
+msgid "Tape Glue"
+msgstr "テープのり"
+
+msgid "Telephone"
+msgstr "電話"
+
+msgid "Telephone Band"
+msgstr "電話バンド"
+
+msgid "Tight"
+msgstr "きつい"
+
+msgid "Tight Drums"
+msgstr "タイトなドラム"
+
+msgid "Tight Kick"
+msgstr "タイトキック"
+
+msgid "Tight Low End"
+msgstr "タイトなローエンド"
+
+msgid "Tight Pluck"
+msgstr "タイトプラック"
+
+msgid "Tilt"
+msgstr "傾ける"
+
+msgid "Time L"
+msgstr "時間L"
+
+msgid "Time R"
+msgstr "時間R"
+
+msgid "Tone"
+msgstr "トーン"
+
+msgid "Triangle"
+msgstr "トライアングル"
+
+msgid "Triangle Sweep"
+msgstr "トライアングルスイープ"
+
+msgid "Tube"
+msgstr "チューブ"
+
+msgid "Tube Drive"
+msgstr "チューブドライブ"
+
+msgid "Unity"
+msgstr "団結"
+
+msgid "Utility"
+msgstr "ユーティリティ"
+
+msgid "Vintage Phaser"
+msgstr "ヴィンテージフェイザー"
+
+msgid "Vocal Chorus"
+msgstr "ボーカルコーラス"
+
+msgid "Vocal Clarity"
+msgstr "ボーカルの明瞭さ"
+
+msgid "Vocal Gate"
+msgstr "ボーカルゲート"
+
+msgid "Vocal Presence"
+msgstr "ボーカルの存在感"
+
+msgid "Vocal Punch"
+msgstr "ボーカルパンチ"
+
+msgid "Vocal Sibilance"
+msgstr "ボーカルの歯擦音"
+
+msgid "Vocal Space"
+msgstr "ボーカルスペース"
+
+msgid "Warm"
+msgstr "暖かい"
+
+msgid "Warm Bass"
+msgstr "温かみのある低音"
+
+msgid "Warm Low End"
+msgstr "温かみのあるローエンド"
+
+msgid "Warm Vocal"
+msgstr "温かいボーカル"
+
+msgid "Wide"
+msgstr "ワイド"
+
+msgid "Wide + Tight Bass"
+msgstr "ワイド+タイトな低音"
+
+msgid "Width"
+msgstr "幅"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "入力ドライブとゲインリダクションメーターを備えた透明なピークリミッター。"
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "ホール、ルーム、プレートモードを備えたステレオアルゴリズムリバーブ。"
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "フィードバックトーンと曲のテンポ同期を備えたステレオおよびピンポンディレイ。"
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "ボーカル、ギター、パッドのステレオコーラスとアンサンブル。"
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "ウォーム、テープ、チューブ、エキサイター飽和モード。"
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "ミッド/サイドのステレオ幅、モノラルベースのコントロールとバランス。"
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "メイクアップゲインとミックスコントロールを備えたフィードフォワードコンプレッサー。"
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "ホールド、アタック、レンジコントロールを備えたノイズゲート。"
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "静かな通路を引き締める下向きエキスパンダー。"
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "ボーカル向けの周波数選択型歯擦音リデューサー。"
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "ドラムとプラッキングのアタックとサステインを形成します。"
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "ローシェルフ、ミッドピーク、ハイシェルフを備えた3バンドパラメトリックEQ。"
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "レゾナントローパス、ハイパス、バンドパスフィルター。"
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "ピボット周波数を中心としたチルトトーンコントロール。"
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "ステレオLFOとフィードバックを備えたモジュレーション・ディレイ・フランジャー。"
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "フィードバック付きマルチステージオールパスフェイザー。"
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "サイン、トライアングル、スクエアの振幅トレモロ。"
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "サインおよびトライアングル LFO による自動ステレオ パン。"
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "トーンコントロールを備えたオーバードライブ、ハードクリップ、フォールドバックディストーション。"
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "ローファイ テクスチャのビット深度とサンプルレートの削減。"
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "飽和した低域を持つローエンドの高調波を追加します。"
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "ゲイン、位相反転、チャンネルスワップ、モノラル/ステレオルーティング。"
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "カットオフ以下では低周波数をモノラルに折りたたみます。"
+
+msgid "Mid/side gain and solo controls."
+msgstr "ミッド/サイドゲインとソロコントロール。"
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "ボーカルチェーン: ハイパスフィルター、プレゼンスEQ、コンプレッサー。"
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "ソフトクリッピングとブリックウォールシーリングを備えたラウドネスマキシマイザー。"
+
+msgid "Channel"
+msgstr "チャンネル"
+
+msgid "Color"
+msgstr "色"
+
+msgid "Ensemble"
+msgstr "アンサンブル"
+
+msgid "Preset"
+msgstr "プリセット"
+
+msgid "Mid"
+msgstr "ミッド"
+
+msgid "0.1 ms"
+msgstr "0.1ミリ秒"
+
+msgid "0.1 s"
+msgstr "0.1秒"
+
+msgid "0.3 ms"
+msgstr "0.3ミリ秒"
+
+msgid "0.3 s"
+msgstr "0.3秒"
+
+msgid "0.6 s"
+msgstr "0.6秒"
+
+msgid "1 ms"
+msgstr "1ミリ秒"
+
+msgid "1.2 s"
+msgstr "1.2秒"
+
+msgid "10 ms"
+msgstr "10ミリ秒"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2.4秒"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3ミリ秒"
+
+msgid "30 ms"
+msgstr "30ミリ秒"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "バスオプト"
+
+msgid "Bass Punch"
+msgstr "ベースパンチ"
+
+msgid "Bias"
+msgstr "バイアス"
+
+msgid "Bright Spring"
+msgstr "明るい春"
+
+msgid "Bus Glue"
+msgstr "バスグルー"
+
+msgid "Classic Spring"
+msgstr "クラシックスプリング"
+
+msgid "Clean Valve"
+msgstr "クリーンバルブ"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "滞留、減衰、トーンを備えた分散型スプリングリバーブタンク。"
+
+msgid "Driven Tube"
+msgstr "ドリブンチューブ"
+
+msgid "Drum Smash"
+msgstr "ドラムスマッシュ"
+
+msgid "Dub Spring"
+msgstr "ダブスプリング"
+
+msgid "Dwell"
+msgstr "住む"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "選択可能なレシオとパラレルミックスを備えた高速FETコンプレッサー。"
+
+msgid "Head Bump"
+msgstr "ヘッドバンプ"
+
+msgid "Heavy Squash"
+msgstr "ヘビースカッシュ"
+
+msgid "Hiss"
+msgstr "ヒスノイズ"
+
+msgid "Hot Tape"
+msgstr "ホットテープ"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Lo-fi Wobble"
+msgstr "ローファイウォブル"
+
+msgid "Long Tank"
+msgstr "ロングタンク"
+
+msgid "Master Punch"
+msgstr "マスターパンチ"
+
+msgid "Mix Bus"
+msgstr "ミックスバス"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "プログラム依存のリリースとサイドチェーンハイパスを備えた光学式コンプレッサー。"
+
+msgid "Parallel Bus"
+msgstr "パラレルバス"
+
+msgid "Parallel Crush"
+msgstr "パラレルクラッシュ"
+
+msgid "Peak Reduction"
+msgstr "ピークの低減"
+
+msgid "Sidechain HPF"
+msgstr "サイドチェーン HPF"
+
+msgid "Smooth Bass"
+msgstr "スムーズな低音"
+
+msgid "Studio Tape"
+msgstr "スタジオテープ"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "バイアス、ウォーム、プレゼンスコントロールを備えたチューブプリアンプ。"
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "アタック、リリース、オートリリースを選択可能なVCAバスコンプレッサー。"
+
+msgid "Vintage"
+msgstr "ヴィンテージ"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "バイアス、ヘッドバンプ、ワウアンドフラッターによるヴィンテージテープの飽和。"
+
+msgid "Vocal Control"
+msgstr "ボーカルコントロール"
+
+msgid "Vocal Leveler"
+msgstr "ボーカルレベラー"
+
+msgid "Warm Cassette"
+msgstr "ウォームカセット"
+
+msgid "Warm Console"
+msgstr "ウォームコンソール"
+
+msgid "Warmth"
+msgstr "温もり"
+
+msgid "Wow & Flutter"
+msgstr "ワウ＆フラッター"
+
+msgid "Compress"
+msgstr "圧縮する"
+
+msgid "Emphasis"
+msgstr "強調"
+
+msgid "Flat"
+msgstr "フラット"
+
+msgid "Limit"
+msgstr "限界"
+
+msgid "Power"
+msgstr "パワー"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "メーター"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "選択可能なレシオとGR/+8/+4/OFFメータースイッチを備えた高速FETピークリミッター。"
+
+msgid "Auto Fade"
+msgstr "オートフェード"
+
+msgid "Headroom"
+msgstr "ヘッドルーム"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "マルチヘッドディレイ、スプリングリバーブ、ワウ、フラッター、トーンシェイピングを備えたビンテージテープエコー。"
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "低速、高速、ブレーキ速度、ホーンおよびドラムローターを備えたロータリースピーカーキャビネット。"
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "ダンピング、プリディレイ、トーンコントロール、ステレオ幅を備えたビンテージスチールプレートリバーブ。"
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "選択可能な時定数、ステレオリンク、チューブドライブを備えた Vari-mu チューブコンプレッサー。"
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "ロー/ハイブーストとカット、帯域幅、アッテネーター選択を備えたパッシブチューブプログラムEQ。"
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "Dimension D スタイルのステレオ コーラスと 4 つのモードを備えた空間ワイドナー。"
+
+msgid "Echo Volume"
+msgstr "エコー音量"
+
+msgid "Reverb Volume"
+msgstr "リバーブボリューム"
+
+msgid "Repeat Rate"
+msgstr "リピート率"
+
+msgid "Intensity"
+msgstr "強度"
+
+msgid "Bass"
+msgstr "低音"
+
+msgid "Treble"
+msgstr "高音域"
+
+msgid "Tape Age"
+msgstr "テープの年齢"
+
+msgid "Head 1"
+msgstr "ヘッド 1"
+
+msgid "Head 2"
+msgstr "ヘッド2"
+
+msgid "Head 3"
+msgstr "ヘッド 3"
+
+msgid "Reverb Only"
+msgstr "リバーブのみ"
+
+msgid "Classic Echo"
+msgstr "クラシックエコー"
+
+msgid "Dub Tape"
+msgstr "ダブテープ"
+
+msgid "Cosmic Space"
+msgstr "宇宙空間"
+
+msgid "Ramp"
+msgstr "ランプ"
+
+msgid "Horn / Drum"
+msgstr "ホーン/ドラム"
+
+msgid "Mic Distance"
+msgstr "マイクの距離"
+
+msgid "Slow"
+msgstr "遅い"
+
+msgid "Fast"
+msgstr "速い"
+
+msgid "Brake"
+msgstr "ブレーキ"
+
+msgid "Slow Gospel"
+msgstr "スローゴスペル"
+
+msgid "Fast Rock"
+msgstr "ファストロック"
+
+msgid "Brake Ballad"
+msgstr "ブレーキバラード"
+
+msgid "Overdriven Cab"
+msgstr "オーバードライブキャブ"
+
+msgid "Pre-Delay"
+msgstr "プリディレイ"
+
+msgid "Classic Plate"
+msgstr "クラシックプレート"
+
+msgid "Vocal Plate"
+msgstr "ボーカルプレート"
+
+msgid "Drum Plate"
+msgstr "ドラムプレート"
+
+msgid "Dark Steel"
+msgstr "ダークスティール"
+
+msgid "Time Constant"
+msgstr "時定数"
+
+msgid "Stereo Link"
+msgstr "ステレオリンク"
+
+msgid "Balance"
+msgstr "バランス"
+
+msgid "TC 1"
+msgstr "TC1"
+
+msgid "TC 2"
+msgstr "TC2"
+
+msgid "TC 3"
+msgstr "TC3"
+
+msgid "TC 4"
+msgstr "TC4"
+
+msgid "TC 5"
+msgstr "TC5"
+
+msgid "TC 6"
+msgstr "TC6"
+
+msgid "Independent"
+msgstr "独立した"
+
+msgid "Linked"
+msgstr "リンク済み"
+
+msgid "Glow Glue"
+msgstr "グローグルー"
+
+msgid "Vocal Level"
+msgstr "ボーカルレベル"
+
+msgid "Drum Room"
+msgstr "ドラムルーム"
+
+msgid "Dual Mono"
+msgstr "デュアルモノ"
+
+msgid "Low Boost"
+msgstr "低ブースト"
+
+msgid "Low Atten"
+msgstr "低い攻撃力"
+
+msgid "Low Frequency"
+msgstr "低周波"
+
+msgid "High Boost"
+msgstr "ハイブースト"
+
+msgid "High Atten"
+msgstr "高い関心"
+
+msgid "High Frequency"
+msgstr "高周波"
+
+msgid "Bandwidth"
+msgstr "帯域幅"
+
+msgid "Atten Select"
+msgstr "アテンセレクト"
+
+msgid "20 Hz"
+msgstr "20Hz"
+
+msgid "30 Hz"
+msgstr "30Hz"
+
+msgid "60 Hz"
+msgstr "60Hz"
+
+msgid "100 Hz"
+msgstr "100Hz"
+
+msgid "3 kHz"
+msgstr "3kHz"
+
+msgid "4 kHz"
+msgstr "4kHz"
+
+msgid "5 kHz"
+msgstr "5kHz"
+
+msgid "8 kHz"
+msgstr "8kHz"
+
+msgid "10 kHz"
+msgstr "10kHz"
+
+msgid "12 kHz"
+msgstr "12kHz"
+
+msgid "16 kHz"
+msgstr "16kHz"
+
+msgid "5 dB"
+msgstr "5dB"
+
+msgid "10 dB"
+msgstr "10dB"
+
+msgid "20 dB"
+msgstr "20dB"
+
+msgid "Vocal Air"
+msgstr "ボーカルエア"
+
+msgid "Bass Warmth"
+msgstr "低音の暖かさ"
+
+msgid "Kick Punch"
+msgstr "キックパンチ"
+
+msgid "Flat Tube"
+msgstr "フラットチューブ"
+
+msgid "Boost"
+msgstr "ブースト"
+
+msgid "Atten"
+msgstr "出席する"
+
+msgid "Atten Sel"
+msgstr "アテン・セル"
+
+msgid "Dimension Mode"
+msgstr "ディメンションモード"
+
+msgid "Bypass"
+msgstr "バイパス"
+
+msgid "Mode 1 Subtle"
+msgstr "モード 1 微妙"
+
+msgid "Mode 2 Wide"
+msgstr "モード2ワイド"
+
+msgid "Mode 3 Chorus"
+msgstr "モード 3 コーラス"
+
+msgid "Mode 4 Lush"
+msgstr "モード 4 ラッシュ"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "低域、中域、高域の帯域、ミッド Q、出力トリムを備えたマスタリング EQ。"
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "8 つのプログラム、ディケイ、プリディレイ、トーン シェイピングを備えた 1980 年代のデジタル リバーブ。"
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "ディレイ、フィードバック、アンチフィードバックを備えたヴィンテージピッチシフターとハーモナイザー。"
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "モジュレーション、ステレオモード、トーンコントロールを備えたダイナミックデジタルディレイ。"
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "ハイパスフィルター、3バンドEQ、出力フェーダーを備えたコンソールプリアンプ。"
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "スレッショルド、コンプレッション、出力ゲイン、選択可能なメーターを備えたVCAコンプレッサー。"
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "手動スイープ、スピード、ミックス、再生を備えたBBDフランジャーとダブラー。"
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "キーフィルター、アタック、ホールド、ディケイ、レンジコントロールを備えたゲートとダッカー。"
+
+msgid "Low Boost / Cut"
+msgstr "ローブースト/カット"
+
+msgid "Mid Boost / Cut"
+msgstr "ミッドブースト/カット"
+
+msgid "Mid Frequency"
+msgstr "中周波"
+
+msgid "High Boost / Cut"
+msgstr "ハイブースト/カット"
+
+msgid "40 Hz"
+msgstr "40Hz"
+
+msgid "70 Hz"
+msgstr "70Hz"
+
+msgid "150 Hz"
+msgstr "150Hz"
+
+msgid "250 Hz"
+msgstr "250Hz"
+
+msgid "500 Hz"
+msgstr "500Hz"
+
+msgid "1 kHz"
+msgstr "1kHz"
+
+msgid "2 kHz"
+msgstr "2kHz"
+
+msgid "Master Flat"
+msgstr "マスターフラット"
+
+msgid "Low Warmth"
+msgstr "低い暖かさ"
+
+msgid "Master Polish"
+msgstr "マスターポリッシュ"
+
+msgid "Low Hz"
+msgstr "低Hz"
+
+msgid "Mid Hz"
+msgstr "中ヘルツ"
+
+msgid "High Hz"
+msgstr "高Hz"
+
+msgid "Program"
+msgstr "プログラム"
+
+msgid "Cross Over"
+msgstr "クロスオーバー"
+
+msgid "Treble Decay"
+msgstr "トレブルディケイ"
+
+msgid "Reverb Diffusion"
+msgstr "リバーブディフュージョン"
+
+msgid "Mode Enhancement"
+msgstr "モード強化"
+
+msgid "Decay Optimization"
+msgstr "減衰の最適化"
+
+msgid "Small Hall"
+msgstr "小ホール"
+
+msgid "Large Hall"
+msgstr "大ホール"
+
+msgid "Chamber"
+msgstr "チャンバー"
+
+msgid "Perc Plate"
+msgstr "パークプレート"
+
+msgid "Rich Hall"
+msgstr "リッチホール"
+
+msgid "Bright Plate"
+msgstr "ブライトプレート"
+
+msgid "Hall A"
+msgstr "ホールA"
+
+msgid "Chorus Space"
+msgstr "コーラススペース"
+
+msgid "X-Over"
+msgstr "Xオーバー"
+
+msgid "Pre-Dly"
+msgstr "プレドライ"
+
+msgid "Pitch"
+msgstr "ピッチ"
+
+msgid "Anti-Feedback"
+msgstr "アンチフィードバック"
+
+msgid "Input Level"
+msgstr "入力レベル"
+
+msgid "Delay Only"
+msgstr "遅延のみ"
+
+msgid "Additional Delay"
+msgstr "追加の遅延"
+
+msgid "7.5 ms"
+msgstr "7.5ミリ秒"
+
+msgid "15 ms"
+msgstr "15ミリ秒"
+
+msgid "60 ms"
+msgstr "60ミリ秒"
+
+msgid "Octave Up"
+msgstr "オクターブアップ"
+
+msgid "Fifth Up"
+msgstr "フィフスアップ"
+
+msgid "Octave Down"
+msgstr "オクターブダウン"
+
+msgid "Anti-Fb"
+msgstr "抗FB"
+
+msgid "Delay Time"
+msgstr "遅延時間"
+
+msgid "Clean Digital"
+msgstr "クリーンデジタル"
+
+msgid "Ping Pong"
+msgstr "ピンポン"
+
+msgid "Short Slap"
+msgstr "ショートスラップ"
+
+msgid "Long Mod"
+msgstr "ロングモッド"
+
+msgid "High Pass"
+msgstr "ハイパス"
+
+msgid "360 Hz"
+msgstr "360Hz"
+
+msgid "700 Hz"
+msgstr "700Hz"
+
+msgid "1.6 kHz"
+msgstr "1.6kHz"
+
+msgid "3.2 kHz"
+msgstr "3.2kHz"
+
+msgid "4.8 kHz"
+msgstr "4.8kHz"
+
+msgid "7.2 kHz"
+msgstr "7.2kHz"
+
+msgid "35 Hz"
+msgstr "35Hz"
+
+msgid "110 Hz"
+msgstr "110Hz"
+
+msgid "220 Hz"
+msgstr "220Hz"
+
+msgid "80 Hz"
+msgstr "80Hz"
+
+msgid "160 Hz"
+msgstr "160Hz"
+
+msgid "300 Hz"
+msgstr "300Hz"
+
+msgid "Console Flat"
+msgstr "コンソールフラット"
+
+msgid "Bass DI"
+msgstr "低音DI"
+
+msgid "Driven Pre"
+msgstr "ドリブンプレ"
+
+msgid "Compression"
+msgstr "圧縮"
+
+msgid "Output Gain"
+msgstr "出力ゲイン"
+
+msgid "Gain Change"
+msgstr "ゲイン変更"
+
+msgid "Bass Level"
+msgstr "低音レベル"
+
+msgid "BELOW"
+msgstr "以下"
+
+msgid "ABOVE"
+msgstr "上"
+
+msgid "GAIN CHG"
+msgstr "ゲイン変更"
+
+msgid "Manual"
+msgstr "マニュアル"
+
+msgid "Sweep"
+msgstr "スイープ"
+
+msgid "Regen"
+msgstr "リジェネ"
+
+msgid "Flanger"
+msgstr "フランジャー"
+
+msgid "Doubler"
+msgstr "ダブラー"
+
+msgid "Classic Flange"
+msgstr "クラシックフランジ"
+
+msgid "Jet Sweep"
+msgstr "ジェットスイープ"
+
+msgid "Subtle Doubler"
+msgstr "微妙なダブラー"
+
+msgid "Metallic"
+msgstr "メタリック"
+
+msgid "Key Low"
+msgstr "キーロー"
+
+msgid "Key High"
+msgstr "キーハイ"
+
+msgid "Key Listen"
+msgstr "キーを聞く"
+
+msgid "Gate"
+msgstr "ゲート"
+
+msgid "Duck"
+msgstr "アヒル"
+
+msgid "Drum Gate"
+msgstr "ドラムゲート"
+
+msgid "Vocal Clean"
+msgstr "ボーカルクリーン"
+
+msgid "Duck Music"
+msgstr "アヒルの音楽"
+
+msgid "Tight Snare"
+msgstr "タイトスネア"
+
+msgid "KEY LISTEN"
+msgstr "キーリッスン"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "4 つのヘッド、スウェル、トーン、リバーブ コントロールを備えた磁気ドラム エコー。"
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "テープタイプ、ノイズリダクション、バイアス、デュアルVUメーターを備えたビンテージカセットデッキ。"
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "出力トリムとIN/電源スイッチを備えた10バンドグラフィックイコライザー。"
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "スレッショルド、レシオ、リカバリーコントロールを備えたダイオードブリッジコンプレッサーとリミッター。"
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "モード、ドライブ、チューニング、ミックスコントロールを備えたビンテージのオーラルエキサイター。"
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "2 つのバンド、ドライブおよびローパス コントロールを備えたサブハーモニック シンセサイザー。"
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "アタック、サステイン、アウトプット、リンクコントロールを備えたトランジェントデザイナー。"
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "圧縮、拡張、制限を備えたダイナミックエフェクトプロセッサー。"
+
+msgid "Length of Swell"
+msgstr "うねりの長さ"
+
+msgid "Drum Speed"
+msgstr "ドラムスピード"
+
+msgid "Head Selector"
+msgstr "ヘッドセレクター"
+
+msgid "Head 4"
+msgstr "ヘッド 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "オールヘッド"
+
+msgid "Classic Drum Echo"
+msgstr "クラシックドラムエコー"
+
+msgid "Long Swell"
+msgstr "ロングスウェル"
+
+msgid "Short Heads"
+msgstr "ショートヘッド"
+
+msgid "Space Reverb"
+msgstr "スペースリバーブ"
+
+msgid "Tape Type"
+msgstr "テープの種類"
+
+msgid "Type I"
+msgstr "タイプI"
+
+msgid "Type II"
+msgstr "タイプⅡ"
+
+msgid "Type IV"
+msgstr "タイプ IV"
+
+msgid "Noise Reduction"
+msgstr "ノイズリダクション"
+
+msgid "Type II Clean"
+msgstr "タイプ II クリーン"
+
+msgid "Metal Studio"
+msgstr "メタルスタジオ"
+
+msgid "DCVA Graphic 560"
+msgstr "DCVAグラフィック560"
+
+msgid "31 Hz"
+msgstr "31Hz"
+
+msgid "63 Hz"
+msgstr "63Hz"
+
+msgid "125 Hz"
+msgstr "125Hz"
+
+msgid "Bass Boost"
+msgstr "低音ブースト"
+
+msgid "Smile Curve"
+msgstr "スマイルカーブ"
+
+msgid "Compress Ratio"
+msgstr "圧縮率"
+
+msgid "Limit Level"
+msgstr "リミットレベル"
+
+msgid "Limit Recovery"
+msgstr "限界回復"
+
+msgid "Compress Recovery"
+msgstr "圧縮回復"
+
+msgid "Gain Make Up"
+msgstr "ゲインメイクアップ"
+
+msgid "Bus Compress"
+msgstr "バス圧縮"
+
+msgid "Limit Peaks"
+msgstr "リミットピーク"
+
+msgid "Both Gentle"
+msgstr "どちらも優しい"
+
+msgid "Makeup Push"
+msgstr "メイクアッププッシュ"
+
+msgid "BP"
+msgstr "血圧"
+
+msgid "MIX1"
+msgstr "MIX1"
+
+msgid "MIX2"
+msgstr "MIX2"
+
+msgid "AX"
+msgstr "アックス"
+
+msgid "AX Mix"
+msgstr "AXミックス"
+
+msgid "Tune"
+msgstr "チューン"
+
+msgid "Bright Master"
+msgstr "ブライトマスター"
+
+msgid "Subtle Exciter"
+msgstr "微妙なエキサイター"
+
+msgid "Aggressive"
+msgstr "アグレッシブ"
+
+msgid "Subwoofer"
+msgstr "サブウーファー"
+
+msgid "LF Boost"
+msgstr "LFブースト"
+
+msgid "Subharmonics"
+msgstr "低調波"
+
+msgid "Crossover"
+msgstr "クロスオーバー"
+
+msgid "Deep Sub"
+msgstr "ディープサブ"
+
+msgid "Tight Bass"
+msgstr "タイトな低音"
+
+msgid "Heavy Woofer"
+msgstr "ヘビーウーファー"
+
+msgid "Punch Drums"
+msgstr "パンチドラム"
+
+msgid "Soft Keys"
+msgstr "ソフトキー"
+
+msgid "Room Control"
+msgstr "ルームコントロール"
+
+msgid "Attack Time"
+msgstr "アタックタイム"
+
+msgid "Release Time"
+msgstr "リリースタイム"
+
+msgid "Function"
+msgstr "機能"
+
+msgid "Atten Limit"
+msgstr "アテンリミット"
+
+msgid "Gain Limit"
+msgstr "ゲインリミット"
+
+msgid "Bass Cut"
+msgstr "ベースカット"
+
+msgid "Glue Comp"
+msgstr "グルーコンプ"
+
+msgid "Expand Drums"
+msgstr "ドラムを展開する"
+
+msgid "Gate Chop"
+msgstr "ゲートチョップ"
+
+msgid "Swell"
+msgstr "うねり"
+
+msgid "Output Level"
+msgstr "出力レベル"
+
+msgid "Pitch Control"
+msgstr "ピッチコントロール"
+
+msgid "Link"
+msgstr "リンク"
+
+msgid "Line"
+msgstr "ライン"
+
+msgid "Input Trim"
+msgstr "入力トリム"
+
+msgid "Output Trim"
+msgstr "出力トリム"
+
+msgid "DCS MultiBand Comp"
+msgstr "DCS マルチバンドコンプ"
+
+msgid "DCS Dynamic EQ"
+msgstr "DCSダイナミックEQ"
+
+msgid "DCS TruePeak Limiter"
+msgstr "DCS トゥルーピーク リミッター"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS ディエッサー プロ"
+
+msgid "DCS Channel Strip"
+msgstr "DCSチャンネルストリップ"
+
+msgid "DCS MultiBand Drive"
+msgstr "DCS マルチバンド ドライブ"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "調整可能なクロスオーバー、バンドごとのソロ、バイパスを備えた 4 バンド コンプレッサー。"
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "ゲインがしきい値を超える信号レベルに従う 4 バンド ダイナミック イコライザー。"
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "サンプル間のピーク検出とリリース制御を備えた先読みトゥルーピークリミッター。"
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "周波数、Q、レンジ、タイミングを選択できるスプリットバンドディエッサー。"
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "プリアンプ、3バンドEQ、コンプレッサー、ゲートを1つのチャンネルストリップに搭載。"
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "バンドごとのドライブとミックスによる 3 バンドのテープ、チューブ、エキサイターのサチュレーション。"
+
+msgid "X-Over 1"
+msgstr "エックスオーバー1"
+
+msgid "X-Over 2"
+msgstr "エックスオーバー2"
+
+msgid "X-Over 3"
+msgstr "エックスオーバー3"
+
+msgid "Low Threshold"
+msgstr "低い閾値"
+
+msgid "Low Ratio"
+msgstr "低い比率"
+
+msgid "Low Makeup"
+msgstr "薄化粧"
+
+msgid "Low Solo"
+msgstr "ローソロ"
+
+msgid "Low Bypass"
+msgstr "ローバイパス"
+
+msgid "Low-Mid Threshold"
+msgstr "中低域のしきい値"
+
+msgid "Low-Mid Ratio"
+msgstr "中低比"
+
+msgid "Low-Mid Makeup"
+msgstr "ローミッドメイクアップ"
+
+msgid "Low-Mid Solo"
+msgstr "ローミッドソロ"
+
+msgid "Low-Mid Bypass"
+msgstr "ローミッドバイパス"
+
+msgid "High-Mid Threshold"
+msgstr "高中スレッショルド"
+
+msgid "High-Mid Ratio"
+msgstr "高中比"
+
+msgid "High-Mid Makeup"
+msgstr "ハイミッドメイクアップ"
+
+msgid "High-Mid Solo"
+msgstr "ハイミッドソロ"
+
+msgid "High-Mid Bypass"
+msgstr "高中バイパス"
+
+msgid "High Threshold"
+msgstr "高いしきい値"
+
+msgid "High Ratio"
+msgstr "高比率"
+
+msgid "High Makeup"
+msgstr "ハイメイク"
+
+msgid "High Solo"
+msgstr "ハイソロ"
+
+msgid "High Bypass"
+msgstr "ハイバイパス"
+
+msgid "Low Q"
+msgstr "低Q"
+
+msgid "Low-Mid Freq"
+msgstr "低中周波数"
+
+msgid "Low-Mid Gain"
+msgstr "ローミッドゲイン"
+
+msgid "Low-Mid Q"
+msgstr "低中Q"
+
+msgid "High-Mid Freq"
+msgstr "高中周波数"
+
+msgid "High-Mid Gain"
+msgstr "高中ゲイン"
+
+msgid "High-Mid Q"
+msgstr "ハイミッドQ"
+
+msgid "High Q"
+msgstr "ハイQ"
+
+msgid "Lookahead"
+msgstr "先読み"
+
+msgid "Preamp"
+msgstr "プリアンプ"
+
+msgid "Comp Threshold"
+msgstr "コンプしきい値"
+
+msgid "Comp Ratio"
+msgstr "コンプレシオ"
+
+msgid "Comp Attack"
+msgstr "コンプアタック"
+
+msgid "Comp Release"
+msgstr "コンプリリース"
+
+msgid "Comp Makeup"
+msgstr "コンプメイク"
+
+msgid "Gate Threshold"
+msgstr "ゲートしきい値"
+
+msgid "Gate Range"
+msgstr "ゲート範囲"
+
+msgid "Gate Attack"
+msgstr "ゲートアタック"
+
+msgid "Gate Release"
+msgstr "ゲートリリース"
+
+msgid "X-Over Low"
+msgstr "X-オーバーロー"
+
+msgid "X-Over High"
+msgstr "エクスオーバーハイ"
+
+msgid "Low Drive"
+msgstr "ロードライブ"
+
+msgid "Low Mix"
+msgstr "ローミックス"
+
+msgid "Mid Drive"
+msgstr "ミッドドライブ"
+
+msgid "Mid Mix"
+msgstr "ミッドミックス"
+
+msgid "High Drive"
+msgstr "ハイドライブ"
+
+msgid "High Mix"
+msgstr "ハイミックス"
+
+msgid "Solo Low"
+msgstr "ソロ・ロー"
+
+msgid "Vocal De-Mud"
+msgstr "ボーカル・デ・マッド"
+
+msgid "Bass Control"
+msgstr "低音コントロール"
+
+msgid "Air Lift"
+msgstr "エアリフト"
+
+msgid "Gentle Tame"
+msgstr "ジェントル・テイム"
+
+msgid "Streaming Safe"
+msgstr "ストリーミングセーフ"
+
+msgid "Gentle Peak"
+msgstr "穏やかな峰"
+
+msgid "Hot Push"
+msgstr "ホットプッシュ"
+
+msgid "Harsh 5k"
+msgstr "過酷な5k"
+
+msgid "Cymbal Tame"
+msgstr "シンバルテーム"
+
+msgid "Heavy De-Ess"
+msgstr "ヘビーディエス"
+
+msgid "Vocal Channel"
+msgstr "ボーカルチャンネル"
+
+msgid "Kick Channel"
+msgstr "キックチャンネル"
+
+msgid "Snare Channel"
+msgstr "スネアチャンネル"
+
+msgid "Gentle Bus"
+msgstr "ジェントルバス"
+
+msgid "Tape Warmth"
+msgstr "テープの暖かさ"
+
+msgid "Exciter Air"
+msgstr "エキサイターエア"
+
+msgid "Full Spectrum"
+msgstr "フルスペクトル"
+
+msgid "Studio"
+msgstr "スタジオ"
+
+msgid "DCS DeNoise"
+msgstr "DCS ノイズ除去"
+
+msgid "DCS DeHum"
+msgstr "DCS デハム"
+
+msgid "DCS DeClick"
+msgstr "DCS デクリック"
+
+msgid "DCS DeReverb"
+msgstr "DCS デリバーブ"
+
+msgid "DCS PhaseScope"
+msgstr "DCS フェーズスコープ"
+
+msgid "DCS Spectrum"
+msgstr "DCSスペクトル"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "学習可能なノイズプロファイルと調整可能なスムージングによるスペクトルノイズリダクション。"
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "50 Hz または 60 Hz の主電源ハムと、深さコントロールで選択可能な高調波を除去します。"
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "クリックとクラックル モードのメディアン フィルタリングを使用して、クリックとクラックルを除去します。"
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "録音されたオーディオやカラオケオーディオのリバーブテールと部屋の雰囲気を軽減します。"
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "位相相関とスコープズームを備えたパススルーステレオゴニオメーター。"
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "ディケイとゲインを備えたパススルー 48 バンド対数スペクトラム アナライザー。"
+
+msgid "Learn Noise"
+msgstr "ノイズを学習する"
+
+msgid "Reduction"
+msgstr "削減"
+
+msgid "Sensitivity"
+msgstr "感度"
+
+msgid "Smoothing"
+msgstr "スムージング"
+
+msgid "Hum Frequency"
+msgstr "ハム周波数"
+
+msgid "Harmonics"
+msgstr "高調波"
+
+msgid "Clicks"
+msgstr "クリック数"
+
+msgid "Crackle"
+msgstr "パチパチ音"
+
+msgid "Zoom"
+msgstr "ズーム"
+
+msgid "50 Hz"
+msgstr "50Hz"
+
+msgid "Light Cleanup"
+msgstr "ライトクリーンアップ"
+
+msgid "Medium Denoise"
+msgstr "中程度のノイズ除去"
+
+msgid "Heavy Denoise"
+msgstr "強力なノイズ除去"
+
+msgid "50 Hz Hum"
+msgstr "50Hzのハム音"
+
+msgid "60 Hz Hum"
+msgstr "60Hzのハム音"
+
+msgid "Light Hum"
+msgstr "ライトハム"
+
+msgid "Deep Hum"
+msgstr "ディープハム"
+
+msgid "Light Clicks"
+msgstr "軽いクリック音"
+
+msgid "Vinyl Crackle"
+msgstr "ビニールのひび割れ"
+
+msgid "Heavy Restoration"
+msgstr "重度の修復"
+
+msgid "Tape Drops"
+msgstr "テープドロップ"
+
+msgid "Gentle De-Reverb"
+msgstr "優しいリバーブ除去"
+
+msgid "Vocal Dry"
+msgstr "ボーカルドライ"
+
+msgid "Karaoke Room"
+msgstr "カラオケルーム"
+
+msgid "Heavy Dry"
+msgstr "ヘビードライ"
+
+msgid "Normal Stereo"
+msgstr "ノーマルステレオ"
+
+msgid "Mono Check"
+msgstr "モノチェック"
+
+msgid "Full Range"
+msgstr "フルレンジ"
+
+msgid "Low Focus"
+msgstr "ローフォーカス"
+
+msgid "High Focus"
+msgstr "ハイフォーカス"
+
+msgid "Slow Decay"
+msgstr "遅い減衰"
+
+msgid "DCS Convolution"
+msgstr "DCS コンボリューション"
+
+msgid "DCS PitchFix"
+msgstr "DCS ピッチフィックス"
+
+msgid "DCS Shimmer"
+msgstr "DCSシマー"
+
+msgid "DCS Vocoder"
+msgstr "DCSボコーダー"
+
+msgid "DCS RingMod"
+msgstr "DCSリングモッド"
+
+msgid "DCS Loudness"
+msgstr "DCSラウドネス"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "ルーム、プレート、ホール、カテドラル、チェンバー、スプリングレスポンスを内蔵したコンボリューションリバーブ。"
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "キー、スケール、リチューンスピード、フォルマントを選択できるモノラルボーカルピッチ補正。"
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "オクターブ、5度、スタックピッチフィードバックを備えたきらめきとフリーズリバーブ。"
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "内部ソー、ノイズ、ステレオ右およびサイドチェーンキャリアを備えたマルチバンドボコーダー。"
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "サイン、スクエア、トライアングルキャリアとドライ/ウェットミックスを備えたリングモジュレーター。"
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "短期統合型 LUFS を備えたパススルー ラウドネスとトゥルー ピーク メーター。"
+
+msgid "Space"
+msgstr "宇宙"
+
+msgid "Scale"
+msgstr "スケール"
+
+msgid "Retune Speed"
+msgstr "戻り速度"
+
+msgid "Formant"
+msgstr "フォルマント"
+
+msgid "Interval"
+msgstr "間隔"
+
+msgid "Shimmer"
+msgstr "シマー"
+
+msgid "Freeze"
+msgstr "フリーズ"
+
+msgid "Carrier"
+msgstr "キャリア"
+
+msgid "Bands"
+msgstr "バンド"
+
+msgid "Waveform"
+msgstr "波形"
+
+msgid "Target"
+msgstr "ターゲット"
+
+msgid "Cathedral"
+msgstr "大聖堂"
+
+msgid "Spring"
+msgstr "春"
+
+msgid "Major"
+msgstr "メジャー"
+
+msgid "Minor"
+msgstr "マイナー"
+
+msgid "Chromatic"
+msgstr "クロマチック"
+
+msgid "Octave"
+msgstr "オクターブ"
+
+msgid "Fifth"
+msgstr "5番目"
+
+msgid "Octave+5th"
+msgstr "オクターブ+5度"
+
+msgid "Two Octaves"
+msgstr "2オクターブ"
+
+msgid "Internal Saw"
+msgstr "インターナルソー"
+
+msgid "Internal Noise"
+msgstr "内部ノイズ"
+
+msgid "Stereo R"
+msgstr "ステレオR"
+
+msgid "Concert Hall"
+msgstr "コンサートホール"
+
+msgid "Small Room"
+msgstr "小さな部屋"
+
+msgid "Natural Vocal"
+msgstr "ナチュラルボーカル"
+
+msgid "Pop Tune"
+msgstr "ポップチューン"
+
+msgid "Hard Tune"
+msgstr "ハードチューン"
+
+msgid "Minor Ballad"
+msgstr "マイナーバラード"
+
+msgid "Shimmer Hall"
+msgstr "シマーホール"
+
+msgid "Freeze Pad"
+msgstr "フリーズパッド"
+
+msgid "Angel Choir"
+msgstr "エンジェルクワイア"
+
+msgid "Subtle Shimmer"
+msgstr "微妙な輝き"
+
+msgid "Classic Vocoder"
+msgstr "クラシックボコーダー"
+
+msgid "Robot Voice"
+msgstr "ロボットボイス"
+
+msgid "Whisper Noise"
+msgstr "ささやきノイズ"
+
+msgid "Stereo Carrier"
+msgstr "ステレオキャリア"
+
+msgid "Vintage Ring"
+msgstr "ヴィンテージリング"
+
+msgid "Robot"
+msgstr "ロボット"
+
+msgid "Bell Tone"
+msgstr "ベルトーン"
+
+msgid "Subtle Mod"
+msgstr "微妙なモッド"
+
+msgid "Streaming -14"
+msgstr "ストリーミング -14"
+
+msgid "Broadcast -23"
+msgstr "ブロードキャスト -23"
+
+msgid "Club -9"
+msgstr "クラブ-9"
+
+msgid "Cinema -27"
+msgstr "シネマ-27"
+
+msgid "DCS Harmonizer"
+msgstr "DCSハーモナイザー"
+
+msgid "DCS Vocal Rider"
+msgstr "DCSボーカルライダー"
+
+msgid "DCS DePlosive"
+msgstr "DCS 爆発物"
+
+msgid "DCS Ensemble"
+msgstr "DCSアンサンブル"
+
+msgid "DCS Stereo Delay"
+msgstr "DCSステレオディレイ"
+
+msgid "DCS Stereo Imager"
+msgstr "DCS ステレオ イメージャ"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "2 つのハーモニーボイス、フォルマント、ステレオスプレッドを備えた、キーとスケールを意識したダイアトニックボーカルハーモナイザー。"
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "ターゲットレベル、スピード、最大ゲイン、ゲートスレッショルドを備えた自動ボーカルレベルライダー。"
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "ボーカル向けのダイナミックな低周波破裂音とブレス除去機能。"
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "2〜8ボイス、幅、トーン、ミックスのマルチボイスステレオコーラスアンサンブル。"
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "クロスフィードバック、フィルタリング、モジュレーションを備えたデュアルチャンネルステレオディレイ。"
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "3 バンドのステレオ幅と出力ゲインを備えたモノラル バス イメージャー。"
+
+msgid "Voice 1"
+msgstr "ボイス1"
+
+msgid "Voice 2"
+msgstr "ボイス2"
+
+msgid "3rd Below"
+msgstr "3番目の下"
+
+msgid "3rd Above"
+msgstr "上から3番目"
+
+msgid "5th Below"
+msgstr "5番目の下"
+
+msgid "5th Above"
+msgstr "上 5 番目"
+
+msgid "Octave Above"
+msgstr "オクターブ上"
+
+msgid "Max Gain"
+msgstr "最大ゲイン"
+
+msgid "Voices"
+msgstr "ボイス"
+
+msgid "2 Voices"
+msgstr "2ボイス"
+
+msgid "4 Voices"
+msgstr "4つのボイス"
+
+msgid "6 Voices"
+msgstr "6つのボイス"
+
+msgid "8 Voices"
+msgstr "8 ボイス"
+
+msgid "Cross"
+msgstr "クロス"
+
+msgid "Mod"
+msgstr "モジュール"
+
+msgid "Low Width"
+msgstr "低い幅"
+
+msgid "Mid Width"
+msgstr "中幅"
+
+msgid "High Width"
+msgstr "高幅"
+
+msgid "Vocal Thirds"
+msgstr "ボーカルサード"
+
+msgid "Country Fifth"
+msgstr "第五国"
+
+msgid "Choir Stack"
+msgstr "合唱団スタック"
+
+msgid "Minor Harmony"
+msgstr "マイナーハーモニー"
+
+msgid "Vocal Smooth"
+msgstr "ボーカルスムーズ"
+
+msgid "Podcast Level"
+msgstr "ポッドキャストレベル"
+
+msgid "Loud Lead"
+msgstr "ラウドリード"
+
+msgid "Gentle Ride"
+msgstr "優しい乗り心地"
+
+msgid "Vocal Plosive"
+msgstr "ボーカル破裂音"
+
+msgid "Heavy Pop"
+msgstr "ヘヴィポップ"
+
+msgid "Breath Control"
+msgstr "ブレスコントロール"
+
+msgid "Subtle Clean"
+msgstr "微妙なクリーン"
+
+msgid "Lush Ensemble"
+msgstr "ラッシュアンサンブル"
+
+msgid "Subtle Chorus"
+msgstr "微妙なコーラス"
+
+msgid "Wide Strings"
+msgstr "ワイドストリング"
+
+msgid "Vintage 4-Voice"
+msgstr "ヴィンテージ4ボイス"
+
+msgid "Stereo Echo"
+msgstr "ステレオエコー"
+
+msgid "Wide Dream"
+msgstr "ワイドドリーム"
+
+msgid "Master Wide"
+msgstr "マスターワイド"
+
+msgid "Natural Stereo"
+msgstr "ナチュラルステレオ"
+
+msgid "Extra Wide"
+msgstr "エクストラワイド"
+
+msgid "Pedal"
+msgstr "ペダル"
+
+msgid "DCGP Overdrive"
+msgstr "DCGPオーバードライブ"
+
+msgid "DCGP Distortion"
+msgstr "DCGPディストーション"
+
+msgid "DCGP Fuzz"
+msgstr "DCGPファズ"
+
+msgid "DCGP Boost"
+msgstr "DCGPブースト"
+
+msgid "DCGP Compressor"
+msgstr "DCGP コンプレッサー"
+
+msgid "DCGP Noise Gate"
+msgstr "DCGPノイズゲート"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "クリッピング、トーン、レベルを中間に絞ったチューブスクリーマースタイルのオーバードライブペダルです。"
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "ハードクリッピング、フィルタートーン、レベルを備えたRatスタイルのディストーションペダル。"
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "サステイン、スクープトーンスタック、レベルを備えた2段階ファズペダル。"
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "ブースト量、トーン、出力レベルを備えたクリーンおよびトレブルブーストペダルです。"
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "サステイン、アタック、トーン、レベルを備えたギターコンプレッサーペダル。"
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "スレッショルド、ディケイ、レンジコントロールを備えたギターノイズゲートペダル。"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Level"
+msgstr "レベル"
+
+msgid "Distortion"
+msgstr "ディストーション"
+
+msgid "Blues Drive"
+msgstr "ブルースドライブ"
+
+msgid "Classic Rock"
+msgstr "クラシックロック"
+
+msgid "Warm Boost"
+msgstr "ウォームブースト"
+
+msgid "Lead Scream"
+msgstr "リードスクリーム"
+
+msgid "Classic Dist"
+msgstr "クラシック ディストリビューション"
+
+msgid "Punk Crunch"
+msgstr "パンククランチ"
+
+msgid "Fuzz-ish"
+msgstr "ファズっぽい"
+
+msgid "Boost Dist"
+msgstr "ブースト距離"
+
+msgid "Muff Wall"
+msgstr "マフウォール"
+
+msgid "Fuzz Face"
+msgstr "ファズフェイス"
+
+msgid "Velcro"
+msgstr "ベルクロ"
+
+msgid "Doom"
+msgstr "ドゥーム"
+
+msgid "Clean Lift"
+msgstr "クリーンリフト"
+
+msgid "Treble Booster"
+msgstr "トレブルブースター"
+
+msgid "Solo Boost"
+msgstr "ソロブースト"
+
+msgid "Warm Push"
+msgstr "温かいプッシュ"
+
+msgid "Squash Country"
+msgstr "スカッシュカントリー"
+
+msgid "Chicken Pickin"
+msgstr "チキンピッキン"
+
+msgid "Sustain Lead"
+msgstr "サステインリード"
+
+msgid "Pedal Glue"
+msgstr "ペダル接着剤"
+
+msgid "Tight Gate"
+msgstr "タイトなゲート"
+
+msgid "Ambient Cut"
+msgstr "アンビエントカット"
+
+msgid "Subtle Hiss"
+msgstr "微妙なヒス音"
+
+msgid "Hard Mute"
+msgstr "ハードミュート"
+
+msgid "DCGP Chorus"
+msgstr "DCGPコーラス"
+
+msgid "DCGP Flanger"
+msgstr "DCGPフランジャー"
+
+msgid "DCGP Phaser"
+msgstr "DCGP フェイザー"
+
+msgid "DCGP Tremolo"
+msgstr "DCGPトレモロ"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP ユニバイブ"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGPオートワウ"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "レート、デプス、ミックス、レベルを備えたアナログスタイルのステレオコーラスペダル。"
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "レート、デプス、サイン付きフィードバック、ミックス、レベルを備えたクラシックなフランジャーペダル。"
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "レート、デプス、フィードバック、ミックス、レベルを備えた 4 段階のアナログスタイルのフェイザーペダル。"
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "レート、深さ、波形、レベルを備えたバイアススタイルのトレモロペダル。"
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "レート、デプス、トーン、モード、レベルを備えた Uni-vibe スタイルのコーラス/ビブラート ペダル。"
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "感度、レゾナンス、モード、ミックス、レベルを備えたエンベロープコントロールのオートワウフィルターペダル。"
+
+msgid "Vibrato"
+msgstr "ビブラート"
+
+msgid "Low Pass"
+msgstr "ローパス"
+
+msgid "Band Pass"
+msgstr "バンドパス"
+
+msgid "Vintage Chorus"
+msgstr "ヴィンテージコーラス"
+
+msgid "Lush Wide"
+msgstr "ラッシュワイド"
+
+msgid "Fast Shimmer"
+msgstr "ファストシマー"
+
+msgid "Jet Plane"
+msgstr "ジェット機"
+
+msgid "Negative Sweep"
+msgstr "ネガティブスイープ"
+
+msgid "Phase 90"
+msgstr "フェーズ90"
+
+msgid "Slow Sweep"
+msgstr "スロースイープ"
+
+msgid "Deep"
+msgstr "深い"
+
+msgid "Vintage Trem"
+msgstr "ヴィンテージトレム"
+
+msgid "Hard Chop"
+msgstr "ハードチョップ"
+
+msgid "Slow Surf"
+msgstr "スローサーフ"
+
+msgid "Classic Vibe"
+msgstr "クラシックな雰囲気"
+
+msgid "Chorus Vibe"
+msgstr "コーラスバイブ"
+
+msgid "Slow Swirl"
+msgstr "スロースワール"
+
+msgid "Funk Wah"
+msgstr "ファンクワウ"
+
+msgid "Deep Low"
+msgstr "ディープロー"
+
+msgid "Touch Wah"
+msgstr "タッチワウ"
+
+msgid "Synth Sweep"
+msgstr "シンセスイープ"
+
+msgid "DCGP Analog Delay"
+msgstr "DCGP アナログ遅延"
+
+msgid "DCGP Digital Delay"
+msgstr "DCGP デジタル遅延"
+
+msgid "DCGP Spring Reverb"
+msgstr "DCGPスプリングリバーブ"
+
+msgid "DCGP Plate Reverb"
+msgstr "DCGPプレートリバーブ"
+
+msgid "DCGP Octave"
+msgstr "DCGP オクターブ"
+
+msgid "DCGP Graphic EQ"
+msgstr "DCGPグラフィックEQ"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "時間、フィードバック、モジュレーション、ミックス、レベルを備えた温かみのあるアナログ スタイルのディレイ ペダル。"
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "タイム、フィードバック、トーン、ミックス、レベル、ホストテンポ同期を備えたクリーンなデジタルディレイペダル。"
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "ドウェル、ディケイ、トーン、ミックス、レベルを備えたスプリングタンクリバーブペダル。"
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "ディケイ、トーン、プリディレイ、ミックス、レベルを備えたプレートリバーブペダル。"
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "ドライ、サブオクターブ、オクターブアップ、2オクターブアップ、トーンを備えたポリフォニックスタイルのオクターブペダル。"
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "出力レベルを備えた 7 バンドのギター グラフィック EQ ペダル。"
+
+msgid "Dry"
+msgstr "ドライ"
+
+msgid "Sub"
+msgstr "サブ"
+
+msgid "Up"
+msgstr "上へ"
+
+msgid "Up 2"
+msgstr "アップ2"
+
+msgid "Warm Slap"
+msgstr "温かいスラップ"
+
+msgid "Analog Echo"
+msgstr "アナログエコー"
+
+msgid "Long Trail"
+msgstr "ロングトレイル"
+
+msgid "Dub Delay"
+msgstr "ダブディレイ"
+
+msgid "Clean Delay"
+msgstr "クリーンディレイ"
+
+msgid "Tempo 1/8"
+msgstr "テンポ 1/8"
+
+msgid "Long Digital"
+msgstr "ロングデジタル"
+
+msgid "Bright Echo"
+msgstr "ブライトエコー"
+
+msgid "Surf Tank"
+msgstr "サーフタンク"
+
+msgid "Short Spring"
+msgstr "ショートスプリング"
+
+msgid "Drip"
+msgstr "点滴"
+
+msgid "Studio Plate"
+msgstr "スタジオプレート"
+
+msgid "Long Plate"
+msgstr "ロングプレート"
+
+msgid "Classic POG"
+msgstr "クラシック POG"
+
+msgid "Sub Bass"
+msgstr "サブベース"
+
+msgid "12 String"
+msgstr "12弦"
+
+msgid "Synth Octave"
+msgstr "シンセオクターブ"
+
+msgid "V Shape"
+msgstr "V シェイプ"
+
+msgid "Mid Boost"
+msgstr "ミッドブースト"
+
+msgid "Loudness"
+msgstr "ラウドネス"
+
+msgid "DCGP Synth"
+msgstr "DCGPシンセ"
+
+msgid "DCGP Harmonizer"
+msgstr "DCGPハーモナイザー"
+
+msgid "DCGP RingMod"
+msgstr "DCGPリングモッド"
+
+msgid "DCGP Bitcrusher"
+msgstr "DCGP ビットクラッシャー"
+
+msgid "DCGP Formant"
+msgstr "DCGPフォルマント"
+
+msgid "DCGP Freeze"
+msgstr "DCGPフリーズ"
+
+msgid "DCGP Tuner"
+msgstr "DCGPチューナー"
+
+msgid "DCGP Buffer"
+msgstr "DCGPバッファ"
+
+msgid "DCGP Volume"
+msgstr "DCGPボリューム"
+
+msgid "DCGP Acoustic Sim"
+msgstr "DCGP音響シミュレーション"
+
+msgid "DCGP Bass Driver"
+msgstr "DCGPベースドライバー"
+
+msgid "DCGP Bass Preamp"
+msgstr "DCGPベースプリアンプ"
+
+msgid "DCGP Tweed Box"
+msgstr "DCGPツイードボックス"
+
+msgid "DCGP British Box"
+msgstr "DCGP ブリティッシュ ボックス"
+
+msgid "DCGP Clean Box"
+msgstr "DCGPクリーンボックス"
+
+msgid "DCGP Lead Box"
+msgstr "DCGPリードボックス"
+
+msgid "DCGP Modern Box"
+msgstr "DCGPモダンボックス"
+
+msgid "DCGP Cab Sim"
+msgstr "DCGP キャブ シム"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "ノコギリ/スクエアオシレータートラッキング、フィルター、レゾナンス、ミックス、レベルを備えたモノフォニックギターシンセペダル。"
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "1 つのダイアトニックボイス、ミックス、レベルを備えたキーとスケールを意識したハーモニーペダル。"
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "周波数、正弦波/方形波/三角波キャリア、ミックス、レベルを備えたリングモジュレーターペダル。"
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "ビット、ダウンサンプリング、トーン、ミックス、レベルを備えたローファイ ビットクラッシャー ペダル。"
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "A/E/I/O/U 母音、スイープ、レート、レゾナンス、ミックス、レベルを備えた Talkbox スタイルの母音フォルマント フィルター ペダルです。"
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "フリーズスイッチ、サイズ、トーン、ミックス、レベルを備えたフリーズおよびドローンリバーブペダル。"
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "ミュートと調整可能なA4リファレンス付きクロマチックチューナーペダル。"
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "レベル、トーン、ローカット、プレゼンスを備えたクリーンなバッファーとラインドライバーペダル。"
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "ボリューム、最小値、トーン、リニア/ログカーブを備えたボリュームペダル。"
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "ボディの共鳴、空気感、トーン、レベルを備えたアコースティックギターシミュレーターペダル。"
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "クリーンブレンド、ローブースト、トーン、レベルを備えたベースオーバードライブペダル。"
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "ドライブ、3バンドEQ、レベルを備えたベースプリアンプとDIペダル。"
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ドライブ、ベース、ミッド、トレブル、レベルを備えたツイードスタイルのアンプインボックスペダル。"
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ドライブ、ベース、ミッド、トレブル、レベルを備えたブリティッシュクランチアンプインボックスペダル。"
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ドライブ、ベース、ミッド、トレブル、レベルを備えた、クリーンでブレイクアップのエッジを備えたアンプ・イン・ボックス・ペダル。"
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ドライブ、ベース、ミッド、トレブル、レベルを備えたハイゲインリードアンプ一体型ペダル。"
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ドライブ、ベース、ミッド、トレブル、レベルを備えたモダンなハイゲインアンプインボックスペダル。"
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "5つのキャビネットボイシング、3つのマイクボイシング、トーン、ミックス、レベルを備えた内蔵キャビネットシミュレーターペダル。"
+
+msgid "Wave"
+msgstr "波"
+
+msgid "Saw"
+msgstr "のこぎり"
+
+msgid "Saw+Square"
+msgstr "ノコギリ+スクエア"
+
+msgid "Voice"
+msgstr "声"
+
+msgid "Vowel"
+msgstr "母音"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Reference"
+msgstr "参考資料"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Minimum"
+msgstr "最小値"
+
+msgid "Curve"
+msgstr "曲線"
+
+msgid "Linear"
+msgstr "リニア"
+
+msgid "Body"
+msgstr "本体"
+
+msgid "Air"
+msgstr "空気"
+
+msgid "Blend"
+msgstr "ブレンド"
+
+msgid "Cab"
+msgstr "タクシー"
+
+msgid "Mic"
+msgstr "マイク"
+
+msgid "1x12 Open"
+msgstr "1x12 オープン"
+
+msgid "1x12 Closed"
+msgstr "1x12 終了"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 英国製"
+
+msgid "4x10 Bass"
+msgstr "4x10 バス"
+
+msgid "Dynamic"
+msgstr "ダイナミック"
+
+msgid "Ribbon"
+msgstr "リボン"
+
+msgid "Condenser"
+msgstr "コンデンサー"
+
+msgid "Synth Lead"
+msgstr "シンセリード"
+
+msgid "Square Bass"
+msgstr "スクエアベース"
+
+msgid "Saw Stack"
+msgstr "ソースタック"
+
+msgid "Acid Sweep"
+msgstr "アシッドスイープ"
+
+msgid "Thirds"
+msgstr "サーズ"
+
+msgid "Fifths"
+msgstr "5度"
+
+msgid "Minor Thirds"
+msgstr "短3度"
+
+msgid "Lo-Fi Crush"
+msgstr "ローファイクラッシュ"
+
+msgid "Radio Static"
+msgstr "無線電波"
+
+msgid "Synth Fizz"
+msgstr "シンセフィズ"
+
+msgid "Bit Solo"
+msgstr "ビットソロ"
+
+msgid "Talkbox A"
+msgstr "トークボックスA"
+
+msgid "Vowel Wah"
+msgstr "母音ワウ"
+
+msgid "Robot E"
+msgstr "ロボットE"
+
+msgid "Deep O"
+msgstr "ディープオー"
+
+msgid "Drone Cloud"
+msgstr "ドローンクラウド"
+
+msgid "Glass Halo"
+msgstr "グラスハロー"
+
+msgid "Short Freeze"
+msgstr "ショートフリーズ"
+
+msgid "Standard 440"
+msgstr "スタンダード440"
+
+msgid "Mute Off"
+msgstr "ミュートオフ"
+
+msgid "Flat 432"
+msgstr "フラット432"
+
+msgid "Stage Tuner"
+msgstr "ステージチューナー"
+
+msgid "Clean Buffer"
+msgstr "クリーンバッファ"
+
+msgid "Line Driver"
+msgstr "ラインドライバー"
+
+msgid "Bright Boost"
+msgstr "ブライトブースト"
+
+msgid "Warm Cable"
+msgstr "ウォームケーブル"
+
+msgid "Full On"
+msgstr "フルオン"
+
+msgid "Stage Level"
+msgstr "ステージレベル"
+
+msgid "Cut Off"
+msgstr "カットオフ"
+
+msgid "Steel String"
+msgstr "スチール弦"
+
+msgid "Nylon"
+msgstr "ナイロン"
+
+msgid "Bright Acoustic"
+msgstr "ブライトアコースティック"
+
+msgid "Warm Acoustic"
+msgstr "温かみのあるアコースティック"
+
+msgid "Warm Bass Drive"
+msgstr "温かみのあるベースドライブ"
+
+msgid "Growl"
+msgstr "唸る"
+
+msgid "Fuzz Bass"
+msgstr "ファズベース"
+
+msgid "Clean Low Boost"
+msgstr "クリーンローブースト"
+
+msgid "Clean DI"
+msgstr "クリーンDI"
+
+msgid "Warm Tube"
+msgstr "ウォームチューブ"
+
+msgid "Rock Bass"
+msgstr "ロックベース"
+
+msgid "Scoop"
+msgstr "スクープ"
+
+msgid "Tweed Clean"
+msgstr "ツイードクリーン"
+
+msgid "Tweed Blues"
+msgstr "ツイードブルース"
+
+msgid "Tweed Breakup"
+msgstr "ツイードブレイクアップ"
+
+msgid "Tweed Lead"
+msgstr "ツイードリード"
+
+msgid "Plexi Crunch"
+msgstr "プレキシクランチ"
+
+msgid "Heavy Crunch"
+msgstr "ヘビークランチ"
+
+msgid "Scooped Rock"
+msgstr "すくわれた岩"
+
+msgid "Clean Headroom"
+msgstr "クリーンなヘッドルーム"
+
+msgid "Chime"
+msgstr "チャイム"
+
+msgid "Edge Of Breakup"
+msgstr "別れの淵"
+
+msgid "Jangly Clean"
+msgstr "ジャングリークリーン"
+
+msgid "Lead Crunch"
+msgstr "リードクランチ"
+
+msgid "Lead Sustain"
+msgstr "リードサステイン"
+
+msgid "Lead Scoop"
+msgstr "鉛のスクープ"
+
+msgid "Lead Metal"
+msgstr "鉛金属"
+
+msgid "Modern High Gain"
+msgstr "モダンなハイゲイン"
+
+msgid "Djent Tight"
+msgstr "ジェントタイト"
+
+msgid "Metal Rhythm"
+msgstr "メタルリズム"
+
+msgid "Modern Lead"
+msgstr "モダンリード"
+
+msgid "4x12 Rock"
+msgstr "4x12 ロック"
+
+msgid "1x12 Clean"
+msgstr "1x12 クリーン"
+
+msgid "Bass 4x10"
+msgstr "低音 4x10"
+
+msgid "Ribbon Warm"
+msgstr "リボンウォーム"
+
+msgid "Amp"
+msgstr "アンプ"
+
+msgid "DCAMP Tweed"
+msgstr "DCAMPツイード"
+
+msgid "DCAMP Blackface"
+msgstr "DCAMP ブラックフェイス"
+
+msgid "DCAMP Chime"
+msgstr "DCAMP チャイム"
+
+msgid "DCAMP Plexi"
+msgstr "DCAMP プレキシ"
+
+msgid "DCAMP JCM Lead"
+msgstr "DCAMP JCM リード"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP モダン"
+
+msgid "DCAMP Bass"
+msgstr "DCAMPベース"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 ツイード オープン"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "DCAMP 1x12 ブラックフェイス オープン"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 英国終了"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "DCAMP 4x12 グリーンバック"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "DCAMP 4x10 ベース"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "早めのブレイクアップ、温かみのあるクリーン、ブルースドライブを備えたツイードスタイルのギターアンプヘッド。"
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "高いヘッドルームと明るい輝きを備えたブラックフェイススタイルのクリーンなギターアンプヘッド。"
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "ガラスのようなクリーンさと軽いクランチを備えたブリティッシュ チャイム ギター アンプ ヘッド。"
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "クラシックなロッククランチを備えたブリティッシュプレキシスタイルのギターアンプヘッド。"
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "ロックとリードトーンを備えたブリティッシュJCMスタイルのギターアンプヘッド。"
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "タイトな低音とアグレッシブなリードボイシングを備えたモダンなハイゲインギターアンプヘッド。"
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "クリーンで温かみのあるグロウルボイシングを備えたベースギターアンプヘッド。"
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "スピーカー共鳴と余裕のあるオープンバック 1x12 ツイード スタイルのギター キャビネット。"
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "明るいクリーンなレスポンスを備えたオープンバック 1x12 ブラックフェイス スタイルのギター キャビネット。"
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "タイトなローエンドとクランチを備えたクローズドバック 2x12 ブリティッシュ ギター キャビネット。"
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "ヴィンテージブリティッシュグリーンバックスタイルスピーカーを備えた4x12ギターキャビネット。"
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "V30 スタイルのスピーカーと強力な存在感を備えた 4x12 のモダンなギター キャビネット。"
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "深みのあるローエンドとコントロールされた高域を備えた 4x10 ベースキャビネット。"
+
+msgid "Bright Clean"
+msgstr "ブライトクリーン"
+
+msgid "Pedal Platform"
+msgstr "ペダルプラットフォーム"
+
+msgid "Chime Clean"
+msgstr "チャイムクリーン"
+
+msgid "British Invasion"
+msgstr "ブリティッシュ・インベイジョン"
+
+msgid "Top Boost"
+msgstr "トップブースト"
+
+msgid "Jangly Lead"
+msgstr "ジャングリーリード"
+
+msgid "Plexi Clean"
+msgstr "プレキシクリーン"
+
+msgid "Plexi Lead"
+msgstr "プレキシリード"
+
+msgid "JCM Crunch"
+msgstr "JCMクランチ"
+
+msgid "Hard Rock"
+msgstr "ハードロック"
+
+msgid "JCM Lead"
+msgstr "JCMリード"
+
+msgid "Thrash Rhythm"
+msgstr "スラッシュ・リズム"
+
+msgid "Modern Clean"
+msgstr "モダンでクリーン"
+
+msgid "Modern Rhythm"
+msgstr "モダンリズム"
+
+msgid "Bass Clean"
+msgstr "バスクリーン"
+
+msgid "Bass Warm"
+msgstr "バスウォーム"
+
+msgid "Bass Rock"
+msgstr "バスロック"
+
+msgid "Bass Growl"
+msgstr "バスグロウル"
+
+msgid "Dynamic Center"
+msgstr "ダイナミックセンター"
+
+msgid "Room Blend"
+msgstr "ルームブレンド"
+
+msgid "Close Edge"
+msgstr "クローズエッジ"
+
+msgid "DCAMP Dumble"
+msgstr "DCAMP ダンブル"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP オレンジ"
+
+msgid "DCAMP Mark"
+msgstr "DCAMPマーク"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP ハイワット"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP スーププロ"
+
+msgid "DCAMP Bassman"
+msgstr "DCAMP ベースマン"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 小"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 オープン"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "DCAMP 1x15 ベース"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "DCAMP 2x10 ベース"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 オープン ブリティッシュ"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 アルニコ"
+
+msgid "DCGP Looper"
+msgstr "DCGPルーパー"
+
+msgid "DCS Spectrogram"
+msgstr "DCS スペクトログラム"
+
+msgid "DCS Oscilloscope"
+msgstr "DCSオシロスコープ"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "歌うようなサステインを備えたブティックなスムーズなギターアンプヘッド。"
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "ブリティッシュファジークランチギターアンプヘッド。"
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "Mesa Mark スタイルのリードギターアンプヘッド。"
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "大きくてクリーンでパンチのあるブリティッシュギターアンプヘッド。"
+
+msgid "Small vintage American guitar amp head."
+msgstr "小さなヴィンテージアメリカンギターアンプヘッド。"
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "ツイードベースマンスタイルのギターとベースアンプヘッド。"
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "小型の1x8オープンギターキャビネット。"
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "1x10 ギターキャビネットを開きます。"
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "深い1x15ベースキャビネット。"
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "パンチの効いた 2x10 ベースキャビネット。"
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "オープンバック 2x12 ブリティッシュ ギター キャビネット。"
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "4x12アルニコスピーカーギターキャビネット。"
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "録音、再生、オーバーダブ、クリア機能を備えた 25 秒ステレオ ルーパー ペダル。"
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "パススルー 48 バンド スクロール スペクトログラム アナライザー。"
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "パススルーオシロスコープ波形アナライザー。"
+
+msgid "Dynamic 421"
+msgstr "ダイナミック421"
+
+msgid "Ribbon 121"
+msgstr "リボン121"
+
+msgid "Built-in"
+msgstr "内蔵"
+
+msgid "External IR"
+msgstr "外部IR"
+
+msgid "IR Mode"
+msgstr "IRモード"
+
+msgid "Load IR..."
+msgstr "IRをロード..."
+
+msgid "Load impulse response"
+msgstr "負荷インパルス応答"
+
+msgid "WAV audio"
+msgstr "WAVオーディオ"
+
+msgid "IR loaded"
+msgstr "IR搭載"
+
+msgid "Could not load IR"
+msgstr "IRをロードできませんでした"
+
+msgid "Load an external WAV impulse response"
+msgstr "外部 WAV インパルス応答をロードする"
+
+msgid "No external IR loaded"
+msgstr "外部 IR がロードされていません"
+
+msgid "Loop Level"
+msgstr "ループレベル"
+
+msgid "Dry Level"
+msgstr "ドライレベル"
+
+msgid "CLEAR"
+msgstr "クリア"
+
+msgid "Loop Ready"
+msgstr "ループレディ"
+
+msgid "Loop Play"
+msgstr "ループプレイ"
+
+msgid "Overdub"
+msgstr "オーバーダブ"
+
+msgid "Loop Only"
+msgstr "ループのみ"
+
+msgid "Music"
+msgstr "音楽"
+
+msgid "Vocal"
+msgstr "ボーカル"
+
+msgid "Dumble Clean"
+msgstr "ダンブルクリーン"
+
+msgid "Dumble Lead"
+msgstr "ダンブル・リード"
+
+msgid "Orange Crunch"
+msgstr "オレンジクランチ"
+
+msgid "Orange Fuzz"
+msgstr "オレンジファズ"
+
+msgid "Mark Clean"
+msgstr "クリーンのマークを付ける"
+
+msgid "Mark Lead"
+msgstr "マーク・リード"
+
+msgid "HiWatt Clean"
+msgstr "ハイワットクリーン"
+
+msgid "HiWatt Punch"
+msgstr "ハイワットパンチ"
+
+msgid "Supro Clean"
+msgstr "スプロクリーン"
+
+msgid "Supro Drive"
+msgstr "サプロドライブ"
+
+msgid "Bassman Clean"
+msgstr "ベースマンクリーン"
+
+msgid "Bassman Drive"
+msgstr "バスマン ドライブ"
+
+msgid "Balanced"
+msgstr "バランスのとれた"
+
+msgid "Karaoke / Vocal"
+msgstr "カラオケ・ボーカル"
+
+msgid "Acoustic / Warm"
+msgstr "アコースティック / ウォーム"
+
+msgid "Loudness / Master"
+msgstr "ラウドネス / マスター"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "すべての楽器とドラムストリップのバランスを均等にします。"
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "メロディーとボーカルグループを持ち上げ、ベースとドラムをコントロールします。"
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "耳障りな高音を和らげ、暖かく広々としたトーンを加えます。"
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "マスターコンプレッションとラウドリミッターを備えた密度の高いミックス。"
+
+msgid "Auto Mix…"
+msgstr "オートミックス…"
+
+msgid "Auto Mix"
+msgstr "オートミックス"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "アクティブなSoundFontを分析し、ミキサーのバランスを自動的に調整します。"
+
+msgid "Analyze SoundFont"
+msgstr "SoundFontを分析する"
+
+msgid "Analyzing SoundFont…"
+msgstr "SoundFont を分析中…"
+
+msgid "Analyzed"
+msgstr "分析済み"
+
+msgid "Vol"
+msgstr "音量"
+
+msgid "Comp"
+msgstr "コンプ"
+
+msgid "Inserts"
+msgstr "インサート"
+
+msgid "Apply Auto Mix?"
+msgstr "オートミックスを適用しますか?"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "Auto Mix は現在のミキサー設定を変更します。 SoundFont ストリップおよびマスター上の既存のインサート エフェクトは、クリアして推奨ストック エフェクトに置き換えることも、スキップしてそのままにしておくことができます。"
+
+msgid "Clear insert slots & auto-insert"
+msgstr "挿入スロットのクリアと自動挿入"
+
+msgid "Skip insert slots"
+msgstr "インサートスロットをスキップする"
+
+msgid "Auto Mix applied."
+msgstr "オートミックスが適用されました。"
+
+msgid "No SoundFont is loaded."
+msgstr "SoundFontがロードされていません。"
+
+msgid "Analysis stopped unexpectedly."
+msgstr "分析が予期せず停止しました。"
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFontが変更されました。もう一度分析してください。"
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "モードを選択し、アクティブな SoundFont を分析します。"
+
+msgid "{} strips"
+msgstr "{} ストリップ"
+
+msgid "Strip"
+msgstr "ストリップ"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "既存のインサートを推奨ストックエフェクトと交換してください。"
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "既存のインサートを保持し、ボリューム、EQ、コンプレッションのみを適用します。"
+
+msgid "Slideshow"
+msgstr "スライドショー"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "歌詞の背後にある色、画像、またはスライドショー。"
+
+msgid "Slideshow images"
+msgstr "スライドショー画像"
+
+msgid "Add images…"
+msgstr "画像を追加…"
+
+msgid "No images added yet."
+msgstr "まだ画像は追加されていません。"
+
+msgid "missing"
+msgstr "行方不明"
+
+msgid "Move up"
+msgstr "上に移動"
+
+msgid "Move down"
+msgstr "下に移動"
+
+msgid "Shuffle"
+msgstr "シャッフル"
+
+msgid "Crossfade"
+msgstr "クロスフェード"
+
+msgid "Crossfade time"
+msgstr "クロスフェード時間"
+
+msgid "Current"
+msgstr "現在"
+
+msgid "Add slideshow images"
+msgstr "スライドショー画像を追加する"
+
+msgid "Add slideshow folder"
+msgstr "スライドショーフォルダーを追加"
+
+msgid "Images"
+msgstr "画像"
+
+msgid "No supported images were found in that folder."
+msgstr "そのフォルダー内にサポートされている画像が見つかりませんでした。"
+
+msgid "Could not load the slideshow image: {}"
+msgstr "スライドショー画像を読み込めませんでした: {}"
+
+msgid "The slideshow image loader stopped."
+msgstr "スライドショー画像ローダーが停止しました。"
+
+msgid "No slideshow images were found."
+msgstr "スライドショー画像が見つかりませんでした。"
+
+msgid "Video"
+msgstr "ビデオ"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "歌詞の背後にある色、画像、スライドショー、またはビデオ。"
+
+msgid "Background video"
+msgstr "背景ビデオ"
+
+msgid "Choose video…"
+msgstr "ビデオを選択してください…"
+
+msgid "No video selected"
+msgstr "動画が選択されていません"
+
+msgid "Loop"
+msgstr "ループ"
+
+msgid "Choose background video"
+msgstr "背景ビデオを選択する"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "FFmpeg を開始できませんでした: {}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg は出力ストリームを提供しませんでした。"
+
+msgid "Could not decode the video file."
+msgstr "ビデオファイルをデコードできませんでした。"
+
+msgid "Video playback stopped: {}"
+msgstr "動画再生が停止しました: {}"
+
+msgid "The selected file has no video stream."
+msgstr "選択したファイルにはビデオ ストリームがありません。"
+
+msgid "Could not read the video resolution."
+msgstr "ビデオ解像度を読み取れませんでした。"
+
+msgid "Video aspect ratio"
+msgstr "ビデオのアスペクト比"
+
+msgid "Auto (Cover)"
+msgstr "オート（カバー）"
+
+msgid "Fit / Original"
+msgstr "フィット/オリジナル"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "ストレッチ"
+
+msgid "MP4 Metadata Editor"
+msgstr "MP4 メタデータ エディター"
+
+msgid "BPM must be a number"
+msgstr "BPM は数値でなければなりません"
+
+msgid "Year must be a number"
+msgstr "年は数字でなければなりません"
+
+msgid "MP4 video/audio"
+msgstr "MP4ビデオ/オーディオ"
+
+msgid "Open an MP4 file first"
+msgstr "まずMP4ファイルを開いてください"
+
+msgid "Metadata saved"
+msgstr "メタデータが保存されました"
+
+msgid "Preview channel mode"
+msgstr "プレビューチャンネルモード"
+
+msgid "Video preview"
+msgstr "ビデオプレビュー"
+
+msgid "Audio-only file"
+msgstr "音声のみのファイル"
+
+msgid "Video metadata"
+msgstr "ビデオメタデータ"
+
+msgid "(same as KMID and MP3)"
+msgstr "(KMID、MP3と同じ)"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "MP4 ファイルを開いてメタデータを編集します。"
+
+msgid "Audio mode"
+msgstr "オーディオモード"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "{} 個のオーディオ トラック、{} 個のビデオ トラック · 歌詞なし"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "{} オーディオ トラック · オーディオのみ · 歌詞なし"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4 · {} BPM · {} ライン"
+
+msgid "MP4 Video"
+msgstr "MP4ビデオ"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "ステレオ(LR)"
+
+msgid "Dual mono - vocal left"
+msgstr "デュアルモノラル - ボーカル左"
+
+msgid "Dual mono - vocal right"
+msgstr "デュアルモノラル - ボーカル右"
+
+msgid "Video on both screens"
+msgstr "両方の画面にビデオを表示"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Humanize"
+msgstr "人間化"
+
+msgid "Drum note humanize"
+msgstr "ドラムノートが人間味を帯びる"
+
+msgid "Drum Humanize"
+msgstr "ドラムヒューマナイズ"
+
+msgid "Enable Humanize"
+msgstr "ヒューマナイズを有効にする"
+
+msgid "Adjust drum note weight and timing."
+msgstr "ドラムノートの重みとタイミングを調整します。"
+
+msgid "Drums"
+msgstr "ドラム"
+
+msgid "Percussion"
+msgstr "パーカッション"
+
+msgid "Weight"
+msgstr "重量"
+
+msgid "Timing"
+msgstr "タイミング"
+
+msgid "Locks"
+msgstr "ロック"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "ロックカウベル(注56)"
+
+msgid "Lock first-bar kick"
+msgstr "ロックファーストバーキック"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "再生中のドラムノートにのみ適用されます。ソングファイルは変更されません。"
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "すべてのフェーダー、パン、ルーティング、エフェクト、プラグインがデフォルトにリセットされます。これを元に戻すことはできません。"
+
+msgid "Bus Group"
+msgstr "バスグループ"
+
+msgid "Stereo Rear"
+msgstr "ステレオリア"
+
+msgid "Mono Rear Left"
+msgstr "モノリア左"
+
+msgid "Mono Rear Right"
+msgstr "モノリア右"
+
+msgid "Stereo Center/Sub"
+msgstr "ステレオセンター/サブ"
+
+msgid "Mono Center"
+msgstr "モノセンター"
+
+msgid "Mono Subwoofer"
+msgstr "モノラルサブウーファー"
+
+msgid "Stereo Side"
+msgstr "ステレオサイド"
+
+msgid "Mono Side Left"
+msgstr "モノラルサイド左"
+
+msgid "Mono Side Right"
+msgstr "モノラルサイド右"
+
+msgid "Channel presets"
+msgstr "チャンネルプリセット"
+
+msgid "Built-in presets"
+msgstr "内蔵プリセット"
+
+msgid "My presets"
+msgstr "私のプリセット"
+
+msgid "No saved presets"
+msgstr "保存されたプリセットはありません"
+
+msgid "Import preset…"
+msgstr "プリセットをインポート…"
+
+msgid "Export current preset…"
+msgstr "現在のプリセットをエクスポート…"
+
+msgid "Delete preset"
+msgstr "プリセットの削除"
+
+msgid "Preset: Neutral"
+msgstr "プリセット: ニュートラル"
+
+msgid "Preset: Warm"
+msgstr "プリセット: 暖かい"
+
+msgid "Preset: Bright"
+msgstr "プリセット: ブライト"
+
+msgid "Preset: Soft"
+msgstr "プリセット: ソフト"
+
+msgid "Preset: Punchy"
+msgstr "プリセット: パンチのある"
+
+msgid "Preset: Wide"
+msgstr "プリセット: ワイド"
+
+msgid "Preset: Live"
+msgstr "プリセット: ライブ"
+
+msgid "Preset: Clear"
+msgstr "プリセット: クリア"
+
+msgid "Channel preset applied"
+msgstr "チャンネルプリセットが適用されました"
+
+msgid "Preset not found"
+msgstr "プリセットが見つかりません"
+
+msgid "Import channel preset"
+msgstr "チャンネルプリセットをインポートする"
+
+msgid "Channel preset file"
+msgstr "チャンネルプリセットファイル"
+
+msgid "Channel preset imported"
+msgstr "インポートされたチャンネルプリセット"
+
+msgid "Could not import preset"
+msgstr "プリセットをインポートできませんでした"
+
+msgid "Export channel preset"
+msgstr "チャンネルプリセットのエクスポート"
+
+msgid "Channel preset exported"
+msgstr "チャンネルプリセットがエクスポートされました"
+
+msgid "Could not export preset"
+msgstr "プリセットをエクスポートできませんでした"
+
+msgid "Preset deleted"
+msgstr "プリセットが削除されました"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "KMID 歌詞メタデータと一般的な MIDI、MP3、および MP4 ファイル情報を検査します。"
+
+msgid "No file selected"
+msgstr "ファイルが選択されていません"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr ".mid、.midi、.kmid、.mp3、または .mp4 ファイルを開いて、そのメタデータを調べます。"
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI / KMID / MP3 / MP4"
+
+msgid "MP3 metadata"
+msgstr "MP3メタデータ"
+
+msgid "MP4 metadata"
+msgstr "MP4メタデータ"
+
+msgid "Audio tracks"
+msgstr "オーディオトラック"
+
+msgid "Video tracks"
+msgstr "ビデオトラック"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "この MP3 ファイルには KMID LyrHdr ペイロードが見つかりません。一般的な MP3 メタデータを以下に示します。"
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "MP4 ファイルにはメタデータのみが含まれます。 KMID LyrHdr 歌詞ペイロードは埋め込まれません。一般的な MP4 メタデータを以下に示します。"
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "MIDIカラオケパック"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "MIDI ベースのカラオケ曲を 1 つの .mkp アーカイブにパックします。"
+
+msgid "Songs to pack"
+msgstr "詰める曲"
+
+msgid "Choose folder…"
+msgstr "フォルダを選択してください…"
+
+msgid "{} selected / {} song(s)"
+msgstr "{} 件選択 / {} 曲"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "曲のフォルダーを選択するか、ファイルを追加します。サポートされている: NCN、KMID、MIDI、KAR、MKC、CBK、MKG、および GTMID。"
+
+msgid "Karaoke songs"
+msgstr "カラオケの曲"
+
+msgid "Pack .mkp"
+msgstr ".mkp をパックする"
+
+msgid "Packing…"
+msgstr "梱包…"
+
+msgid "Scanning…"
+msgstr "スキャン中…"
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "{} 曲をスキャンしました（{} を追加しました）"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "{} を書き込みました ({} 曲、{} バイト)"
+
+msgid "Open MKP pack"
+msgstr "MKP パックを開く"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr ".mkp パックを開いて、その曲を確認します。"
+
+msgid "Loading MKP pack…"
+msgstr "MKP パックをロード中…"
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "MKP ロードが予期せず停止しました"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "DMXライト"
+
+msgid "Fixture"
+msgstr "治具"
+
+msgid "Moving head"
+msgstr "可動ヘッド"
+
+msgid "Par can"
+msgstr "パー缶"
+
+msgid "Color mode"
+msgstr "カラーモード"
+
+msgid "Single color"
+msgstr "単色"
+
+msgid "Per bar"
+msgstr "小節あたり"
+
+msgid "Gradient"
+msgstr "グラデーション"
+
+msgid "Primary color"
+msgstr "原色"
+
+msgid "Secondary color"
+msgstr "二次色"
+
+msgid "Brightness step"
+msgstr "明るさステップ"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Base glow"
+msgstr "ベースグロー"
+
+msgid "Song response"
+msgstr "ソングレスポンス"
+
+msgid "Fade"
+msgstr "フェード"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "歌詞の背後にある色、画像、スライドショー、ビデオ、DMX ライト、またはドラムキット。"
+
+msgid "Drum Kit"
+msgstr "ドラムキット"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "ドラムキットは曲のドラムノートに従います。このモードにはまだ設定がありません。"
+
+msgid "Bass visualizer"
+msgstr "低音ビジュアライザー"
+
+msgid "BASS [{}]"
+msgstr "低音 [{}]"
+
+msgid "Rhythms"
+msgstr "リズム"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "曲またはスタンドアロン ループのドラム リズムを選択します。"
+
+msgid "Active rhythm"
+msgstr "アクティブなリズム"
+
+msgid "Own drums"
+msgstr "自分のドラム"
+
+msgid "Locked to song BPM"
+msgstr "曲のBPMにロック"
+
+msgid "Follows the loaded song's tempo."
+msgstr "ロードした曲のテンポに従います。"
+
+msgid "Follows the song tempo: {}"
+msgstr "曲のテンポに従います: {}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "スタンドアロンのドラムテンポ (曲が再生されていないとき)。"
+
+msgid "Rhythm list"
+msgstr "リズムリスト"
+
+msgid "No rhythms found"
+msgstr "リズムが見つかりません"
+
+msgid "Rhythms folder: {}"
+msgstr "リズムフォルダー: {}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1: 自分のドラム / オフ F2: フィルイン F3: クローズ"
+
+msgid "Refresh"
+msgstr "リフレッシュ"
+
+msgid "Could not load rhythm: {}"
+msgstr "リズムを読み込めませんでした: {}"
+
+msgid "RHYTHM [{}]"
+msgstr "リズム[{}]"
+
+msgid "FILL IN"
+msgstr "記入してください"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "MP3/MP4曲ではリズムは使用できません"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "リズムには4/4の曲が必要です"
+
+msgid "Lock BPM"
+msgstr "ロックBPM"
+
+msgid "BPM is locked to this value."
+msgstr "BPM はこの値にロックされます。"
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓: 選択 Enter: 使用 F1: 自分のドラム / オフ F2: フィルイン F3: 閉じる"
+
+msgid "Shortcuts…"
+msgstr "ショートカット…"
+
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "What each key does in the player."
+msgstr "プレーヤー内で各キーが何をするか。"
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "テキストフィールドには Ctrl/Alt ショートカットが保持されます。 F1 ～ F9 は入力中に引き続き機能します。"
+
+msgid "Playback"
+msgstr "再生"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "再生 / 一時停止 (何もロードされていないときにプレイリスト エントリを開始します)"
+
+msgid "Stop and clear the current song"
+msgstr "現在の曲を停止してクリアします"
+
+msgid "Previous bar / next bar"
+msgstr "前のバー / 次のバー"
+
+msgid "Reset the MIDI device"
+msgstr "MIDIデバイスをリセットする"
+
+msgid "Mouse wheel"
+msgstr "マウスホイール"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "マスターボリューム (プレイリストまたはポップアップを除く)"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "曲自体のドラムに戻り、リズムモードをオフにします"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "現在のビートのタイミングでリズムのフィルインを演奏"
+
+msgid "Open or close the Rhythms window"
+msgstr "リズムウィンドウを開閉する"
+
+msgid "Search and playlist"
+msgstr "検索とプレイリスト"
+
+msgid "Open song search"
+msgstr "曲検索を開く"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "プレイリストを表示し、選択範囲を移動します"
+
+msgid "Play the highlighted playlist entry"
+msgstr "ハイライトされたプレイリスト エントリを再生する"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "ハイライト表示または再生中のプレイリスト エントリを削除します"
+
+msgid "Browse song search results"
+msgstr "曲の検索結果を参照する"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "ハイライトされた検索結果を再生します (再生中にプレイリストに追加されます)"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "検索フィールドを変更します: すべて / ファイル / タイトル / アーティスト"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "検索または開いているメニューを閉じる、曲カードを閉じる、プレイリストを閉じる"
+
+msgid "Key and tempo"
+msgstr "キーとテンポ"
+
+msgid "Transpose down / up one semitone"
+msgstr "半音下/半音上にトランスポーズします"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "BPM を 1 ずつ増減 (20 ～ 200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "メロディートラックのミュート/ミュート解除 (MIDI チャンネル 9)"
+
+msgid "View and panels"
+msgstr "ビューとパネル"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "MIDIコントローラーの表示/非表示を切り替える"
+
+msgid "Show / hide the chord display"
+msgstr "コード表示の表示/非表示"
+
+msgid "Show / hide the transport bar"
+msgstr "トランスポートバーの表示/非表示を切り替える"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "トップバーの表示/非表示 (非表示の間、曲は情報カードを使用します)"
+
+msgid "Turn the metronome on / off"
+msgstr "メトロノームをオン/オフする"
+
+msgid "Toggle playlist repeat"
+msgstr "プレイリストのリピートを切り替えます"
+
+msgid "Show / hide the bass visualizer"
+msgstr "ベースビジュアライザの表示/非表示"
+
+msgid "Smaller / larger lyric text"
+msgstr "歌詞テキストを小さく/大きくする"
+
+msgid "Zoom the interface out / in"
+msgstr "インターフェースをズームアウト/ズームインする"
+
+msgid "Reset interface zoom to 100%"
+msgstr "インターフェイスのズームを 100% にリセットします"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "トップバーが非表示になっている場合、または曲情報がオフの場合に曲カードを表示します"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "曲ファイルを開くか、プレイリスト JSON をインポートします"
+
+msgid "Low-poly cube"
+msgstr "ローポリキューブ"
+
+msgid "Flat-shaded icosahedron"
+msgstr "平面陰影正二十面体"
+
+msgid "Low-poly terrain flyover"
+msgstr "ローポリ地形の高架道路"
+
+msgid "Textured low-poly village"
+msgstr "テクスチャ付きのローポリ村"
+
+msgid "Triangle stress test"
+msgstr "三角ストレステスト"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "小さなテクスチャ付き立方体、床グリッド、視点カメラ。"
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "指向性照明を備えた 20 のフラット シェード面。"
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "周回ローポリカメラを備えた高さフィールドの地形。"
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "地面、テクスチャード加工された小さな家 3 つ、木箱。"
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "FPS テスト用の 128 個の回転するローポリ キューブ (1,536 個の三角形)。"
+
+msgid "3D test mode"
+msgstr "3Dテストモード"
+
+msgid "No 3D tests match"
+msgstr "一致する 3D テストはありません"
+
+msgid "3D TEST MODE"
+msgstr "3Dテストモード"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "TRI {} · TEX {} · {} FPS ({} ミリ秒) · Esc で終了"
+
+msgid "Windmill valley"
+msgstr "風車谷"
+
+msgid "Low-poly night city"
+msgstr "ローポリの夜の街"
+
+msgid "Floating island campfire"
+msgstr "浮島キャンプファイヤー"
+
+msgid "Alpha-cutout forest"
+msgstr "アルファ切り抜きの森"
+
+msgid "2,000-triangle asteroid field"
+msgstr "2,000 個の三角形の小惑星フィールド"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "回転する風車、アニメーション化された水、軽い霧のある切り抜きの木々。"
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "発光する窓、標識、遠くの霧を持つ暗いスカイライン。"
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "揺れる島、切り取られた木々、追加の火の粉。"
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "アルファとオーバードローをテストするための密集した切り抜き木の看板。"
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "2,000 トライアングル予算に近い 99 個の回転ローポリ岩。"
+
+msgid "Song pre-set"
+msgstr "ソングプリセット"
+
+msgid "Start bar"
+msgstr "スタートバー"
+
+msgid "End bar"
+msgstr "エンドバー"
+
+msgid "End"
+msgstr "終了"
+
+msgid "Applied when the song starts"
+msgstr "曲が始まると適用されます"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "曲のプリセットボックスを開閉します（キー、BPM、スタートバーとエンドバー）"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓選択・←→調整"
+
+msgid "Material & shading lab"
+msgstr "マテリアルとシェーディングのラボ"
+
+msgid "Blend, cutout & fog order"
+msgstr "ブレンド、カットアウト、フォグの順序"
+
+msgid "Transform hierarchy arm"
+msgstr "階層アームの変換"
+
+msgid "Near-plane clip corridor"
+msgstr "ニアプレーンクリップコリドー"
+
+msgid "Geometry edge-case torture"
+msgstr "ジオメトリのエッジケース拷問"
+
+msgid "UV & precision stress"
+msgstr "UV および精密ストレス"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "点灯、消灯、テクスチャ付き、色付き、霧のある両面マテリアル。"
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "レイヤー化された透明なペイン、切り抜きの木、追加のグローとフォグ。"
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "多関節アーム、不均一なスケール、周回衛星。"
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "大きな三角形が近くの面を横切るトンネルを通過します。"
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "退化した、小さい、巨大な、画面外の、同一平面上にある三角形。"
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "ネガティブ/大きな UV タイリング、16 ～ 64 ピクセルのテクスチャ、アルファ ランプおよびフォグ制限。"
+
+msgid "Theme colours…"
+msgstr "テーマカラー…"
+
+msgid "Theme colours"
+msgstr "テーマカラー"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "プリセットを選択するか、インターフェイス パレットを調整します。背景、歌詞、カラオケの色は「設定」→「色」に残ります。"
+
+msgid "Reset to default"
+msgstr "デフォルトにリセットする"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "保存されたプリセットはまだありません。以下のテーマを調整し、ここに保存します。"
+
+msgid "Theme values"
+msgstr "テーマの価値観"
+
+msgid "Corner radius"
+msgstr "コーナー半径"
+
+msgid "Panel opacity"
+msgstr "パネルの不透明度"
+
+msgid "Active theme: {}"
+msgstr "アクティブなテーマ: {}"
+
+msgid "Interface colours"
+msgstr "インターフェースの色"
+
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid "Card"
+msgstr "カード"
+
+msgid "Control"
+msgstr "制御"
+
+msgid "Control hover"
+msgstr "ホバー制御"
+
+msgid "Border"
+msgstr "境界線"
+
+msgid "Strong border"
+msgstr "強い境界線"
+
+msgid "Muted text"
+msgstr "ミュートされたテキスト"
+
+msgid "Accent"
+msgstr "アクセント"
+
+msgid "Accent soft"
+msgstr "アクセントソフト"
+
+msgid "Accent ink"
+msgstr "アクセントインク"
+
+msgid "Info blue"
+msgstr "インフォブルー"
+
+msgid "Table header"
+msgstr "テーブルヘッダー"
+
+msgid "Alternate row"
+msgstr "交互の行"
+
+msgid "Selected"
+msgstr "選択済み"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "変更はすぐに適用され、自動的に保存されます。"
+
+msgid "Default theme restored"
+msgstr "デフォルトのテーマが復元されました"
+
+msgid "Enter a preset name"
+msgstr "プリセット名を入力してください"
+
+msgid "Preset limit reached (30)."
+msgstr "プリセット制限 (30) に達しました。"
+
+msgid "Saved preset {}"
+msgstr "保存されたプリセット {}"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab 技術デモ"
+
+msgid "3D demo mode"
+msgstr "3Dデモモード"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "三人称の田舎のループ: 山の森、村、川、滝。"
+
+msgid "No 3D demo matches"
+msgstr "3D デモは一致しません"
+
+msgid "3D DEMO MODE"
+msgstr "3Dデモモード"
+
+msgid "Mountain forest"
+msgstr "山林"
+
+msgid "Village"
+msgstr "村"
+
+msgid "River & waterfall"
+msgstr "川と滝"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "コンガ、ボンゴ、ティンバレス、バーチャイム、タンバリンをドラムキットの右側に表示します。"
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "タイシンバル (チャブ/チン)"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "ドラムキットの左側にある低いテーブルにタイのチャブ シンバルとチン シンバルを並べます。"
+
+msgid "VSTi instrument page"
+msgstr "VSTi 機器ページ"
+
+msgid "VSTi instruments…"
+msgstr "VSTi 機器…"
+
+msgid "VSTi slots"
+msgstr "VSTi スロット"
+
+msgid "Open instrument / load VSTi"
+msgstr "計測器を開く / VSTi をロードする"
+
+msgid "Click for Insert / Send"
+msgstr "クリックして挿入/送信"
+
+msgid "This module has no instrument plug-ins."
+msgstr "このモジュールには計測器プラグインはありません。"
+
+msgid "Load"
+msgstr "ロード"
+
+msgid "Replace"
+msgstr "交換する"
+
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "MIDI チャンネル、グループ、またはドラム グループを Split MIDI の VSTi にルーティングして聞くことができます。"
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "VST2 ファイルを表示します (エフェクトの可能性があります)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 は、DLL をロードせずに、DLL が計測器であるかどうかを報告できません。"
+
+msgid "VSTi Instruments"
+msgstr "VSTi 機器"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "16 個の VSTi 機器スロットをロード、交換、編集、または削除します。"
+
+msgid "Luk Thung"
+msgstr "ルク・トゥン"
+
+msgid "Luk Krung"
+msgstr "ルククルン"
+
+msgid "Puea Cheewit"
+msgstr "プア・チーウィット"
+
+msgid "60's"
+msgstr "60年代"
+
+msgid "International"
+msgstr "インターナショナル"
+
+msgid "Rock"
+msgstr "ロック"
+
+msgid "Remix"
+msgstr "リミックス"
+
+msgid "Lam Sing"
+msgstr "ラム・シン"
+
+msgid "Jazz"
+msgstr "ジャズ"
+
+msgid "Thai Music"
+msgstr "タイの音楽"
+
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "マルチSoundFont設定…"
+
+msgid "Change main SoundFont"
+msgstr "メイン SoundFont を変更します"
+
+msgid "Add SoundFonts"
+msgstr "SoundFonts を追加"
+
+msgid "Main"
+msgstr "メイン"
+
+msgid "Missing file"
+msgstr "ファイルがありません"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Instrument groups"
+msgstr "楽器グループ"
+
+msgid "Drum groups"
+msgstr "ドラムグループ"
+
+msgid "Instrument Group"
+msgstr "楽器グループ"
+
+msgid "Drum Channel"
+msgstr "ドラムチャンネル"
+
+msgid "Edit preset"
+msgstr "プリセットの編集"
+
+msgid "Playing"
+msgstr "再生中"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Audio Output"
+msgstr "オーディオ出力"
+
+msgid "Stereo Front"
+msgstr "ステレオフロント"
+
+msgid "Mono Front Left"
+msgstr "モノフロント左"
+
+msgid "Mono Front Right"
+msgstr "モノフロント右"
+
+msgid "{} output channels"
+msgstr "{} 出力チャンネル"
+
+msgid "No free LINE outputs on this device"
+msgstr "このデバイスには無料の LINE 出力がありません"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "出力ルーティングには {} チャネルが必要ですが、デバイスは {} のみを提供します"
+
+msgid "Master uses Line 1+2"
+msgstr "マスターは回線 1+2 を使用します"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "一部の出力デバイスを開けませんでした: {}"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Shipped with the player"
+msgstr "プレーヤーに同梱されています"
+
+msgid "Image"
+msgstr "画像"
+
+msgid "Background image"
+msgstr "背景画像"
+
+msgid "Choose image…"
+msgstr "画像を選択してください…"
+
+msgid "No image selected"
+msgstr "画像が選択されていません"
+
+msgid "Could not load the background image: {}"
+msgstr "背景画像を読み込めませんでした: {}"
+
+msgid "Hide transport bar"
+msgstr "トランスポートバーを非表示にする"
+
+msgid "Show transport bar"
+msgstr "トランスポートバーを表示"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab は単なる MIDI プレーヤーであり、自分で作成した、またはその他の方法で使用する資格のある MIDI コンテンツを対象としています。\n\n当社は、EMK & XMK (eXtreme Karaoke)、SIB & SIBKL (SIBSIB Karaoke)、SMK & SMKL & SMD (Sonic Karaoke) など、法律でコピー保護または制限されている商用カラオケ形式の読み取り、変換、再生、コピー、またはサポートを目的としたこのコードベースの使用や、著作権所有者の許可なく曲ライブラリを再生、変換、コピー、配布するためにファイル保護を解読または回避するプログラムの使用をサポートまたは承諾しません。\n\nこのようなサポートを要求するイシューやプル リクエストは直ちに拒否されます。これらの目的でこのソフトウェアを使用または変更する人は、自身の行為に対して単独で責任を負います。開発者と貢献者は一切の責任を負いません。\n\nこのソフトウェアは、MIT ライセンスに記載されているように、保証なしで「現状のまま」提供されます。この通知は法的アドバイスではありません。あなたの国の法律を確認してください。"
+
+msgid "Checking files…"
+msgstr "ファイルをチェック中…"
+
+msgid "Compacting…"
+msgstr "圧縮中…"
+
+msgid "Split MIDI"
+msgstr "スプリットMIDI"
+
+msgid "Use a closed hi-hat (42) for every beat"
+msgstr "すべてのビートにクローズド ハイハット (42) を使用します。"
+
+msgid "Change Key"
+msgstr "キーの変更"
+
+msgid "MIDI Reset System"
+msgstr "MIDIリセットシステム"
+
+msgid "MIDI RESET"
+msgstr "MIDIリセット"
+
+msgid "MIDI Channel"
+msgstr "MIDIチャンネル"
+
+msgid "MIDI Output"
+msgstr "MIDI出力"
+
+msgid "Default Port"
+msgstr "デフォルトのポート"
+
+msgid "Reset to defaults"
+msgstr "デフォルトにリセットする"
+
+msgid "Default Port: {}"
+msgstr "デフォルトのポート: {}"
+
+msgid "Click or drag to select channels"
+msgstr "クリックまたはドラッグしてチャンネルを選択します"
+
+msgid "Right-click to set MIDI Output"
+msgstr "右クリックしてMIDI出力を設定します"
+
+msgid "No MIDI outputs"
+msgstr "MIDI 出力はありません"
+
+msgid "Refresh MIDI outputs"
+msgstr "MIDI出力をリフレッシュする"
+
+msgid "Could not open MIDI output: {}"
+msgstr "MIDI 出力を開けませんでした: {}"
+
+msgid "Drum"
+msgstr "ドラム"
+
+msgid "Kick"
+msgstr "キック"
+
+msgid "Snare"
+msgstr "スネア"
+
+msgid "Tom"
+msgstr "トム"
+
+msgid "Hi-hat"
+msgstr "ハイハット"
+
+msgid "Cowbell"
+msgstr "カウベル"
+
+msgid "Cymbal"
+msgstr "シンバル"
+
+msgid "Hand Percussion"
+msgstr "ハンドパーカッション"
+
+msgid "Misc Percussion"
+msgstr "その他のパーカッション"
+
+msgid "Velocity"
+msgstr "速度"
+
+msgid "Piano"
+msgstr "ピアノ"
+
+msgid "Chromatic Percussion"
+msgstr "クロマチックパーカッション"
+
+msgid "Organ"
+msgstr "オルガン"
+
+msgid "Acoustic Guitar"
+msgstr "アコースティックギター"
+
+msgid "Clean Guitar"
+msgstr "クリーンギター"
+
+msgid "Jazz Guitar"
+msgstr "ジャズギター"
+
+msgid "Overdrive Guitar"
+msgstr "オーバードライブギター"
+
+msgid "Distortion Guitar"
+msgstr "ディストーションギター"
+
+msgid "Strings"
+msgstr "文字列"
+
+msgid "Synth Pad"
+msgstr "シンセパッド"
+
+msgid "Synth Effects"
+msgstr "シンセエフェクト"
+
+msgid "Percussive"
+msgstr "パーカッシブ"
+
+msgid "Sound Effects"
+msgstr "効果音"
+
+msgid "MIDI Controller"
+msgstr "MIDIコントローラー"
+
+msgid "Chord display"
+msgstr "コード表示"
+
+msgid "Unmute"
+msgstr "ミュートを解除する"
+
+msgid "Solo"
+msgstr "ソロ"
+
+msgid "Unsolo"
+msgstr "アンソロ"
+
+msgid "Mixer"
+msgstr "ミキサー"
+
+msgid "Coming soon"
+msgstr "近日公開予定"
+
+msgid "Effects will be enabled in the next phase"
+msgstr "エフェクトは次のフェーズで有効になります"
+
+msgid "Error handling"
+msgstr "エラー処理"
+
+msgid "WAV rendering"
+msgstr "WAVレンダリング"
+
+msgid "Image decoding"
+msgstr "画像デコード"
+
+msgid "MIDI ports"
+msgstr "MIDIポート"
+
+msgid "Song database"
+msgstr "楽曲データベース"
+
+msgid "Embedded database"
+msgstr "組み込みデータベース"
+
+msgid "Windows API"
+msgstr "Windows API"
+
+msgid "Windows registry"
+msgstr "Windows レジストリ"
+
+msgid "Windows resources"
+msgstr "Windows リソース"

@@ -1,0 +1,8061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DontreeCrab 0.3.0\n"
+"Language: vi\n"
+"Language-Name: Tiếng Việt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Prev"
+msgstr "Trước đó"
+
+msgid "Previous playlist entry"
+msgstr "Mục nhập danh sách phát trước đó"
+
+msgid "Next"
+msgstr "Tiếp theo"
+
+msgid "Next playlist entry"
+msgstr "Mục danh sách phát tiếp theo"
+
+msgid "Repeat"
+msgstr "Lặp lại"
+
+msgid "Repeat playlist (Ctrl+R)"
+msgstr "Lặp lại danh sách phát (Ctrl+R)"
+
+msgid "Clear"
+msgstr "Xóa"
+
+msgid "Playlist is empty\nright-click to add songs"
+msgstr "Danh sách phát trống\nnhấp chuột phải để thêm bài hát"
+
+msgid "SETTINGS"
+msgstr "CÀI ĐẶT"
+
+msgid "General"
+msgstr "chung"
+
+msgid "Text"
+msgstr "văn bản"
+
+msgid "Bundled SoundFont"
+msgstr "SoundFont đi kèm"
+
+msgid "File format (with permission)"
+msgstr "Định dạng tệp (có sự cho phép)"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Player"
+msgstr "Trình phát"
+
+msgid "Background"
+msgstr "Nền"
+
+msgid "Currently active SoundFont"
+msgstr "Hiện đang hoạt động SoundFont"
+
+msgid "No SoundFont"
+msgstr "Không có SoundFont"
+
+msgid "No SoundFont loaded"
+msgstr "Không tải SoundFont"
+
+msgid "Browse for a SoundFont"
+msgstr "Duyệt tìm SoundFont"
+
+msgid "MIDI Effects"
+msgstr "Hiệu ứng MIDI"
+
+msgid "Polyphony"
+msgstr "Đa âm"
+
+msgid "voices"
+msgstr "giọng"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Font size"
+msgstr "Cỡ chữ"
+
+msgid "Edge size"
+msgstr "Kích thước cạnh"
+
+msgid "Distance"
+msgstr "Khoảng cách"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "No external font"
+msgstr "Không có phông chữ bên ngoài"
+
+msgid "Choose an external lyric font"
+msgstr "Chọn phông chữ lời bài hát bên ngoài"
+
+msgid "Lyric"
+msgstr "Lời bài hát"
+
+msgid "Edge"
+msgstr "Cạnh"
+
+msgid "Cursor"
+msgstr "Con trỏ"
+
+msgid "Display Time"
+msgstr "Thời gian hiển thị"
+
+msgid "Indicator"
+msgstr "Chỉ số"
+
+msgid "Playlist"
+msgstr "Danh sách phát"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "System default"
+msgstr "Mặc định hệ thống"
+
+msgid "Setting"
+msgstr "Cài đặt"
+
+msgid "Song info"
+msgstr "Thông tin bài hát"
+
+msgid "Bar & beat"
+msgstr "Ô nhịp & phách"
+
+msgid "Clock"
+msgstr "Đồng hồ"
+
+msgid "Confirm exit"
+msgstr "Xác nhận thoát"
+
+msgid "Delete played songs"
+msgstr "Xóa bài hát đã phát"
+
+msgid "Play immediately"
+msgstr "Phát ngay"
+
+msgid "Automatically play"
+msgstr "Tự động phát"
+
+msgid "Musical interval"
+msgstr "Quãng nhạc"
+
+msgid "Background Color"
+msgstr "Màu nền"
+
+msgid "Preview monitor"
+msgstr "Xem trước màn hình"
+
+msgid "NEXT >>>"
+msgstr "TIẾP THEO >>>"
+
+msgid "BACK <<<"
+msgstr "TRỞ LẠI <<<"
+
+msgid "PAUSE"
+msgstr "TẠM DỪNG"
+
+msgid "PLAY"
+msgstr "PHÁT"
+
+msgid "STOP"
+msgstr "DỪNG"
+
+msgid "OFF"
+msgstr "TẮT"
+
+msgid "ON"
+msgstr "BẬT"
+
+msgid "MELO [{}]"
+msgstr "MELO [{}]"
+
+msgid "UI [{}%]"
+msgstr "Giao diện người dùng [{}%]"
+
+msgid "FONT [{}%]"
+msgstr "PHÔNG CHỮ [{}%]"
+
+msgid "VOL [{}]"
+msgstr "ÂM LƯỢNG [{}]"
+
+msgid "Untitled"
+msgstr "Không có tiêu đề"
+
+msgid "No song loaded"
+msgstr "Không có bài hát nào được tải"
+
+msgid "Play/Pause (F5)"
+msgstr "Phát/Tạm dừng (F5)"
+
+msgid "Stop (F6)"
+msgstr "Dừng lại (F6)"
+
+msgid "MIDI Common"
+msgstr "MIDI chung"
+
+msgid "KAR  ·  {} BPM  ·  {} lines"
+msgstr "KAR · {} BPM · {} dòng"
+
+msgid "NCN  ·  {} BPM  ·  {} lines"
+msgstr "NCN · {} BPM · {} dòng"
+
+msgid "KMID  ·  {} BPM  ·  {} lines"
+msgstr "KMID · {} BPM · {} dòng"
+
+msgid "Song Player  ›"
+msgstr "Trình phát bài hát >"
+
+msgid "Exit fullscreen"
+msgstr "Thoát toàn màn hình"
+
+msgid "Fullscreen"
+msgstr "Toàn màn hình"
+
+msgid "Minimize"
+msgstr "Giảm thiểu"
+
+msgid "Show cursor"
+msgstr "Hiển thị con trỏ"
+
+msgid "Hide cursor"
+msgstr "Ẩn con trỏ"
+
+msgid "Hide playlist"
+msgstr "Ẩn danh sách phát"
+
+msgid "Show playlist"
+msgstr "Hiển thị danh sách phát"
+
+msgid "Setting…"
+msgstr "Cài đặt…"
+
+msgid "Exit"
+msgstr "Thoát"
+
+msgid "Remove from playlist"
+msgstr "Xóa khỏi danh sách phát"
+
+msgid "Add files…"
+msgstr "Thêm tập tin…"
+
+msgid "Add folder…"
+msgstr "Thêm thư mục…"
+
+msgid "Import playlist…"
+msgstr "Nhập danh sách phát…"
+
+msgid "Export playlist…"
+msgstr "Xuất danh sách phát…"
+
+msgid "Exit DontreeCrab?"
+msgstr "Thoát DontreeCrab?"
+
+msgid "Are you sure you want to close the player?"
+msgstr "Bạn có chắc chắn muốn đóng trình phát không?"
+
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+msgid "Code"
+msgstr "Mã"
+
+msgid "Song"
+msgstr "Bài hát"
+
+msgid "Artist"
+msgstr "nghệ sĩ"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Key"
+msgstr "Tông"
+
+msgid "Gender"
+msgstr "Giới tính"
+
+msgid "Karaoke"
+msgstr "Karaoke"
+
+msgid "Playlist JSON"
+msgstr "Danh sách phát JSON"
+
+msgid "All files"
+msgstr "Tất cả các tập tin"
+
+msgid "Open file…"
+msgstr "Mở tệp…"
+
+msgid "Repeat: On"
+msgstr "Lặp lại: Bật"
+
+msgid "Repeat: Off"
+msgstr "Lặp lại: Tắt"
+
+msgid "Clear playlist"
+msgstr "Xóa danh sách phát"
+
+msgid "Text visibility"
+msgstr "Hiển thị văn bản"
+
+msgid "Cursor visibility"
+msgstr "Khả năng hiển thị con trỏ"
+
+msgid "Lyric depth"
+msgstr "Chiều sâu lời bài hát"
+
+msgid "0% = brightest, 50% = dimmest"
+msgstr "0% = sáng nhất, 50% = mờ nhất"
+
+msgid "Center"
+msgstr "Giữa"
+
+msgid "Upper"
+msgstr "Trên"
+
+msgid "Lower"
+msgstr "Dưới"
+
+msgid "Modern Upper"
+msgstr "Hiện đại (trên)"
+
+msgid "Legacy Cursor"
+msgstr "Con trỏ kế thừa"
+
+msgid "Regular"
+msgstr "Thường"
+
+msgid "Bold"
+msgstr "Đậm"
+
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+msgid " KEY : {} "
+msgstr " TÔNG : {} "
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "Software Composer"
+msgstr "Tác giả phần mềm"
+
+msgid "Tools Used"
+msgstr "Công cụ được sử dụng"
+
+msgid "License"
+msgstr "Giấy phép"
+
+msgid "Created"
+msgstr "Đã tạo"
+
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "Đi kèm với DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), phông chữ mặc định của egui, microGM SoundFont (WTFPL 2.0) và FFmpeg dưới dạng sidecar riêng biệt (LGPL-3.0 trở lên). Xem thông báo của bên thứ ba để biết danh sách đầy đủ."
+
+msgid "Third-party notices"
+msgstr "Thông báo của bên thứ ba"
+
+msgid "QR code generation"
+msgstr "tạo mã QR"
+
+msgid "Background video / MP4 preview"
+msgstr "Xem trước video nền / MP4"
+
+msgid "Built with"
+msgstr "Được xây dựng với"
+
+msgid "Hardware"
+msgstr "Phần cứng"
+
+msgid "Licenses"
+msgstr "Giấy phép"
+
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+msgid "No telemetry. Works offline."
+msgstr "Không có đo từ xa. Hoạt động ngoại tuyến."
+
+msgid "Tool"
+msgstr "Công cụ"
+
+msgid "Used for"
+msgstr "Dùng cho"
+
+msgid "AI coding assistant"
+msgstr "Trợ lý lập trình AI"
+
+msgid "Provider terms"
+msgstr "Điều khoản của nhà cung cấp"
+
+msgid "Development environment"
+msgstr "Môi trường phát triển"
+
+msgid "Programming language"
+msgstr "Ngôn ngữ lập trình"
+
+msgid "GUI and rendering"
+msgstr "GUI và kết xuất"
+
+msgid "Audio output"
+msgstr "Đầu ra âm thanh"
+
+msgid "SoundFont synthesis"
+msgstr "tổng hợp SoundFont"
+
+msgid "MIDI parsing"
+msgstr "Phân tích MIDI"
+
+msgid "Configuration and JSON"
+msgstr "Cấu hình và JSON"
+
+msgid "KMID decompression"
+msgstr "Giải nén KMID"
+
+msgid "KMID XML parsing"
+msgstr "Phân tích XML KMID"
+
+msgid "Text encoding"
+msgstr "Mã hóa văn bản"
+
+msgid "Command-line interface"
+msgstr "Giao diện dòng lệnh"
+
+msgid "Native file dialogs"
+msgstr "Hộp thoại tập tin gốc"
+
+msgid "Config paths"
+msgstr "Đường dẫn cấu hình"
+
+msgid "UI / lyric font"
+msgstr "Phông chữ giao diện người dùng / lời bài hát"
+
+msgid "Clock font"
+msgstr "Phông chữ đồng hồ"
+
+msgid "Icons"
+msgstr "Biểu tượng"
+
+msgid "UI fallback fonts"
+msgstr "Phông chữ dự phòng giao diện người dùng"
+
+msgid "Application license: MIT"
+msgstr "Giấy phép ứng dụng: MIT"
+
+msgid "Starting DontreeCrab"
+msgstr "Đang bắt đầu DontreeCrab"
+
+msgid "Loading SoundFont"
+msgstr "Đang tải SoundFont"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid "SoundFont not loaded"
+msgstr "SoundFont chưa được tải"
+
+msgid "No SoundFont found"
+msgstr "Không tìm thấy SoundFont"
+
+msgid "Open Settings → SoundFont to choose one"
+msgstr "Mở Cài đặt → SoundFont để chọn một"
+
+msgid "SoundFont loader stopped unexpectedly"
+msgstr "Trình tải SoundFont dừng đột ngột"
+
+msgid "Important notice"
+msgstr "Thông báo quan trọng"
+
+msgid "Things to know"
+msgstr "Những điều cần biết"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab chỉ là trình phát MIDI, dành cho nội dung MIDI do bạn tự tạo hoặc có quyền sử dụng.\n\nChúng tôi không hỗ trợ hoặc chấp nhận bất kỳ việc sử dụng cơ sở mã này để đọc, chuyển đổi, phát, sao chép hoặc hỗ trợ các định dạng karaoke thương mại được pháp luật bảo vệ hoặc hạn chế sao chép, chẳng hạn như EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) và SMK & SMKL & SMD (Sonic Karaoke) hoặc bất kỳ chương trình nào giải mã hoặc bỏ qua việc bảo vệ tệp để phát, chuyển đổi, sao chép hoặc phân phối thư viện bài hát mà không có sự cho phép của chủ sở hữu bản quyền.\n\nCác vấn đề và yêu cầu kéo yêu cầu hỗ trợ như vậy sẽ bị từ chối ngay lập tức. Bất kỳ ai sử dụng hoặc sửa đổi phần mềm này cho những mục đích đó đều phải chịu trách nhiệm hoàn toàn về hành động của mình; các nhà phát triển và người đóng góp không chịu trách nhiệm pháp lý.\n\nPhần mềm này được cung cấp \"nguyên trạng\", không có bảo hành, như đã nêu trong Giấy phép MIT. Thông báo này không phải là tư vấn pháp lý; vui lòng kiểm tra luật pháp ở nước bạn."
+
+msgid "Song Data"
+msgstr "Dữ liệu bài hát"
+
+msgid "Databases used"
+msgstr "Cơ sở dữ liệu được sử dụng"
+
+msgid "SQLite"
+msgstr "SQLite"
+
+msgid "dBase (Legacy)"
+msgstr "dBase (Cũ)"
+
+msgid "Database file"
+msgstr "Tệp cơ sở dữ liệu"
+
+msgid "Not selected"
+msgstr "Không được chọn"
+
+msgid "Database file not found"
+msgstr "Không tìm thấy tệp cơ sở dữ liệu"
+
+msgid "File type"
+msgstr "Loại tệp"
+
+msgid "Folder path"
+msgstr "Đường dẫn thư mục"
+
+msgid "NCN MIDI"
+msgstr "NCN MIDI"
+
+msgid "KMID MIDI"
+msgstr "KMID MIDI"
+
+msgid "KAR MIDI"
+msgstr "KAR MIDI"
+
+msgid "MKC MIDI"
+msgstr "MKC MIDI"
+
+msgid "Restore"
+msgstr "Khôi phục"
+
+msgid "Restore folder paths?"
+msgstr "Khôi phục đường dẫn thư mục?"
+
+msgid "This resets folder paths to the default folders inside the program folder. Songs and the database are not deleted."
+msgstr "Điều này đặt lại đường dẫn thư mục đến các thư mục mặc định bên trong thư mục chương trình. Bài hát và cơ sở dữ liệu không bị xóa."
+
+msgid "Choose folder"
+msgstr "Chọn thư mục"
+
+msgid "No folder selected"
+msgstr "Không có thư mục nào được chọn"
+
+msgid "Songs are indexed from these folders when you press Scan."
+msgstr "Các bài hát được lập chỉ mục từ các thư mục này khi bạn nhấn Scan."
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Add a song"
+msgstr "Thêm một bài hát"
+
+msgid "Create a database"
+msgstr "Tạo cơ sở dữ liệu"
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "No songs yet. Press Create a database."
+msgstr "Chưa có bài hát nào. Nhấn Tạo cơ sở dữ liệu."
+
+msgid "Choose at least one folder first"
+msgstr "Trước tiên hãy chọn ít nhất một thư mục"
+
+msgid "The database scan stopped unexpectedly"
+msgstr "Quá trình quét cơ sở dữ liệu dừng đột ngột"
+
+msgid "Scanned {} songs ({} duplicates, {} skipped)"
+msgstr "Đã quét {} bài hát ({} trùng lặp, {} bị bỏ qua)"
+
+msgid "File not found"
+msgstr "Không tìm thấy tập tin"
+
+msgid "{} songs · {} duplicates · {} skipped"
+msgstr "{} bài hát · {} trùng lặp · {} bị bỏ qua"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "Search songs"
+msgstr "Tìm kiếm bài hát"
+
+msgid "Code, song or artist"
+msgstr "Mã, bài hát hoặc nghệ sĩ"
+
+msgid "OK"
+msgstr "được rồi"
+
+msgid "No songs match your search."
+msgstr "Không có bài hát nào phù hợp với tìm kiếm của bạn."
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+msgid "Found {} songs"
+msgstr "Đã tìm thấy {} bài hát"
+
+msgid "Added {} songs ({} skipped)"
+msgstr "Đã thêm {} bài hát ({} bị bỏ qua)"
+
+msgid "Select at least one song"
+msgstr "Chọn ít nhất một bài hát"
+
+msgid "The folder scan stopped unexpectedly"
+msgstr "Quá trình quét thư mục dừng đột ngột"
+
+msgid "The import stopped unexpectedly"
+msgstr "Quá trình nhập bị dừng đột ngột"
+
+msgid "Open a folder to add songs."
+msgstr "Mở một thư mục để thêm bài hát."
+
+msgid "No songs match the filter."
+msgstr "Không có bài hát nào phù hợp với bộ lọc."
+
+msgid "Search lyrics"
+msgstr "Tìm kiếm lời bài hát"
+
+msgid "No matching lyric"
+msgstr "Không có lời bài hát phù hợp"
+
+msgid "No lyrics in this song"
+msgstr "Không có lời bài hát này"
+
+msgid "Type lyrics to find a song"
+msgstr "Nhập lời bài hát để tìm bài hát"
+
+msgid "No songs match those lyrics"
+msgstr "Không có bài hát nào phù hợp với lời bài hát đó"
+
+msgid "Syncing lyrics"
+msgstr "Đồng bộ hóa lời bài hát"
+
+msgid "Enter to play"
+msgstr "Nhấn Enter để phát"
+
+msgid "Type to find a song"
+msgstr "Gõ để tìm bài hát"
+
+msgid "Added to playlist"
+msgstr "Đã thêm vào danh sách phát"
+
+msgid "Check missing"
+msgstr "Kiểm tra bị thiếu"
+
+msgid "Check missing files"
+msgstr "Kiểm tra các tập tin bị thiếu"
+
+msgid "{} songs · {} unchanged · {} duplicates · {} skipped"
+msgstr "{} bài hát · {} không thay đổi · {} trùng lặp · {} bị bỏ qua"
+
+msgid "{} missing · {} restored"
+msgstr "{} bị thiếu · {} đã được khôi phục"
+
+msgid "Compact"
+msgstr "Nhỏ gọn"
+
+msgid "Rebuild the database file and reclaim space"
+msgstr "Xây dựng lại tệp cơ sở dữ liệu và lấy lại dung lượng"
+
+msgid "Database {} → {}"
+msgstr "Cơ sở dữ liệu {} → {}"
+
+msgid "Database check failed"
+msgstr "Kiểm tra cơ sở dữ liệu không thành công"
+
+msgid "Backup"
+msgstr "Sao lưu"
+
+msgid "Save a copy of the database to the backups folder"
+msgstr "Lưu bản sao của cơ sở dữ liệu vào thư mục sao lưu"
+
+msgid "Backup saved ({})"
+msgstr "Đã lưu bản sao lưu ({})"
+
+msgid "Loading the library..."
+msgstr "Đang tải thư viện..."
+
+msgid "Search Popup"
+msgstr "Tìm kiếm cửa sổ bật lên"
+
+msgid "Opacity"
+msgstr "Độ mờ"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Position"
+msgstr "Vị trí"
+
+msgid "Auto"
+msgstr "Tự động"
+
+msgid "Top"
+msgstr "hàng đầu"
+
+msgid "Bottom"
+msgstr "Dưới cùng"
+
+msgid "No songs match that search"
+msgstr "Không có bài hát nào phù hợp với tìm kiếm đó"
+
+msgid "MIDI"
+msgstr "MIDI"
+
+msgid "MIDI Out"
+msgstr "Đầu ra MIDI"
+
+msgid "Lock bass voice"
+msgstr "Khóa giọng nói trầm"
+
+msgid "Lock drum kit"
+msgstr "Bộ trống khóa"
+
+msgid "Lock kick"
+msgstr "Đá khóa"
+
+msgid "Lock snare"
+msgstr "Khóa bẫy"
+
+msgid "Reset MIDI"
+msgstr "Đặt lại MIDI"
+
+msgid "Split voice"
+msgstr "Tách giọng nói"
+
+msgid "Split voice is not available yet"
+msgstr "Tính năng chia giọng nói chưa khả dụng"
+
+msgid "Metronome"
+msgstr "máy đếm nhịp"
+
+msgid "Enable"
+msgstr "Kích hoạt"
+
+msgid "First beat"
+msgstr "Nhịp đầu tiên"
+
+msgid "Other beats"
+msgstr "Nhịp đập khác"
+
+msgid "Instrument"
+msgstr "Nhạc cụ"
+
+msgid "Bank"
+msgstr "ngân hàng"
+
+msgid "Pan"
+msgstr "Chảo"
+
+msgid "Reverb"
+msgstr "hồi âm"
+
+msgid "Room size"
+msgstr "Kích thước phòng"
+
+msgid "Reverb time"
+msgstr "Thời gian hồi âm"
+
+msgid "Pre-delay"
+msgstr "Trì hoãn trước"
+
+msgid "Mix"
+msgstr "Trộn"
+
+msgid "Damp"
+msgstr "Ẩm ướt"
+
+msgid "Feedback"
+msgstr "Phản hồi"
+
+msgid "Time"
+msgstr "thời gian"
+
+msgid "Delay"
+msgstr "Trì hoãn"
+
+msgid "Chorus"
+msgstr "Điệp khúc"
+
+msgid "Drum bank fixed"
+msgstr "Đã sửa lỗi ngân hàng trống"
+
+msgid "Change key"
+msgstr "Thay đổi phím"
+
+msgid "Raise semitone [1+]"
+msgstr "Tăng nửa cung [1+]"
+
+msgid "Lower semitone [1-]"
+msgstr "Nửa cung dưới [1-]"
+
+msgid "Raise octave [12+]"
+msgstr "Tăng quãng tám [12+]"
+
+msgid "Lower octave [12-]"
+msgstr "Quãng tám thấp hơn [12-]"
+
+msgid "Reset key"
+msgstr "Đặt lại tông"
+
+msgid "Lock MIDI values"
+msgstr "Khóa giá trị MIDI"
+
+msgid "Unlock MIDI values"
+msgstr "Mở khóa các giá trị MIDI"
+
+msgid "MIDI Editor"
+msgstr "Trình chỉnh sửa MIDI"
+
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "Reset the song data folders to their defaults?"
+msgstr "Đặt lại thư mục dữ liệu bài hát về mặc định?"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Midi Track Editor"
+msgstr "Trình chỉnh sửa bản nhạc Midi"
+
+msgid "Track Name"
+msgstr "Tên bản nhạc"
+
+msgid "Patch Name"
+msgstr "Tên bản vá"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save As"
+msgstr "Lưu dưới dạng"
+
+msgid "Save MIDI"
+msgstr "Lưu MIDI"
+
+msgid "Overwrite the original file?"
+msgstr "Ghi đè lên tập tin gốc?"
+
+msgid "Overwrite"
+msgstr "Ghi đè"
+
+msgid "An existing file will be overwritten. Continue?"
+msgstr "Một tập tin hiện có sẽ bị ghi đè. Tiếp tục?"
+
+msgid "This file is outside the song folders."
+msgstr "Tệp này nằm ngoài thư mục bài hát."
+
+msgid "The original file outside the song folders will be overwritten. Continue?"
+msgstr "File gốc nằm ngoài thư mục bài hát sẽ bị ghi đè. Tiếp tục?"
+
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgid "Could not save the MIDI file: {}"
+msgstr "Không thể lưu tệp MIDI: {}"
+
+msgid "No song is loaded"
+msgstr "Không có bài hát nào được tải"
+
+msgid "Track {}"
+msgstr "Theo dõi {}"
+
+msgid "This track has no MIDI channel"
+msgstr "Bản nhạc này không có kênh MIDI"
+
+msgid "Saved, but the song database could not be updated: {}"
+msgstr "Đã lưu nhưng không thể cập nhật cơ sở dữ liệu bài hát: {}"
+
+msgid "File name"
+msgstr "Tên tập tin"
+
+msgid "Song title"
+msgstr "Tên bài hát"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Enter a file name"
+msgstr "Nhập tên tập tin"
+
+msgid "Saved as {}"
+msgstr "Đã lưu dưới dạng {}"
+
+msgid "Could not save as"
+msgstr "Không thể lưu dưới dạng"
+
+msgid "The NCN lyric/cursor files are missing"
+msgstr "Thiếu tệp lời bài hát/con trỏ NCN"
+
+msgid "Delete songs"
+msgstr "Xóa bài hát"
+
+msgid "Delete the selected songs?"
+msgstr "Xóa các bài hát đã chọn?"
+
+msgid "{} selected"
+msgstr "{} đã chọn"
+
+msgid "Delete from folder also removes the files from disk."
+msgstr "Xóa khỏi thư mục cũng xóa các tập tin khỏi đĩa."
+
+msgid "Delete from folder"
+msgstr "Xóa khỏi thư mục"
+
+msgid "Remove from database"
+msgstr "Xóa khỏi cơ sở dữ liệu"
+
+msgid "Delete {} songs…"
+msgstr "Xóa {} bài hát…"
+
+msgid "Delete…"
+msgstr "Xóa…"
+
+msgid "Remove from the database or delete the files"
+msgstr "Xóa khỏi cơ sở dữ liệu hoặc xóa các tập tin"
+
+msgid "Deleted {} songs"
+msgstr "Đã xóa {} bài hát"
+
+msgid "Removed {} songs from the database"
+msgstr "Đã xóa {} bài hát khỏi cơ sở dữ liệu"
+
+msgid "MKC Converter"
+msgstr "Bộ chuyển đổi MKC"
+
+msgid "Choose file"
+msgstr "Chọn tập tin"
+
+msgid "Include subfolders"
+msgstr "Bao gồm các thư mục con"
+
+msgid "Automatic"
+msgstr "tự động"
+
+msgid "Thai (Windows-874)"
+msgstr "Tiếng Thái (Windows-874)"
+
+msgid "Japanese (Shift-JIS)"
+msgstr "Tiếng Nhật (Shift-JIS)"
+
+msgid "Chinese (GB18030)"
+msgstr "Tiếng Trung (GB18030)"
+
+msgid "Chinese (Big5)"
+msgstr "Tiếng Trung (Big5)"
+
+msgid "Korean (EUC-KR)"
+msgstr "Tiếng Hàn (EUC-KR)"
+
+msgid "Vietnamese (Windows-1258)"
+msgstr "Tiếng Việt (Windows-1258)"
+
+msgid "Cyrillic (Windows-1251)"
+msgstr "Chữ Cyrillic (Windows-1251)"
+
+msgid "Latin-1"
+msgstr "Tiếng Latin-1"
+
+msgid "Auto tries UTF-8, then Shift-JIS, then Thai (Windows-874)"
+msgstr "Tự động thử UTF-8, rồi Shift-JIS, rồi đến tiếng Thái (Windows-874)"
+
+msgid "Browse"
+msgstr "Duyệt qua"
+
+msgid "Choose where the .mkc files should go"
+msgstr "Chọn nơi đặt tệp .mkc"
+
+msgid "Overwrite existing .mkc files"
+msgstr "Ghi đè các tệp .mkc hiện có"
+
+msgid "Convert to MKC"
+msgstr "Chuyển đổi sang MKC"
+
+msgid "Converting…"
+msgstr "Đang chuyển đổi…"
+
+msgid "Looking for karaoke songs…"
+msgstr "Đang tìm bài hát karaoke…"
+
+msgid "Scanning… {} song(s) found"
+msgstr "Đang quét… tìm thấy {} bài hát"
+
+msgid "Converted {} song(s)"
+msgstr "Đã chuyển đổi {} bài hát"
+
+msgid "Converted {} song(s), {} failed"
+msgstr "Đã chuyển đổi {} bài hát, {} không thành công"
+
+msgid "Log"
+msgstr "Nhật ký"
+
+msgid "Ready when you are."
+msgstr "Sẵn sàng khi bạn sẵn sàng."
+
+msgid "Conversion stopped unexpectedly"
+msgstr "Chuyển đổi bị dừng đột ngột"
+
+msgid "Karaoke to MKC"
+msgstr "Karaoke đến MKC"
+
+msgid "Source karaoke files"
+msgstr "Nguồn tập tin karaoke"
+
+msgid "No karaoke file or folder selected"
+msgstr "Không có tập tin hoặc thư mục karaoke nào được chọn"
+
+msgid "Choose a karaoke file or folder first"
+msgstr "Chọn file hoặc thư mục karaoke trước"
+
+msgid "Choose an output base folder first"
+msgstr "Trước tiên hãy chọn thư mục cơ sở đầu ra"
+
+msgid "Output base folder"
+msgstr "Thư mục cơ sở đầu ra"
+
+msgid "Files will be created under the MKC prefix folder"
+msgstr "Các tập tin sẽ được tạo trong thư mục tiền tố MKC"
+
+msgid "Choose a karaoke file"
+msgstr "Chọn file karaoke"
+
+msgid "Choose output base folder"
+msgstr "Chọn thư mục cơ sở đầu ra"
+
+msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr "MKC · {} BPM · {} dòng"
+
+msgid "Chord Editor"
+msgstr "Trình chỉnh sửa hợp âm"
+
+msgid "Play / Pause (F5)"
+msgstr "Phát/Tạm dừng (F5)"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Analyse chords"
+msgstr "Phân tích hợp âm"
+
+msgid "Save / clear"
+msgstr "Lưu/xóa"
+
+msgid "Open…"
+msgstr "Mở…"
+
+msgid "Save events as"
+msgstr "Lưu sự kiện dưới dạng"
+
+msgid "Text Event"
+msgstr "Sự kiện văn bản"
+
+msgid "Marker"
+msgstr "điểm đánh dấu"
+
+msgid "Both"
+msgstr "Cả hai"
+
+msgid "Save As…"
+msgstr "Lưu dưới dạng…"
+
+msgid "Clear chords…"
+msgstr "Hợp âm rõ ràng…"
+
+msgid "Analyse by"
+msgstr "Phân tích bằng"
+
+msgid "Whole bar"
+msgstr "Toàn bộ thanh"
+
+msgid "Half bar"
+msgstr "Nửa thanh"
+
+msgid "Each beat"
+msgstr "Mỗi nhịp"
+
+msgid "Include 7th chords"
+msgstr "Bao gồm hợp âm thứ 7"
+
+msgid "Channels…"
+msgstr "Kênh…"
+
+msgid "Analyse song…"
+msgstr "Phân tích bài hát…"
+
+msgid "Choose SoundFont…"
+msgstr "Chọn SoundFont…"
+
+msgid "Follow player"
+msgstr "Theo trình phát"
+
+msgid "Save over this file?"
+msgstr "Lưu qua tập tin này?"
+
+msgid "Clear chords"
+msgstr "Hợp âm rõ ràng"
+
+msgid "Clear which chord events?"
+msgstr "Xóa sự kiện hợp âm nào?"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "Chỉ những ký hiệu hợp âm thực mới bị xóa; lời bài hát và văn bản khác ở lại."
+
+msgid "Automatic chord analysis"
+msgstr "Phân tích hợp âm tự động"
+
+msgid "one chord per bar"
+msgstr "một hợp âm trên mỗi ô nhịp"
+
+msgid "two chords per bar"
+msgstr "hai hợp âm mỗi ô nhịp"
+
+msgid "one chord per beat"
+msgstr "một hợp âm mỗi nhịp"
+
+msgid "Overwrite the chord grid?"
+msgstr "Ghi đè lên lưới hợp âm?"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "Phân tích ghi {} và thay thế bất kỳ hợp âm nào đã có trong lưới."
+
+msgid "Analyse"
+msgstr "Phân tích"
+
+msgid "Channels for chord analysis"
+msgstr "Các kênh phân tích hợp âm"
+
+msgid "Channels used to guess chords"
+msgstr "Các kênh dùng để đoán hợp âm"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "Kênh 10 là trống và luôn bị loại trừ."
+
+msgid "Bars {}-{}"
+msgstr "Thanh {}-{}"
+
+msgid "Seek - {}"
+msgstr "Tìm kiếm - {}"
+
+msgid "audio: {}"
+msgstr "âm thanh: {}"
+
+msgid "\"{}\" is not a chord"
+msgstr "\"{}\" không phải là hợp âm"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "Đã lưu {} hợp âm vào {}"
+
+msgid "Chords cleared"
+msgstr "Đã xóa hợp âm"
+
+msgid "Automatic chord analysis finished"
+msgstr "Phân tích hợp âm tự động đã hoàn tất"
+
+msgid "File opened"
+msgstr "Đã mở tệp"
+
+msgid "SoundFont loaded"
+msgstr "SoundFont đã tải"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "Không tìm thấy SoundFont; chọn một trong Cài đặt"
+
+msgid "Unsaved chord changes"
+msgstr "Thay đổi hợp âm chưa được lưu"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "Lưới hợp âm có những thay đổi chưa được lưu. Nếu bạn mở một tập tin khác, chúng sẽ bị mất."
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "Lưới hợp âm có những thay đổi chưa được lưu. Vẫn đóng chương trình?"
+
+msgid "Discard"
+msgstr "Loại bỏ"
+
+msgid "Overwrites the grid with {}."
+msgstr "Ghi đè lưới bằng {}."
+
+msgid "Play (F5)"
+msgstr "Phát (F5)"
+
+msgid "Pause (F5)"
+msgstr "Tạm dừng (F5)"
+
+msgid "Playback finished"
+msgstr "Phát lại xong"
+
+msgid "Tuner"
+msgstr "Bộ chỉnh"
+
+msgid "Tune the drum sounds"
+msgstr "Điều chỉnh âm thanh trống"
+
+msgid "Insert"
+msgstr "Chèn"
+
+msgid "Insert bus page"
+msgstr "Chèn trang xe buýt"
+
+msgid "Back to instruments"
+msgstr "Quay lại nhạc cụ"
+
+msgid "INST"
+msgstr "INST"
+
+msgid "Master"
+msgstr "Bậc thầy"
+
+msgid "Double-click to rename"
+msgstr "Bấm đúp để đổi tên"
+
+msgid "Bus {}"
+msgstr "Xe buýt {}"
+
+msgid "MELO"
+msgstr "MELO"
+
+msgid "ALL"
+msgstr "TẤT CẢ"
+
+msgid "Preview"
+msgstr "Xem trước"
+
+msgid "Tune up"
+msgstr "Điều chỉnh"
+
+msgid "Tune down"
+msgstr "Điều chỉnh xuống"
+
+msgid "E.Piano"
+msgstr "E.Piano"
+
+msgid "Chro"
+msgstr "Chro"
+
+msgid "Accord"
+msgstr "hiệp định"
+
+msgid "Synth"
+msgstr "tổng hợp"
+
+msgid "S.Bass"
+msgstr "S.Bass"
+
+msgid "A.Guitar"
+msgstr "A.Guitar"
+
+msgid "C.Guitar"
+msgstr "C.Guitar"
+
+msgid "G.Jazz"
+msgstr "G.Jazz"
+
+msgid "G.Over"
+msgstr "G.Over"
+
+msgid "G.Dist"
+msgstr "G.Dist"
+
+msgid "Violin"
+msgstr "vĩ cầm"
+
+msgid "Choir"
+msgstr "hợp xướng"
+
+msgid "Trumpet"
+msgstr "kèn"
+
+msgid "Sax"
+msgstr "kèn saxophone"
+
+msgid "Perc"
+msgstr "Perc"
+
+msgid "FX"
+msgstr "ngoại hối"
+
+msgid "H.Tom"
+msgstr "H.Tom"
+
+msgid "M.Tom"
+msgstr "M.Tom"
+
+msgid "F.Tom"
+msgstr "F.Tom"
+
+msgid "Cow"
+msgstr "bò"
+
+msgid "Conga.B"
+msgstr "Conga.B"
+
+msgid "Hand.P"
+msgstr "Tay.P"
+
+msgid "Misc.P"
+msgstr "Linh tinh.P"
+
+msgid "Ching"
+msgstr "Kinh"
+
+msgid "Chap"
+msgstr "Chap"
+
+msgid "Acoustic Bass Drum"
+msgstr "Trống Bass Acoustic"
+
+msgid "Electric Bass Drum"
+msgstr "Trống Bass điện"
+
+msgid "Side Stick"
+msgstr "Thanh bên"
+
+msgid "Drum sticks"
+msgstr "dùi trống"
+
+msgid "Metronome Bell"
+msgstr "Chuông nhịp"
+
+msgid "Acoustic Snare"
+msgstr "Bẫy âm thanh"
+
+msgid "Electric Snare"
+msgstr "Bẫy điện"
+
+msgid "High Tom"
+msgstr "Cao Tom"
+
+msgid "High-Mid Tom"
+msgstr "Tom Trung Cao"
+
+msgid "Low-Mid Tom"
+msgstr "Tom Trung Thấp"
+
+msgid "Low Tom"
+msgstr "Tom thấp"
+
+msgid "High Floor Tom"
+msgstr "Tầng Cao Tom"
+
+msgid "Low Floor Tom"
+msgstr "Tầng Thấp Tom"
+
+msgid "High Bongo"
+msgstr "Bongo cao"
+
+msgid "Low Bongo"
+msgstr "Bongo thấp"
+
+msgid "Mute High Conga"
+msgstr "Tắt tiếng Conga cao"
+
+msgid "Open High Conga"
+msgstr "Mở cao Conga"
+
+msgid "Low Conga"
+msgstr "Conga thấp"
+
+msgid "Brass"
+msgstr "đồng thau"
+
+msgid "Ethnic"
+msgstr "dân tộc"
+
+msgid "Reed"
+msgstr "Sậy"
+
+msgid "Pipe"
+msgstr "ống"
+
+msgid "Send"
+msgstr "Gửi"
+
+msgid "Open Insert / Send"
+msgstr "Mở Chèn / Gửi"
+
+msgid "Drag to set the send level"
+msgstr "Kéo để đặt mức gửi"
+
+msgid "Route this strip to an Insert bus"
+msgstr "Định tuyến dải này tới bus Insert"
+
+msgid "Effect send"
+msgstr "Gửi hiệu ứng"
+
+msgid "Parametric EQ"
+msgstr "EQ tham số"
+
+msgid "Compressor"
+msgstr "Máy nén"
+
+msgid "Freq."
+msgstr "Tần số"
+
+msgid "Gain"
+msgstr "Đạt được"
+
+msgid "Q"
+msgstr "Q"
+
+msgid "Low"
+msgstr "Thấp"
+
+msgid "L-Mid"
+msgstr "L-Mid"
+
+msgid "H-Mid"
+msgstr "H-Mid"
+
+msgid "High"
+msgstr "Cao"
+
+msgid "Low Cut"
+msgstr "Cắt thấp"
+
+msgid "High Cut"
+msgstr "Cắt cao"
+
+msgid "Threshold"
+msgstr "Ngưỡng"
+
+msgid "Attack"
+msgstr "tấn công"
+
+msgid "Ratio"
+msgstr "Tỷ lệ"
+
+msgid "Release"
+msgstr "Phát hành"
+
+msgid "Plugin"
+msgstr "Trình cắm"
+
+msgid "Low Shelf"
+msgstr "Kệ thấp"
+
+msgid "High Shelf"
+msgstr "Kệ cao"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "Khe cắm plugin (VST2 - 32/64 Bit)"
+
+msgid "Bypass all"
+msgstr "Bỏ qua tất cả"
+
+msgid "Scroll to move up or down"
+msgstr "Cuộn để di chuyển lên hoặc xuống"
+
+msgid "Add a VST2 plugin"
+msgstr "Thêm plugin VST2"
+
+msgid "Integrated (LUFS)"
+msgstr "Tích hợp (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "Ngắn hạn (LUFS)"
+
+msgid "Master effects"
+msgstr "Hiệu ứng chính"
+
+msgid "Solo is not available on the master"
+msgstr "Solo không có sẵn trên bản gốc"
+
+msgid "RustySynth SoundFont"
+msgstr "RustySynth SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP · {} BPM · {} dòng"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3 · {} BPM · {} dòng"
+
+msgid "MP3 Audio"
+msgstr "Âm thanh MP3"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "HỢP ĐỒNG [{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "VẬN CHUYỂN [{}]"
+
+msgid "Latency"
+msgstr "Độ trễ"
+
+msgid "samples"
+msgstr "mẫu vật"
+
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "Khe cắm plugin (VST2 / VST3 / Stock)"
+
+msgid "Add VST3"
+msgstr "Thêm VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "Thêm plugin VST3"
+
+msgid "Sidechain: Off"
+msgstr "Chuỗi bên: Tắt"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "Định tuyến xe buýt này đến Master hoặc xe buýt khác"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "Bấm để gọi lại, Shift+bấm để lưu ảnh chụp nhanh bộ trộn này"
+
+msgid "Restore the last mixer move"
+msgstr "Khôi phục di chuyển máy trộn cuối cùng"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "Tắt / tự động đọc / tự động ghi cho bài hát này"
+
+msgid "Clear automation for this song"
+msgstr "Xóa tự động hóa cho bài hát này"
+
+msgid "UNDO"
+msgstr "HOÀN TÁC"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "Thêm plugin VST2 hoặc VST3"
+
+msgid "UI scale"
+msgstr "quy mô giao diện người dùng"
+
+msgid "Missing"
+msgstr "Thiếu"
+
+msgid "Locate file…"
+msgstr "Xác định vị trí tập tin…"
+
+msgid "Locate the missing file"
+msgstr "Xác định vị trí tập tin bị thiếu"
+
+msgid "Point this entry at the file's new location"
+msgstr "Trỏ mục này vào vị trí mới của tệp"
+
+msgid "File relinked"
+msgstr "Đã liên kết lại tệp"
+
+msgid "MP3 lyric delay"
+msgstr "Độ trễ lời bài hát MP3"
+
+msgid "Plugin Browser"
+msgstr "Trình duyệt plugin"
+
+msgid "Name or vendor"
+msgstr "Tên hoặc nhà cung cấp"
+
+msgid "All formats"
+msgstr "Tất cả các định dạng"
+
+msgid "Scan"
+msgstr "Quét"
+
+msgid "Add folder..."
+msgstr "Thêm thư mục..."
+
+msgid "Load from file..."
+msgstr "Tải từ tập tin..."
+
+msgid "Scanning..."
+msgstr "Đang quét..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "Chưa có plug-in nào. Nhấn Quét."
+
+msgid "{} plug-ins"
+msgstr "{} plugin"
+
+msgid "Add a plug-in folder"
+msgstr "Thêm thư mục plug-in"
+
+msgid "Folders"
+msgstr "Thư mục"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "Công cụ VSTi không được hỗ trợ (chỉ có hiệu ứng)."
+
+msgid "Open editor"
+msgstr "Mở trình chỉnh sửa"
+
+msgid "Save preset..."
+msgstr "Lưu cài đặt trước..."
+
+msgid "Load preset..."
+msgstr "Tải cài đặt trước..."
+
+msgid "Save preset"
+msgstr "Lưu giá trị đặt trước"
+
+msgid "Load preset"
+msgstr "Tải cài sẵn"
+
+msgid "Right-click for presets"
+msgstr "Nhấp chuột phải vào cài đặt trước"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgid "Chord editor"
+msgstr "Trình chỉnh sửa hợp âm"
+
+msgid "Open the chord editor for this song"
+msgstr "Mở trình chỉnh sửa hợp âm cho bài hát này"
+
+msgid "Open a song before starting the chord editor"
+msgstr "Mở bài hát trước khi bắt đầu chỉnh sửa hợp âm"
+
+msgid "Could not start the chord editor"
+msgstr "Không thể khởi động trình chỉnh sửa hợp âm"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "không tìm thấy hợp âm-editor.exe (xây dựng nó hoặc đặt DONTREECRAB_CHORD_EDITOR)"
+
+msgid "Transpose chords and notes"
+msgstr "Chuyển đổi hợp âm và nốt nhạc"
+
+msgid "Transpose chords and notes…"
+msgstr "Chuyển đổi hợp âm và nốt nhạc…"
+
+msgid "Semitones"
+msgstr "Nửa cung"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "Chuyển giọng bằng {} nửa cung"
+
+msgid "Selected range only"
+msgstr "Chỉ phạm vi đã chọn"
+
+msgid "Selection (shift-click)"
+msgstr "Lựa chọn (shift-click)"
+
+msgid "Select whole song"
+msgstr "Chọn toàn bộ bài hát"
+
+msgid "Copy selection"
+msgstr "Sao chép lựa chọn"
+
+msgid "Paste at selection"
+msgstr "Dán tại vùng chọn"
+
+msgid "Fill selection…"
+msgstr "Điền vào lựa chọn…"
+
+msgid "Fill selection"
+msgstr "Điền vào lựa chọn"
+
+msgid "Clear selection"
+msgstr "Xóa lựa chọn"
+
+msgid "Chord"
+msgstr "hợp âm"
+
+msgid "Filled the selection"
+msgstr "Đã điền vào vùng chọn"
+
+msgid "Pasted chords"
+msgstr "Hợp âm đã dán"
+
+msgid "Copied {} chord(s)"
+msgstr "Đã sao chép {} hợp âm"
+
+msgid "Cleared {} cell(s)"
+msgstr "Đã xóa {} ô"
+
+msgid "Recently played"
+msgstr "Đã chơi gần đây"
+
+msgid "Song settings…"
+msgstr "Cài đặt bài hát…"
+
+msgid "Song settings"
+msgstr "Cài đặt bài hát"
+
+msgid "Audio layout"
+msgstr "Bố cục âm thanh"
+
+msgid "From file"
+msgstr "Từ tập tin"
+
+msgid "Stereo"
+msgstr "Âm thanh nổi"
+
+msgid "Dual mono"
+msgstr "Đơn sắc kép"
+
+msgid "Vocal side"
+msgstr "Bên giọng hát"
+
+msgid "Left"
+msgstr "trái"
+
+msgid "Right"
+msgstr "Đúng"
+
+msgid "Lyric delay"
+msgstr "Độ trễ lời bài hát"
+
+msgid "Offset"
+msgstr "Bù đắp"
+
+msgid "Estimate from audio"
+msgstr "Ước tính từ âm thanh"
+
+msgid "Estimated delay"
+msgstr "Độ trễ ước tính"
+
+msgid "Clear override"
+msgstr "Xóa ghi đè"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "Không tìm thấy khởi phát giọng hát đơn âm kép; đặt độ trễ bằng tay."
+
+msgid "This file has no lyric timing."
+msgstr "Tập tin này không có thời gian viết lời."
+
+msgid "First-time setup"
+msgstr "Thiết lập lần đầu"
+
+msgid "Welcome to DontreeCrab"
+msgstr "Chào mừng đến với DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "Chọn SoundFont và các thư mục chứa các bài hát karaoke của bạn. Bạn có thể thay đổi điều này sau trong Cài đặt."
+
+msgid "Choose a SoundFont"
+msgstr "Chọn một SoundFont"
+
+msgid "Song folders"
+msgstr "Thư mục bài hát"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "Để lại một hàng để sử dụng thư mục mặc định bên cạnh chương trình."
+
+msgid "Not set"
+msgstr "Chưa đặt"
+
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgid "Interface"
+msgstr "Giao diện"
+
+msgid "Skip for now"
+msgstr "Bỏ qua bây giờ"
+
+msgid "Start using DontreeCrab"
+msgstr "Bắt đầu sử dụng DontreeCrab"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Continue with MP3"
+msgstr "Tiếp tục với MP3"
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "Checking the song library…"
+msgstr "Đang kiểm tra thư viện bài hát…"
+
+msgid "Restoring mixer plug-ins…"
+msgstr "Đang khôi phục plug-in của máy trộn…"
+
+msgid "SoundFont loading is taking too long"
+msgstr "SoundFont quá trình tải mất quá nhiều thời gian"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "Chọn SoundFont hoặc tiếp tục mà không cần chọn"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont hết thời gian tải"
+
+msgid "Startup"
+msgstr "Khởi động"
+
+msgid "Show splash on startup"
+msgstr "Hiển thị giật gân khi khởi động"
+
+msgid "Song editing"
+msgstr "Chỉnh sửa bài hát"
+
+msgid "Selection"
+msgstr "Lựa chọn"
+
+msgid "Mixer settings"
+msgstr "Cài đặt máy trộn"
+
+msgid "Import mixer settings…"
+msgstr "Nhập cài đặt bộ trộn…"
+
+msgid "Save mixer settings…"
+msgstr "Lưu cài đặt máy trộn…"
+
+msgid "Clear all mixer settings"
+msgstr "Xóa tất cả cài đặt máy trộn"
+
+msgid "Clear all mixer settings?"
+msgstr "Xóa tất cả cài đặt máy trộn?"
+
+msgid "Clear everything"
+msgstr "Xóa mọi thứ"
+
+msgid "Import mixer settings"
+msgstr "Nhập cài đặt máy trộn"
+
+msgid "Save mixer settings"
+msgstr "Lưu cài đặt máy trộn"
+
+msgid "Mixer settings file"
+msgstr "Tập tin cài đặt máy trộn"
+
+msgid "Mixer settings imported"
+msgstr "Đã nhập cài đặt bộ trộn"
+
+msgid "Mixer settings saved"
+msgstr "Đã lưu cài đặt máy trộn"
+
+msgid "All mixer settings were cleared"
+msgstr "Tất cả cài đặt máy trộn đã bị xóa"
+
+msgid "Could not import mixer settings"
+msgstr "Không thể nhập cài đặt bộ trộn"
+
+msgid "Could not save mixer settings"
+msgstr "Không thể lưu cài đặt máy trộn"
+
+msgid "Instrument & drum strips"
+msgstr "Dải nhạc cụ & trống"
+
+msgid "Show all strips"
+msgstr "Hiển thị tất cả các dải"
+
+msgid "Only strips used in this song"
+msgstr "Chỉ dải được sử dụng trong bài hát này"
+
+msgid "AUTO: OFF"
+msgstr "TỰ ĐỘNG: TẮT"
+
+msgid "AUTO: READ"
+msgstr "TỰ ĐỘNG: ĐỌC"
+
+msgid "AUTO: WRITE"
+msgstr "TỰ ĐỘNG: VIẾT"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "Gói CBK"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK · {} BPM · {} dòng"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "Chế độ trực tiếp"
+
+msgid "MIDI mode"
+msgstr "Chế độ MIDI"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG · {} BPM · {} dòng"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID · {} BPM · {} dòng"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "Các thư mục NCN, KMID, KAR, MKC, CBK và MKG đã chọn sẽ bị xóa."
+
+msgid "MKG Pack"
+msgstr "Gói MKG"
+
+msgid "Midi Karaoke OGG"
+msgstr "Karaoke Midi OGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: một tệp MIDI cộng với một bản nhạc Ogg Vorbis được trộn đầy đủ. Kênh 10 (trống) luôn ở phía MIDI."
+
+msgid "Choose source…"
+msgstr "Chọn nguồn…"
+
+msgid "No source"
+msgstr "Không có nguồn"
+
+msgid "Choose Ogg audio…"
+msgstr "Chọn âm thanh Ogg…"
+
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+msgid "No audio"
+msgstr "Không có âm thanh"
+
+msgid "Choose output…"
+msgstr "Chọn đầu ra…"
+
+msgid "No output"
+msgstr "Không có đầu ra"
+
+msgid "Replaced MIDI channels"
+msgstr "Các kênh MIDI được thay thế"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "Các kênh đã chọn sẽ bị tắt tiếng ở chế độ Trực tiếp và được phát từ danh sách kết hợp Ogg. Kênh 10 luôn là MIDI."
+
+msgid "Channel 10"
+msgstr "Kênh 10"
+
+msgid "Drums (always MIDI)"
+msgstr "Trống (luôn luôn là MIDI)"
+
+msgid "Channel {}"
+msgstr "Kênh {}"
+
+msgid "Pack .mkg"
+msgstr "Gói .mkg"
+
+msgid "Validate output"
+msgstr "Xác thực đầu ra"
+
+msgid "Output is valid"
+msgstr "Đầu ra hợp lệ"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "Chọn nguồn MIDI/MKC/CBK"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "Chọn tệp Ogg Vorbis"
+
+msgid "Choose an output file"
+msgstr "Chọn một tập tin đầu ra"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "Đã viết {} ({} byte, {} dòng lời bài hát)"
+
+msgid "Song files"
+msgstr "File bài hát"
+
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgid "Output"
+msgstr "đầu ra"
+
+msgid "Channels 1–8"
+msgstr "Kênh 1–8"
+
+msgid "Channels 9–16"
+msgstr "Kênh 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "Không có kênh nào được chọn theo mặc định. Đánh dấu vào các kênh mà âm thanh sẽ thay thế."
+
+msgid "Clear all"
+msgstr "Xóa tất cả"
+
+msgid "{} channels selected"
+msgstr "Đã chọn {} kênh"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "SFX"
+
+msgid "No sound effect loaded"
+msgstr "Không tải hiệu ứng âm thanh"
+
+msgid "No sound effect loaded in this slot"
+msgstr "Không có hiệu ứng âm thanh nào được tải vào khe này"
+
+msgid "No audio output available for sound effects"
+msgstr "Không có đầu ra âm thanh cho hiệu ứng âm thanh"
+
+msgid "Stop sound effect"
+msgstr "Dừng hiệu ứng âm thanh"
+
+msgid "Working…"
+msgstr "Đang làm việc…"
+
+msgid "Rebuilding audio"
+msgstr "Xây dựng lại âm thanh"
+
+msgid "The database check stopped unexpectedly"
+msgstr "Việc kiểm tra cơ sở dữ liệu dừng đột ngột"
+
+msgid "Scanning plug-ins"
+msgstr "Quét plug-in"
+
+msgid "Scan cancelled"
+msgstr "Đã hủy quét"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "Quá trình quét plug-in dừng đột ngột"
+
+msgid "Loading plug-in: {}"
+msgstr "Đang tải trình cắm: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "Đang khởi động plug-in, vui lòng đợi..."
+
+msgid "Reading plug-in: {}"
+msgstr "Trình cắm đọc: {}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "Đang đọc các lớp plug-in, vui lòng đợi..."
+
+msgid "Reading cancelled"
+msgstr "Đã hủy đọc"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "Đã hết thời gian đọc plugin. Nó có thể không tương thích hoặc đang chờ hộp thoại cấp phép."
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "Plug-in đã dừng trong khi các lớp của nó đang được đọc."
+
+msgid "Loading cancelled"
+msgstr "Đã hủy tải"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "Quá trình tải plug-in đã hết thời gian chờ. Nó có thể không tương thích hoặc đang chờ hộp thoại cấp phép."
+
+msgid "Please wait, the application is still working."
+msgstr "Vui lòng đợi, ứng dụng vẫn đang hoạt động."
+
+msgid "Cancelling…"
+msgstr "Đang hủy…"
+
+msgid "Auto Balance"
+msgstr "Tự động cân bằng"
+
+msgid "32-bit Floating-Point"
+msgstr "Dấu phẩy động 32-bit"
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "Giữ mọi nhạc cụ và trống ở gần cùng một đỉnh để không có gì bị kẹp."
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "Bộ trộn chạy ở chế độ float 32 bit. Tắt tính năng này sẽ định lượng đầu ra thành 16 bit."
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} s"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "Khuyến nghị: Âm thanh nổi Ogg Vorbis 44100 Hz, 64 kbps"
+
+msgid "Audio Device"
+msgstr "Thiết bị âm thanh"
+
+msgid "Control Panel"
+msgstr "Bảng điều khiển"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "Bảng điều khiển chỉ khả dụng cho các thiết bị ASIO; bản dựng này sử dụng chế độ chia sẻ WASAPI."
+
+msgid "Sample rate (Hz)"
+msgstr "Tốc độ mẫu (Hz)"
+
+msgid "Driver"
+msgstr "Người lái xe"
+
+msgid "Driver = use the device default"
+msgstr "Driver = sử dụng mặc định của thiết bị"
+
+msgid "Buffer length"
+msgstr "Độ dài bộ đệm"
+
+msgid "35 ms - Performance"
+msgstr "35 mili giây - Hiệu suất"
+
+msgid "80 ms - Balanced"
+msgstr "80 mili giây - Cân bằng"
+
+msgid "150 ms - Stable"
+msgstr "150 mili giây - Ổn định"
+
+msgid "SoundFont error"
+msgstr "lỗi SoundFont"
+
+msgid "driver default"
+msgstr "trình điều khiển mặc định"
+
+msgid "default"
+msgstr "mặc định"
+
+msgid "No audio stream is open yet."
+msgstr "Chưa có luồng âm thanh nào được mở."
+
+msgid "Release audio device in background"
+msgstr "Phát hành thiết bị âm thanh ở chế độ nền"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "Khi không có bài hát nào đang phát và cửa sổ ở chế độ nền, thiết bị sẽ được nhả sau 30 giây."
+
+msgid "saved device was not found, using the default"
+msgstr "không tìm thấy thiết bị đã lưu, sử dụng mặc định"
+
+msgid "Audio device released while idle in the background."
+msgstr "Thiết bị âm thanh được thả ra khi không hoạt động ở chế độ nền."
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "Bộ đệm âm thanh của khung {} không được hỗ trợ; sử dụng trình điều khiển mặc định"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "open at"
+msgstr "mở tại"
+
+msgid "blocks of"
+msgstr "khối của"
+
+msgid "the driver default buffer"
+msgstr "bộ đệm mặc định của trình điều khiển"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Choose a plug-in"
+msgstr "Chọn một trình cắm"
+
+msgid "Search this module"
+msgstr "Tìm kiếm mô-đun này"
+
+msgid "No matching plug-ins"
+msgstr "Không có plugin phù hợp"
+
+msgid "This module has no effect plug-ins."
+msgstr "Mô-đun này không có plug-in có hiệu lực."
+
+msgid "not found"
+msgstr "không tìm thấy"
+
+msgid "The plug-in was not found."
+msgstr "Không tìm thấy plugin."
+
+msgid "Right-click to locate it"
+msgstr "Nhấp chuột phải để xác định vị trí của nó"
+
+msgid "Locate plug-in..."
+msgstr "Xác định vị trí plugin..."
+
+msgid "Locate plug-in"
+msgstr "Xác định vị trí trình cắm"
+
+msgid "Remove"
+msgstr "Xóa"
+
+msgid "Finding plug-in: {}"
+msgstr "Đang tìm plugin: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "Không thể tìm thấy {} plug-in"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "{} plugin đã được chuyển sang đường dẫn mới"
+
+msgid "Plug-in relocated: {}"
+msgstr "Đã di dời plugin: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "Không tìm thấy trình cắm: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "Đang kiểm tra plugin được định vị..."
+
+msgid "Hide Virtual Piano"
+msgstr "Ẩn đàn piano ảo"
+
+msgid "Show Virtual Piano"
+msgstr "Hiển thị đàn piano ảo"
+
+msgid "Dual screen"
+msgstr "Màn hình kép"
+
+msgid "Single screen"
+msgstr "Màn hình đơn"
+
+msgid "Window"
+msgstr "Cửa sổ"
+
+msgid "Swap screens"
+msgstr "Trao đổi màn hình"
+
+msgid "Lyrics display"
+msgstr "Hiển thị lời bài hát"
+
+msgid "Chords display"
+msgstr "Hiển thị hợp âm"
+
+msgid "Main screen"
+msgstr "Màn hình chính"
+
+msgid "Secondary screen"
+msgstr "Màn hình phụ"
+
+msgid "Both screens"
+msgstr "Cả hai màn hình"
+
+msgid "Playlist on screen 2"
+msgstr "Danh sách phát trên màn hình 2"
+
+msgid "Search popup on screen 2"
+msgstr "Tìm kiếm bật lên trên màn hình 2"
+
+msgid "Karaoke Display"
+msgstr "Màn hình Karaoke"
+
+msgid "No second monitor found."
+msgstr "Không tìm thấy màn hình thứ hai."
+
+msgid "Playlist is empty"
+msgstr "Danh sách phát trống"
+
+msgid "No results"
+msgstr "Không có kết quả"
+
+msgid "Search on the main window"
+msgstr "Tìm kiếm trên cửa sổ chính"
+
+msgid "Click again to hide"
+msgstr "Nhấn lần nữa để ẩn"
+
+msgid "TOP BAR [{}]"
+msgstr "THANH HÀNG ĐẦU [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "METRONOME [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG (một tập tin)"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab Công cụ"
+
+msgid "MKC / CBK Converter"
+msgstr "Bộ chuyển đổi MKC / CBK"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "Karaoke tới MKC hoặc CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "Chuyển đổi hàng loạt: MKC sử dụng ZIP/Deflate; CBK chấp nhận nguồn NCN và CBK."
+
+msgid "Output format"
+msgstr "định dạng đầu ra"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "Các tập tin sẽ được tạo trong thư mục tiền tố CBK"
+
+msgid "Overwrite existing .cbk files"
+msgstr "Ghi đè các tệp .cbk hiện có"
+
+msgid "Convert to CBK"
+msgstr "Chuyển đổi sang CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: Đầu ra CBK hiện chỉ hỗ trợ nguồn NCN và CBK"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "Đã chuyển đổi {} bài hát, {} không thành công, {} bị bỏ qua"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1 · MIDI + LYR + CUR trong một tệp"
+
+msgid "NCN trio in one file"
+msgstr "Bộ ba NCN trong một tập tin"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "Chuyển đổi hàng loạt: MKC sử dụng ZIP/Deflate; CBK gói MIDI, lời bài hát và con trỏ vào một tệp."
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: Nguồn MP3 không thể trở thành CBK (không có MIDI)"
+
+msgid "Pack messages"
+msgstr "Gói tin nhắn"
+
+msgid "Source: {}"
+msgstr "Nguồn: {}"
+
+msgid "Audio: {}"
+msgstr "Âm thanh: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID (một tệp)"
+
+msgid "Guitar live OGG"
+msgstr "Guitar trực tiếp OGG"
+
+msgid "Guitar MIDI"
+msgstr "Guitar MIDI"
+
+msgid "Audio {}"
+msgstr "Âm thanh {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "Một nguồn MIDI cộng với 1–3 bản nhạc Ogg ghi-ta; các chương trình 25–32 sẽ được thay thế tự động."
+
+msgid "Choose Ogg…"
+msgstr "Chọn Ogg…"
+
+msgid "No guitar audio"
+msgstr "Không có âm thanh ghi-ta"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "Các chương trình guitar GM đã thay thế (đã sửa)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "Không cần lựa chọn kênh MIDI; ghi chú được lọc theo sự thay đổi của chương trình."
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "Chọn ít nhất một tệp Ogg guitar"
+
+msgid "Add OGG file…"
+msgstr "Thêm tệp OGG…"
+
+msgid "Change OGG file…"
+msgstr "Thay đổi tệp OGG…"
+
+msgid "Defaults"
+msgstr "Mặc định"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "Đã viết {} ({} byte, {} bản âm thanh, {} dòng lời bài hát)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "OK: {} ({} byte, {} bản âm thanh, chương trình guitar 25–32)"
+
+msgid "Pack .gtmid"
+msgstr "Gói .gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID (Guitar trực tiếp OGG)"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "Âm thanh {}: {}"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab Công cụ: MKG (Midi Karaoke OGG) và GTMID (Guitar MIDI) chỉ có thể được sử dụng với các tác phẩm do bạn tự tạo hoặc được quyền sử dụng.\n\nChúng tôi không hỗ trợ hoặc chấp nhận bất kỳ việc sử dụng tệp âm thanh hoặc bản ghi âm nào của chương trình này cho các mục đích không phù hợp, bao gồm sao chép hoặc nhập âm thanh hoặc bản ghi âm từ các chương trình khác mà không được phép, chẳng hạn như XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) và SOG (Sonic Karaoke) hoặc bất kỳ chương trình nào được sử dụng để phân phối hoặc sản xuất nội dung mà không có sự cho phép của chủ sở hữu bản quyền.\n\nBất kỳ ai sử dụng nó theo cách như vậy hoặc sửa đổi nó cho những mục đích đó sẽ hoàn toàn chịu trách nhiệm về hành động của mình; các nhà phát triển và người đóng góp không chịu trách nhiệm pháp lý."
+
+msgid "Don't show this again"
+msgstr "Đừng hiển thị lại điều này"
+
+msgid "I understand"
+msgstr "tôi hiểu"
+
+msgid "Audio decoding"
+msgstr "Giải mã âm thanh"
+
+msgid "Time stretching"
+msgstr "Kéo dài thời gian"
+
+msgid "SF3 Ogg decoding"
+msgstr "Giải mã SF3 Ogg"
+
+msgid "Audio ring buffers"
+msgstr "Bộ đệm vòng âm thanh"
+
+msgid "CBK compression"
+msgstr "nén CBK"
+
+msgid "Search text normalization"
+msgstr "Chuẩn hóa văn bản tìm kiếm"
+
+msgid "Text segmentation"
+msgstr "Phân đoạn văn bản"
+
+msgid "Plug-in state"
+msgstr "Trạng thái trình cắm"
+
+msgid "VST3 hosting"
+msgstr "lưu trữ VST3"
+
+msgid "VST3 bindings"
+msgstr "Ràng buộc VST3"
+
+msgid "Dynamic library loading"
+msgstr "Đang tải thư viện động"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "Lời bài hát / phông chữ dự phòng giao diện người dùng"
+
+msgid "Update check stopped unexpectedly"
+msgstr "Kiểm tra cập nhật bị dừng đột ngột"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "Không thể định vị DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "Không thể định vị thư mục chương trình"
+
+msgid "The update package is missing"
+msgstr "Gói cập nhật bị thiếu"
+
+msgid "Version {} is available"
+msgstr "Đã có phiên bản {}"
+
+msgid "View"
+msgstr "Xem"
+
+msgid "View update"
+msgstr "Xem cập nhật"
+
+msgid "Later"
+msgstr "sau này"
+
+msgid "Program update"
+msgstr "Cập nhật chương trình"
+
+msgid "Current version:"
+msgstr "Phiên bản hiện tại:"
+
+msgid "Checking for updates…"
+msgstr "Đang kiểm tra cập nhật…"
+
+msgid "You have the latest version"
+msgstr "Bạn có phiên bản mới nhất"
+
+msgid "Downloading update…"
+msgstr "Đang tải xuống bản cập nhật…"
+
+msgid "Version {} is ready to install"
+msgstr "Phiên bản {} đã sẵn sàng để cài đặt"
+
+msgid "Check GitHub for a newer build"
+msgstr "Kiểm tra GitHub để biết bản dựng mới hơn"
+
+msgid "Download and install"
+msgstr "Tải xuống và cài đặt"
+
+msgid "Restart and install"
+msgstr "Khởi động lại và cài đặt"
+
+msgid "Check for updates"
+msgstr "Kiểm tra các bản cập nhật"
+
+msgid "Update download"
+msgstr "Cập nhật tải xuống"
+
+msgid "Update extraction"
+msgstr "Cập nhật trích xuất"
+
+msgid "Update checksum"
+msgstr "Cập nhật tổng kiểm tra"
+
+msgid "Version comparison"
+msgstr "So sánh phiên bản"
+
+msgid "Send message"
+msgstr "Gửi tin nhắn"
+
+msgid "Message"
+msgstr "Tin nhắn"
+
+msgid "Options"
+msgstr "Tùy chọn"
+
+msgid "Type one message per line"
+msgstr "Nhập một tin nhắn trên mỗi dòng"
+
+msgid "Display mode"
+msgstr "Chế độ hiển thị"
+
+msgid "Normal"
+msgstr "Bình thường"
+
+msgid "Blink"
+msgstr "chớp mắt"
+
+msgid "Scroll"
+msgstr "Cuộn"
+
+msgid "Seconds before end"
+msgstr "Vài giây trước khi kết thúc"
+
+msgid "Message colors"
+msgstr "Màu tin nhắn"
+
+msgid "Normal time"
+msgstr "Thời gian bình thường"
+
+msgid "Blink time"
+msgstr "thời gian chớp mắt"
+
+msgid "Blink count"
+msgstr "Số lần chớp mắt"
+
+msgid "Scroll time"
+msgstr "Thời gian cuộn"
+
+msgid "Scroll count"
+msgstr "Số cuộn"
+
+msgid "No next song in playlist"
+msgstr "Không có bài hát tiếp theo trong danh sách phát"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "Bài hát tiếp theo : {} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "Nghệ sĩ vô danh"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Stop"
+msgstr "Dừng lại"
+
+msgid "Play (Space)"
+msgstr "Phát (Phím cách)"
+
+msgid "Pause (Space)"
+msgstr "Tạm dừng (Dấu cách)"
+
+msgid "Record (F5)"
+msgstr "Bản ghi (F5)"
+
+msgid "Show next song"
+msgstr "Hiển thị bài hát tiếp theo"
+
+msgid "Choose an external font"
+msgstr "Chọn phông chữ bên ngoài"
+
+msgid "KMID Info"
+msgstr "Thông tin KMID"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "Kiểm tra siêu dữ liệu lời bài hát KMID và thông tin chung về tệp MIDI."
+
+msgid "Open MIDI / KMID…"
+msgstr "Mở MIDI/KMID…"
+
+msgid "No MIDI file selected"
+msgstr "Không có tệp MIDI nào được chọn"
+
+msgid "Could not read file: {}"
+msgstr "Không thể đọc tệp: {}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr "Mở tệp .mid, .midi hoặc .kmid để kiểm tra siêu dữ liệu của nó."
+
+msgid "File size"
+msgstr "Kích thước tệp"
+
+msgid "SMF format"
+msgstr "định dạng SMF"
+
+msgid "PPQN / division"
+msgstr "PPQN/bộ phận"
+
+msgid "Tracks"
+msgstr "Bài hát"
+
+msgid "Duration"
+msgstr "Thời lượng"
+
+msgid "KMID metadata"
+msgstr "Siêu dữ liệu KMID"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Creator"
+msgstr "Người sáng tạo"
+
+msgid "Year"
+msgstr "Năm"
+
+msgid "Vocal channel"
+msgstr "Kênh giọng hát"
+
+msgid "Time format"
+msgstr "Định dạng thời gian"
+
+msgid "KMID version"
+msgstr "Phiên bản KMID"
+
+msgid "Lyrics summary"
+msgstr "Tóm tắt lời bài hát"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} dòng, {} từ"
+
+msgid "First lyric"
+msgstr "Lời bài hát đầu tiên"
+
+msgid "Last lyric"
+msgstr "Lời bài hát cuối cùng"
+
+msgid "XML INFO fields (raw)"
+msgstr "Các trường THÔNG TIN XML (thô)"
+
+msgid "No INFO fields"
+msgstr "Không có trường THÔNG TIN"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "Không tìm thấy tải trọng KMID LyrHdr trong tệp MIDI này. Siêu dữ liệu MIDI chung được hiển thị bên dưới."
+
+msgid "Copy / save metadata"
+msgstr "Sao chép/lưu siêu dữ liệu"
+
+msgid "Copy JSON"
+msgstr "Sao chép JSON"
+
+msgid "Save JSON…"
+msgstr "Lưu JSON…"
+
+msgid "Copy XML"
+msgstr "Sao chép XML"
+
+msgid "Save XML…"
+msgstr "Lưu XML…"
+
+msgid "Copy lyrics"
+msgstr "Sao chép lời bài hát"
+
+msgid "Save lyrics…"
+msgstr "Lưu lời bài hát…"
+
+msgid "MIDI metadata"
+msgstr "Siêu dữ liệu MIDI"
+
+msgid "Initial tempo"
+msgstr "Nhịp độ ban đầu"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM ({} thay đổi)"
+
+msgid "Time signature"
+msgstr "Chữ ký thời gian"
+
+msgid "Note-ons"
+msgstr "Ghi chú"
+
+msgid "Control changes"
+msgstr "Kiểm soát thay đổi"
+
+msgid "Events"
+msgstr "Sự kiện"
+
+msgid "Text events"
+msgstr "Sự kiện văn bản"
+
+msgid "Chord symbols"
+msgstr "Ký hiệu hợp âm"
+
+msgid "Channels"
+msgstr "Kênh"
+
+msgid "Programs"
+msgstr "Chương trình"
+
+msgid "Max tick"
+msgstr "Đánh dấu tối đa"
+
+msgid "Text meta events ({})"
+msgstr "Sự kiện meta văn bản ({})"
+
+msgid "No text meta events"
+msgstr "Không có sự kiện meta văn bản"
+
+msgid "Raw KMID XML"
+msgstr "XML KMID thô"
+
+msgid "Copied JSON to clipboard"
+msgstr "Đã sao chép JSON vào bảng nhớ tạm"
+
+msgid "Copied XML to clipboard"
+msgstr "Đã sao chép XML vào khay nhớ tạm"
+
+msgid "Copied lyrics to clipboard"
+msgstr "Đã sao chép lời bài hát vào clipboard"
+
+msgid "Save JSON"
+msgstr "Lưu JSON"
+
+msgid "Save XML"
+msgstr "Lưu XML"
+
+msgid "Save lyrics"
+msgstr "Lưu lời bài hát"
+
+msgid "Saved {}"
+msgstr "Đã lưu {}"
+
+msgid "Could not save {}: {}"
+msgstr "Không thể lưu {}: {}"
+
+msgid "Nothing to undo"
+msgstr "Không có gì để hoàn tác"
+
+msgid "Undid the last edit"
+msgstr "Hoàn tác chỉnh sửa cuối cùng"
+
+msgid "Nothing to redo"
+msgstr "Không có gì để làm lại"
+
+msgid "Redid the edit"
+msgstr "Thực hiện lại chỉnh sửa"
+
+msgid "Recording stopped"
+msgstr "Đã dừng ghi"
+
+msgid "Open a KMID file first"
+msgstr "Trước tiên hãy mở tệp KMID"
+
+msgid "Playback started"
+msgstr "Đã bắt đầu phát lại"
+
+msgid "Playback paused"
+msgstr "Đã tạm dừng phát lại"
+
+msgid "Playback resumed"
+msgstr "Đã tiếp tục phát lại"
+
+msgid "Stopped"
+msgstr "Đã dừng"
+
+msgid "No lyrics lines"
+msgstr "Không có dòng lời bài hát"
+
+msgid "No words to record on the selected line"
+msgstr "Không có từ nào để ghi trên dòng đã chọn"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "Bắt đầu ghi từ dòng {} — nhấn > hoặc Mũi tên phải để đóng dấu từng từ"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "Dòng đóng dấu {} từ {}: {}"
+
+msgid "All words stamped"
+msgstr "Tất cả các từ được đóng dấu"
+
+msgid "Opened {}"
+msgstr "Đã mở {}"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "Không phải tệp KMID (không tìm thấy tải trọng LyrHdr)"
+
+msgid "Line deleted"
+msgstr "Đã xóa dòng"
+
+msgid "Line added"
+msgstr "Đã thêm dòng"
+
+msgid "Line updated"
+msgstr "Đã cập nhật dòng"
+
+msgid "Unsaved lyrics changes"
+msgstr "Thay đổi lời bài hát chưa được lưu"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "Lời bài hát có những thay đổi chưa được lưu. Nếu bạn mở một tập tin khác, chúng sẽ bị mất."
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "Lời bài hát có những thay đổi chưa được lưu. Vẫn đóng chương trình?"
+
+msgid "Lyrics Editor"
+msgstr "Biên tập lời bài hát"
+
+msgid "File"
+msgstr "tập tin"
+
+msgid "No lyrics lines yet"
+msgstr "Chưa có dòng lời bài hát nào"
+
+msgid "Before selected"
+msgstr "Trước khi được chọn"
+
+msgid "After selected"
+msgstr "Sau khi chọn"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "Tắt tiếng kênh giai điệu (kênh 9)"
+
+msgid "Record"
+msgstr "Ghi lại"
+
+msgid "Song data"
+msgstr "Dữ liệu bài hát"
+
+msgid "Lyric preview"
+msgstr "Xem trước lời bài hát"
+
+msgid "Melody muted"
+msgstr "Giai điệu bị tắt tiếng"
+
+msgid "Melody unmuted"
+msgstr "Giai điệu không bị tắt tiếng"
+
+msgid "REC"
+msgstr "GHI"
+
+msgid "Add lyrics"
+msgstr "Thêm lời bài hát"
+
+msgid "Read file"
+msgstr "Đọc tập tin"
+
+msgid "Import text"
+msgstr "Nhập văn bản"
+
+msgid "Open lyrics text"
+msgstr "Mở văn bản lời bài hát"
+
+msgid "No lyrics text to import"
+msgstr "Không có văn bản lời bài hát để nhập"
+
+msgid "Imported {} lines"
+msgstr "Đã nhập {} dòng"
+
+msgid "Album"
+msgstr "Album"
+
+msgid "Author"
+msgstr "tác giả"
+
+msgid "Genre"
+msgstr "thể loại"
+
+msgid "Rhythm"
+msgstr "Nhịp điệu"
+
+msgid "Company"
+msgstr "Công ty"
+
+msgid "Year (AD)"
+msgstr "Năm (AD)"
+
+msgid "Melody channel"
+msgstr "Kênh giai điệu"
+
+msgid "Save file"
+msgstr "Lưu tập tin"
+
+msgid "Format"
+msgstr "định dạng"
+
+msgid "Encoding"
+msgstr "Mã hóa"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr "Tạo một thư mục mới với các tệp .mid, .lyr và .cur"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "Đóng gói bài hát đã chỉnh sửa dưới dạng một tệp .mkc"
+
+msgid "Save NCN"
+msgstr "Lưu NCN"
+
+msgid "Save MKC"
+msgstr "Lưu MKC"
+
+msgid "Saved NCN folder {}"
+msgstr "Thư mục NCN đã lưu {}"
+
+msgid "Save as KMID…"
+msgstr "Lưu dưới dạng KMID…"
+
+msgid "Save as NCN…"
+msgstr "Lưu dưới dạng NCN…"
+
+msgid "Save as MKC…"
+msgstr "Lưu dưới dạng MKC…"
+
+msgid "Edit chords"
+msgstr "Chỉnh sửa hợp âm"
+
+msgid "Chord events"
+msgstr "Sự kiện hợp âm"
+
+msgid "No chords"
+msgstr "Không có hợp âm"
+
+msgid "Bar {}"
+msgstr "Thanh {}"
+
+msgid "Clear all chords"
+msgstr "Xóa tất cả hợp âm"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "Xóa mọi hợp âm trong lưới? Chỉ các ký hiệu hợp âm bị xóa; lời bài hát và văn bản khác ở lại."
+
+msgid "Save as MP3…"
+msgstr "Lưu dưới dạng MP3…"
+
+msgid "Save MP3"
+msgstr "Lưu MP3"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "Trước tiên hãy mở tệp KMID hoặc MP3"
+
+msgid "Mono left"
+msgstr "Mono trái"
+
+msgid "Mono right"
+msgstr "Mono bên phải"
+
+msgid "Add audio"
+msgstr "Thêm âm thanh"
+
+msgid "Add audio file first"
+msgstr "Thêm tập tin âm thanh đầu tiên"
+
+msgid "Audio file"
+msgstr "Tệp âm thanh"
+
+msgid "Choose OGG file…"
+msgstr "Chọn tệp OGG…"
+
+msgid "Replaced channels"
+msgstr "Các kênh được thay thế"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "Kênh 10 (trống) luôn ở phía MIDI."
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "Yêu cầu âm thanh nổi Ogg Vorbis 44,1 kHz."
+
+msgid "Use {} format?"
+msgstr "Sử dụng định dạng {}?"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "Sau khi chọn {}, bạn chỉ có thể lưu dưới dạng {}. KMID, NCN và MKC sẽ bị khóa."
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Save as MKG…"
+msgstr "Lưu dưới dạng MKG…"
+
+msgid "Save as GTMID…"
+msgstr "Lưu dưới dạng GTMID…"
+
+msgid "Save MKG"
+msgstr "Lưu MKG"
+
+msgid "Save GTMID"
+msgstr "Lưu GTMID"
+
+msgid "Playback mode"
+msgstr "Chế độ phát lại"
+
+msgid "Attached {} audio"
+msgstr "Đã đính kèm âm thanh {}"
+
+msgid "Warnings before saving"
+msgstr "Cảnh báo trước khi lưu"
+
+msgid "Line {} is empty"
+msgstr "Dòng {} trống"
+
+msgid "Line {} has an empty word"
+msgstr "Dòng {} có một từ trống"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "Dòng {}: thời gian quay ngược lại ở chữ {}"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "Dòng {}: trùng thời gian ở từ {}"
+
+msgid "Line {} starts before the previous line"
+msgstr "Dòng {} bắt đầu trước dòng trước"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "Một số ký tự không thể lưu dưới dạng TIS-620; chọn UTF-8 để có khả năng tương thích hoàn toàn."
+
+msgid "Language & UI scale"
+msgstr "Thang đo ngôn ngữ và giao diện người dùng"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "Mỗi thông báo trên màn hình sẽ hiển thị trong bao lâu."
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "Chuyển lời bài hát sang âm thanh MP3 đã giải mã."
+
+msgid "Show or hide parts of the player window."
+msgstr "Hiển thị hoặc ẩn các phần của cửa sổ trình phát."
+
+msgid "Display options"
+msgstr "Tùy chọn hiển thị"
+
+msgid "Active SoundFont and polyphony."
+msgstr "SoundFont và đa âm đang hoạt động."
+
+msgid "SoundFont effects"
+msgstr "hiệu ứng SoundFont"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "Reverb và hợp xướng gửi cho nhạc cụ và trống."
+
+msgid "Output device used for the main stream."
+msgstr "Thiết bị đầu ra được sử dụng cho luồng chính."
+
+msgid "Sample rate and buffer length."
+msgstr "Tốc độ mẫu và độ dài bộ đệm."
+
+msgid "Background playback"
+msgstr "Phát lại nền"
+
+msgid "Font size and lyric layout."
+msgstr "Cỡ chữ và bố cục lời bài hát."
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "Font chữ riêng cho lời bài hát karaoke."
+
+msgid "Colours"
+msgstr "Màu sắc"
+
+msgid "Lyrics"
+msgstr "Lời bài hát"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "Đầu ra MIDI, khóa giọng nói và máy đếm nhịp."
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "Giữ cố định chương trình đã chọn hoặc nốt trống."
+
+msgid "Click on every beat."
+msgstr "Bấm vào từng nhịp."
+
+msgid "Playlist behaviour between songs."
+msgstr "Hành vi của danh sách phát giữa các bài hát."
+
+msgid "Key & MIDI Reset"
+msgstr "Đặt lại tông & MIDI"
+
+msgid "Colour or image behind the lyrics."
+msgstr "Màu sắc hoặc hình ảnh đằng sau lời bài hát."
+
+msgid "Folders searched for each song format."
+msgstr "Các thư mục được tìm kiếm cho từng định dạng bài hát."
+
+msgid "Adjust lyric smoothness…"
+msgstr "Điều chỉnh độ mượt của lời bài hát…"
+
+msgid "Adjust lyric smoothness"
+msgstr "Điều chỉnh độ mượt của lời bài hát"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "Chia lời bài hát đã ghi thành các phần nhỏ hơn để điểm nhấn di chuyển mượt mà hơn. 100% chia mỗi từ thành các chữ cái duy nhất."
+
+msgid "Smoothness"
+msgstr "Độ mịn"
+
+msgid "Adjust lyric smoothness?"
+msgstr "Điều chỉnh độ mượt của lời bài hát?"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "Các từ được ghi sẽ được chia ra và thời gian bắt đầu của chúng được phân bổ lại. Điều này có thể được hoàn tác bằng Ctrl + Z."
+
+msgid "Score the lyrics first"
+msgstr "Ghi lời bài hát đầu tiên"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "Lời bài hát phải được chấm điểm (từ tính giờ) trước khi điều chỉnh độ mượt."
+
+msgid "Lyrics are already smooth"
+msgstr "Lời bài hát đã mượt mà rồi"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "Đã điều chỉnh độ mượt của lời bài hát ({} → {} từ)"
+
+msgid "Meter colours…"
+msgstr "Máy đo màu sắc…"
+
+msgid "Meter colours"
+msgstr "Màu mét"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "Chọn màu đèn LED cho bộ đo Bộ trộn và Bộ điều khiển MIDI."
+
+msgid "Live preview"
+msgstr "Xem trước trực tiếp"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "Bản demo hoạt hình sử dụng các phân đoạn tương tự như bộ đo Bộ trộn và Bộ điều khiển MIDI; các đoạn đỉnh cao nhất vẫn có màu đỏ."
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "Các thay đổi sẽ áp dụng ngay lập tức cho bộ đếm Bộ trộn và Bộ điều khiển MIDI."
+
+msgid "Lime"
+msgstr "Vôi"
+
+msgid "Blue"
+msgstr "Màu xanh"
+
+msgid "Cyan"
+msgstr "lục lam"
+
+msgid "Green"
+msgstr "màu xanh lá cây"
+
+msgid "Amber"
+msgstr "Hổ phách"
+
+msgid "Orange"
+msgstr "trái cam"
+
+msgid "Pink"
+msgstr "Hồng"
+
+msgid "Purple"
+msgstr "Màu tím"
+
+msgid "Red"
+msgstr "màu đỏ"
+
+msgid "White"
+msgstr "trắng"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Vendor"
+msgstr "nhà cung cấp"
+
+msgid "Choose icon"
+msgstr "Chọn biểu tượng"
+
+msgid "Add icon..."
+msgstr "Thêm biểu tượng..."
+
+msgid "Add an icon image from your computer"
+msgstr "Thêm hình ảnh biểu tượng từ máy tính của bạn"
+
+msgid "Could not add the icon"
+msgstr "Không thể thêm biểu tượng"
+
+msgid "No icons"
+msgstr "Không có biểu tượng"
+
+msgid "Drum kit"
+msgstr "Bộ trống"
+
+msgid "SEARCH : ALL"
+msgstr "TÌM KIẾM: TẤT CẢ"
+
+msgid "SEARCH : FILE"
+msgstr "TÌM KIẾM: TẬP TIN"
+
+msgid "SEARCH : TITLE"
+msgstr "TÌM KIẾM: TIÊU ĐỀ"
+
+msgid "SEARCH : ARTIST"
+msgstr "TÌM KIẾM: NGHỆ SĨ"
+
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgid "Installed fonts"
+msgstr "Phông chữ được cài đặt"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "Chọn phông chữ được cài đặt trên máy tính này cho lời bài hát."
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "Chọn phông chữ được cài đặt trên máy tính này cho Gửi tin nhắn."
+
+msgid "Search fonts"
+msgstr "Tìm kiếm phông chữ"
+
+msgid "No fonts found"
+msgstr "Không tìm thấy phông chữ nào"
+
+msgid "Select a font"
+msgstr "Chọn một phông chữ"
+
+msgid "Use font"
+msgstr "Sử dụng phông chữ"
+
+msgid "No installed font"
+msgstr "Không có phông chữ được cài đặt"
+
+msgid "Choose an installed font"
+msgstr "Chọn phông chữ đã cài đặt"
+
+msgid "UI font"
+msgstr "phông chữ giao diện người dùng"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "Chọn phông chữ được cài đặt trên máy tính này cho giao diện."
+
+msgid "Remote control…"
+msgstr "Điều khiển từ xa…"
+
+msgid "Remote control"
+msgstr "Điều khiển từ xa"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "Điều khiển trình phát từ điện thoại hoặc máy tính trên cùng mạng Wi-Fi/LAN bằng cách quét mã QR hoặc mở địa chỉ."
+
+msgid "Enable remote control"
+msgstr "Kích hoạt điều khiển từ xa"
+
+msgid "Port"
+msgstr "Cảng"
+
+msgid "Remote control error"
+msgstr "Lỗi điều khiển từ xa"
+
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "Copy URL"
+msgstr "Sao chép URL"
+
+msgid "Connected devices: {}"
+msgstr "Thiết bị được kết nối: {}"
+
+msgid "Regenerate token"
+msgstr "Tạo lại mã thông báo"
+
+msgid "Old links stop working after changing the token"
+msgstr "Các liên kết cũ ngừng hoạt động sau khi thay đổi mã thông báo"
+
+msgid "Controller settings"
+msgstr "Cài đặt bộ điều khiển"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "Đặt mã PIN của bộ điều khiển và quản lý các thiết bị đã đăng nhập"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "Chỉ những thiết bị được đăng nhập với tư cách bộ điều khiển mới có thể sử dụng Công cụ và Bộ trộn. Các thiết bị khác chỉ có thể sử dụng Phát lại và Tìm kiếm/Danh sách phát."
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "Mã PIN đã được đặt. Các thiết bị từ xa phải đăng nhập bằng nó để sử dụng Công cụ và Trình trộn."
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "Chưa có mã PIN điều khiển nào được đặt. Tất cả các thiết bị từ xa chỉ có thể sử dụng Phát lại và Tìm kiếm/Danh sách phát."
+
+msgid "New controller PIN (6 digits)"
+msgstr "Mã PIN bộ điều khiển mới (6 chữ số)"
+
+msgid "Confirm new PIN"
+msgstr "Xác nhận mã PIN mới"
+
+msgid "Save PIN"
+msgstr "Lưu mã PIN"
+
+msgid "Clear PIN"
+msgstr "Xóa mã PIN"
+
+msgid "Confirm clear PIN"
+msgstr "Xác nhận mã PIN rõ ràng"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "Mã PIN phải có chính xác 6 chữ số."
+
+msgid "PIN confirmation does not match."
+msgstr "Xác nhận mã PIN không khớp."
+
+msgid "PIN saved."
+msgstr "Đã lưu mã PIN."
+
+msgid "PIN cleared."
+msgstr "Đã xóa mã PIN."
+
+msgid "Logged-in controller devices"
+msgstr "Thiết bị điều khiển đã đăng nhập"
+
+msgid "No controller devices are logged in."
+msgstr "Không có thiết bị điều khiển nào được đăng nhập."
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Last active"
+msgstr "Hoạt động lần cuối"
+
+msgid "Revoke"
+msgstr "Thu hồi"
+
+msgid "Log out all"
+msgstr "Đăng xuất tất cả"
+
+msgid "Stock"
+msgstr "kho"
+
+msgid "Stock FX Editor"
+msgstr "Biên tập FX chứng khoán"
+
+msgid "Unknown stock plug-in"
+msgstr "Plug-in chứng khoán không xác định"
+
+msgid "Gain reduction"
+msgstr "Tăng giảm"
+
+msgid "Preset name"
+msgstr "Tên đặt trước"
+
+msgid "Preset saved."
+msgstr "Đã lưu giá trị đặt trước."
+
+msgid "Enter a preset name."
+msgstr "Nhập tên đặt trước."
+
+msgid "Could not save preset."
+msgstr "Không thể lưu giá trị đặt trước."
+
+msgid "Frequency response"
+msgstr "Đáp ứng tần số"
+
+msgid "Slot"
+msgstr "Khe cắm"
+
+msgid "Drag points to adjust"
+msgstr "Kéo điểm để điều chỉnh"
+
+msgid "Compare A/B"
+msgstr "So sánh A/B"
+
+msgid "Transfer curve"
+msgstr "Đường cong chuyển giao"
+
+msgid "Decay"
+msgstr "phân hủy"
+
+msgid "Echoes"
+msgstr "Tiếng vang"
+
+msgid "LFO waveform"
+msgstr "Dạng sóng LFO"
+
+msgid "Waveshaper"
+msgstr "máy tạo sóng"
+
+msgid "Stereo image"
+msgstr "Hình ảnh nổi"
+
+msgid "Signal chain"
+msgstr "Chuỗi tín hiệu"
+
+msgid "Could not build QR code"
+msgstr "Không thể tạo mã QR"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "Nếu Windows yêu cầu, hãy cho phép DontreeCrab thông qua tường lửa dành cho mạng riêng."
+
+msgid "Remote control is off."
+msgstr "Điều khiển từ xa đã tắt."
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "Bật nó lên ở trên để hiển thị địa chỉ và mã QR."
+
+msgid "1/16"
+msgstr "16/1"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4 chấm"
+
+msgid "1/8"
+msgstr "8/1"
+
+msgid "1/8 Dotted"
+msgstr "1/8 chấm"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "8-bit Retro"
+msgstr "Cổ điển 8 bit"
+
+msgid "Air Exciter"
+msgstr "Máy kích thích không khí"
+
+msgid "Amount"
+msgstr "Số tiền"
+
+msgid "Band-pass"
+msgstr "Băng thông"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Bright"
+msgstr "Sáng"
+
+msgid "Bright Pop"
+msgstr "Nhạc Pop tươi sáng"
+
+msgid "Ceiling"
+msgstr "Trần nhà"
+
+msgid "Chopper"
+msgstr "máy băm"
+
+msgid "Classic Flanger"
+msgstr "Flanger cổ điển"
+
+msgid "Clean"
+msgstr "Sạch sẽ"
+
+msgid "Crunchy"
+msgstr "Giòn"
+
+msgid "Cutoff"
+msgstr "điểm cắt"
+
+msgid "Damping"
+msgstr "Giảm xóc"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Deep Pulse"
+msgstr "Xung sâu"
+
+msgid "Deep Sweep"
+msgstr "Quét sâu"
+
+msgid "Depth"
+msgstr "Độ sâu"
+
+msgid "Downsample"
+msgstr "Mẫu dưới"
+
+msgid "Drive"
+msgstr "Lái xe"
+
+msgid "Drum Bus"
+msgstr "Xe trống"
+
+msgid "Dub"
+msgstr "lồng tiếng"
+
+msgid "Dynamics"
+msgstr "Động lực học"
+
+msgid "EQ"
+msgstr "EQ"
+
+msgid "Exciter"
+msgstr "Máy kích thích"
+
+msgid "Fast Pan"
+msgstr "Chảo nhanh"
+
+msgid "Female Vocal"
+msgstr "Giọng nữ"
+
+msgid "Foldback"
+msgstr "Gấp lại"
+
+msgid "Foldback Lead"
+msgstr "Chì gập lại"
+
+msgid "Frequency"
+msgstr "Tần số"
+
+msgid "Full Mono"
+msgstr "Toàn bộ đơn sắc"
+
+msgid "Gentle"
+msgstr "Nhẹ nhàng"
+
+msgid "Gentle 80 Hz"
+msgstr "Nhẹ nhàng 80 Hz"
+
+msgid "Gentle Glue"
+msgstr "Keo nhẹ nhàng"
+
+msgid "Gentle Tremolo"
+msgstr "Tremolo nhẹ nhàng"
+
+msgid "HPF"
+msgstr "HPF"
+
+msgid "Hall"
+msgstr "Hội trường"
+
+msgid "Hard Clip"
+msgstr "Kẹp cứng"
+
+msgid "Hard Crunch"
+msgstr "Giòn cứng"
+
+msgid "Harsh Cymbals"
+msgstr "Tiếng chũm chọe khắc nghiệt"
+
+msgid "High Freq"
+msgstr "Tần số cao"
+
+msgid "High Gain"
+msgstr "Tăng cao"
+
+msgid "High-pass"
+msgstr "Cao-pass"
+
+msgid "High-pass Clean"
+msgstr "Làm sạch cao cấp"
+
+msgid "Hold"
+msgstr "Giữ"
+
+msgid "IN"
+msgstr "TRONG"
+
+msgid "Input Gain"
+msgstr "Tăng đầu vào"
+
+msgid "Invert"
+msgstr "Đảo ngược"
+
+msgid "Invert Phase"
+msgstr "Đảo ngược pha"
+
+msgid "Jet"
+msgstr "Máy bay phản lực"
+
+msgid "L"
+msgstr "L"
+
+msgid "Lead Vocal"
+msgstr "Giọng hát chính"
+
+msgid "Left Focus"
+msgstr "Tiêu điểm bên trái"
+
+msgid "Left Only"
+msgstr "Chỉ còn lại"
+
+msgid "Lo-fi"
+msgstr "Lo-fi"
+
+msgid "Loud"
+msgstr "to"
+
+msgid "Loud Master"
+msgstr "Thầy ồn ào"
+
+msgid "Low Freq"
+msgstr "Tần số thấp"
+
+msgid "Low Gain"
+msgstr "Mức tăng thấp"
+
+msgid "Low-pass"
+msgstr "Thông thấp"
+
+msgid "Low-pass Warmth"
+msgstr "Độ ấm thông thấp"
+
+msgid "Makeup"
+msgstr "trang điểm"
+
+msgid "Male Vocal"
+msgstr "Giọng nam"
+
+msgid "Master Safe"
+msgstr "Làm chủ an toàn"
+
+msgid "Mid Freq"
+msgstr "Tần số trung bình"
+
+msgid "Mid Gain"
+msgstr "Tăng trung bình"
+
+msgid "Mid Only"
+msgstr "Chỉ giữa"
+
+msgid "Mid Q"
+msgstr "Giữa Q"
+
+msgid "Mid only"
+msgstr "Chỉ ở giữa"
+
+msgid "Mode"
+msgstr "Chế độ"
+
+msgid "Modulation"
+msgstr "điều chế"
+
+msgid "Mono"
+msgstr "Đơn sắc"
+
+msgid "Mono Bass"
+msgstr "Âm trầm đơn sắc"
+
+msgid "Mono Bass 120 Hz"
+msgstr "Âm trầm đơn âm 120 Hz"
+
+msgid "Mono Sum"
+msgstr "Tổng đơn"
+
+msgid "Narrow"
+msgstr "Thu hẹp"
+
+msgid "Negative"
+msgstr "tiêu cực"
+
+msgid "Noise Reducer"
+msgstr "Giảm tiếng ồn"
+
+msgid "OUT"
+msgstr "NGOÀI"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Overdrive"
+msgstr "Chạy quá tốc độ"
+
+msgid "Oversampling"
+msgstr "Lấy mẫu quá mức"
+
+msgid "Parallel"
+msgstr "Song song"
+
+msgid "Phase"
+msgstr "Giai đoạn"
+
+msgid "Ping-Pong"
+msgstr "bóng bàn"
+
+msgid "Ping-Pong 1/8"
+msgstr "Bóng bàn 1/8"
+
+msgid "Pivot"
+msgstr "Xoay vòng"
+
+msgid "Plate"
+msgstr "tấm"
+
+msgid "Podcast"
+msgstr "Podcast"
+
+msgid "Presence"
+msgstr "sự hiện diện"
+
+msgid "Presence Freq"
+msgstr "Tần suất hiện diện"
+
+msgid "Presence Gain"
+msgstr "Tăng cường hiện diện"
+
+msgid "Punchy"
+msgstr "mạnh mẽ"
+
+msgid "Punchy Drums"
+msgstr "trống punchy"
+
+msgid "R"
+msgstr "R"
+
+msgid "Range"
+msgstr "Phạm vi"
+
+msgid "Rate"
+msgstr "tỷ lệ"
+
+msgid "Resonance"
+msgstr "cộng hưởng"
+
+msgid "Resonant Sweep"
+msgstr "Quét cộng hưởng"
+
+msgid "Room"
+msgstr "phòng"
+
+msgid "Safe Master"
+msgstr "Bậc thầy an toàn"
+
+msgid "Shape"
+msgstr "hình dạng"
+
+msgid "Side Gain"
+msgstr "Tăng phụ"
+
+msgid "Side Only"
+msgstr "Chỉ bên"
+
+msgid "Side only"
+msgstr "Chỉ bên"
+
+msgid "Sidechain"
+msgstr "Chuỗi bên"
+
+msgid "Sidechain Duck"
+msgstr "Vịt Sidechain"
+
+msgid "Sidechain Mix"
+msgstr "Hỗn hợp chuỗi bên"
+
+msgid "Sine"
+msgstr "sin"
+
+msgid "Slapback"
+msgstr "tát lại"
+
+msgid "Slow Pan"
+msgstr "Xoay chậm"
+
+msgid "Smile"
+msgstr "Mỉm cười"
+
+msgid "Soft Attack"
+msgstr "Tấn công mềm"
+
+msgid "Soft Ballad"
+msgstr "Bản ballad nhẹ nhàng"
+
+msgid "Soft Clip"
+msgstr "Kẹp mềm"
+
+msgid "Soft Noise Floor"
+msgstr "Sàn tiếng ồn nhẹ"
+
+msgid "Special"
+msgstr "Đặc biệt"
+
+msgid "Speed"
+msgstr "Tốc độ"
+
+msgid "Square"
+msgstr "hình vuông"
+
+msgid "Stereo 1/4"
+msgstr "Âm thanh nổi 1/4"
+
+msgid "Stereo Phase"
+msgstr "Pha âm thanh nổi"
+
+msgid "Stereo Wobble"
+msgstr "Âm thanh nổi lung lay"
+
+msgid "Sub Boost"
+msgstr "Tăng cường phụ"
+
+msgid "Subtle"
+msgstr "tinh tế"
+
+msgid "Subtle Drive"
+msgstr "ổ đĩa tinh tế"
+
+msgid "Subtle Grit"
+msgstr "Sự tinh tế"
+
+msgid "Sustain"
+msgstr "duy trì"
+
+msgid "Sustain Boost"
+msgstr "Duy trì tăng cường"
+
+msgid "Swap L/R"
+msgstr "Hoán đổi L/R"
+
+msgid "Sync"
+msgstr "Đồng bộ hóa"
+
+msgid "Tape"
+msgstr "băng"
+
+msgid "Tape Glue"
+msgstr "Băng keo"
+
+msgid "Telephone"
+msgstr "Điện thoại"
+
+msgid "Telephone Band"
+msgstr "Băng tần điện thoại"
+
+msgid "Tight"
+msgstr "chặt chẽ"
+
+msgid "Tight Drums"
+msgstr "Trống chặt"
+
+msgid "Tight Kick"
+msgstr "Đá chặt"
+
+msgid "Tight Low End"
+msgstr "Cấp thấp chặt chẽ"
+
+msgid "Tight Pluck"
+msgstr "Nhổ chặt"
+
+msgid "Tilt"
+msgstr "Nghiêng"
+
+msgid "Time L"
+msgstr "Thời gian L"
+
+msgid "Time R"
+msgstr "Thời gian R"
+
+msgid "Tone"
+msgstr "Giai điệu"
+
+msgid "Triangle"
+msgstr "Tam giác"
+
+msgid "Triangle Sweep"
+msgstr "Quét tam giác"
+
+msgid "Tube"
+msgstr "ống"
+
+msgid "Tube Drive"
+msgstr "Ổ đĩa ống"
+
+msgid "Unity"
+msgstr "đoàn kết"
+
+msgid "Utility"
+msgstr "Tiện ích"
+
+msgid "Vintage Phaser"
+msgstr "Pha cổ điển"
+
+msgid "Vocal Chorus"
+msgstr "Hợp xướng giọng hát"
+
+msgid "Vocal Clarity"
+msgstr "Giọng hát rõ ràng"
+
+msgid "Vocal Gate"
+msgstr "Cổng thanh nhạc"
+
+msgid "Vocal Presence"
+msgstr "Sự hiện diện của giọng hát"
+
+msgid "Vocal Punch"
+msgstr "cú đấm giọng hát"
+
+msgid "Vocal Sibilance"
+msgstr "Giọng hát"
+
+msgid "Vocal Space"
+msgstr "Không gian giọng hát"
+
+msgid "Warm"
+msgstr "Ấm áp"
+
+msgid "Warm Bass"
+msgstr "Âm trầm ấm áp"
+
+msgid "Warm Low End"
+msgstr "Cấp thấp ấm áp"
+
+msgid "Warm Vocal"
+msgstr "Giọng hát ấm áp"
+
+msgid "Wide"
+msgstr "rộng"
+
+msgid "Wide + Tight Bass"
+msgstr "Âm trầm rộng + chặt"
+
+msgid "Width"
+msgstr "Chiều rộng"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "Bộ giới hạn đỉnh trong suốt với ổ đĩa đầu vào và đo mức giảm khuếch đại."
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "Hồi âm thuật toán âm thanh nổi với các chế độ Hall, Room và Plate."
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "Độ trễ âm thanh nổi và bóng bàn với âm phản hồi và đồng bộ hóa nhịp độ bài hát."
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "Dàn hợp xướng và hòa tấu âm thanh nổi dành cho giọng hát, guitar và đệm."
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "Chế độ bão hòa ấm, băng, ống và kích thích."
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "Độ rộng âm thanh nổi ở giữa/bên, kiểm soát và cân bằng âm trầm đơn âm."
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "Máy nén chuyển tiếp với khả năng tăng cường bổ sung và kiểm soát hỗn hợp."
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "Cổng tiếng ồn có chức năng giữ, tấn công và kiểm soát phạm vi."
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "Thiết bị giãn nở hướng xuống để thắt chặt các lối đi yên tĩnh."
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "Bộ giảm âm sắc có chọn lọc tần số cho giọng hát."
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "Định hình sự tấn công và duy trì của trống và gảy."
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "EQ tham số ba băng tần với giá thấp, giá trung bình và giá cao."
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "Bộ lọc thông thấp, thông cao và thông dải cộng hưởng."
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "Điều khiển âm nghiêng xung quanh tần số trục."
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "Bộ điều chỉnh độ trễ điều chế với LFO âm thanh nổi và phản hồi."
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "Phaser all-pass nhiều giai đoạn có phản hồi."
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "Tremolo biên độ với hình sin, hình tam giác và hình vuông."
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "Tự động xoay âm thanh nổi với LFO hình sin và tam giác."
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "Tăng tốc, kẹp cứng và biến dạng gập lại với điều khiển âm thanh."
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "Giảm độ sâu bit và tốc độ mẫu cho kết cấu lo-fi."
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "Thêm sóng hài cấp thấp với dải tần thấp bão hòa."
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "Khuếch đại, đảo pha, hoán đổi kênh và định tuyến đơn âm/âm thanh nổi."
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "Thu gọn các tần số thấp thành mono dưới mức cắt."
+
+msgid "Mid/side gain and solo controls."
+msgstr "Tăng âm giữa/bên và điều khiển solo."
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "Chuỗi giọng hát: bộ lọc thông cao, EQ hiện diện và máy nén."
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "Bộ tăng âm lượng tối đa với đường cắt mềm mại và trần bằng tường gạch."
+
+msgid "Channel"
+msgstr "Kênh"
+
+msgid "Color"
+msgstr "Màu sắc"
+
+msgid "Ensemble"
+msgstr "hòa tấu"
+
+msgid "Preset"
+msgstr "cài sẵn"
+
+msgid "Mid"
+msgstr "Giữa"
+
+msgid "0.1 ms"
+msgstr "0,1 mili giây"
+
+msgid "0.1 s"
+msgstr "0,1 giây"
+
+msgid "0.3 ms"
+msgstr "0,3 mili giây"
+
+msgid "0.3 s"
+msgstr "0,3 giây"
+
+msgid "0.6 s"
+msgstr "0,6 giây"
+
+msgid "1 ms"
+msgstr "1 mili giây"
+
+msgid "1.2 s"
+msgstr "1,2 giây"
+
+msgid "10 ms"
+msgstr "10 mili giây"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2,4 giây"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3 mili giây"
+
+msgid "30 ms"
+msgstr "30 mili giây"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "Âm trầm quang"
+
+msgid "Bass Punch"
+msgstr "Cú đấm trầm"
+
+msgid "Bias"
+msgstr "thiên vị"
+
+msgid "Bright Spring"
+msgstr "Mùa xuân tươi sáng"
+
+msgid "Bus Glue"
+msgstr "Keo xe buýt"
+
+msgid "Classic Spring"
+msgstr "Mùa xuân cổ điển"
+
+msgid "Clean Valve"
+msgstr "Van sạch"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "Bể hồi âm lò xo phân tán có độ dừng, độ suy giảm và âm sắc."
+
+msgid "Driven Tube"
+msgstr "Ống dẫn động"
+
+msgid "Drum Smash"
+msgstr "đập trống"
+
+msgid "Dub Spring"
+msgstr "Dub mùa xuân"
+
+msgid "Dwell"
+msgstr "ở lại"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "Máy nén FET nhanh với tỷ lệ có thể lựa chọn và trộn song song."
+
+msgid "Head Bump"
+msgstr "va đầu"
+
+msgid "Heavy Squash"
+msgstr "Bí nặng"
+
+msgid "Hiss"
+msgstr "Rít"
+
+msgid "Hot Tape"
+msgstr "Băng nóng"
+
+msgid "Input"
+msgstr "đầu vào"
+
+msgid "Lo-fi Wobble"
+msgstr "Lo-fi lung lay"
+
+msgid "Long Tank"
+msgstr "Bể dài"
+
+msgid "Master Punch"
+msgstr "Cú đấm bậc thầy"
+
+msgid "Mix Bus"
+msgstr "Xe buýt trộn"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "Máy nén quang với khả năng phát hành phụ thuộc vào chương trình và đường truyền cao sidechain."
+
+msgid "Parallel Bus"
+msgstr "Xe buýt song song"
+
+msgid "Parallel Crush"
+msgstr "nghiền song song"
+
+msgid "Peak Reduction"
+msgstr "Giảm đỉnh"
+
+msgid "Sidechain HPF"
+msgstr "HPF chuỗi bên"
+
+msgid "Smooth Bass"
+msgstr "Âm trầm mượt mà"
+
+msgid "Studio Tape"
+msgstr "Băng phòng thu"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "Tiền khuếch đại ống với các điều khiển độ lệch, độ ấm và hiện diện."
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "Máy nén bus VCA với khả năng tấn công, giải phóng và giải phóng tự động có thể lựa chọn."
+
+msgid "Vintage"
+msgstr "cổ điển"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "Bão hòa băng cổ điển với độ lệch, va chạm đầu, wow và rung."
+
+msgid "Vocal Control"
+msgstr "Kiểm soát giọng nói"
+
+msgid "Vocal Leveler"
+msgstr "Trình độ giọng hát"
+
+msgid "Warm Cassette"
+msgstr "Cassette ấm"
+
+msgid "Warm Console"
+msgstr "Bảng điều khiển ấm áp"
+
+msgid "Warmth"
+msgstr "Sự ấm áp"
+
+msgid "Wow & Flutter"
+msgstr "Wow & rung chuyển"
+
+msgid "Compress"
+msgstr "nén"
+
+msgid "Emphasis"
+msgstr "Nhấn mạnh"
+
+msgid "Flat"
+msgstr "phẳng"
+
+msgid "Limit"
+msgstr "giới hạn"
+
+msgid "Power"
+msgstr "quyền lực"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "đồng hồ đo"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "Bộ giới hạn đỉnh FET nhanh với các tỷ lệ có thể lựa chọn và công tắc đo GR/+8/+4/OFF."
+
+msgid "Auto Fade"
+msgstr "Tự động làm mờ"
+
+msgid "Headroom"
+msgstr "khoảng không"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "Tiếng vang băng cổ điển với độ trễ nhiều đầu, hồi âm lò xo, rung, rung và định hình giai điệu."
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "Tủ loa quay có tốc độ chậm, nhanh và phanh, rôto còi và trống."
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "Reverb tấm thép cổ điển với giảm xóc, độ trễ trước, điều khiển âm thanh và độ rộng âm thanh nổi."
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "Máy nén ống Vari-mu với hằng số thời gian có thể lựa chọn, liên kết âm thanh nổi và ổ đĩa ống."
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "Chương trình EQ ống thụ động với khả năng tăng và cắt thấp/cao, chọn băng thông và bộ suy giảm."
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "Dàn hợp xướng âm thanh nổi kiểu Dimension D và bộ mở rộng không gian với bốn chế độ."
+
+msgid "Echo Volume"
+msgstr "Âm lượng tiếng vang"
+
+msgid "Reverb Volume"
+msgstr "Âm lượng hồi âm"
+
+msgid "Repeat Rate"
+msgstr "Tỷ lệ lặp lại"
+
+msgid "Intensity"
+msgstr "Cường độ"
+
+msgid "Bass"
+msgstr "âm trầm"
+
+msgid "Treble"
+msgstr "âm cao"
+
+msgid "Tape Age"
+msgstr "Thời đại băng"
+
+msgid "Head 1"
+msgstr "Đầu 1"
+
+msgid "Head 2"
+msgstr "Đầu 2"
+
+msgid "Head 3"
+msgstr "Đầu 3"
+
+msgid "Reverb Only"
+msgstr "Chỉ hồi âm"
+
+msgid "Classic Echo"
+msgstr "Tiếng vang cổ điển"
+
+msgid "Dub Tape"
+msgstr "Băng lồng tiếng"
+
+msgid "Cosmic Space"
+msgstr "Không gian vũ trụ"
+
+msgid "Ramp"
+msgstr "Đoạn đường nối"
+
+msgid "Horn / Drum"
+msgstr "Kèn/Trống"
+
+msgid "Mic Distance"
+msgstr "Khoảng cách micrô"
+
+msgid "Slow"
+msgstr "Chậm"
+
+msgid "Fast"
+msgstr "Nhanh"
+
+msgid "Brake"
+msgstr "phanh"
+
+msgid "Slow Gospel"
+msgstr "Tin Mừng chậm"
+
+msgid "Fast Rock"
+msgstr "Đá nhanh"
+
+msgid "Brake Ballad"
+msgstr "Bản ballad phanh"
+
+msgid "Overdriven Cab"
+msgstr "Xe taxi quá tải"
+
+msgid "Pre-Delay"
+msgstr "Trì hoãn trước"
+
+msgid "Classic Plate"
+msgstr "Đĩa cổ điển"
+
+msgid "Vocal Plate"
+msgstr "Đĩa hát"
+
+msgid "Drum Plate"
+msgstr "Tấm trống"
+
+msgid "Dark Steel"
+msgstr "Thép đen"
+
+msgid "Time Constant"
+msgstr "Hằng số thời gian"
+
+msgid "Stereo Link"
+msgstr "Liên kết âm thanh nổi"
+
+msgid "Balance"
+msgstr "Số dư"
+
+msgid "TC 1"
+msgstr "TC 1"
+
+msgid "TC 2"
+msgstr "TC 2"
+
+msgid "TC 3"
+msgstr "TC 3"
+
+msgid "TC 4"
+msgstr "TC 4"
+
+msgid "TC 5"
+msgstr "TC 5"
+
+msgid "TC 6"
+msgstr "TC 6"
+
+msgid "Independent"
+msgstr "Độc lập"
+
+msgid "Linked"
+msgstr "Đã liên kết"
+
+msgid "Glow Glue"
+msgstr "Keo phát sáng"
+
+msgid "Vocal Level"
+msgstr "Cấp độ giọng hát"
+
+msgid "Drum Room"
+msgstr "Phòng trống"
+
+msgid "Dual Mono"
+msgstr "Đơn sắc kép"
+
+msgid "Low Boost"
+msgstr "Tăng cường thấp"
+
+msgid "Low Atten"
+msgstr "Sự chú ý thấp"
+
+msgid "Low Frequency"
+msgstr "Tần số thấp"
+
+msgid "High Boost"
+msgstr "Tăng cường cao"
+
+msgid "High Atten"
+msgstr "Chú ý cao"
+
+msgid "High Frequency"
+msgstr "Tần số cao"
+
+msgid "Bandwidth"
+msgstr "Băng thông"
+
+msgid "Atten Select"
+msgstr "Chú ý chọn"
+
+msgid "20 Hz"
+msgstr "20Hz"
+
+msgid "30 Hz"
+msgstr "30Hz"
+
+msgid "60 Hz"
+msgstr "60Hz"
+
+msgid "100 Hz"
+msgstr "100 Hz"
+
+msgid "3 kHz"
+msgstr "3 kHz"
+
+msgid "4 kHz"
+msgstr "4 kHz"
+
+msgid "5 kHz"
+msgstr "5 kHz"
+
+msgid "8 kHz"
+msgstr "8 kHz"
+
+msgid "10 kHz"
+msgstr "10 kHz"
+
+msgid "12 kHz"
+msgstr "12 kHz"
+
+msgid "16 kHz"
+msgstr "16 kHz"
+
+msgid "5 dB"
+msgstr "5dB"
+
+msgid "10 dB"
+msgstr "10dB"
+
+msgid "20 dB"
+msgstr "20dB"
+
+msgid "Vocal Air"
+msgstr "Giọng hát không khí"
+
+msgid "Bass Warmth"
+msgstr "Âm trầm ấm áp"
+
+msgid "Kick Punch"
+msgstr "cú đấm"
+
+msgid "Flat Tube"
+msgstr "Ống phẳng"
+
+msgid "Boost"
+msgstr "Tăng cường"
+
+msgid "Atten"
+msgstr "chú ý"
+
+msgid "Atten Sel"
+msgstr "Atten Sel"
+
+msgid "Dimension Mode"
+msgstr "Chế độ kích thước"
+
+msgid "Bypass"
+msgstr "Bỏ qua"
+
+msgid "Mode 1 Subtle"
+msgstr "Chế độ 1 Tinh tế"
+
+msgid "Mode 2 Wide"
+msgstr "Chế độ 2 rộng"
+
+msgid "Mode 3 Chorus"
+msgstr "Hợp xướng chế độ 3"
+
+msgid "Mode 4 Lush"
+msgstr "Chế độ 4 tươi tốt"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "Làm chủ EQ với các dải tần thấp, trung và cao, mid Q và đầu ra."
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "Hồi âm kỹ thuật số những năm 1980 với tám chương trình, giảm dần, trễ trước và định hình giai điệu."
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "Bộ chuyển đổi cao độ và bộ hòa âm cổ điển có độ trễ, phản hồi và chống phản hồi."
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "Độ trễ kỹ thuật số động với điều chế, chế độ âm thanh nổi và điều khiển âm thanh."
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "Tiền khuếch đại bảng điều khiển với bộ lọc thông cao, EQ ba băng tần và bộ chỉnh âm lượng đầu ra."
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "Máy nén VCA có ngưỡng, độ nén, mức tăng đầu ra và đồng hồ đo có thể lựa chọn."
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "Bộ tạo mặt bích và bộ nhân đôi BBD với chức năng quét, tốc độ, trộn và tái tạo thủ công."
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "Cổng và vịt với bộ lọc chính, tấn công, giữ, phân rã và điều khiển phạm vi."
+
+msgid "Low Boost / Cut"
+msgstr "Tăng / Cắt thấp"
+
+msgid "Mid Boost / Cut"
+msgstr "Tăng cường / Cắt giữa"
+
+msgid "Mid Frequency"
+msgstr "Tần số trung bình"
+
+msgid "High Boost / Cut"
+msgstr "Tăng / Cắt cao"
+
+msgid "40 Hz"
+msgstr "40Hz"
+
+msgid "70 Hz"
+msgstr "70Hz"
+
+msgid "150 Hz"
+msgstr "150Hz"
+
+msgid "250 Hz"
+msgstr "250 Hz"
+
+msgid "500 Hz"
+msgstr "500 Hz"
+
+msgid "1 kHz"
+msgstr "1 kHz"
+
+msgid "2 kHz"
+msgstr "2 kHz"
+
+msgid "Master Flat"
+msgstr "Căn hộ chính"
+
+msgid "Low Warmth"
+msgstr "Độ ấm thấp"
+
+msgid "Master Polish"
+msgstr "Bậc thầy tiếng Ba Lan"
+
+msgid "Low Hz"
+msgstr "Hz thấp"
+
+msgid "Mid Hz"
+msgstr "giữa Hz"
+
+msgid "High Hz"
+msgstr "Hz cao"
+
+msgid "Program"
+msgstr "chương trình"
+
+msgid "Cross Over"
+msgstr "Vượt qua"
+
+msgid "Treble Decay"
+msgstr "Phân rã âm bổng"
+
+msgid "Reverb Diffusion"
+msgstr "Khuếch tán hồi âm"
+
+msgid "Mode Enhancement"
+msgstr "Cải tiến chế độ"
+
+msgid "Decay Optimization"
+msgstr "Tối ưu hóa phân rã"
+
+msgid "Small Hall"
+msgstr "Hội trường nhỏ"
+
+msgid "Large Hall"
+msgstr "Hội trường lớn"
+
+msgid "Chamber"
+msgstr "Phòng"
+
+msgid "Perc Plate"
+msgstr "Tấm Perc"
+
+msgid "Rich Hall"
+msgstr "Hội trường giàu có"
+
+msgid "Bright Plate"
+msgstr "Tấm sáng"
+
+msgid "Hall A"
+msgstr "Hội trường A"
+
+msgid "Chorus Space"
+msgstr "Không gian hợp xướng"
+
+msgid "X-Over"
+msgstr "X-Over"
+
+msgid "Pre-Dly"
+msgstr "trước Dly"
+
+msgid "Pitch"
+msgstr "Cao độ"
+
+msgid "Anti-Feedback"
+msgstr "Chống phản hồi"
+
+msgid "Input Level"
+msgstr "Mức đầu vào"
+
+msgid "Delay Only"
+msgstr "Chỉ trì hoãn"
+
+msgid "Additional Delay"
+msgstr "Độ trễ bổ sung"
+
+msgid "7.5 ms"
+msgstr "7,5 mili giây"
+
+msgid "15 ms"
+msgstr "15 mili giây"
+
+msgid "60 ms"
+msgstr "60 mili giây"
+
+msgid "Octave Up"
+msgstr "Tăng quãng tám"
+
+msgid "Fifth Up"
+msgstr "Lên thứ năm"
+
+msgid "Octave Down"
+msgstr "quãng tám xuống"
+
+msgid "Anti-Fb"
+msgstr "Chống Fb"
+
+msgid "Delay Time"
+msgstr "Thời gian trễ"
+
+msgid "Clean Digital"
+msgstr "Sạch kỹ thuật số"
+
+msgid "Ping Pong"
+msgstr "bóng bàn"
+
+msgid "Short Slap"
+msgstr "Cái tát ngắn"
+
+msgid "Long Mod"
+msgstr "Mod dài"
+
+msgid "High Pass"
+msgstr "Đèo cao"
+
+msgid "360 Hz"
+msgstr "360Hz"
+
+msgid "700 Hz"
+msgstr "700 Hz"
+
+msgid "1.6 kHz"
+msgstr "1,6 kHz"
+
+msgid "3.2 kHz"
+msgstr "3,2 kHz"
+
+msgid "4.8 kHz"
+msgstr "4,8 kHz"
+
+msgid "7.2 kHz"
+msgstr "7,2 kHz"
+
+msgid "35 Hz"
+msgstr "35 Hz"
+
+msgid "110 Hz"
+msgstr "110Hz"
+
+msgid "220 Hz"
+msgstr "220 Hz"
+
+msgid "80 Hz"
+msgstr "80Hz"
+
+msgid "160 Hz"
+msgstr "160Hz"
+
+msgid "300 Hz"
+msgstr "300 Hz"
+
+msgid "Console Flat"
+msgstr "Bảng điều khiển phẳng"
+
+msgid "Bass DI"
+msgstr "âm trầm DI"
+
+msgid "Driven Pre"
+msgstr "Thúc đẩy trước"
+
+msgid "Compression"
+msgstr "nén"
+
+msgid "Output Gain"
+msgstr "Tăng đầu ra"
+
+msgid "Gain Change"
+msgstr "Đạt được sự thay đổi"
+
+msgid "Bass Level"
+msgstr "Mức âm trầm"
+
+msgid "BELOW"
+msgstr "DƯỚI ĐÂY"
+
+msgid "ABOVE"
+msgstr "TRÊN"
+
+msgid "GAIN CHG"
+msgstr "TĂNG CHG"
+
+msgid "Manual"
+msgstr "Hướng dẫn sử dụng"
+
+msgid "Sweep"
+msgstr "Quét"
+
+msgid "Regen"
+msgstr "Regen"
+
+msgid "Flanger"
+msgstr "Flanger"
+
+msgid "Doubler"
+msgstr "nhân đôi"
+
+msgid "Classic Flange"
+msgstr "Mặt bích cổ điển"
+
+msgid "Jet Sweep"
+msgstr "Máy bay phản lực quét"
+
+msgid "Subtle Doubler"
+msgstr "Nhân đôi tinh tế"
+
+msgid "Metallic"
+msgstr "Kim loại"
+
+msgid "Key Low"
+msgstr "Phím thấp"
+
+msgid "Key High"
+msgstr "Phím cao"
+
+msgid "Key Listen"
+msgstr "Nghe chính"
+
+msgid "Gate"
+msgstr "Cổng"
+
+msgid "Duck"
+msgstr "Vịt"
+
+msgid "Drum Gate"
+msgstr "Cổng Trống"
+
+msgid "Vocal Clean"
+msgstr "Giọng hát sạch"
+
+msgid "Duck Music"
+msgstr "Nhạc Vịt"
+
+msgid "Tight Snare"
+msgstr "Bẫy chặt"
+
+msgid "KEY LISTEN"
+msgstr "NGHE CHÍNH"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "Tiếng trống từ tính có bốn đầu, điều khiển tăng âm, âm sắc và hồi âm."
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "Sàn băng cassette cổ điển với các loại băng, giảm tiếng ồn, độ lệch và đồng hồ đo VU kép."
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "Bộ cân bằng đồ họa mười băng tần với tính năng cắt đầu ra và công tắc IN/Power."
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "Máy nén và bộ giới hạn cầu đi-ốt với các điều khiển ngưỡng, tỷ lệ và phục hồi."
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "Bộ kích thích âm thanh cổ điển với các điều khiển chế độ, lái xe, điều chỉnh và trộn."
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "Bộ tổng hợp Subharmonic với hai dải tần, điều khiển truyền động và thông thấp."
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "Nhà thiết kế nhất thời với các điều khiển tấn công, duy trì, đầu ra và liên kết."
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "Bộ xử lý hiệu ứng động với tính năng nén, mở rộng và giới hạn."
+
+msgid "Length of Swell"
+msgstr "Chiều dài sưng lên"
+
+msgid "Drum Speed"
+msgstr "Tốc độ trống"
+
+msgid "Head Selector"
+msgstr "Bộ chọn đầu"
+
+msgid "Head 4"
+msgstr "Đầu 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "Tất cả người đứng đầu"
+
+msgid "Classic Drum Echo"
+msgstr "Tiếng trống cổ điển"
+
+msgid "Long Swell"
+msgstr "sưng dài"
+
+msgid "Short Heads"
+msgstr "Đầu ngắn"
+
+msgid "Space Reverb"
+msgstr "Âm vang không gian"
+
+msgid "Tape Type"
+msgstr "Loại băng"
+
+msgid "Type I"
+msgstr "Loại I"
+
+msgid "Type II"
+msgstr "Loại II"
+
+msgid "Type IV"
+msgstr "Loại IV"
+
+msgid "Noise Reduction"
+msgstr "Giảm tiếng ồn"
+
+msgid "Type II Clean"
+msgstr "Sạch loại II"
+
+msgid "Metal Studio"
+msgstr "Xưởng kim loại"
+
+msgid "DCVA Graphic 560"
+msgstr "Đồ họa DCVA 560"
+
+msgid "31 Hz"
+msgstr "31 Hz"
+
+msgid "63 Hz"
+msgstr "63 Hz"
+
+msgid "125 Hz"
+msgstr "125 Hz"
+
+msgid "Bass Boost"
+msgstr "Tăng âm trầm"
+
+msgid "Smile Curve"
+msgstr "Đường cong nụ cười"
+
+msgid "Compress Ratio"
+msgstr "Tỷ lệ nén"
+
+msgid "Limit Level"
+msgstr "Mức giới hạn"
+
+msgid "Limit Recovery"
+msgstr "Giới hạn phục hồi"
+
+msgid "Compress Recovery"
+msgstr "Phục hồi nén"
+
+msgid "Gain Make Up"
+msgstr "tăng trang điểm"
+
+msgid "Bus Compress"
+msgstr "nén xe buýt"
+
+msgid "Limit Peaks"
+msgstr "Giới hạn đỉnh"
+
+msgid "Both Gentle"
+msgstr "Vừa nhẹ nhàng vừa dịu dàng"
+
+msgid "Makeup Push"
+msgstr "Đẩy trang điểm"
+
+msgid "BP"
+msgstr "BP"
+
+msgid "MIX1"
+msgstr "MIX1"
+
+msgid "MIX2"
+msgstr "MIX2"
+
+msgid "AX"
+msgstr "Rìu"
+
+msgid "AX Mix"
+msgstr "Hỗn hợp AX"
+
+msgid "Tune"
+msgstr "Điều chỉnh"
+
+msgid "Bright Master"
+msgstr "Thầy sáng"
+
+msgid "Subtle Exciter"
+msgstr "Exciter tinh tế"
+
+msgid "Aggressive"
+msgstr "hung hãn"
+
+msgid "Subwoofer"
+msgstr "Loa siêu trầm"
+
+msgid "LF Boost"
+msgstr "tăng cường LF"
+
+msgid "Subharmonics"
+msgstr "Subharmonics"
+
+msgid "Crossover"
+msgstr "chéo"
+
+msgid "Deep Sub"
+msgstr "Sub sâu"
+
+msgid "Tight Bass"
+msgstr "Âm trầm chặt chẽ"
+
+msgid "Heavy Woofer"
+msgstr "Loa trầm nặng"
+
+msgid "Punch Drums"
+msgstr "cú đấm trống"
+
+msgid "Soft Keys"
+msgstr "Phím mềm"
+
+msgid "Room Control"
+msgstr "Kiểm soát phòng"
+
+msgid "Attack Time"
+msgstr "Thời gian tấn công"
+
+msgid "Release Time"
+msgstr "Thời gian phát hành"
+
+msgid "Function"
+msgstr "chức năng"
+
+msgid "Atten Limit"
+msgstr "Giới hạn chú ý"
+
+msgid "Gain Limit"
+msgstr "Giới hạn tăng"
+
+msgid "Bass Cut"
+msgstr "Cắt âm trầm"
+
+msgid "Glue Comp"
+msgstr "Keo dán"
+
+msgid "Expand Drums"
+msgstr "Mở rộng trống"
+
+msgid "Gate Chop"
+msgstr "Cổng Chặt"
+
+msgid "Swell"
+msgstr "Sưng lên"
+
+msgid "Output Level"
+msgstr "Mức đầu ra"
+
+msgid "Pitch Control"
+msgstr "Kiểm soát cao độ"
+
+msgid "Link"
+msgstr "liên kết"
+
+msgid "Line"
+msgstr "dòng"
+
+msgid "Input Trim"
+msgstr "Cắt đầu vào"
+
+msgid "Output Trim"
+msgstr "Cắt đầu ra"
+
+msgid "DCS MultiBand Comp"
+msgstr "DCS MultiBand Comp"
+
+msgid "DCS Dynamic EQ"
+msgstr "DCS động EQ"
+
+msgid "DCS TruePeak Limiter"
+msgstr "Bộ giới hạn DCS TruePeak"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS DeEsser Pro"
+
+msgid "DCS Channel Strip"
+msgstr "Dải kênh DCS"
+
+msgid "DCS MultiBand Drive"
+msgstr "Ổ đĩa đa băng tần DCS"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "Máy nén bốn băng tần với khả năng điều chỉnh chéo, solo và bypass trên mỗi băng tần."
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "Bộ cân bằng động bốn băng tần có mức tăng theo mức tín hiệu trên ngưỡng."
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "Bộ giới hạn đỉnh thực của Lookahead với khả năng phát hiện và kiểm soát giải phóng đỉnh giữa các mẫu."
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "Bộ khử băng tần phân tách với tần số, Q, phạm vi và thời gian có thể lựa chọn."
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "Tiền khuếch đại, EQ ba băng tần, bộ nén và cổng trong một dải kênh."
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "Độ bão hòa của băng, ống và bộ kích thích ba băng tần bằng cách điều khiển và trộn từng băng tần."
+
+msgid "X-Over 1"
+msgstr "X-Over 1"
+
+msgid "X-Over 2"
+msgstr "X-Over 2"
+
+msgid "X-Over 3"
+msgstr "X-Over 3"
+
+msgid "Low Threshold"
+msgstr "Ngưỡng thấp"
+
+msgid "Low Ratio"
+msgstr "Tỷ lệ thấp"
+
+msgid "Low Makeup"
+msgstr "Trang điểm thấp"
+
+msgid "Low Solo"
+msgstr "Solo thấp"
+
+msgid "Low Bypass"
+msgstr "Đường vòng thấp"
+
+msgid "Low-Mid Threshold"
+msgstr "Ngưỡng trung bình thấp"
+
+msgid "Low-Mid Ratio"
+msgstr "Tỷ lệ trung bình thấp"
+
+msgid "Low-Mid Makeup"
+msgstr "Trang điểm trung bình thấp"
+
+msgid "Low-Mid Solo"
+msgstr "Solo trung bình thấp"
+
+msgid "Low-Mid Bypass"
+msgstr "Đường tránh trung bình thấp"
+
+msgid "High-Mid Threshold"
+msgstr "Ngưỡng cao-trung"
+
+msgid "High-Mid Ratio"
+msgstr "Tỷ lệ trung bình cao"
+
+msgid "High-Mid Makeup"
+msgstr "Trang Điểm Cao Trung"
+
+msgid "High-Mid Solo"
+msgstr "Solo Cao-Trung"
+
+msgid "High-Mid Bypass"
+msgstr "Đường tránh cao-trung"
+
+msgid "High Threshold"
+msgstr "Ngưỡng cao"
+
+msgid "High Ratio"
+msgstr "Tỷ lệ cao"
+
+msgid "High Makeup"
+msgstr "Trang điểm cao"
+
+msgid "High Solo"
+msgstr "Solo cao"
+
+msgid "High Bypass"
+msgstr "Đường vòng cao"
+
+msgid "Low Q"
+msgstr "Q thấp"
+
+msgid "Low-Mid Freq"
+msgstr "Tần số trung bình thấp"
+
+msgid "Low-Mid Gain"
+msgstr "Mức tăng trung bình thấp"
+
+msgid "Low-Mid Q"
+msgstr "Q trung bình thấp"
+
+msgid "High-Mid Freq"
+msgstr "Tần số trung bình cao"
+
+msgid "High-Mid Gain"
+msgstr "Mức tăng trung bình cao"
+
+msgid "High-Mid Q"
+msgstr "Q trung cao"
+
+msgid "High Q"
+msgstr "Q cao"
+
+msgid "Lookahead"
+msgstr "Nhìn về phía trước"
+
+msgid "Preamp"
+msgstr "Tiền khuếch đại"
+
+msgid "Comp Threshold"
+msgstr "Ngưỡng bù"
+
+msgid "Comp Ratio"
+msgstr "Tỷ lệ bù"
+
+msgid "Comp Attack"
+msgstr "Tấn công đồng đội"
+
+msgid "Comp Release"
+msgstr "Bản phát hành Comp"
+
+msgid "Comp Makeup"
+msgstr "Trang điểm Comp"
+
+msgid "Gate Threshold"
+msgstr "Ngưỡng cổng"
+
+msgid "Gate Range"
+msgstr "Phạm vi cổng"
+
+msgid "Gate Attack"
+msgstr "Cổng tấn công"
+
+msgid "Gate Release"
+msgstr "Phát hành cổng"
+
+msgid "X-Over Low"
+msgstr "X-Trên Thấp"
+
+msgid "X-Over High"
+msgstr "X-Trên Cao"
+
+msgid "Low Drive"
+msgstr "Ổ đĩa thấp"
+
+msgid "Low Mix"
+msgstr "Hỗn hợp thấp"
+
+msgid "Mid Drive"
+msgstr "Ổ giữa"
+
+msgid "Mid Mix"
+msgstr "Trộn giữa"
+
+msgid "High Drive"
+msgstr "Ổ đĩa cao"
+
+msgid "High Mix"
+msgstr "Hỗn hợp cao"
+
+msgid "Solo Low"
+msgstr "Solo thấp"
+
+msgid "Vocal De-Mud"
+msgstr "Giọng hát khử bùn"
+
+msgid "Bass Control"
+msgstr "Kiểm soát âm trầm"
+
+msgid "Air Lift"
+msgstr "Thang máy không khí"
+
+msgid "Gentle Tame"
+msgstr "Thuần hóa nhẹ nhàng"
+
+msgid "Streaming Safe"
+msgstr "Truyền phát an toàn"
+
+msgid "Gentle Peak"
+msgstr "Đỉnh nhẹ nhàng"
+
+msgid "Hot Push"
+msgstr "Đẩy nóng"
+
+msgid "Harsh 5k"
+msgstr "5k khắc nghiệt"
+
+msgid "Cymbal Tame"
+msgstr "thuần hóa chũm chọe"
+
+msgid "Heavy De-Ess"
+msgstr "De-Ess nặng"
+
+msgid "Vocal Channel"
+msgstr "Kênh giọng hát"
+
+msgid "Kick Channel"
+msgstr "Kênh Đá"
+
+msgid "Snare Channel"
+msgstr "Kênh bẫy"
+
+msgid "Gentle Bus"
+msgstr "Xe buýt nhẹ nhàng"
+
+msgid "Tape Warmth"
+msgstr "Băng ấm"
+
+msgid "Exciter Air"
+msgstr "Exciter không khí"
+
+msgid "Full Spectrum"
+msgstr "Toàn phổ"
+
+msgid "Studio"
+msgstr "Studio"
+
+msgid "DCS DeNoise"
+msgstr "Giảm tiếng ồn DCS"
+
+msgid "DCS DeHum"
+msgstr "DCS DeHum"
+
+msgid "DCS DeClick"
+msgstr "DCS DeClick"
+
+msgid "DCS DeReverb"
+msgstr "DCS DeReverb"
+
+msgid "DCS PhaseScope"
+msgstr "Phạm vi pha DCS"
+
+msgid "DCS Spectrum"
+msgstr "Phổ DCS"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "Giảm nhiễu quang phổ với cấu hình nhiễu có thể học được và làm mịn có thể điều chỉnh."
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "Loại bỏ tiếng ồn chính 50 Hz hoặc 60 Hz và các sóng hài có thể lựa chọn bằng điều khiển độ sâu."
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "Loại bỏ nhấp chuột và crackle bằng cách sử dụng tính năng lọc trung bình với chế độ Nhấp chuột và Crackle."
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "Giảm đuôi hồi âm và không khí trong phòng trong âm thanh được ghi và karaoke."
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "Máy đo góc âm thanh nổi truyền qua với tương quan pha và thu phóng phạm vi."
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "Máy phân tích phổ logarit 48 băng tần truyền qua có phân rã và khuếch đại."
+
+msgid "Learn Noise"
+msgstr "Tìm hiểu tiếng ồn"
+
+msgid "Reduction"
+msgstr "Giảm"
+
+msgid "Sensitivity"
+msgstr "Độ nhạy"
+
+msgid "Smoothing"
+msgstr "Làm mịn"
+
+msgid "Hum Frequency"
+msgstr "Tần số ồn ào"
+
+msgid "Harmonics"
+msgstr "sóng hài"
+
+msgid "Clicks"
+msgstr "Số nhấp chuột"
+
+msgid "Crackle"
+msgstr "Crackle"
+
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgid "50 Hz"
+msgstr "50Hz"
+
+msgid "Light Cleanup"
+msgstr "Dọn dẹp nhẹ"
+
+msgid "Medium Denoise"
+msgstr "Khử nhiễu trung bình"
+
+msgid "Heavy Denoise"
+msgstr "Khử nhiễu nặng"
+
+msgid "50 Hz Hum"
+msgstr "50Hz"
+
+msgid "60 Hz Hum"
+msgstr "60Hz"
+
+msgid "Light Hum"
+msgstr "Hum nhẹ"
+
+msgid "Deep Hum"
+msgstr "Hum sâu"
+
+msgid "Light Clicks"
+msgstr "Nhấp chuột nhẹ"
+
+msgid "Vinyl Crackle"
+msgstr "Vết nứt Vinyl"
+
+msgid "Heavy Restoration"
+msgstr "Phục hồi nặng"
+
+msgid "Tape Drops"
+msgstr "Giọt băng"
+
+msgid "Gentle De-Reverb"
+msgstr "Giảm âm vang nhẹ nhàng"
+
+msgid "Vocal Dry"
+msgstr "Giọng hát khô"
+
+msgid "Karaoke Room"
+msgstr "Phòng Karaoke"
+
+msgid "Heavy Dry"
+msgstr "Khô nặng"
+
+msgid "Normal Stereo"
+msgstr "Âm thanh nổi bình thường"
+
+msgid "Mono Check"
+msgstr "Kiểm tra đơn sắc"
+
+msgid "Full Range"
+msgstr "Toàn dải"
+
+msgid "Low Focus"
+msgstr "Tiêu điểm thấp"
+
+msgid "High Focus"
+msgstr "Tập trung cao"
+
+msgid "Slow Decay"
+msgstr "Phân rã chậm"
+
+msgid "DCS Convolution"
+msgstr "Sự tích chập DCS"
+
+msgid "DCS PitchFix"
+msgstr "DCS PitchFix"
+
+msgid "DCS Shimmer"
+msgstr "Ánh sáng lung linh DCS"
+
+msgid "DCS Vocoder"
+msgstr "Bộ mã hóa DCS"
+
+msgid "DCS RingMod"
+msgstr "Chế độ vòng DCS"
+
+msgid "DCS Loudness"
+msgstr "Độ ồn DCS"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "Âm vang Convolution với các phản hồi phòng, đĩa, hội trường, thánh đường, buồng và lò xo tích hợp sẵn."
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "Hiệu chỉnh cao độ giọng hát đơn âm với phím, thang âm, tốc độ điều chỉnh lại và định dạng có thể lựa chọn."
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "Âm vang lung linh và cố định với phản hồi cao độ quãng tám, quãng năm và xếp chồng."
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "Bộ mã hóa giọng nói đa băng tần với các sóng mang bên trong, tiếng ồn, âm thanh nổi bên phải và sidechain."
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "Bộ điều biến vòng với các sóng mang hình sin, hình vuông và hình tam giác cộng với hỗn hợp khô/ướt."
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "Độ ồn truyền qua và máy đo đỉnh thực với LUFS ngắn hạn và tích hợp."
+
+msgid "Space"
+msgstr "không gian"
+
+msgid "Scale"
+msgstr "quy mô"
+
+msgid "Retune Speed"
+msgstr "Điều chỉnh lại tốc độ"
+
+msgid "Formant"
+msgstr "định dạng"
+
+msgid "Interval"
+msgstr "Khoảng thời gian"
+
+msgid "Shimmer"
+msgstr "lung linh"
+
+msgid "Freeze"
+msgstr "đóng băng"
+
+msgid "Carrier"
+msgstr "Hãng vận chuyển"
+
+msgid "Bands"
+msgstr "Ban nhạc"
+
+msgid "Waveform"
+msgstr "Dạng sóng"
+
+msgid "Target"
+msgstr "Mục tiêu"
+
+msgid "Cathedral"
+msgstr "Nhà thờ lớn"
+
+msgid "Spring"
+msgstr "mùa xuân"
+
+msgid "Major"
+msgstr "Thiếu tá"
+
+msgid "Minor"
+msgstr "thứ yếu"
+
+msgid "Chromatic"
+msgstr "màu sắc"
+
+msgid "Octave"
+msgstr "Quãng tám"
+
+msgid "Fifth"
+msgstr "thứ năm"
+
+msgid "Octave+5th"
+msgstr "Quãng tám+5"
+
+msgid "Two Octaves"
+msgstr "Hai quãng tám"
+
+msgid "Internal Saw"
+msgstr "Cưa nội bộ"
+
+msgid "Internal Noise"
+msgstr "Tiếng ồn bên trong"
+
+msgid "Stereo R"
+msgstr "Âm thanh nổi R"
+
+msgid "Concert Hall"
+msgstr "Phòng hòa nhạc"
+
+msgid "Small Room"
+msgstr "Phòng Nhỏ"
+
+msgid "Natural Vocal"
+msgstr "Giọng hát tự nhiên"
+
+msgid "Pop Tune"
+msgstr "giai điệu nhạc pop"
+
+msgid "Hard Tune"
+msgstr "Giai điệu cứng"
+
+msgid "Minor Ballad"
+msgstr "Bản ballad nhỏ"
+
+msgid "Shimmer Hall"
+msgstr "Hội trường lung linh"
+
+msgid "Freeze Pad"
+msgstr "Tấm đông lạnh"
+
+msgid "Angel Choir"
+msgstr "Dàn hợp xướng thiên thần"
+
+msgid "Subtle Shimmer"
+msgstr "Ánh sáng lung linh tinh tế"
+
+msgid "Classic Vocoder"
+msgstr "Bộ phát âm cổ điển"
+
+msgid "Robot Voice"
+msgstr "giọng nói robot"
+
+msgid "Whisper Noise"
+msgstr "Tiếng ồn thì thầm"
+
+msgid "Stereo Carrier"
+msgstr "Nhà cung cấp âm thanh nổi"
+
+msgid "Vintage Ring"
+msgstr "Nhẫn cổ điển"
+
+msgid "Robot"
+msgstr "người máy"
+
+msgid "Bell Tone"
+msgstr "Giai điệu chuông"
+
+msgid "Subtle Mod"
+msgstr "Mod tinh tế"
+
+msgid "Streaming -14"
+msgstr "Đang phát trực tuyến -14"
+
+msgid "Broadcast -23"
+msgstr "Phát sóng -23"
+
+msgid "Club -9"
+msgstr "Câu lạc bộ -9"
+
+msgid "Cinema -27"
+msgstr "Rạp chiếu phim -27"
+
+msgid "DCS Harmonizer"
+msgstr "Bộ điều hòa DCS"
+
+msgid "DCS Vocal Rider"
+msgstr "DCS Vocal Rider"
+
+msgid "DCS DePlosive"
+msgstr "DCS DePlosive"
+
+msgid "DCS Ensemble"
+msgstr "Dàn nhạc DCS"
+
+msgid "DCS Stereo Delay"
+msgstr "Độ trễ âm thanh nổi DCS"
+
+msgid "DCS Stereo Imager"
+msgstr "Bộ tạo ảnh âm thanh nổi DCS"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "Bộ hòa âm giọng hát diatonic nhận biết được phím và thang âm với hai giọng hòa âm, dàn âm thanh định dạng và âm thanh nổi."
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "Trình điều khiển cấp độ giọng nói tự động với cấp độ mục tiêu, tốc độ, mức tăng tối đa và ngưỡng cổng."
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "Âm trầm tần số thấp và loại bỏ hơi thở cho giọng hát."
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "Dàn hợp xướng âm thanh nổi đa giọng có từ 2 đến 8 giọng, độ rộng, âm sắc và hòa âm."
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "Độ trễ âm thanh nổi kênh đôi với phản hồi chéo, lọc và điều chế."
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "Độ rộng âm thanh nổi ba băng tần và hình ảnh âm trầm đơn sắc với mức tăng đầu ra."
+
+msgid "Voice 1"
+msgstr "Giọng nói 1"
+
+msgid "Voice 2"
+msgstr "Giọng nói 2"
+
+msgid "3rd Below"
+msgstr "thứ 3 bên dưới"
+
+msgid "3rd Above"
+msgstr "thứ 3 ở trên"
+
+msgid "5th Below"
+msgstr "thứ 5 bên dưới"
+
+msgid "5th Above"
+msgstr "thứ 5 ở trên"
+
+msgid "Octave Above"
+msgstr "Quãng tám trên"
+
+msgid "Max Gain"
+msgstr "Tăng tối đa"
+
+msgid "Voices"
+msgstr "Giọng"
+
+msgid "2 Voices"
+msgstr "2 giọng nói"
+
+msgid "4 Voices"
+msgstr "4 giọng nói"
+
+msgid "6 Voices"
+msgstr "6 giọng nói"
+
+msgid "8 Voices"
+msgstr "8 giọng"
+
+msgid "Cross"
+msgstr "chéo"
+
+msgid "Mod"
+msgstr "mod"
+
+msgid "Low Width"
+msgstr "Chiều rộng thấp"
+
+msgid "Mid Width"
+msgstr "Chiều rộng giữa"
+
+msgid "High Width"
+msgstr "Chiều rộng cao"
+
+msgid "Vocal Thirds"
+msgstr "Giọng thứ ba"
+
+msgid "Country Fifth"
+msgstr "Nước thứ năm"
+
+msgid "Choir Stack"
+msgstr "Dàn hợp xướng"
+
+msgid "Minor Harmony"
+msgstr "Hòa âm nhỏ"
+
+msgid "Vocal Smooth"
+msgstr "Giọng hát mượt mà"
+
+msgid "Podcast Level"
+msgstr "Cấp độ podcast"
+
+msgid "Loud Lead"
+msgstr "Chì lớn"
+
+msgid "Gentle Ride"
+msgstr "Đi xe nhẹ nhàng"
+
+msgid "Vocal Plosive"
+msgstr "Giọng hát vui vẻ"
+
+msgid "Heavy Pop"
+msgstr "Nhạc Pop nặng"
+
+msgid "Breath Control"
+msgstr "Kiểm soát hơi thở"
+
+msgid "Subtle Clean"
+msgstr "Sạch sẽ tinh tế"
+
+msgid "Lush Ensemble"
+msgstr "hòa tấu tươi tốt"
+
+msgid "Subtle Chorus"
+msgstr "Điệp khúc tinh tế"
+
+msgid "Wide Strings"
+msgstr "Dây rộng"
+
+msgid "Vintage 4-Voice"
+msgstr "4-Voice cổ điển"
+
+msgid "Stereo Echo"
+msgstr "Tiếng vang âm thanh nổi"
+
+msgid "Wide Dream"
+msgstr "Giấc mơ rộng"
+
+msgid "Master Wide"
+msgstr "Master Wide"
+
+msgid "Natural Stereo"
+msgstr "Âm thanh nổi tự nhiên"
+
+msgid "Extra Wide"
+msgstr "Cực rộng"
+
+msgid "Pedal"
+msgstr "bàn đạp"
+
+msgid "DCGP Overdrive"
+msgstr "Tăng tốc DCGP"
+
+msgid "DCGP Distortion"
+msgstr "Biến dạng DCGP"
+
+msgid "DCGP Fuzz"
+msgstr "DCGP Fuzz"
+
+msgid "DCGP Boost"
+msgstr "Tăng cường DCGP"
+
+msgid "DCGP Compressor"
+msgstr "Máy nén DCGP"
+
+msgid "DCGP Noise Gate"
+msgstr "Cổng chống ồn DCGP"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "Bàn đạp tăng tốc kiểu tube-screamer với phần cắt, âm sắc và mức độ tập trung ở giữa."
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "Bàn đạp bóp méo kiểu chuột với tính năng cắt, lọc âm và mức độ cứng."
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "Bàn đạp lông tơ hai giai đoạn với khả năng duy trì, ngăn xếp giai điệu và cấp độ."
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "Bàn đạp tăng âm và âm bổng với mức tăng, âm sắc và mức đầu ra."
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "Bàn đạp nén guitar với độ ngân, tấn công, âm sắc và mức độ."
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "Bàn đạp cổng tiếng ồn dành cho đàn guitar có chức năng điều khiển ngưỡng, độ suy giảm và phạm vi."
+
+msgid "Filter"
+msgstr "Lọc"
+
+msgid "Level"
+msgstr "Cấp độ"
+
+msgid "Distortion"
+msgstr "Biến dạng"
+
+msgid "Blues Drive"
+msgstr "Ổ Blues"
+
+msgid "Classic Rock"
+msgstr "Rock cổ điển"
+
+msgid "Warm Boost"
+msgstr "Tăng cường ấm áp"
+
+msgid "Lead Scream"
+msgstr "Tiếng thét chì"
+
+msgid "Classic Dist"
+msgstr "Quận cổ điển"
+
+msgid "Punk Crunch"
+msgstr "Punk Crunch"
+
+msgid "Fuzz-ish"
+msgstr "lông tơ"
+
+msgid "Boost Dist"
+msgstr "Tăng Quận"
+
+msgid "Muff Wall"
+msgstr "Tường bịt"
+
+msgid "Fuzz Face"
+msgstr "Mặt lông tơ"
+
+msgid "Velcro"
+msgstr "Velcro"
+
+msgid "Doom"
+msgstr "Sự diệt vong"
+
+msgid "Clean Lift"
+msgstr "Thang máy sạch"
+
+msgid "Treble Booster"
+msgstr "Tăng âm bổng"
+
+msgid "Solo Boost"
+msgstr "Tăng cường solo"
+
+msgid "Warm Push"
+msgstr "Đẩy ấm"
+
+msgid "Squash Country"
+msgstr "Đất nước bí đao"
+
+msgid "Chicken Pickin"
+msgstr "Chọn gà"
+
+msgid "Sustain Lead"
+msgstr "Duy trì chì"
+
+msgid "Pedal Glue"
+msgstr "Keo dán bàn đạp"
+
+msgid "Tight Gate"
+msgstr "Cổng chặt"
+
+msgid "Ambient Cut"
+msgstr "Cắt xung quanh"
+
+msgid "Subtle Hiss"
+msgstr "Tiếng rít tinh tế"
+
+msgid "Hard Mute"
+msgstr "Tắt tiếng cứng"
+
+msgid "DCGP Chorus"
+msgstr "Điệp khúc DCGP"
+
+msgid "DCGP Flanger"
+msgstr "Flanger DCGP"
+
+msgid "DCGP Phaser"
+msgstr "Bộ pha DCGP"
+
+msgid "DCGP Tremolo"
+msgstr "DCGP Tremolo"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP Uni-Vibe"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGP Auto-Wah"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "Bàn đạp hợp xướng âm thanh nổi kiểu analog với tốc độ, độ sâu, hòa âm và cấp độ."
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "Bàn đạp flanger cổ điển với tốc độ, độ sâu, phản hồi có dấu, trộn và cân bằng."
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "Bàn đạp pha kiểu analog bốn giai đoạn với tốc độ, độ sâu, phản hồi, hòa âm và cấp độ."
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "Bàn đạp tremolo kiểu thiên vị với tốc độ, độ sâu, dạng sóng và cấp độ."
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "Bàn đạp hợp xướng/rung theo phong cách Uni-vibe với tốc độ, độ sâu, âm sắc, chế độ và cấp độ."
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "Bàn đạp lọc wah tự động được điều khiển theo phong bì với độ nhạy, độ cộng hưởng, chế độ, pha trộn và mức độ."
+
+msgid "Vibrato"
+msgstr "rung"
+
+msgid "Low Pass"
+msgstr "Thông thấp"
+
+msgid "Band Pass"
+msgstr "Thẻ thông hành"
+
+msgid "Vintage Chorus"
+msgstr "Điệp khúc cổ điển"
+
+msgid "Lush Wide"
+msgstr "tươi tốt rộng"
+
+msgid "Fast Shimmer"
+msgstr "Ánh sáng lung linh nhanh"
+
+msgid "Jet Plane"
+msgstr "Máy bay phản lực"
+
+msgid "Negative Sweep"
+msgstr "Quét tiêu cực"
+
+msgid "Phase 90"
+msgstr "Giai đoạn 90"
+
+msgid "Slow Sweep"
+msgstr "Quét chậm"
+
+msgid "Deep"
+msgstr "sâu"
+
+msgid "Vintage Trem"
+msgstr "Trem cổ điển"
+
+msgid "Hard Chop"
+msgstr "chặt cứng"
+
+msgid "Slow Surf"
+msgstr "Lướt chậm"
+
+msgid "Classic Vibe"
+msgstr "Cảm giác cổ điển"
+
+msgid "Chorus Vibe"
+msgstr "Hợp xướng rung cảm"
+
+msgid "Slow Swirl"
+msgstr "Xoáy chậm"
+
+msgid "Funk Wah"
+msgstr "Funk Wah"
+
+msgid "Deep Low"
+msgstr "Thấp sâu"
+
+msgid "Touch Wah"
+msgstr "Touch Wah"
+
+msgid "Synth Sweep"
+msgstr "Quét tổng hợp"
+
+msgid "DCGP Analog Delay"
+msgstr "Độ trễ tương tự DCGP"
+
+msgid "DCGP Digital Delay"
+msgstr "Độ trễ kỹ thuật số DCGP"
+
+msgid "DCGP Spring Reverb"
+msgstr "Âm vang mùa xuân DCGP"
+
+msgid "DCGP Plate Reverb"
+msgstr "Âm vang tấm DCGP"
+
+msgid "DCGP Octave"
+msgstr "Quãng tám DCGP"
+
+msgid "DCGP Graphic EQ"
+msgstr "EQ đồ họa DCGP"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "Bàn đạp trễ kiểu analog ấm áp với thời gian, phản hồi, điều chế, hòa âm và cấp độ."
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "Làm sạch bàn đạp trễ kỹ thuật số với đồng bộ hóa thời gian, phản hồi, âm sắc, hòa âm, cấp độ và nhịp độ máy chủ."
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "Bàn đạp hồi âm thùng lò xo với chức năng dừng, phân rã, âm sắc, hòa âm và cấp độ."
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "Bàn đạp hồi âm dạng đĩa có phân rã, âm sắc, độ trễ trước, hòa trộn và cân bằng."
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "Bàn đạp quãng tám kiểu đa âm với khô, quãng tám phụ, quãng tám tăng, tăng hai quãng tám và âm sắc."
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "Bàn đạp EQ đồ họa ghi-ta bảy dải với mức đầu ra."
+
+msgid "Dry"
+msgstr "khô"
+
+msgid "Sub"
+msgstr "phụ"
+
+msgid "Up"
+msgstr "Lên"
+
+msgid "Up 2"
+msgstr "Lên 2"
+
+msgid "Warm Slap"
+msgstr "Cái tát ấm áp"
+
+msgid "Analog Echo"
+msgstr "Tiếng vang tương tự"
+
+msgid "Long Trail"
+msgstr "Đường mòn dài"
+
+msgid "Dub Delay"
+msgstr "Độ trễ lồng tiếng"
+
+msgid "Clean Delay"
+msgstr "Độ trễ sạch"
+
+msgid "Tempo 1/8"
+msgstr "Nhịp độ 1/8"
+
+msgid "Long Digital"
+msgstr "Kỹ thuật số dài"
+
+msgid "Bright Echo"
+msgstr "Tiếng vang sáng"
+
+msgid "Surf Tank"
+msgstr "Bể lướt sóng"
+
+msgid "Short Spring"
+msgstr "Mùa xuân ngắn"
+
+msgid "Drip"
+msgstr "nhỏ giọt"
+
+msgid "Studio Plate"
+msgstr "Tấm phòng thu"
+
+msgid "Long Plate"
+msgstr "Tấm dài"
+
+msgid "Classic POG"
+msgstr "POG cổ điển"
+
+msgid "Sub Bass"
+msgstr "Âm trầm phụ"
+
+msgid "12 String"
+msgstr "12 chuỗi"
+
+msgid "Synth Octave"
+msgstr "Quãng tám tổng hợp"
+
+msgid "V Shape"
+msgstr "hình chữ V"
+
+msgid "Mid Boost"
+msgstr "Tăng cường giữa"
+
+msgid "Loudness"
+msgstr "Độ ồn"
+
+msgid "DCGP Synth"
+msgstr "Tổng hợp DCGP"
+
+msgid "DCGP Harmonizer"
+msgstr "Bộ điều hòa DCGP"
+
+msgid "DCGP RingMod"
+msgstr "DCGP RingMod"
+
+msgid "DCGP Bitcrusher"
+msgstr "Máy nghiền bit DCGP"
+
+msgid "DCGP Formant"
+msgstr "Định dạng DCGP"
+
+msgid "DCGP Freeze"
+msgstr "Đóng băng DCGP"
+
+msgid "DCGP Tuner"
+msgstr "Bộ điều chỉnh DCGP"
+
+msgid "DCGP Buffer"
+msgstr "Bộ đệm DCGP"
+
+msgid "DCGP Volume"
+msgstr "Khối lượng DCGP"
+
+msgid "DCGP Acoustic Sim"
+msgstr "Sim âm thanh DCGP"
+
+msgid "DCGP Bass Driver"
+msgstr "Trình điều khiển âm trầm DCGP"
+
+msgid "DCGP Bass Preamp"
+msgstr "Tiền khuếch đại âm trầm DCGP"
+
+msgid "DCGP Tweed Box"
+msgstr "Hộp Tweed DCGP"
+
+msgid "DCGP British Box"
+msgstr "Hộp DCGP Anh"
+
+msgid "DCGP Clean Box"
+msgstr "Hộp sạch DCGP"
+
+msgid "DCGP Lead Box"
+msgstr "Hộp chì DCGP"
+
+msgid "DCGP Modern Box"
+msgstr "Hộp hiện đại DCGP"
+
+msgid "DCGP Cab Sim"
+msgstr "Sim taxi DCGP"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "Bàn đạp tổng hợp guitar đơn âm với khả năng theo dõi dao động cưa/vuông, bộ lọc, cộng hưởng, trộn và cấp độ."
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "Bàn đạp hòa âm nhận biết phím và thang âm với một giọng diatonic, hòa âm và cấp độ."
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "Bàn đạp điều chế vòng với tần số, sóng mang hình sin/vuông/tam giác, trộn và cân bằng."
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "Bàn đạp bitcrusher Lo-fi có bit, lấy mẫu xuống, âm sắc, trộn và cân bằng."
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "Bàn đạp lọc định dạng nguyên âm kiểu hộp đàm thoại với các nguyên âm A/E/I/O/U, quét, tốc độ, cộng hưởng, trộn và cấp độ."
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "Bàn đạp hồi âm đóng băng và bay không người lái với công tắc đóng băng, kích thước, âm sắc, pha trộn và cấp độ."
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "Bàn đạp điều chỉnh màu sắc có tham chiếu A4 tắt tiếng và có thể điều chỉnh."
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "Làm sạch bộ đệm và bàn đạp điều khiển đường truyền với mức độ, âm thanh, mức cắt thấp và sự hiện diện."
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "Bàn đạp âm lượng với âm lượng, mức tối thiểu, âm sắc và đường cong tuyến tính/log."
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "Bàn đạp giả lập guitar acoustic với sự cộng hưởng của thân đàn, không khí, giai điệu và mức độ."
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "Bàn đạp tăng tốc âm trầm với sự pha trộn rõ ràng, mức tăng, âm sắc và mức độ thấp."
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "Bộ tiền khuếch đại âm trầm và bàn đạp DI có ổ đĩa, EQ và mức độ ba băng tần."
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Bàn đạp amp-in-a-box kiểu Tweed với drive, bass, mid, treble và Level."
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Bàn đạp amp-in-a-box của Anh với hệ thống truyền động, âm trầm, âm trung, âm bổng và mức độ."
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Bàn đạp amp-in-a-box gọn gàng và tinh tế với ổ đĩa, âm trầm, âm trung, âm bổng và mức độ."
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Bàn đạp amp-in-a-box dẫn đầu có mức tăng cao với ổ đĩa, âm trầm, âm trung, âm bổng và mức độ."
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Bàn đạp amp-in-a-box hiện đại có mức tăng âm cao với ổ đĩa, âm trầm, âm trung, âm bổng và mức độ."
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "Bàn đạp mô phỏng tủ tích hợp với năm giọng ca-bin, ba giọng micrô, âm sắc, hòa âm và cấp độ."
+
+msgid "Wave"
+msgstr "làn sóng"
+
+msgid "Saw"
+msgstr "Cưa"
+
+msgid "Saw+Square"
+msgstr "Cưa + Vuông"
+
+msgid "Voice"
+msgstr "Giọng nói"
+
+msgid "Vowel"
+msgstr "nguyên âm"
+
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgid "Reference"
+msgstr "Tài liệu tham khảo"
+
+msgid "Volume"
+msgstr "Âm lượng"
+
+msgid "Minimum"
+msgstr "tối thiểu"
+
+msgid "Curve"
+msgstr "Đường cong"
+
+msgid "Linear"
+msgstr "tuyến tính"
+
+msgid "Body"
+msgstr "Thân hình"
+
+msgid "Air"
+msgstr "không khí"
+
+msgid "Blend"
+msgstr "Pha trộn"
+
+msgid "Cab"
+msgstr "taxi"
+
+msgid "Mic"
+msgstr "Micrô"
+
+msgid "1x12 Open"
+msgstr "1x12 Mở"
+
+msgid "1x12 Closed"
+msgstr "1x12 Đã đóng"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 người Anh"
+
+msgid "4x10 Bass"
+msgstr "âm trầm 4x10"
+
+msgid "Dynamic"
+msgstr "năng động"
+
+msgid "Ribbon"
+msgstr "Ruy băng"
+
+msgid "Condenser"
+msgstr "bình ngưng"
+
+msgid "Synth Lead"
+msgstr "Chì tổng hợp"
+
+msgid "Square Bass"
+msgstr "âm trầm vuông"
+
+msgid "Saw Stack"
+msgstr "Cưa xếp"
+
+msgid "Acid Sweep"
+msgstr "Quét axit"
+
+msgid "Thirds"
+msgstr "Phần ba"
+
+msgid "Fifths"
+msgstr "Thứ năm"
+
+msgid "Minor Thirds"
+msgstr "Phần ba nhỏ"
+
+msgid "Lo-Fi Crush"
+msgstr "Lo-Fi Crush"
+
+msgid "Radio Static"
+msgstr "Đài phát thanh tĩnh"
+
+msgid "Synth Fizz"
+msgstr "tổng hợp fizz"
+
+msgid "Bit Solo"
+msgstr "Một mình một chút"
+
+msgid "Talkbox A"
+msgstr "Hộp đàm thoại A"
+
+msgid "Vowel Wah"
+msgstr "nguyên âm wah"
+
+msgid "Robot E"
+msgstr "Robot E"
+
+msgid "Deep O"
+msgstr "sâu O"
+
+msgid "Drone Cloud"
+msgstr "Đám mây không người lái"
+
+msgid "Glass Halo"
+msgstr "Kính hào quang"
+
+msgid "Short Freeze"
+msgstr "Đóng băng ngắn"
+
+msgid "Standard 440"
+msgstr "Tiêu chuẩn 440"
+
+msgid "Mute Off"
+msgstr "Tắt tiếng"
+
+msgid "Flat 432"
+msgstr "Căn hộ 432"
+
+msgid "Stage Tuner"
+msgstr "Bộ chỉnh sân khấu"
+
+msgid "Clean Buffer"
+msgstr "Làm sạch bộ đệm"
+
+msgid "Line Driver"
+msgstr "Trình điều khiển dòng"
+
+msgid "Bright Boost"
+msgstr "Tăng sáng"
+
+msgid "Warm Cable"
+msgstr "Cáp ấm"
+
+msgid "Full On"
+msgstr "Bật đầy đủ"
+
+msgid "Stage Level"
+msgstr "Cấp độ sân khấu"
+
+msgid "Cut Off"
+msgstr "cắt bỏ"
+
+msgid "Steel String"
+msgstr "Dây thép"
+
+msgid "Nylon"
+msgstr "nilon"
+
+msgid "Bright Acoustic"
+msgstr "Âm thanh tươi sáng"
+
+msgid "Warm Acoustic"
+msgstr "Âm thanh ấm áp"
+
+msgid "Warm Bass Drive"
+msgstr "Ổ đĩa trầm ấm áp"
+
+msgid "Growl"
+msgstr "gầm gừ"
+
+msgid "Fuzz Bass"
+msgstr "âm trầm lông tơ"
+
+msgid "Clean Low Boost"
+msgstr "Tăng cường thấp sạch"
+
+msgid "Clean DI"
+msgstr "Làm sạch DI"
+
+msgid "Warm Tube"
+msgstr "Ống ấm"
+
+msgid "Rock Bass"
+msgstr "đá trầm"
+
+msgid "Scoop"
+msgstr "muỗng"
+
+msgid "Tweed Clean"
+msgstr "Tweed sạch"
+
+msgid "Tweed Blues"
+msgstr "nhạc blues vải tuýt"
+
+msgid "Tweed Breakup"
+msgstr "Tweed chia tay"
+
+msgid "Tweed Lead"
+msgstr "Tweed Chì"
+
+msgid "Plexi Crunch"
+msgstr "Plexi Crunch"
+
+msgid "Heavy Crunch"
+msgstr "Crunch nặng"
+
+msgid "Scooped Rock"
+msgstr "đá xẻng"
+
+msgid "Clean Headroom"
+msgstr "Khoảng không sạch sẽ"
+
+msgid "Chime"
+msgstr "chuông"
+
+msgid "Edge Of Breakup"
+msgstr "Bên bờ chia tay"
+
+msgid "Jangly Clean"
+msgstr "Jangly sạch"
+
+msgid "Lead Crunch"
+msgstr "Crunch chì"
+
+msgid "Lead Sustain"
+msgstr "Duy trì chì"
+
+msgid "Lead Scoop"
+msgstr "Muỗng chì"
+
+msgid "Lead Metal"
+msgstr "kim loại chì"
+
+msgid "Modern High Gain"
+msgstr "Độ lợi cao hiện đại"
+
+msgid "Djent Tight"
+msgstr "Djent chặt chẽ"
+
+msgid "Metal Rhythm"
+msgstr "Nhịp điệu kim loại"
+
+msgid "Modern Lead"
+msgstr "Chì hiện đại"
+
+msgid "4x12 Rock"
+msgstr "Đá 4x12"
+
+msgid "1x12 Clean"
+msgstr "1x12 sạch"
+
+msgid "Bass 4x10"
+msgstr "Âm trầm 4x10"
+
+msgid "Ribbon Warm"
+msgstr "Ruy băng ấm áp"
+
+msgid "Amp"
+msgstr "Bộ khuếch đại"
+
+msgid "DCAMP Tweed"
+msgstr "Vải tuýt DCAMP"
+
+msgid "DCAMP Blackface"
+msgstr "Mặt đen DCAMP"
+
+msgid "DCAMP Chime"
+msgstr "Chuông DCAMP"
+
+msgid "DCAMP Plexi"
+msgstr "DCAMP Plexi"
+
+msgid "DCAMP JCM Lead"
+msgstr "Trưởng nhóm DCAMP JCM"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP hiện đại"
+
+msgid "DCAMP Bass"
+msgstr "Âm trầm DCAMP"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 Vải Tweed Mở"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "Mở mặt đen DCAMP 1x12"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 Anh Đã đóng"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "Đồng bạc xanh DCAMP 4x12"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "Âm trầm DCAMP 4x10"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "Đầu amp guitar kiểu Tweed với sự ngắt quãng sớm, giai điệu ấm áp và ổ nhạc blues."
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "Đầu amp guitar sạch sẽ theo phong cách Blackface với khoảng không cao và ánh sáng lấp lánh."
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "Đầu amp guitar chuông kiểu Anh được làm sạch bằng thủy tinh và có tiếng kêu nhẹ."
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "Đầu amp guitar kiểu Plexi của Anh với âm thanh rock cổ điển."
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "Đầu amp guitar phong cách JCM của Anh với âm sắc rock và lead."
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "Đầu khuếch đại guitar cao cấp hiện đại với âm trầm chặt chẽ và âm thanh chính mạnh mẽ."
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "Đầu amp guitar bass với âm thanh rõ ràng, ấm áp và gầm gừ."
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "Tủ đàn guitar kiểu vải tuýt 1x12 mở phía sau có cộng hưởng loa và không gian."
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "Tủ đàn guitar kiểu mặt đen 1x12 có mặt sau mở với phản hồi sáng sủa và rõ ràng."
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "Thùng đàn guitar kiểu Anh 2x12 đóng kín với âm trầm chặt chẽ và giòn."
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "Thùng đàn guitar 4x12 với loa kiểu Greenback cổ điển của Anh."
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "Tủ đàn guitar hiện đại 4x12 với loa kiểu V30 và vẻ ngoài mạnh mẽ."
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "Tủ âm trầm 4x10 có âm trầm sâu và âm cao được kiểm soát."
+
+msgid "Bright Clean"
+msgstr "sáng sạch"
+
+msgid "Pedal Platform"
+msgstr "Nền tảng bàn đạp"
+
+msgid "Chime Clean"
+msgstr "chuông sạch"
+
+msgid "British Invasion"
+msgstr "Cuộc xâm lược của người Anh"
+
+msgid "Top Boost"
+msgstr "Tăng cường hàng đầu"
+
+msgid "Jangly Lead"
+msgstr "Chì Jangly"
+
+msgid "Plexi Clean"
+msgstr "Plexi sạch"
+
+msgid "Plexi Lead"
+msgstr "Chì Plexi"
+
+msgid "JCM Crunch"
+msgstr "JCM Crunch"
+
+msgid "Hard Rock"
+msgstr "Đá cứng"
+
+msgid "JCM Lead"
+msgstr "Trưởng nhóm JCM"
+
+msgid "Thrash Rhythm"
+msgstr "Nhịp điệu đập phá"
+
+msgid "Modern Clean"
+msgstr "Sạch sẽ hiện đại"
+
+msgid "Modern Rhythm"
+msgstr "Nhịp điệu hiện đại"
+
+msgid "Bass Clean"
+msgstr "Âm trầm sạch"
+
+msgid "Bass Warm"
+msgstr "Âm trầm ấm áp"
+
+msgid "Bass Rock"
+msgstr "Đá trầm"
+
+msgid "Bass Growl"
+msgstr "tiếng gầm gừ của âm trầm"
+
+msgid "Dynamic Center"
+msgstr "Trung tâm động"
+
+msgid "Room Blend"
+msgstr "phòng trộn"
+
+msgid "Close Edge"
+msgstr "Đóng cạnh"
+
+msgid "DCAMP Dumble"
+msgstr "DCAMP ngu ngốc"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP Cam"
+
+msgid "DCAMP Mark"
+msgstr "Dấu DCAMP"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP HiWatt"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP Supro"
+
+msgid "DCAMP Bassman"
+msgstr "Bassman DCAMP"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 Nhỏ"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 Mở"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "Âm trầm DCAMP 1x15"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "Âm trầm DCAMP 2x10"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 Anh mở rộng"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 Alnico"
+
+msgid "DCGP Looper"
+msgstr "Bộ lặp DCGP"
+
+msgid "DCS Spectrogram"
+msgstr "Quang phổ DCS"
+
+msgid "DCS Oscilloscope"
+msgstr "Máy hiện sóng DCS"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "Đầu amp guitar êm ái của Boutique có khả năng ngân vang tiếng hát."
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "Đầu amp guitar mờ của Anh."
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "Đầu amp guitar chính phong cách Mesa Mark."
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "Đầu amp guitar lớn và mạnh mẽ của Anh."
+
+msgid "Small vintage American guitar amp head."
+msgstr "Đầu amp guitar cổ điển nhỏ của Mỹ."
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "Đầu ghi-ta và amp bass theo phong cách Tweed Bassman."
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "Tủ đàn guitar mở nhỏ 1x8."
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "Mở tủ đàn guitar 1x10."
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "Tủ bass sâu 1x15."
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "Tủ bass 2x10 mạnh mẽ."
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "Tủ đàn guitar kiểu Anh 2x12 mở phía sau."
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "Tủ đàn guitar loa alnico 4x12."
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "Bàn đạp vòng lặp âm thanh nổi 25 giây có tính năng ghi, phát, ghi âm quá mức và rõ ràng."
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "Máy phân tích phổ cuộn 48 băng tần truyền qua."
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "Máy phân tích dạng sóng dao động truyền qua."
+
+msgid "Dynamic 421"
+msgstr "Động 421"
+
+msgid "Ribbon 121"
+msgstr "Ruy băng 121"
+
+msgid "Built-in"
+msgstr "Tích hợp sẵn"
+
+msgid "External IR"
+msgstr "IR bên ngoài"
+
+msgid "IR Mode"
+msgstr "Chế độ hồng ngoại"
+
+msgid "Load IR..."
+msgstr "Tải IR..."
+
+msgid "Load impulse response"
+msgstr "Đáp ứng xung tải"
+
+msgid "WAV audio"
+msgstr "âm thanh WAV"
+
+msgid "IR loaded"
+msgstr "IR đã tải"
+
+msgid "Could not load IR"
+msgstr "Không thể tải IR"
+
+msgid "Load an external WAV impulse response"
+msgstr "Tải phản hồi xung WAV bên ngoài"
+
+msgid "No external IR loaded"
+msgstr "Không có IR bên ngoài được tải"
+
+msgid "Loop Level"
+msgstr "Cấp độ vòng lặp"
+
+msgid "Dry Level"
+msgstr "Mức độ khô"
+
+msgid "CLEAR"
+msgstr "RÕ RÀNG"
+
+msgid "Loop Ready"
+msgstr "Vòng lặp sẵn sàng"
+
+msgid "Loop Play"
+msgstr "Chơi vòng lặp"
+
+msgid "Overdub"
+msgstr "Hát quá nhiều"
+
+msgid "Loop Only"
+msgstr "Chỉ vòng lặp"
+
+msgid "Music"
+msgstr "Âm nhạc"
+
+msgid "Vocal"
+msgstr "Giọng hát"
+
+msgid "Dumble Clean"
+msgstr "Dumble sạch sẽ"
+
+msgid "Dumble Lead"
+msgstr "chì ngu ngốc"
+
+msgid "Orange Crunch"
+msgstr "Cam giòn"
+
+msgid "Orange Fuzz"
+msgstr "lông tơ màu cam"
+
+msgid "Mark Clean"
+msgstr "Đánh dấu sạch"
+
+msgid "Mark Lead"
+msgstr "Đánh dấu chì"
+
+msgid "HiWatt Clean"
+msgstr "HiWatt sạch"
+
+msgid "HiWatt Punch"
+msgstr "Cú đấm HiWatt"
+
+msgid "Supro Clean"
+msgstr "Siêu sạch"
+
+msgid "Supro Drive"
+msgstr "Ổ đĩa siêu tốc"
+
+msgid "Bassman Clean"
+msgstr "Bassman sạch"
+
+msgid "Bassman Drive"
+msgstr "Ổ Bassman"
+
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgid "Karaoke / Vocal"
+msgstr "Karaoke / Hát"
+
+msgid "Acoustic / Warm"
+msgstr "Âm thanh / Ấm áp"
+
+msgid "Loudness / Master"
+msgstr "Độ ồn/Sư phụ"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "Cân bằng đồng đều trên tất cả các dải nhạc cụ và trống."
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "Nâng cao các nhóm giai điệu và giọng hát, điều khiển âm trầm và trống."
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "Làm dịu những âm cao gay gắt và thêm tông màu ấm áp, rộng rãi."
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "Sự kết hợp đậm đặc hơn với tính năng nén tổng thể và bộ giới hạn âm lượng."
+
+msgid "Auto Mix…"
+msgstr "Tự động trộn…"
+
+msgid "Auto Mix"
+msgstr "Tự động trộn"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "Phân tích SoundFont hoạt động và tự động cân bằng máy trộn."
+
+msgid "Analyze SoundFont"
+msgstr "Phân tích SoundFont"
+
+msgid "Analyzing SoundFont…"
+msgstr "Đang phân tích SoundFont…"
+
+msgid "Analyzed"
+msgstr "Đã phân tích"
+
+msgid "Vol"
+msgstr "Âm lượng"
+
+msgid "Comp"
+msgstr "Comp"
+
+msgid "Inserts"
+msgstr "Phụ trang"
+
+msgid "Apply Auto Mix?"
+msgstr "Áp dụng Tự động trộn?"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "Auto Mix sẽ thay đổi cài đặt máy trộn hiện tại. Các hiệu ứng chèn hiện có trên dải SoundFont và bản gốc có thể bị xóa và thay thế bằng các hiệu ứng gốc được đề xuất hoặc bỏ qua và giữ nguyên."
+
+msgid "Clear insert slots & auto-insert"
+msgstr "Xóa khe chèn và tự động chèn"
+
+msgid "Skip insert slots"
+msgstr "Bỏ qua các khe chèn"
+
+msgid "Auto Mix applied."
+msgstr "Tự động trộn được áp dụng."
+
+msgid "No SoundFont is loaded."
+msgstr "Không có SoundFont nào được tải."
+
+msgid "Analysis stopped unexpectedly."
+msgstr "Phân tích dừng đột ngột."
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFont đã thay đổi. Phân tích lại."
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "Chọn một chế độ, sau đó phân tích SoundFont đang hoạt động."
+
+msgid "{} strips"
+msgstr "{} dải"
+
+msgid "Strip"
+msgstr "dải"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "Thay thế các phần chèn hiện có bằng các hiệu ứng gốc được đề xuất."
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "Giữ lại các phần chèn hiện có và chỉ áp dụng âm lượng, EQ và nén."
+
+msgid "Slideshow"
+msgstr "Trình chiếu"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "Màu sắc, hình ảnh hoặc slideshow đằng sau lời bài hát."
+
+msgid "Slideshow images"
+msgstr "Hình ảnh trình chiếu"
+
+msgid "Add images…"
+msgstr "Thêm hình ảnh…"
+
+msgid "No images added yet."
+msgstr "Chưa có hình ảnh nào được thêm vào."
+
+msgid "missing"
+msgstr "mất tích"
+
+msgid "Move up"
+msgstr "Di chuyển lên"
+
+msgid "Move down"
+msgstr "Di chuyển xuống"
+
+msgid "Shuffle"
+msgstr "Trộn bài"
+
+msgid "Crossfade"
+msgstr "Crossfade"
+
+msgid "Crossfade time"
+msgstr "Thời gian giao nhau"
+
+msgid "Current"
+msgstr "hiện tại"
+
+msgid "Add slideshow images"
+msgstr "Thêm hình ảnh trình chiếu"
+
+msgid "Add slideshow folder"
+msgstr "Thêm thư mục trình chiếu"
+
+msgid "Images"
+msgstr "Hình ảnh"
+
+msgid "No supported images were found in that folder."
+msgstr "Không tìm thấy hình ảnh được hỗ trợ trong thư mục đó."
+
+msgid "Could not load the slideshow image: {}"
+msgstr "Không thể tải hình ảnh trình chiếu: {}"
+
+msgid "The slideshow image loader stopped."
+msgstr "Trình tải hình ảnh trình chiếu đã dừng."
+
+msgid "No slideshow images were found."
+msgstr "Không tìm thấy hình ảnh trình chiếu nào."
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "Màu sắc, hình ảnh, slideshow hoặc video đằng sau lời bài hát."
+
+msgid "Background video"
+msgstr "Video nền"
+
+msgid "Choose video…"
+msgstr "Chọn video…"
+
+msgid "No video selected"
+msgstr "Không có video nào được chọn"
+
+msgid "Loop"
+msgstr "Vòng lặp"
+
+msgid "Choose background video"
+msgstr "Chọn video nền"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "Không thể khởi động FFmpeg: {}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg không cung cấp luồng đầu ra."
+
+msgid "Could not decode the video file."
+msgstr "Không thể giải mã tập tin video."
+
+msgid "Video playback stopped: {}"
+msgstr "Đã dừng phát lại video: {}"
+
+msgid "The selected file has no video stream."
+msgstr "Tệp đã chọn không có luồng video."
+
+msgid "Could not read the video resolution."
+msgstr "Không thể đọc độ phân giải video."
+
+msgid "Video aspect ratio"
+msgstr "Tỷ lệ khung hình video"
+
+msgid "Auto (Cover)"
+msgstr "Tự động (Bìa)"
+
+msgid "Fit / Original"
+msgstr "Phù hợp / Nguyên bản"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "Căng ra"
+
+msgid "MP4 Metadata Editor"
+msgstr "Trình chỉnh sửa siêu dữ liệu MP4"
+
+msgid "BPM must be a number"
+msgstr "BPM phải là một số"
+
+msgid "Year must be a number"
+msgstr "Năm phải là một số"
+
+msgid "MP4 video/audio"
+msgstr "Video/âm thanh MP4"
+
+msgid "Open an MP4 file first"
+msgstr "Trước tiên hãy mở tệp MP4"
+
+msgid "Metadata saved"
+msgstr "Đã lưu siêu dữ liệu"
+
+msgid "Preview channel mode"
+msgstr "Xem trước chế độ kênh"
+
+msgid "Video preview"
+msgstr "Xem trước video"
+
+msgid "Audio-only file"
+msgstr "Tệp chỉ có âm thanh"
+
+msgid "Video metadata"
+msgstr "Siêu dữ liệu video"
+
+msgid "(same as KMID and MP3)"
+msgstr "(giống như KMID và MP3)"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "Mở tệp MP4 để chỉnh sửa siêu dữ liệu của nó."
+
+msgid "Audio mode"
+msgstr "Chế độ âm thanh"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "{} bản âm thanh, {} bản video · không có lời bài hát"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "{} (các) bản âm thanh · chỉ có âm thanh · không có lời bài hát"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4 · {} BPM · {} dòng"
+
+msgid "MP4 Video"
+msgstr "Video MP4"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "Âm thanh nổi (LR)"
+
+msgid "Dual mono - vocal left"
+msgstr "Đơn âm kép - vocal trái"
+
+msgid "Dual mono - vocal right"
+msgstr "Đơn âm kép - giọng hát phải"
+
+msgid "Video on both screens"
+msgstr "Video trên cả hai màn hình"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Humanize"
+msgstr "nhân hóa"
+
+msgid "Drum note humanize"
+msgstr "Tiếng trống mang tính nhân văn"
+
+msgid "Drum Humanize"
+msgstr "Trống nhân hóa"
+
+msgid "Enable Humanize"
+msgstr "Kích hoạt nhân hóa"
+
+msgid "Adjust drum note weight and timing."
+msgstr "Điều chỉnh trọng lượng và thời gian của nốt trống."
+
+msgid "Drums"
+msgstr "Trống"
+
+msgid "Percussion"
+msgstr "Bộ gõ"
+
+msgid "Weight"
+msgstr "cân nặng"
+
+msgid "Timing"
+msgstr "Thời gian"
+
+msgid "Locks"
+msgstr "Ổ khóa"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "Khóa Cowbell (lưu ý 56)"
+
+msgid "Lock first-bar kick"
+msgstr "Khóa cú đá thanh đầu tiên"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "Chỉ áp dụng cho các nốt trống trong khi phát lại. Các tập tin bài hát không được sửa đổi."
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "Tất cả các fader, pan, định tuyến, hiệu ứng và plug-in sẽ được đặt lại về mặc định. Điều này không thể hoàn tác được."
+
+msgid "Bus Group"
+msgstr "Nhóm xe buýt"
+
+msgid "Stereo Rear"
+msgstr "Âm thanh nổi phía sau"
+
+msgid "Mono Rear Left"
+msgstr "Mono phía sau bên trái"
+
+msgid "Mono Rear Right"
+msgstr "Mono phía sau bên phải"
+
+msgid "Stereo Center/Sub"
+msgstr "Trung tâm âm thanh nổi/Sub"
+
+msgid "Mono Center"
+msgstr "Trung tâm đơn sắc"
+
+msgid "Mono Subwoofer"
+msgstr "Loa siêu trầm đơn âm"
+
+msgid "Stereo Side"
+msgstr "Bên âm thanh nổi"
+
+msgid "Mono Side Left"
+msgstr "Đơn bên trái"
+
+msgid "Mono Side Right"
+msgstr "Mono bên phải"
+
+msgid "Channel presets"
+msgstr "Cài đặt trước kênh"
+
+msgid "Built-in presets"
+msgstr "Cài đặt trước tích hợp"
+
+msgid "My presets"
+msgstr "Cài đặt trước của tôi"
+
+msgid "No saved presets"
+msgstr "Không có cài đặt trước nào được lưu"
+
+msgid "Import preset…"
+msgstr "Nhập giá trị đặt trước…"
+
+msgid "Export current preset…"
+msgstr "Xuất giá trị đặt trước hiện tại…"
+
+msgid "Delete preset"
+msgstr "Xóa giá trị đặt trước"
+
+msgid "Preset: Neutral"
+msgstr "Đặt trước: Trung tính"
+
+msgid "Preset: Warm"
+msgstr "Đặt trước: Ấm áp"
+
+msgid "Preset: Bright"
+msgstr "Cài sẵn: Sáng"
+
+msgid "Preset: Soft"
+msgstr "Đặt trước: Mềm"
+
+msgid "Preset: Punchy"
+msgstr "Đặt trước: Punchy"
+
+msgid "Preset: Wide"
+msgstr "Đặt trước: Rộng"
+
+msgid "Preset: Live"
+msgstr "Đặt trước: Trực tiếp"
+
+msgid "Preset: Clear"
+msgstr "Đặt trước: Xóa"
+
+msgid "Channel preset applied"
+msgstr "Đã áp dụng giá trị đặt trước kênh"
+
+msgid "Preset not found"
+msgstr "Không tìm thấy giá trị đặt trước"
+
+msgid "Import channel preset"
+msgstr "Nhập kênh đặt trước"
+
+msgid "Channel preset file"
+msgstr "Tệp đặt trước kênh"
+
+msgid "Channel preset imported"
+msgstr "Đã nhập kênh đặt trước"
+
+msgid "Could not import preset"
+msgstr "Không thể nhập giá trị đặt trước"
+
+msgid "Export channel preset"
+msgstr "Xuất kênh đặt trước"
+
+msgid "Channel preset exported"
+msgstr "Đã xuất kênh đặt trước"
+
+msgid "Could not export preset"
+msgstr "Không thể xuất giá trị đặt trước"
+
+msgid "Preset deleted"
+msgstr "Đã xóa cài đặt trước"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "Kiểm tra siêu dữ liệu lời bài hát KMID và thông tin chung về tệp MIDI, MP3 và MP4."
+
+msgid "No file selected"
+msgstr "Không có tập tin nào được chọn"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr "Mở tệp .mid, .midi, .kmid, .mp3 hoặc .mp4 để kiểm tra siêu dữ liệu của nó."
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI/KMID/MP3/MP4"
+
+msgid "MP3 metadata"
+msgstr "Siêu dữ liệu MP3"
+
+msgid "MP4 metadata"
+msgstr "Siêu dữ liệu MP4"
+
+msgid "Audio tracks"
+msgstr "Bản âm thanh"
+
+msgid "Video tracks"
+msgstr "Bản nhạc video"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "Không tìm thấy tải trọng KMID LyrHdr trong tệp MP3 này. Siêu dữ liệu MP3 chung được hiển thị bên dưới."
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "Các tệp MP4 chỉ mang siêu dữ liệu; không có tải trọng lời bài hát KMID LyrHdr nào được nhúng. Siêu dữ liệu MP4 chung được hiển thị bên dưới."
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "Gói Karaoke Midi"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "Đóng gói các bài hát karaoke dựa trên MIDI vào một kho lưu trữ .mkp."
+
+msgid "Songs to pack"
+msgstr "Bài hát cần đóng gói"
+
+msgid "Choose folder…"
+msgstr "Chọn thư mục…"
+
+msgid "{} selected / {} song(s)"
+msgstr "{} đã chọn / {} bài hát"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "Chọn thư mục bài hát hoặc thêm tập tin. Hỗ trợ: NCN, KMID, MIDI, KAR, MKC, CBK, MKG và GTMID."
+
+msgid "Karaoke songs"
+msgstr "Bài hát karaoke"
+
+msgid "Pack .mkp"
+msgstr "Gói .mkp"
+
+msgid "Packing…"
+msgstr "Đóng gói…"
+
+msgid "Scanning…"
+msgstr "Đang quét…"
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "Đã quét {} bài hát (đã thêm {})"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "Đã viết {} ({} bài hát, {} byte)"
+
+msgid "Open MKP pack"
+msgstr "Mở gói MKP"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr "Mở gói .mkp để xem các bài hát của nó."
+
+msgid "Loading MKP pack…"
+msgstr "Đang tải gói MKP…"
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "Tải MKP dừng đột ngột"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "đèn DMX"
+
+msgid "Fixture"
+msgstr "lịch thi đấu"
+
+msgid "Moving head"
+msgstr "Đầu di chuyển"
+
+msgid "Par can"
+msgstr "Par lon"
+
+msgid "Color mode"
+msgstr "Chế độ màu"
+
+msgid "Single color"
+msgstr "Màu đơn"
+
+msgid "Per bar"
+msgstr "Mỗi thanh"
+
+msgid "Gradient"
+msgstr "Độ dốc"
+
+msgid "Primary color"
+msgstr "Màu cơ bản"
+
+msgid "Secondary color"
+msgstr "Màu thứ cấp"
+
+msgid "Brightness step"
+msgstr "Bước sáng"
+
+msgid "Brightness"
+msgstr "Độ sáng"
+
+msgid "Base glow"
+msgstr "Ánh sáng cơ bản"
+
+msgid "Song response"
+msgstr "Phản hồi bài hát"
+
+msgid "Fade"
+msgstr "Phai dần"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "Màu sắc, hình ảnh, slideshow, video, đèn DMX hoặc bộ trống đằng sau lời bài hát."
+
+msgid "Drum Kit"
+msgstr "Bộ trống"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "Bộ trống theo nốt trống của bài hát. Chưa có cài đặt nào cho chế độ này."
+
+msgid "Bass visualizer"
+msgstr "Trình hiển thị âm trầm"
+
+msgid "BASS [{}]"
+msgstr "BASS [{}]"
+
+msgid "Rhythms"
+msgstr "Nhịp điệu"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "Chọn nhịp trống cho bài hát hoặc vòng lặp độc lập."
+
+msgid "Active rhythm"
+msgstr "Nhịp điệu tích cực"
+
+msgid "Own drums"
+msgstr "Trống riêng"
+
+msgid "Locked to song BPM"
+msgstr "Đã khóa bài hát BPM"
+
+msgid "Follows the loaded song's tempo."
+msgstr "Theo nhịp độ của bài hát đã tải."
+
+msgid "Follows the song tempo: {}"
+msgstr "Theo nhịp độ bài hát: {}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "Nhịp độ trống độc lập (khi không có bài hát nào được phát)."
+
+msgid "Rhythm list"
+msgstr "Danh sách nhịp điệu"
+
+msgid "No rhythms found"
+msgstr "Không tìm thấy nhịp điệu"
+
+msgid "Rhythms folder: {}"
+msgstr "Thư mục nhịp điệu: {}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1: trống riêng/tắt F2: Điền vào F3: đóng"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Could not load rhythm: {}"
+msgstr "Không thể tải nhịp điệu: {}"
+
+msgid "RHYTHM [{}]"
+msgstr "NHIỆT ĐỘ [{}]"
+
+msgid "FILL IN"
+msgstr "ĐIỀN VÀO"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "Không thể sử dụng nhịp điệu với các bài hát MP3/MP4"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "Nhịp điệu cần một bài hát 4/4"
+
+msgid "Lock BPM"
+msgstr "Khóa BPM"
+
+msgid "BPM is locked to this value."
+msgstr "BPM bị khóa ở giá trị này."
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓: chọn Enter: sử dụng F1: trống riêng / tắt F2: Điền vào F3: đóng"
+
+msgid "Shortcuts…"
+msgstr "Phím tắt…"
+
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+msgid "What each key does in the player."
+msgstr "Mỗi phím làm gì trong trình phát."
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "Các trường văn bản giữ phím tắt Ctrl/Alt; F1–F9 vẫn hoạt động khi gõ."
+
+msgid "Playback"
+msgstr "Phát lại"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "Phát / tạm dừng (bắt đầu mục danh sách phát khi không có gì được tải)"
+
+msgid "Stop and clear the current song"
+msgstr "Dừng và xóa bài hát hiện tại"
+
+msgid "Previous bar / next bar"
+msgstr "Thanh trước/thanh tiếp theo"
+
+msgid "Reset the MIDI device"
+msgstr "Đặt lại thiết bị MIDI"
+
+msgid "Mouse wheel"
+msgstr "Con lăn chuột"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "Âm lượng chính (ngoại trừ trên danh sách phát hoặc cửa sổ bật lên)"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "Quay lại tiếng trống của chính bài hát và tắt chế độ Nhịp điệu"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "Phát nhịp Fill In theo thời gian của nhịp hiện tại"
+
+msgid "Open or close the Rhythms window"
+msgstr "Mở hoặc đóng cửa sổ Nhịp điệu"
+
+msgid "Search and playlist"
+msgstr "Tìm kiếm và danh sách phát"
+
+msgid "Open song search"
+msgstr "Mở tìm kiếm bài hát"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "Hiển thị danh sách phát, sau đó di chuyển lựa chọn"
+
+msgid "Play the highlighted playlist entry"
+msgstr "Phát mục danh sách phát được đánh dấu"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "Xóa mục nhập danh sách phát được đánh dấu hoặc đang phát"
+
+msgid "Browse song search results"
+msgstr "Duyệt kết quả tìm kiếm bài hát"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "Phát kết quả tìm kiếm được đánh dấu (thêm vào danh sách phát trong khi phát)"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "Thay đổi trường tìm kiếm: Tất cả/Tệp/Tiêu đề/Nghệ sĩ"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "Đóng tìm kiếm hoặc mở menu, loại bỏ thẻ bài hát, đóng danh sách phát"
+
+msgid "Key and tempo"
+msgstr "Phím và nhịp độ"
+
+msgid "Transpose down / up one semitone"
+msgstr "Chuyển dịch xuống/lên một nửa cung"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "Giảm / tăng BPM thêm 1 (20–200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "Tắt tiếng/bật tiếng đoạn giai điệu (kênh MIDI 9)"
+
+msgid "View and panels"
+msgstr "Xem và bảng điều khiển"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "Hiển thị/ẩn Bộ điều khiển MIDI"
+
+msgid "Show / hide the chord display"
+msgstr "Hiện/ẩn hiển thị hợp âm"
+
+msgid "Show / hide the transport bar"
+msgstr "Hiển thị/ẩn thanh vận chuyển"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "Hiện/ẩn thanh trên cùng (bài hát sử dụng thẻ thông tin khi ẩn)"
+
+msgid "Turn the metronome on / off"
+msgstr "Bật/tắt máy đếm nhịp"
+
+msgid "Toggle playlist repeat"
+msgstr "Chuyển đổi lặp lại danh sách phát"
+
+msgid "Show / hide the bass visualizer"
+msgstr "Hiển thị / ẩn trình hiển thị âm trầm"
+
+msgid "Smaller / larger lyric text"
+msgstr "Văn bản lời bài hát nhỏ hơn / lớn hơn"
+
+msgid "Zoom the interface out / in"
+msgstr "Thu nhỏ giao diện ra/vào"
+
+msgid "Reset interface zoom to 100%"
+msgstr "Đặt lại thu phóng giao diện về 100%"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "Hiển thị thẻ bài hát khi thanh trên cùng bị ẩn hoặc thông tin bài hát bị tắt"
+
+msgid "Files"
+msgstr "Tập tin"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "Mở tệp bài hát hoặc nhập danh sách phát JSON"
+
+msgid "Low-poly cube"
+msgstr "Khối low-poly"
+
+msgid "Flat-shaded icosahedron"
+msgstr "khối hai mươi mặt phẳng có bóng mờ"
+
+msgid "Low-poly terrain flyover"
+msgstr "Cầu vượt địa hình low-poly"
+
+msgid "Textured low-poly village"
+msgstr "Ngôi làng có kết cấu low-poly"
+
+msgid "Triangle stress test"
+msgstr "Kiểm tra căng thẳng tam giác"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "Khối kết cấu nhỏ, lưới sàn và camera phối cảnh."
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "20 mặt bóng phẳng với ánh sáng định hướng."
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "Địa hình trường cao với máy ảnh có độ phân giải thấp quay quanh."
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "Mặt đất, ba ngôi nhà nhỏ có kết cấu và một thùng gỗ."
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "128 khối low-poly quay tròn (1.536 hình tam giác) để thử nghiệm FPS."
+
+msgid "3D test mode"
+msgstr "Chế độ kiểm tra 3D"
+
+msgid "No 3D tests match"
+msgstr "Không có bài kiểm tra 3D nào phù hợp"
+
+msgid "3D TEST MODE"
+msgstr "CHẾ ĐỘ KIỂM TRA 3D"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "TRI {} · TEX {} · {} FPS ({} ms) · Esc để thoát"
+
+msgid "Windmill valley"
+msgstr "Thung lũng cối xay gió"
+
+msgid "Low-poly night city"
+msgstr "Thành phố đêm low-poly"
+
+msgid "Floating island campfire"
+msgstr "Đốt lửa trại đảo nổi"
+
+msgid "Alpha-cutout forest"
+msgstr "Rừng Alpha-cutout"
+
+msgid "2,000-triangle asteroid field"
+msgstr "Trường tiểu hành tinh 2.000 hình tam giác"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "Cối xay gió quay, nước hoạt hình và cây cắt cành có sương mù nhẹ."
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "Đường chân trời tối với cửa sổ phát xạ, biển báo và sương mù từ xa."
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "Đảo bồng bềnh, cây cối bị cắt bỏ và tia lửa phụ gia."
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "Biển quảng cáo dạng cây cắt dày đặc để kiểm tra alpha và vẽ nhiều."
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "99 viên đá có độ poly thấp quay tròn gần ngân sách 2.000 tam giác."
+
+msgid "Song pre-set"
+msgstr "Bài hát cài sẵn"
+
+msgid "Start bar"
+msgstr "Thanh bắt đầu"
+
+msgid "End bar"
+msgstr "Thanh cuối"
+
+msgid "End"
+msgstr "Kết thúc"
+
+msgid "Applied when the song starts"
+msgstr "Áp dụng khi bài hát bắt đầu"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "Mở/đóng hộp cài sẵn bài hát (phím, BPM, thanh bắt đầu và kết thúc)"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓ chọn · ←→ điều chỉnh"
+
+msgid "Material & shading lab"
+msgstr "Phòng thí nghiệm vật liệu & tạo bóng"
+
+msgid "Blend, cutout & fog order"
+msgstr "Thứ tự pha trộn, cắt bỏ và tạo sương mù"
+
+msgid "Transform hierarchy arm"
+msgstr "Chuyển đổi nhánh phân cấp"
+
+msgid "Near-plane clip corridor"
+msgstr "Hành lang kẹp gần mặt phẳng"
+
+msgid "Geometry edge-case torture"
+msgstr "Tra tấn trường hợp cạnh hình học"
+
+msgid "UV & precision stress"
+msgstr "Ứng suất UV & độ chính xác"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "Vật liệu sáng, không sáng, có kết cấu, nhuốm màu và hai mặt có sương mù."
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "Các tấm kính trong suốt được xếp lớp, cây cắt bỏ, ánh sáng bổ sung và sương mù."
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "Cánh tay có khớp nối, quy mô không đồng nhất và các vệ tinh quay quanh."
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "Bay qua một đường hầm có hình tam giác lớn cắt ngang mặt phẳng gần."
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "Các tam giác suy biến, nhỏ, lớn, ngoài màn hình và đồng phẳng."
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "Ốp lát UV âm/lớn, họa tiết 16–64 px, đường dốc alpha và giới hạn sương mù."
+
+msgid "Theme colours…"
+msgstr "Màu sắc chủ đề…"
+
+msgid "Theme colours"
+msgstr "Màu sắc chủ đề"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "Chọn một cài đặt trước hoặc điều chỉnh bảng giao diện. Màu nền, lời bài hát và karaoke nằm trong Cài đặt → Màu sắc."
+
+msgid "Reset to default"
+msgstr "Đặt lại về mặc định"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "Chưa có cài đặt trước nào được lưu. Điều chỉnh chủ đề bên dưới và lưu nó ở đây."
+
+msgid "Theme values"
+msgstr "Giá trị chủ đề"
+
+msgid "Corner radius"
+msgstr "Bán kính góc"
+
+msgid "Panel opacity"
+msgstr "Độ mờ của bảng điều khiển"
+
+msgid "Active theme: {}"
+msgstr "Chủ đề đang hoạt động: {}"
+
+msgid "Interface colours"
+msgstr "Màu sắc giao diện"
+
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgid "Card"
+msgstr "Thẻ"
+
+msgid "Control"
+msgstr "Kiểm soát"
+
+msgid "Control hover"
+msgstr "Điều khiển di chuột"
+
+msgid "Border"
+msgstr "Biên giới"
+
+msgid "Strong border"
+msgstr "Biên giới mạnh mẽ"
+
+msgid "Muted text"
+msgstr "văn bản bị tắt tiếng"
+
+msgid "Accent"
+msgstr "Giọng"
+
+msgid "Accent soft"
+msgstr "Giọng nhẹ nhàng"
+
+msgid "Accent ink"
+msgstr "Mực nhấn"
+
+msgid "Info blue"
+msgstr "Thông tin màu xanh"
+
+msgid "Table header"
+msgstr "Tiêu đề bảng"
+
+msgid "Alternate row"
+msgstr "Hàng thay thế"
+
+msgid "Selected"
+msgstr "Đã chọn"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "Các thay đổi được áp dụng ngay lập tức và được lưu tự động."
+
+msgid "Default theme restored"
+msgstr "Đã khôi phục chủ đề mặc định"
+
+msgid "Enter a preset name"
+msgstr "Nhập tên đặt trước"
+
+msgid "Preset limit reached (30)."
+msgstr "Đã đạt đến giới hạn đặt trước (30)."
+
+msgid "Saved preset {}"
+msgstr "Giá trị đặt trước đã lưu {}"
+
+msgid "Light"
+msgstr "Ánh sáng"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab Bản trình diễn công nghệ"
+
+msgid "3D demo mode"
+msgstr "Chế độ trình diễn 3D"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "Vòng lặp nông thôn của người thứ ba: rừng núi, làng, sông và thác."
+
+msgid "No 3D demo matches"
+msgstr "Không có bản demo 3D nào phù hợp"
+
+msgid "3D DEMO MODE"
+msgstr "CHẾ ĐỘ DEMO 3D"
+
+msgid "Mountain forest"
+msgstr "Rừng núi"
+
+msgid "Village"
+msgstr "làng"
+
+msgid "River & waterfall"
+msgstr "Sông & thác nước"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "Hiển thị congas, bongos, timbales, chuông thanh và tambourine ở bên phải bộ trống."
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "Chũm chọe Thái (Chab / Ching)"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "Trưng bày chũm chọe chab và ching tiếng Thái trên một chiếc bàn thấp ở bên trái bộ trống."
+
+msgid "VSTi instrument page"
+msgstr "Trang công cụ VSTi"
+
+msgid "VSTi instruments…"
+msgstr "dụng cụ VSTi…"
+
+msgid "VSTi slots"
+msgstr "Khe cắm VSTi"
+
+msgid "Open instrument / load VSTi"
+msgstr "Mở dụng cụ/tải VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "Bấm vào Chèn / Gửi"
+
+msgid "This module has no instrument plug-ins."
+msgstr "Mô-đun này không có plug-in công cụ."
+
+msgid "Load"
+msgstr "Tải"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "Định tuyến kênh MIDI, nhóm hoặc nhóm trống tới VSTi trong Split MIDI để nghe."
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "Hiển thị tệp VST2 (chúng có thể là hiệu ứng)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 không thể báo cáo liệu DLL có phải là công cụ hay không nếu không tải nó"
+
+msgid "VSTi Instruments"
+msgstr "Dụng cụ VSTi"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "Tải, thay thế, chỉnh sửa hoặc tháo 16 khe dụng cụ VSTi."
+
+msgid "Luk Thung"
+msgstr "Lục Thung"
+
+msgid "Luk Krung"
+msgstr "Lục Kung"
+
+msgid "Puea Cheewit"
+msgstr "Puea Cheewit"
+
+msgid "60's"
+msgstr "thập niên 60"
+
+msgid "International"
+msgstr "Quốc tế"
+
+msgid "Rock"
+msgstr "đá"
+
+msgid "Remix"
+msgstr "phối lại"
+
+msgid "Lam Sing"
+msgstr "Lâm Sinh"
+
+msgid "Jazz"
+msgstr "nhạc jazz"
+
+msgid "Thai Music"
+msgstr "Nhạc Thái"
+
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "Nhiều cài đặt SoundFont…"
+
+msgid "Change main SoundFont"
+msgstr "Thay đổi SoundFont chính"
+
+msgid "Add SoundFonts"
+msgstr "Thêm SoundFonts"
+
+msgid "Main"
+msgstr "Chính"
+
+msgid "Missing file"
+msgstr "Thiếu tập tin"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Instrument groups"
+msgstr "Nhóm nhạc cụ"
+
+msgid "Drum groups"
+msgstr "Nhóm trống"
+
+msgid "Instrument Group"
+msgstr "Nhóm nhạc cụ"
+
+msgid "Drum Channel"
+msgstr "Kênh trống"
+
+msgid "Edit preset"
+msgstr "Chỉnh sửa giá trị đặt trước"
+
+msgid "Playing"
+msgstr "Đang phát"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Audio Output"
+msgstr "Đầu ra âm thanh"
+
+msgid "Stereo Front"
+msgstr "Mặt trước âm thanh nổi"
+
+msgid "Mono Front Left"
+msgstr "Mono phía trước bên trái"
+
+msgid "Mono Front Right"
+msgstr "Mono phía trước bên phải"
+
+msgid "{} output channels"
+msgstr "{} kênh đầu ra"
+
+msgid "No free LINE outputs on this device"
+msgstr "Không có đầu ra LINE miễn phí trên thiết bị này"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "Định tuyến đầu ra cần {} kênh nhưng thiết bị chỉ cung cấp {}"
+
+msgid "Master uses Line 1+2"
+msgstr "Master sử dụng Dòng 1+2"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "Không thể mở được một số thiết bị đầu ra: {}"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Shipped with the player"
+msgstr "Vận chuyển cùng với người chơi"
+
+msgid "Image"
+msgstr "Hình ảnh"
+
+msgid "Background image"
+msgstr "Hình nền"
+
+msgid "Choose image…"
+msgstr "Chọn hình ảnh…"
+
+msgid "No image selected"
+msgstr "Không có hình ảnh nào được chọn"
+
+msgid "Could not load the background image: {}"
+msgstr "Không thể tải hình nền: {}"
+
+msgid "Hide transport bar"
+msgstr "Ẩn thanh vận chuyển"
+
+msgid "Show transport bar"
+msgstr "Hiển thị thanh vận chuyển"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab chỉ là trình phát MIDI, dành cho nội dung MIDI do bạn tự tạo hoặc có quyền sử dụng.\n\nChúng tôi không hỗ trợ hoặc chấp nhận bất kỳ việc sử dụng cơ sở mã này nào để đọc, chuyển đổi, phát, sao chép hoặc hỗ trợ các định dạng karaoke thương mại bị luật pháp bảo vệ hoặc hạn chế sao chép, chẳng hạn như EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) và SMK & SMKL & SMD (Sonic Karaoke) hoặc bất kỳ chương trình nào giải mã hoặc bỏ qua việc bảo vệ tệp để phát, chuyển đổi, sao chép hoặc phân phối thư viện bài hát mà không có sự cho phép của chủ sở hữu bản quyền.\n\nCác vấn đề và yêu cầu kéo yêu cầu hỗ trợ như vậy sẽ bị từ chối ngay lập tức. Bất kỳ ai sử dụng hoặc sửa đổi phần mềm này cho những mục đích đó đều phải chịu trách nhiệm hoàn toàn về hành động của mình; các nhà phát triển và người đóng góp không chịu trách nhiệm pháp lý.\n\nPhần mềm này được cung cấp \"nguyên trạng\", không có bảo hành, như đã nêu trong Giấy phép MIT. Thông báo này không phải là tư vấn pháp lý; vui lòng kiểm tra luật pháp ở nước bạn."
+
+msgid "Checking files…"
+msgstr "Đang kiểm tra tệp…"
+
+msgid "Compacting…"
+msgstr "Đang nén…"
+
+msgid "Split MIDI"
+msgstr "Tách MIDI"
+
+msgid "Use a closed hi-hat (42) for every beat"
+msgstr "Dùng hi-hat kín (42) cho mỗi nhịp"
+
+msgid "Change Key"
+msgstr "Thay đổi khóa"
+
+msgid "MIDI Reset System"
+msgstr "Hệ thống đặt lại MIDI"
+
+msgid "MIDI RESET"
+msgstr "ĐẶT LẠI MIDI"
+
+msgid "MIDI Channel"
+msgstr "Kênh MIDI"
+
+msgid "MIDI Output"
+msgstr "Đầu ra MIDI"
+
+msgid "Default Port"
+msgstr "Cổng mặc định"
+
+msgid "Reset to defaults"
+msgstr "Đặt lại về mặc định"
+
+msgid "Default Port: {}"
+msgstr "Cổng mặc định: {}"
+
+msgid "Click or drag to select channels"
+msgstr "Nhấp hoặc kéo để chọn kênh"
+
+msgid "Right-click to set MIDI Output"
+msgstr "Nhấp chuột phải để đặt Đầu ra MIDI"
+
+msgid "No MIDI outputs"
+msgstr "Không có đầu ra MIDI"
+
+msgid "Refresh MIDI outputs"
+msgstr "Làm mới đầu ra MIDI"
+
+msgid "Could not open MIDI output: {}"
+msgstr "Không thể mở đầu ra MIDI: {}"
+
+msgid "Drum"
+msgstr "trống"
+
+msgid "Kick"
+msgstr "đá"
+
+msgid "Snare"
+msgstr "bẫy"
+
+msgid "Tom"
+msgstr "tom"
+
+msgid "Hi-hat"
+msgstr "Hi-hat"
+
+msgid "Cowbell"
+msgstr "chuông bò"
+
+msgid "Cymbal"
+msgstr "chũm chọe"
+
+msgid "Hand Percussion"
+msgstr "Bộ gõ tay"
+
+msgid "Misc Percussion"
+msgstr "Bộ gõ khác"
+
+msgid "Velocity"
+msgstr "vận tốc"
+
+msgid "Piano"
+msgstr "Đàn piano"
+
+msgid "Chromatic Percussion"
+msgstr "Bộ gõ màu sắc"
+
+msgid "Organ"
+msgstr "đàn organ"
+
+msgid "Acoustic Guitar"
+msgstr "đàn guitar acoustic"
+
+msgid "Clean Guitar"
+msgstr "Guitar sạch"
+
+msgid "Jazz Guitar"
+msgstr "đàn guitar jazz"
+
+msgid "Overdrive Guitar"
+msgstr "Guitar tăng tốc"
+
+msgid "Distortion Guitar"
+msgstr "Guitar biến dạng"
+
+msgid "Strings"
+msgstr "Dây"
+
+msgid "Synth Pad"
+msgstr "Bàn phím tổng hợp"
+
+msgid "Synth Effects"
+msgstr "Hiệu ứng tổng hợp"
+
+msgid "Percussive"
+msgstr "bộ gõ"
+
+msgid "Sound Effects"
+msgstr "Hiệu ứng âm thanh"
+
+msgid "MIDI Controller"
+msgstr "Bộ điều khiển MIDI"
+
+msgid "Chord display"
+msgstr "Hiển thị hợp âm"
+
+msgid "Unmute"
+msgstr "Bật tiếng"
+
+msgid "Solo"
+msgstr "Một mình"
+
+msgid "Unsolo"
+msgstr "Unsolo"
+
+msgid "Mixer"
+msgstr "Máy trộn"
+
+msgid "Coming soon"
+msgstr "Sắp có"
+
+msgid "Effects will be enabled in the next phase"
+msgstr "Hiệu ứng sẽ được kích hoạt trong giai đoạn tiếp theo"
+
+msgid "Error handling"
+msgstr "Xử lý lỗi"
+
+msgid "WAV rendering"
+msgstr "kết xuất WAV"
+
+msgid "Image decoding"
+msgstr "Giải mã hình ảnh"
+
+msgid "MIDI ports"
+msgstr "Cổng MIDI"
+
+msgid "Song database"
+msgstr "Cơ sở dữ liệu bài hát"
+
+msgid "Embedded database"
+msgstr "Cơ sở dữ liệu nhúng"
+
+msgid "Windows API"
+msgstr "API Windows"
+
+msgid "Windows registry"
+msgstr "Sổ đăng ký Windows"
+
+msgid "Windows resources"
+msgstr "Tài nguyên Windows"

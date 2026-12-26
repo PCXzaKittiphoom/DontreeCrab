@@ -30,6 +30,18 @@ improvements.
   display in dual-screen mode), pauses/seeks with playback, follows
   speed/BPM changes and restores the configured background on stop/end. The
   Video aspect-ratio submenu applies to it.
+- **Bass visualizer**: pressing **F9** (or View › Bass visualizer) toggles the
+  floating 5-string bass fretboard popup that follows the bass notes heard
+  (MIDI bass programs 33–38, MKG Live notes and keyboard preview).
+- **Rhythms (drum substitution)**: **F3** opens the Rhythms window to pick a
+  rhythm from the bundled patterns (CHACHACHA, LUMPHLOEN, MORLAM, SOUL) and
+  **F2** fires a fill-in by beat (beat 1/2/3/4 rules), **F1** returns to the
+  song's own drums. Rhythms replace channel-10 drums while other channels and
+  audio tracks stay untouched; works as a standalone loop without a song.
+- **Hidden 3D easter eggs in the search popup**: typing `3dtest` reveals the
+  16 low-poly 3D test scenes (3dtest01–3dtest16), `3d_demo` / `3ddemo`
+  starts the continuous countryside tech demo; both run on the main window
+  and exit with Esc.
 
 ## Theme colours
 
@@ -56,12 +68,23 @@ improvements.
   Year, Creator and audio mode (stereo / dual-mono) for MP4 files, with video
   preview through FFmpeg, synchronised preview audio through the player engine
   and in-place atomic saving.
+- **Lyrics Editor** also opens **MP3** files (KMID LyrHdr in ID3 TEXT or plain
+  MP3s with TIME_MS), attaches audio to MKG/GTMID packages, edits chords in
+  its chord grid with automatic analysis, and adds **Adjust lyric smoothness…**
+  (1–100% with live preview).
 - New standalone **dontreecrab-decoder** crate for format decoding, shared by
   the tools.
-- **Chord Editor** updates: Live/MIDI mode and SoundFont sync, language
-  dropdown, container support, improved chord analysis.
-- **DontreeCrab Tools**: KMID Info now supports MP3 and MP4; converter pages
-  redesigned; GTMID/MKG/MKP support added.
+- **Chord Editor** updates: opens MKG and GTMID (and MKC/CBK) packages and
+  saves back into the same container; Live/MIDI mode and SoundFont sync,
+  language dropdown; improved chord-detection accuracy (overlap × velocity
+  note weights, automatic vocal/melody-channel detection and exclusion,
+  chord-tone/essential-tone/bass scoring, slash inversions such as C/E and
+  G/B, and always writing the best candidate for pitched windows).
+- **DontreeCrab Tools**: the **KMID Info** tab now shows metadata for KMID,
+  MP3 and MP4 files (KMID XML fields, MIDI statistics, MP3 LyrHdr/ID3 and
+  audio mode, MP4 metadata, duration and track counts, with copy/JSON/XML/lyrics
+  export where available); converter pages redesigned; GTMID/MKG/MKP support
+  added.
 
 ## Formats
 
@@ -78,10 +101,28 @@ improvements.
   **e** effect-panel button per strip, direct SoundFont selection per channel,
   per-strip icon picker with custom icon import, meter colour setting, LED
   meter afterglow/glow and shared fall speed with the MIDI Controller.
+- Mixer **Pan bars** on every channel/VSTi strip, Insert bus, send return and
+  Master (click/drag, double-click centre, tooltip) and the lowercase **`e`**
+  effect-panel button per strip.
+- **Meter LED afterglow/glow** (about 70 ms decay, soft halo) on Mixer and MIDI
+  Controller meters, shared fall speed, selectable **Meter colours…** window
+  and vivid peak-zone red.
+- **Direct SoundFont per mixer channel** (right-click the strip icon →
+  SoundFont, or Follow group) and **custom strip icons** (right-click →
+  Choose icon; 128×128 PNG/JPEG import, stored per strip).
 - **Channel FX presets**, **Drum Humanize** (weight/timing for drum and
   percussion categories, with Cowbell and first-bar kick locks), and remote
   control sound-effect triggers.
-- **7.1 audio output channel placements**.
+- **7.1 audio output channel placements** and **Bus Group** routing in the
+  Audio Output page (per-output master plus bus groups with stereo/side/rear/
+  center/subwoofer placement icons).
+- **142 built-in stock plug-ins**: 26 basic FX, 28 vintage, 26 studio, 37
+  guitar pedals, 13 amp heads and 12 cabinets, with editors, metering, presets
+  (.dcfx), external IR loading, Looper, Spectrogram and Oscilloscope.
+- **Rhythms**: F3 rhythm picker and F2 fill-in trigger (F1 restores song
+  drums); standalone drum loop at the F3 BPM when no song is loaded.
+- **Drum Humanize**: drum and percussion timing/weight humanization with
+  Cowbell and first-bar kick locks.
 - MP4 audio/video sync fixes and speed-follow for the MP4 background video.
 - Safer startup and plug-in loading: VST3 class enumeration and plug-in loads
   run on worker threads with Cancel/timeout, startup splash timeout and
@@ -101,10 +142,32 @@ improvements.
   MIDI Controller, Send-message overlay, Add Song window, MIDI Editor, Song
   Settings, converter tools, Chord Editor, Lyrics Editor, VST/virtual
   instrument browser, progress windows and first-run setup.
-- Song search popup gained category tabs; installed system fonts can be chosen
-  as the UI font.
+- Song search popup: **Tab** cycles **SEARCH : FILE**, **SEARCH : TITLE**,
+  **SEARCH : ARTIST** and **SEARCH : ALL**; `\` opens the per-song **Song
+  pre-set** box (Key, BPM, Start bar, End bar, saved per song and shown in the
+  result header); hidden 3D test/demo easter eggs.
+- **Send message overlay**: right-click → View → Send message opens the
+  Message/Options window (Normal/Blink/Scroll modes, custom message font,
+  size, colour and timings) that shows a custom message and an automatic
+  **next-song notice** (title, artist, format, or no-next-song message; default
+  90 s before end, seek-aware, mirrored on the secondary display, also
+  controllable from the remote Tools page).
+- Installed system fonts can be chosen as the UI font; full UI redesign of the
+  main window, Settings, mixer, MIDI Controller, dialogs, editors, tools,
+  first-run setup, progress windows and VST browser.
+- **Clock**: 24-hour HH:MM:SS clock with first-run boot animation; clicking it
+  six times quickly shows the project's first-worked-on date (easter egg).
 - Hidden 3D test modes (`3dtest`, 16 scenes) and the hidden low-poly 3D tech
   demo (`3d_demo`) share an optimized software renderer.
+
+## Languages
+
+Additional AI-drafted external translation catalogs are included in
+`locales/` in this development tree: **Japanese (ja)**, **Simplified Chinese
+(zh)**, **Korean (ko)**, **Lao (lo)**, **Vietnamese (vi)**, **Indonesian
+(id)** and **Malay (ms)** — 2,684 messages each, loaded from `locales/*.po`
+alongside the built-in English and Thai. (These catalogs were added after the
+initial 0.3.0 build; they first ship in 0.3.1.)
 
 ## Upgrading
 

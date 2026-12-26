@@ -1,0 +1,8061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DontreeCrab 0.3.0\n"
+"Language: lo\n"
+"Language-Name: ລາວ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Prev"
+msgstr "ກ່ອນໜ້າ"
+
+msgid "Previous playlist entry"
+msgstr "ລາຍການຫຼິ້ນກ່ອນໜ້າ"
+
+msgid "Next"
+msgstr "ຕໍ່ໄປ"
+
+msgid "Next playlist entry"
+msgstr "ລາຍການຫຼິ້ນຕໍ່ໄປ"
+
+msgid "Repeat"
+msgstr "ເຮັດຊ້ຳ"
+
+msgid "Repeat playlist (Ctrl+R)"
+msgstr "ຊໍ້າຄືນລາຍການຫຼິ້ນ (Ctrl+R)"
+
+msgid "Clear"
+msgstr "ລ້າງ"
+
+msgid "Playlist is empty\nright-click to add songs"
+msgstr "ລາຍການຫຼິ້ນຫວ່າງເປົ່າ\nຄລິກຂວາເພື່ອເພີ່ມເພງ"
+
+msgid "SETTINGS"
+msgstr "ການຕັ້ງຄ່າ"
+
+msgid "General"
+msgstr "ທົ່ວໄປ"
+
+msgid "Text"
+msgstr "ຂໍ້ຄວາມ"
+
+msgid "Bundled SoundFont"
+msgstr "SoundFont ທີ່ມາພ້ອມ"
+
+msgid "File format (with permission)"
+msgstr "ຮູບ​ແບບ​ໄຟລ​໌ (ໂດຍ​ການ​ອະ​ນຸ​ຍາດ​)"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Player"
+msgstr "ເຄື່ອງຫຼິ້ນ"
+
+msgid "Background"
+msgstr "ພື້ນຫຼັງ"
+
+msgid "Currently active SoundFont"
+msgstr "ປະຈຸບັນມີການເຄື່ອນໄຫວ SoundFont"
+
+msgid "No SoundFont"
+msgstr "ບໍ່ມີ SoundFont"
+
+msgid "No SoundFont loaded"
+msgstr "ບໍ່ມີ SoundFont ໂຫລດ"
+
+msgid "Browse for a SoundFont"
+msgstr "ຊອກຫາ SoundFont"
+
+msgid "MIDI Effects"
+msgstr "ຜົນກະທົບ MIDI"
+
+msgid "Polyphony"
+msgstr "ໂພລີໂຟນີ"
+
+msgid "voices"
+msgstr "ສຽງ"
+
+msgid "Close"
+msgstr "ປິດ"
+
+msgid "Font size"
+msgstr "ຂະໜາດຕົວອັກສອນ"
+
+msgid "Edge size"
+msgstr "ຂະຫນາດຂອບ"
+
+msgid "Distance"
+msgstr "ໄລຍະທາງ"
+
+msgid "Font"
+msgstr "ຟອນ"
+
+msgid "No external font"
+msgstr "ບໍ່ມີຟອນພາຍນອກ"
+
+msgid "Choose an external lyric font"
+msgstr "ເລືອກຟອນເນື້ອເພງພາຍນອກ"
+
+msgid "Lyric"
+msgstr "ເນື້ອເພງ"
+
+msgid "Edge"
+msgstr "ຂອບ"
+
+msgid "Cursor"
+msgstr "ຕົວກະພິບ"
+
+msgid "Display Time"
+msgstr "ເວລາສະແດງ"
+
+msgid "Indicator"
+msgstr "ຕົວຊີ້ວັດ"
+
+msgid "Playlist"
+msgstr "ລາຍການຫຼິ້ນ"
+
+msgid "Language"
+msgstr "ພາສາ"
+
+msgid "System default"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ"
+
+msgid "Setting"
+msgstr "ການຕັ້ງຄ່າ"
+
+msgid "Song info"
+msgstr "ຂໍ້ມູນເພງ"
+
+msgid "Bar & beat"
+msgstr "ຫ້ອງດົນຕີ & ຈັງຫວະ"
+
+msgid "Clock"
+msgstr "ໂມງ"
+
+msgid "Confirm exit"
+msgstr "ຢືນຢັນການອອກ"
+
+msgid "Delete played songs"
+msgstr "ລຶບເພງທີ່ຫຼິ້ນແລ້ວ"
+
+msgid "Play immediately"
+msgstr "ຫຼິ້ນທັນທີ"
+
+msgid "Automatically play"
+msgstr "ຫຼິ້ນອັດຕະໂນມັດ"
+
+msgid "Musical interval"
+msgstr "ຊ່ວງເວລາດົນຕີ"
+
+msgid "Background Color"
+msgstr "ສີພື້ນຫຼັງ"
+
+msgid "Preview monitor"
+msgstr "ຈໍສະແດງຕົວຢ່າງ"
+
+msgid "NEXT >>>"
+msgstr "ຕໍ່ໄປ >>>"
+
+msgid "BACK <<<"
+msgstr "ກັບຄືນ <<<"
+
+msgid "PAUSE"
+msgstr "ຢຸດຊົ່ວຄາວ"
+
+msgid "PLAY"
+msgstr "ຫຼິ້ນ"
+
+msgid "STOP"
+msgstr "ຢຸດ"
+
+msgid "OFF"
+msgstr "ປິດ"
+
+msgid "ON"
+msgstr "ເປີດ"
+
+msgid "MELO [{}]"
+msgstr "MELO [{}]"
+
+msgid "UI [{}%]"
+msgstr "UI [{}%]"
+
+msgid "FONT [{}%]"
+msgstr "FONT [{}%]"
+
+msgid "VOL [{}]"
+msgstr "ລະດັບສຽງ [{}]"
+
+msgid "Untitled"
+msgstr "ບໍ່ມີຊື່"
+
+msgid "No song loaded"
+msgstr "ບໍ່ມີການໂຫຼດເພງ"
+
+msgid "Play/Pause (F5)"
+msgstr "ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ (F5)"
+
+msgid "Stop (F6)"
+msgstr "ຢຸດ (F6)"
+
+msgid "MIDI Common"
+msgstr "MIDI ທົ່ວໄປ"
+
+msgid "KAR  ·  {} BPM  ·  {} lines"
+msgstr "KAR · {} BPM · {} ສາຍ"
+
+msgid "NCN  ·  {} BPM  ·  {} lines"
+msgstr "NCN · {} BPM · {} ເສັ້ນ"
+
+msgid "KMID  ·  {} BPM  ·  {} lines"
+msgstr "KMID · {} BPM · {} ສາຍ"
+
+msgid "Song Player  ›"
+msgstr "ເຄື່ອງຫຼີ້ນເພງ"
+
+msgid "Exit fullscreen"
+msgstr "ອອກຈາກເຕັມຈໍ"
+
+msgid "Fullscreen"
+msgstr "ເຕັມຈໍ"
+
+msgid "Minimize"
+msgstr "ຫຍໍ້"
+
+msgid "Show cursor"
+msgstr "ສະແດງຕົວກະພິບ"
+
+msgid "Hide cursor"
+msgstr "ເຊື່ອງຕົວກະພິບ"
+
+msgid "Hide playlist"
+msgstr "ເຊື່ອງລາຍການຫຼິ້ນ"
+
+msgid "Show playlist"
+msgstr "ສະແດງລາຍການຫຼິ້ນ"
+
+msgid "Setting…"
+msgstr "ການຕັ້ງຄ່າ…"
+
+msgid "Exit"
+msgstr "ອອກໄປ"
+
+msgid "Remove from playlist"
+msgstr "ເອົາອອກຈາກລາຍການຫຼິ້ນ"
+
+msgid "Add files…"
+msgstr "ເພີ່ມໄຟລ໌..."
+
+msgid "Add folder…"
+msgstr "ເພີ່ມໂຟນເດີ..."
+
+msgid "Import playlist…"
+msgstr "ນຳເຂົ້າລາຍການຫຼິ້ນ..."
+
+msgid "Export playlist…"
+msgstr "ສົ່ງອອກລາຍການຫຼິ້ນ..."
+
+msgid "Exit DontreeCrab?"
+msgstr "ອອກຈາກ DontreeCrab?"
+
+msgid "Are you sure you want to close the player?"
+msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການປິດເຄື່ອງຫຼິ້ນ?"
+
+msgid "Cancel"
+msgstr "ຍົກເລີກ"
+
+msgid "Code"
+msgstr "ລະຫັດ"
+
+msgid "Song"
+msgstr "ເພງ"
+
+msgid "Artist"
+msgstr "ສິລະປິນ"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Key"
+msgstr "ຄີ"
+
+msgid "Gender"
+msgstr "ເພດ"
+
+msgid "Karaoke"
+msgstr "ຄາຣາໂອເກະ"
+
+msgid "Playlist JSON"
+msgstr "ລາຍການຫຼິ້ນ JSON"
+
+msgid "All files"
+msgstr "ໄຟລ໌ທັງໝົດ"
+
+msgid "Open file…"
+msgstr "ເປີດໄຟລ໌…"
+
+msgid "Repeat: On"
+msgstr "ເຮັດຊ້ຳ: ເປີດ"
+
+msgid "Repeat: Off"
+msgstr "ເຮັດຊ້ຳ: ປິດ"
+
+msgid "Clear playlist"
+msgstr "ລຶບລາຍການຫຼິ້ນ"
+
+msgid "Text visibility"
+msgstr "ການເບິ່ງເຫັນຂໍ້ຄວາມ"
+
+msgid "Cursor visibility"
+msgstr "ການເບິ່ງເຫັນຕົວກະພິບ"
+
+msgid "Lyric depth"
+msgstr "ຄວາມເລິກຂອງເນື້ອເພງ"
+
+msgid "0% = brightest, 50% = dimmest"
+msgstr "0% = brightest, 50% = dimmest"
+
+msgid "Center"
+msgstr "ກາງ"
+
+msgid "Upper"
+msgstr "ເທິງ"
+
+msgid "Lower"
+msgstr "ລຸ່ມ"
+
+msgid "Modern Upper"
+msgstr "ສະໄຕລ໌ໃໝ່ (ເທິງ)"
+
+msgid "Legacy Cursor"
+msgstr "ຕົວກະພິບເກົ່າ"
+
+msgid "Regular"
+msgstr "ປົກກະຕິ"
+
+msgid "Bold"
+msgstr "ໂຕໜາ"
+
+msgid "Custom"
+msgstr "ກຳນົດເອງ"
+
+msgid " KEY : {} "
+msgstr " ຄີ : {} "
+
+msgid "About"
+msgstr "ກ່ຽວກັບ"
+
+msgid "Software Composer"
+msgstr "ຜູ້ພັດທະນາໂປຣແກຣມ"
+
+msgid "Tools Used"
+msgstr "ເຄື່ອງມືທີ່ໃຊ້"
+
+msgid "License"
+msgstr "ໃບອະນຸຍາດ"
+
+msgid "Created"
+msgstr "ສ້າງແລ້ວ"
+
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "ມາພ້ອມກັບ DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) ແລະ FFmpeg ເປັນ sidecar ແຍກຕ່າງຫາກ (LGPL-3.0). ເບິ່ງແຈ້ງການຂອງພາກສ່ວນທີສາມສໍາລັບບັນຊີລາຍຊື່ເຕັມ."
+
+msgid "Third-party notices"
+msgstr "ແຈ້ງການຂອງພາກສ່ວນທີສາມ"
+
+msgid "QR code generation"
+msgstr "ການສ້າງລະຫັດ QR"
+
+msgid "Background video / MP4 preview"
+msgstr "ວິດີໂອພື້ນຫຼັງ / MP4 preview"
+
+msgid "Built with"
+msgstr "ສ້າງຂຶ້ນດ້ວຍ"
+
+msgid "Hardware"
+msgstr "ຮາດແວ"
+
+msgid "Licenses"
+msgstr "ໃບອະນຸຍາດ"
+
+msgid "Privacy"
+msgstr "ຄວາມເປັນສ່ວນຕົວ"
+
+msgid "No telemetry. Works offline."
+msgstr "ບໍ່ມີ telemetry. ເຮັດວຽກອອຟໄລ."
+
+msgid "Tool"
+msgstr "ເຄື່ອງມື"
+
+msgid "Used for"
+msgstr "ໃຊ້ສໍາລັບ"
+
+msgid "AI coding assistant"
+msgstr "ຜູ້ຊ່ວຍຂຽນໂປຣແກຣມ AI"
+
+msgid "Provider terms"
+msgstr "ເງື່ອນໄຂຂອງຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Development environment"
+msgstr "ສະພາບແວດລ້ອມການພັດທະນາ"
+
+msgid "Programming language"
+msgstr "ພາສາການຂຽນໂປຼແກຼມ"
+
+msgid "GUI and rendering"
+msgstr "GUI ແລະການສະແດງຜົນ"
+
+msgid "Audio output"
+msgstr "ສຽງອອກ"
+
+msgid "SoundFont synthesis"
+msgstr "SoundFont ການສັງເຄາະ"
+
+msgid "MIDI parsing"
+msgstr "ການອ່ານ MIDI"
+
+msgid "Configuration and JSON"
+msgstr "ການຕັ້ງຄ່າ ແລະ JSON"
+
+msgid "KMID decompression"
+msgstr "ການຂະຫຍາຍ KMID"
+
+msgid "KMID XML parsing"
+msgstr "ການອ່ານ KMID XML"
+
+msgid "Text encoding"
+msgstr "ການເຂົ້າລະຫັດຂໍ້ຄວາມ"
+
+msgid "Command-line interface"
+msgstr "ການໂຕ້ຕອບເສັ້ນຄໍາສັ່ງ"
+
+msgid "Native file dialogs"
+msgstr "ກ່ອງໂຕ້ຕອບໄຟລ໌ຕົ້ນສະບັບ"
+
+msgid "Config paths"
+msgstr "ກຳນົດເສັ້ນທາງ"
+
+msgid "UI / lyric font"
+msgstr "UI / ຕົວອັກສອນເນື້ອເພງ"
+
+msgid "Clock font"
+msgstr "ຟອນໂມງ"
+
+msgid "Icons"
+msgstr "ໄອຄອນ"
+
+msgid "UI fallback fonts"
+msgstr "UI ຟອນທາງເລືອກ"
+
+msgid "Application license: MIT"
+msgstr "ໃບອະນຸຍາດຄໍາຮ້ອງສະຫມັກ: MIT"
+
+msgid "Starting DontreeCrab"
+msgstr "ເລີ່ມ DontreeCrab"
+
+msgid "Loading SoundFont"
+msgstr "ກຳລັງໂຫຼດ SoundFont"
+
+msgid "Ready"
+msgstr "ພ້ອມ"
+
+msgid "SoundFont not loaded"
+msgstr "SoundFont ບໍ່ໄດ້ໂຫລດ"
+
+msgid "No SoundFont found"
+msgstr "ບໍ່ພົບ SoundFont"
+
+msgid "Open Settings → SoundFont to choose one"
+msgstr "ເປີດການຕັ້ງຄ່າ → SoundFont ເພື່ອເລືອກອັນໜຶ່ງ"
+
+msgid "SoundFont loader stopped unexpectedly"
+msgstr "SoundFont loader ຢຸດໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Important notice"
+msgstr "ແຈ້ງການສໍາຄັນ"
+
+msgid "Things to know"
+msgstr "ສິ່ງທີ່ຄວນຮູ້"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab ເປັນພຽງເຄື່ອງຫຼິ້ນ MIDI, ມີຈຸດປະສົງສຳລັບເນື້ອຫາ MIDI ທີ່ທ່ານສ້າງເອງ ຫຼືມີສິດນຳໃຊ້.\n\nພວກເຮົາບໍ່ສະໜັບສະໜູນ ຫຼື ຍອມຮັບການນຳໃຊ້ codebase ນີ້ສຳລັບການອ່ານ, ແປງ, ຫຼິ້ນ, ສຳເນົາ, ຫຼືຮອງຮັບຮູບແບບຄາຣາໂອເກະທາງການຄ້າທີ່ປ້ອງກັນການສຳເນົາ ຫຼືຖືກຈຳກັດໂດຍກົດໝາຍ ເຊັ່ນ: EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) ແລະ SMK & SMKL & SMD (Sonic Karaoke), ຫຼືໂຄງການໃດໆກໍຕາມທີ່ຖອດລະຫັດ, ການຫຼິ້ນໂດຍບໍ່ໄດ້ຮັບອະນຸຍາດ, ຖອດລະຫັດ ຫຼືຕັດໄຟລ໌ຕ່າງໆ. ຈາກເຈົ້າຂອງລິຂະສິດ.\n\nບັນຫາແລະການດຶງຄໍາຮ້ອງຂໍການສະຫນັບສະຫນູນດັ່ງກ່າວຈະຖືກປະຕິເສດທັນທີ. ໃຜກໍ່ຕາມທີ່ໃຊ້ຫຼືດັດແປງຊອບແວນີ້ສໍາລັບຈຸດປະສົງເຫຼົ່ານັ້ນແມ່ນຮັບຜິດຊອບພຽງແຕ່ສໍາລັບການກະທໍາຂອງຕົນເອງ; ນັກພັດທະນາແລະຜູ້ປະກອບສ່ວນຍອມຮັບບໍ່ມີຄວາມຮັບຜິດຊອບ.\n\nຊອບແວນີ້ແມ່ນສະຫນອງໃຫ້ \"ເປັນ\", ໂດຍບໍ່ມີການຮັບປະກັນ, ຕາມທີ່ລະບຸໄວ້ໃນໃບອະນຸຍາດ MIT. ແຈ້ງການນີ້ບໍ່ແມ່ນຄໍາແນະນໍາທາງດ້ານກົດໝາຍ; ກະລຸນາກວດເບິ່ງກົດໝາຍໃນປະເທດຂອງເຈົ້າ."
+
+msgid "Song Data"
+msgstr "ຂໍ້ມູນເພງ"
+
+msgid "Databases used"
+msgstr "ຖານຂໍ້ມູນທີ່ໃຊ້"
+
+msgid "SQLite"
+msgstr "SQLite"
+
+msgid "dBase (Legacy)"
+msgstr "dBase (Legacy)"
+
+msgid "Database file"
+msgstr "ໄຟລ໌ຖານຂໍ້ມູນ"
+
+msgid "Not selected"
+msgstr "ບໍ່ໄດ້ເລືອກ"
+
+msgid "Database file not found"
+msgstr "ບໍ່ພົບໄຟລ໌ຖານຂໍ້ມູນ"
+
+msgid "File type"
+msgstr "ປະເພດໄຟລ໌"
+
+msgid "Folder path"
+msgstr "ເສັ້ນທາງໂຟນເດີ"
+
+msgid "NCN MIDI"
+msgstr "NCN MIDI"
+
+msgid "KMID MIDI"
+msgstr "KMID MIDI"
+
+msgid "KAR MIDI"
+msgstr "KAR MIDI"
+
+msgid "MKC MIDI"
+msgstr "MKC MIDI"
+
+msgid "Restore"
+msgstr "ຟື້ນຟູ"
+
+msgid "Restore folder paths?"
+msgstr "ກູ້ຄືນເສັ້ນທາງໂຟນເດີບໍ?"
+
+msgid "This resets folder paths to the default folders inside the program folder. Songs and the database are not deleted."
+msgstr "ນີ້ຣີເຊັດເສັ້ນທາງໂຟນເດີໄປຫາໂຟນເດີເລີ່ມຕົ້ນພາຍໃນໂຟນເດີໂປຣແກຣມ. ເພງ ແລະຖານຂໍ້ມູນບໍ່ໄດ້ຖືກລຶບ."
+
+msgid "Choose folder"
+msgstr "ເລືອກໂຟນເດີ"
+
+msgid "No folder selected"
+msgstr "ບໍ່ໄດ້ເລືອກໂຟນເດີ"
+
+msgid "Songs are indexed from these folders when you press Scan."
+msgstr "ເພງຖືກດັດສະນີຈາກໂຟນເດີເຫຼົ່ານີ້ເມື່ອທ່ານກົດ Scan."
+
+msgid "Search"
+msgstr "ຊອກຫາ"
+
+msgid "Add a song"
+msgstr "ເພີ່ມເພງ"
+
+msgid "Create a database"
+msgstr "ສ້າງຖານຂໍ້ມູນ"
+
+msgid "Type"
+msgstr "ປະເພດ"
+
+msgid "No songs yet. Press Create a database."
+msgstr "ບໍ່ມີເພງເທື່ອ. ກົດ ສ້າງຖານຂໍ້ມູນ."
+
+msgid "Choose at least one folder first"
+msgstr "ເລືອກຢ່າງໜ້ອຍໜຶ່ງໂຟນເດີກ່ອນ"
+
+msgid "The database scan stopped unexpectedly"
+msgstr "ການສະແກນຖານຂໍ້ມູນຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Scanned {} songs ({} duplicates, {} skipped)"
+msgstr "ສະແກນ {} ເພງ ({} ຊໍ້າກັນ, {} ຂ້າມໄປ)"
+
+msgid "File not found"
+msgstr "ບໍ່ພົບໄຟລ໌"
+
+msgid "{} songs · {} duplicates · {} skipped"
+msgstr "{} ເພງ · {} ຊໍ້າກັນ · {} ຂ້າມໄປ"
+
+msgid "All"
+msgstr "ທັງໝົດ"
+
+msgid "Search songs"
+msgstr "ຊອກຫາເພງ"
+
+msgid "Code, song or artist"
+msgstr "ລະຫັດ, ເພງ ຫຼືສິນລະປິນ"
+
+msgid "OK"
+msgstr "ຕົກລົງ"
+
+msgid "No songs match your search."
+msgstr "ບໍ່ມີເພງໃດທີ່ກົງກັບການຊອກຫາຂອງທ່ານ."
+
+msgid "Open"
+msgstr "ເປີດ"
+
+msgid "Add"
+msgstr "ຕື່ມ"
+
+msgid "Select all"
+msgstr "ເລືອກທັງໝົດ"
+
+msgid "Found {} songs"
+msgstr "ພົບ {} ເພງ"
+
+msgid "Added {} songs ({} skipped)"
+msgstr "ເພີ່ມ {} ເພງ ({} ຂ້າມ)"
+
+msgid "Select at least one song"
+msgstr "ເລືອກຢ່າງໜ້ອຍໜຶ່ງເພງ"
+
+msgid "The folder scan stopped unexpectedly"
+msgstr "ການສະແກນໂຟນເດີຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "The import stopped unexpectedly"
+msgstr "ການນໍາເຂົ້າຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Open a folder to add songs."
+msgstr "ເປີດໂຟນເດີເພື່ອເພີ່ມເພງ."
+
+msgid "No songs match the filter."
+msgstr "ບໍ່ມີເພງໃດກົງກັບຕົວກອງ."
+
+msgid "Search lyrics"
+msgstr "ຊອກຫາເນື້ອເພງ"
+
+msgid "No matching lyric"
+msgstr "ບໍ່ມີເນື້ອເພງທີ່ກົງກັນ"
+
+msgid "No lyrics in this song"
+msgstr "ບໍ່ມີເນື້ອເພງໃນເພງນີ້"
+
+msgid "Type lyrics to find a song"
+msgstr "ພິມເນື້ອເພງເພື່ອຊອກຫາເພງ"
+
+msgid "No songs match those lyrics"
+msgstr "ບໍ່ມີເພງໃດທີ່ກົງກັບເນື້ອເພງເຫຼົ່ານັ້ນ"
+
+msgid "Syncing lyrics"
+msgstr "ການຊິງຄ໌ເນື້ອເພງ"
+
+msgid "Enter to play"
+msgstr "ກົດ Enter ເພື່ອຫຼິ້ນ"
+
+msgid "Type to find a song"
+msgstr "ພິມເພື່ອຊອກຫາເພງ"
+
+msgid "Added to playlist"
+msgstr "ເພີ່ມໃສ່ລາຍການຫຼິ້ນແລ້ວ"
+
+msgid "Check missing"
+msgstr "ກວດສອບການຫາຍ"
+
+msgid "Check missing files"
+msgstr "ກວດເບິ່ງໄຟລ໌ທີ່ຂາດຫາຍໄປ"
+
+msgid "{} songs · {} unchanged · {} duplicates · {} skipped"
+msgstr "{} ເພງ · {} ບໍ່ປ່ຽນແປງ · {} ຊໍ້າກັນ · {} ຂ້າມໄປ"
+
+msgid "{} missing · {} restored"
+msgstr "{} ຫາຍໄປ · {} ຟື້ນຟູແລ້ວ"
+
+msgid "Compact"
+msgstr "ກະທັດຮັດ"
+
+msgid "Rebuild the database file and reclaim space"
+msgstr "ສ້າງໄຟລ໌ຖານຂໍ້ມູນຄືນໃໝ່ ແລະຂໍພື້ນທີ່ຄືນໃໝ່"
+
+msgid "Database {} → {}"
+msgstr "ຖານຂໍ້ມູນ {} → {}"
+
+msgid "Database check failed"
+msgstr "ການກວດສອບຖານຂໍ້ມູນລົ້ມເຫລວ"
+
+msgid "Backup"
+msgstr "ສຳຮອງ"
+
+msgid "Save a copy of the database to the backups folder"
+msgstr "ບັນທຶກສຳເນົາຂອງຖານຂໍ້ມູນໃສ່ໂຟນເດີສຳຮອງ"
+
+msgid "Backup saved ({})"
+msgstr "ບັນທຶກຂໍ້ມູນສຳຮອງແລ້ວ ({})"
+
+msgid "Loading the library..."
+msgstr "ກຳລັງໂຫຼດຫ້ອງສະໝຸດ..."
+
+msgid "Search Popup"
+msgstr "ຊອກຫາປັອບອັບ"
+
+msgid "Opacity"
+msgstr "ຄວາມມືດ"
+
+msgid "Size"
+msgstr "ຂະໜາດ"
+
+msgid "Position"
+msgstr "ຕໍາແໜ່ງ"
+
+msgid "Auto"
+msgstr "ອັດຕະໂນມັດ"
+
+msgid "Top"
+msgstr "ເທິງ"
+
+msgid "Bottom"
+msgstr "ລຸ່ມ"
+
+msgid "No songs match that search"
+msgstr "ບໍ່ມີເພງໃດທີ່ກົງກັບການຄົ້ນຫານັ້ນ"
+
+msgid "MIDI"
+msgstr "MIDI"
+
+msgid "MIDI Out"
+msgstr "MIDI ອອກ"
+
+msgid "Lock bass voice"
+msgstr "ລັອກສຽງເບດ"
+
+msgid "Lock drum kit"
+msgstr "lock ຊຸດ drum"
+
+msgid "Lock kick"
+msgstr "ລັອກເຕະ"
+
+msgid "Lock snare"
+msgstr "Lock ບ່າ"
+
+msgid "Reset MIDI"
+msgstr "ຣີເຊັດ MIDI"
+
+msgid "Split voice"
+msgstr "ແຍກສຽງ"
+
+msgid "Split voice is not available yet"
+msgstr "Split voice ຍັງບໍ່ສາມາດໃຊ້ໄດ້ເທື່ອ"
+
+msgid "Metronome"
+msgstr "ເມໂທຣໂນມ"
+
+msgid "Enable"
+msgstr "ເປີດໃຊ້"
+
+msgid "First beat"
+msgstr "ຕີທໍາອິດ"
+
+msgid "Other beats"
+msgstr "ຈັງຫວະອື່ນໆ"
+
+msgid "Instrument"
+msgstr "ເຄື່ອງ​ມື"
+
+msgid "Bank"
+msgstr "ທະນາຄານ"
+
+msgid "Pan"
+msgstr "ແພນ"
+
+msgid "Reverb"
+msgstr "ປີ້ນ"
+
+msgid "Room size"
+msgstr "ຂະໜາດຫ້ອງ"
+
+msgid "Reverb time"
+msgstr "ເວລາ reverb"
+
+msgid "Pre-delay"
+msgstr "ເລື່ອນລ່ວງໜ້າ"
+
+msgid "Mix"
+msgstr "ປະສົມ"
+
+msgid "Damp"
+msgstr "ປຽກ"
+
+msgid "Feedback"
+msgstr "ຄໍາຕິຊົມ"
+
+msgid "Time"
+msgstr "ເວລາ"
+
+msgid "Delay"
+msgstr "ຊັກຊ້າ"
+
+msgid "Chorus"
+msgstr "ຮ້ອງເພງ"
+
+msgid "Drum bank fixed"
+msgstr "Drum bank ສ້ອມແຊມ"
+
+msgid "Change key"
+msgstr "ປ່ຽນລະຫັດ"
+
+msgid "Raise semitone [1+]"
+msgstr "ຍົກ semitone [1+]"
+
+msgid "Lower semitone [1-]"
+msgstr "ສຽງເຄິ່ງສຽງຕ່ຳ [1-]"
+
+msgid "Raise octave [12+]"
+msgstr "ຍົກ octave [12+]"
+
+msgid "Lower octave [12-]"
+msgstr "octave ລຸ່ມ [12-]"
+
+msgid "Reset key"
+msgstr "ຣີເຊັດຄີ"
+
+msgid "Lock MIDI values"
+msgstr "ລັອກຄ່າ MIDI"
+
+msgid "Unlock MIDI values"
+msgstr "ປົດລັອກຄ່າ MIDI"
+
+msgid "MIDI Editor"
+msgstr "ບັນນາທິການ MIDI"
+
+msgid "Tools"
+msgstr "ເຄື່ອງມື"
+
+msgid "Reset the song data folders to their defaults?"
+msgstr "ຣີເຊັດໂຟນເດີຂໍ້ມູນເພງເປັນຄ່າເລີ່ມຕົ້ນບໍ?"
+
+msgid "Reset"
+msgstr "ຣີເຊັດ"
+
+msgid "Midi Track Editor"
+msgstr "ບັນນາທິການຕິດຕາມ Midi"
+
+msgid "Track Name"
+msgstr "ຊື່ຕິດຕາມ"
+
+msgid "Patch Name"
+msgstr "ຊື່ Patch"
+
+msgid "Save"
+msgstr "ບັນທຶກ"
+
+msgid "Save As"
+msgstr "ບັນທຶກເປັນ"
+
+msgid "Save MIDI"
+msgstr "ບັນທຶກ MIDI"
+
+msgid "Overwrite the original file?"
+msgstr "ຂຽນທັບໄຟລ໌ຕົ້ນສະບັບບໍ?"
+
+msgid "Overwrite"
+msgstr "ຂຽນທັບ"
+
+msgid "An existing file will be overwritten. Continue?"
+msgstr "ໄຟລ໌ທີ່ມີຢູ່ແລ້ວຈະຖືກຂຽນທັບ. ສືບຕໍ່?"
+
+msgid "This file is outside the song folders."
+msgstr "ໄຟລ໌ນີ້ຢູ່ນອກໂຟນເດີເພງ."
+
+msgid "The original file outside the song folders will be overwritten. Continue?"
+msgstr "ໄຟລ໌ຕົ້ນສະບັບຢູ່ນອກໂຟນເດີເພງຈະຖືກຂຽນທັບ. ສືບຕໍ່?"
+
+msgid "Saved"
+msgstr "ບັນທຶກແລ້ວ"
+
+msgid "Could not save the MIDI file: {}"
+msgstr "ບໍ່ສາມາດບັນທຶກໄຟລ໌ MIDI ໄດ້: {}"
+
+msgid "No song is loaded"
+msgstr "ບໍ່ມີເພງໃດຖືກໂຫລດ"
+
+msgid "Track {}"
+msgstr "ເພງ {}"
+
+msgid "This track has no MIDI channel"
+msgstr "ເພງນີ້ບໍ່ມີຊ່ອງ MIDI"
+
+msgid "Saved, but the song database could not be updated: {}"
+msgstr "ບັນທຶກແລ້ວ, ແຕ່ຖານຂໍ້ມູນເພງບໍ່ສາມາດອັບເດດໄດ້: {}"
+
+msgid "File name"
+msgstr "ຊື່ໄຟລ໌"
+
+msgid "Song title"
+msgstr "ຊື່ເພງ"
+
+msgid "Folder"
+msgstr "ໂຟນເດີ"
+
+msgid "Enter a file name"
+msgstr "ໃສ່ຊື່ໄຟລ໌"
+
+msgid "Saved as {}"
+msgstr "ບັນທຶກເປັນ {}"
+
+msgid "Could not save as"
+msgstr "ບໍ່ສາມາດບັນທຶກເປັນ"
+
+msgid "The NCN lyric/cursor files are missing"
+msgstr "ບໍ່ມີໄຟລ໌ເນື້ອເພງ/ເຄີເຊີ NCN"
+
+msgid "Delete songs"
+msgstr "ລຶບເພງ"
+
+msgid "Delete the selected songs?"
+msgstr "ລຶບເພງທີ່ເລືອກບໍ?"
+
+msgid "{} selected"
+msgstr "ເລືອກ {} ແລ້ວ"
+
+msgid "Delete from folder also removes the files from disk."
+msgstr "ລຶບອອກຈາກໂຟນເດີຍັງເອົາໄຟລ໌ອອກຈາກແຜ່ນ."
+
+msgid "Delete from folder"
+msgstr "ລຶບອອກຈາກໂຟນເດີ"
+
+msgid "Remove from database"
+msgstr "ເອົາອອກຈາກຖານຂໍ້ມູນ"
+
+msgid "Delete {} songs…"
+msgstr "ລຶບ {} ເພງ..."
+
+msgid "Delete…"
+msgstr "ລຶບ..."
+
+msgid "Remove from the database or delete the files"
+msgstr "ເອົາອອກຈາກຖານຂໍ້ມູນຫຼືລຶບໄຟລ໌"
+
+msgid "Deleted {} songs"
+msgstr "ລຶບ {} ເພງ"
+
+msgid "Removed {} songs from the database"
+msgstr "ລຶບເພງ {} ອອກຈາກຖານຂໍ້ມູນແລ້ວ"
+
+msgid "MKC Converter"
+msgstr "MKC Converter"
+
+msgid "Choose file"
+msgstr "ເລືອກໄຟລ໌"
+
+msgid "Include subfolders"
+msgstr "ລວມເອົາໂຟເດີຍ່ອຍ"
+
+msgid "Automatic"
+msgstr "ອັດຕະໂນມັດ"
+
+msgid "Thai (Windows-874)"
+msgstr "ພາສາໄທ (Windows-874)"
+
+msgid "Japanese (Shift-JIS)"
+msgstr "ພາສາຍີ່ປຸ່ນ (Shift-JIS)"
+
+msgid "Chinese (GB18030)"
+msgstr "ຈີນ (GB18030)"
+
+msgid "Chinese (Big5)"
+msgstr "ຈີນ (ໃຫຍ່ 5)"
+
+msgid "Korean (EUC-KR)"
+msgstr "ເກົາຫຼີ (EUC-KR)"
+
+msgid "Vietnamese (Windows-1258)"
+msgstr "ພາສາຫວຽດນາມ (Windows-1258)"
+
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cyrillic (Windows-1251)"
+
+msgid "Latin-1"
+msgstr "ລາຕິນ-1"
+
+msgid "Auto tries UTF-8, then Shift-JIS, then Thai (Windows-874)"
+msgstr "ອັດຕະໂນມັດພະຍາຍາມ UTF-8, ຈາກນັ້ນ Shift-JIS, ຈາກນັ້ນໄທ (Windows-874)"
+
+msgid "Browse"
+msgstr "ຄົ້ນຫາ"
+
+msgid "Choose where the .mkc files should go"
+msgstr "ເລືອກບ່ອນທີ່ໄຟລ໌ .mkc ຄວນໄປ"
+
+msgid "Overwrite existing .mkc files"
+msgstr "ຂຽນທັບໄຟລ໌ .mkc ທີ່ມີຢູ່ແລ້ວ"
+
+msgid "Convert to MKC"
+msgstr "ປ່ຽນເປັນ MKC"
+
+msgid "Converting…"
+msgstr "ກຳລັງແປງ..."
+
+msgid "Looking for karaoke songs…"
+msgstr "ກຳລັງຊອກຫາເພງຄາລາໂອເກະ..."
+
+msgid "Scanning… {} song(s) found"
+msgstr "ກຳລັງສະແກນ… ພົບ {} ເພງ"
+
+msgid "Converted {} song(s)"
+msgstr "ແປງ {} ເພງ"
+
+msgid "Converted {} song(s), {} failed"
+msgstr "ແປງ {} ເພງ), {} ລົ້ມເຫລວ"
+
+msgid "Log"
+msgstr "ບັນທຶກ"
+
+msgid "Ready when you are."
+msgstr "ກຽມພ້ອມໃນເວລາທີ່ທ່ານມີ."
+
+msgid "Conversion stopped unexpectedly"
+msgstr "ການປ່ຽນໃຈເຫລື້ອມໃສຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Karaoke to MKC"
+msgstr "Karaoke ກັບ MKC"
+
+msgid "Source karaoke files"
+msgstr "ແຫຼ່ງໄຟລ໌ karaoke"
+
+msgid "No karaoke file or folder selected"
+msgstr "ບໍ່ໄດ້ເລືອກໄຟລ໌ karaoke ຫຼືໂຟນເດີ"
+
+msgid "Choose a karaoke file or folder first"
+msgstr "ເລືອກໄຟລ໌ karaoke ຫຼືໂຟນເດີທໍາອິດ"
+
+msgid "Choose an output base folder first"
+msgstr "ເລືອກໂຟນເດີຖານຜົນຜະລິດກ່ອນ"
+
+msgid "Output base folder"
+msgstr "ໂຟເດີຖານຜົນຜະລິດ"
+
+msgid "Files will be created under the MKC prefix folder"
+msgstr "ໄຟລ໌ຈະຖືກສ້າງຂື້ນພາຍໃຕ້ໂຟນເດີ MKC prefix"
+
+msgid "Choose a karaoke file"
+msgstr "ເລືອກໄຟລ໌ karaoke"
+
+msgid "Choose output base folder"
+msgstr "ເລືອກໂຟນເດີຖານຜົນຜະລິດ"
+
+msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr "MKC · {} BPM · {} ສາຍ"
+
+msgid "Chord Editor"
+msgstr "ບັນນາທິການ Chord"
+
+msgid "Play / Pause (F5)"
+msgstr "ຫຼິ້ນ / ຢຸດຊົ່ວຄາວ (F5)"
+
+msgid "Settings"
+msgstr "ການຕັ້ງຄ່າ"
+
+msgid "Analyse chords"
+msgstr "ວິເຄາະ chords"
+
+msgid "Save / clear"
+msgstr "ບັນທຶກ / ແຈ້ງ"
+
+msgid "Open…"
+msgstr "ເປີດ…"
+
+msgid "Save events as"
+msgstr "ບັນທຶກເຫດການເປັນ"
+
+msgid "Text Event"
+msgstr "ເຫດການຂໍ້ຄວາມ"
+
+msgid "Marker"
+msgstr "ເຄື່ອງໝາຍ"
+
+msgid "Both"
+msgstr "ທັງສອງ"
+
+msgid "Save As…"
+msgstr "ບັນທຶກເປັນ…"
+
+msgid "Clear chords…"
+msgstr "ລ້າງ chords…"
+
+msgid "Analyse by"
+msgstr "ວິເຄາະໂດຍ"
+
+msgid "Whole bar"
+msgstr "ແຖບທັງຫມົດ"
+
+msgid "Half bar"
+msgstr "ເຄິ່ງແຖບ"
+
+msgid "Each beat"
+msgstr "ຕີແຕ່ລະຄົນ"
+
+msgid "Include 7th chords"
+msgstr "ລວມ 7 chords"
+
+msgid "Channels…"
+msgstr "ຊ່ອງ..."
+
+msgid "Analyse song…"
+msgstr "ວິເຄາະເພງ..."
+
+msgid "Choose SoundFont…"
+msgstr "ເລືອກ SoundFont…"
+
+msgid "Follow player"
+msgstr "ຕາມເຄື່ອງຫຼິ້ນ"
+
+msgid "Save over this file?"
+msgstr "ບັນທຶກຫຼາຍກວ່າໄຟລ໌ນີ້ບໍ?"
+
+msgid "Clear chords"
+msgstr "ລ້າງ chords"
+
+msgid "Clear which chord events?"
+msgstr "ລຶບລ້າງເຫດການ chord ໃດ?"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "ພຽງແຕ່ສັນຍາລັກ chord ທີ່ແທ້ຈິງໄດ້ຖືກໂຍກຍ້າຍ; ເນື້ອເພງແລະຂໍ້ຄວາມອື່ນໆຢູ່."
+
+msgid "Automatic chord analysis"
+msgstr "ການວິເຄາະ chord ອັດຕະໂນມັດ"
+
+msgid "one chord per bar"
+msgstr "ຫນຶ່ງ chord ຕໍ່ແຖບ"
+
+msgid "two chords per bar"
+msgstr "ສອງ chords ຕໍ່ແຖບ"
+
+msgid "one chord per beat"
+msgstr "ຫນຶ່ງ chord ຕໍ່ຕີ"
+
+msgid "Overwrite the chord grid?"
+msgstr "ຂຽນທັບຕາຕະລາງ chord ບໍ?"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "ການວິເຄາະຂຽນ {} ແລະແທນທີ່ chord ໃດທີ່ຢູ່ໃນຕາຂ່າຍໄຟຟ້າ."
+
+msgid "Analyse"
+msgstr "ວິເຄາະ"
+
+msgid "Channels for chord analysis"
+msgstr "ຊ່ອງສໍາລັບການວິເຄາະ chord"
+
+msgid "Channels used to guess chords"
+msgstr "ຊ່ອງທີ່ໃຊ້ໃນການຄາດເດົາ chords"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "ຊ່ອງ 10 ແມ່ນ drums ແລະຖືກຍົກເວັ້ນສະເຫມີ."
+
+msgid "Bars {}-{}"
+msgstr "ບາ {}-{}"
+
+msgid "Seek - {}"
+msgstr "ຊອກຫາ - {}"
+
+msgid "audio: {}"
+msgstr "ສຽງ: {}"
+
+msgid "\"{}\" is not a chord"
+msgstr "\"{}\" ບໍ່ແມ່ນ chord"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "ບັນທຶກ {} chord(s) ໃສ່ {}"
+
+msgid "Chords cleared"
+msgstr "ໂຄດຖືກລຶບແລ້ວ"
+
+msgid "Automatic chord analysis finished"
+msgstr "ສໍາເລັດການວິເຄາະ chord ອັດຕະໂນມັດ"
+
+msgid "File opened"
+msgstr "ເປີດໄຟລ໌ແລ້ວ"
+
+msgid "SoundFont loaded"
+msgstr "SoundFont ໂຫຼດແລ້ວ"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "ບໍ່ພົບ SoundFont; ເລືອກອັນໜຶ່ງໃນການຕັ້ງຄ່າ"
+
+msgid "Unsaved chord changes"
+msgstr "ການປ່ຽນແປງ chord ທີ່ບໍ່ໄດ້ບັນທຶກໄວ້"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "ຕາຕະລາງ chord ມີການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້. ຖ້າທ່ານເປີດໄຟລ໌ອື່ນ, ພວກມັນຈະຖືກສູນເສຍ."
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "ຕາຕະລາງ chord ມີການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້. ຕໍ່ໄປປິດໂຄງການບໍ?"
+
+msgid "Discard"
+msgstr "ຖິ້ມ"
+
+msgid "Overwrites the grid with {}."
+msgstr "ຂຽນທັບຕາຂ່າຍດ້ວຍ {}."
+
+msgid "Play (F5)"
+msgstr "ຫຼິ້ນ (F5)"
+
+msgid "Pause (F5)"
+msgstr "ຢຸດຊົ່ວຄາວ (F5)"
+
+msgid "Playback finished"
+msgstr "ຫຼິ້ນແລ້ວໆ"
+
+msgid "Tuner"
+msgstr "ຕົວຈູນເນີ"
+
+msgid "Tune the drum sounds"
+msgstr "ປັບສຽງກອງ"
+
+msgid "Insert"
+msgstr "ແຊກ"
+
+msgid "Insert bus page"
+msgstr "ໃສ່ໜ້າລົດເມ"
+
+msgid "Back to instruments"
+msgstr "ກັບໄປຫາ ເຄື່ອງມື"
+
+msgid "INST"
+msgstr "INST"
+
+msgid "Master"
+msgstr "ອາຈານ"
+
+msgid "Double-click to rename"
+msgstr "ຄລິກສອງຄັ້ງເພື່ອປ່ຽນຊື່"
+
+msgid "Bus {}"
+msgstr "ລົດເມ {}"
+
+msgid "MELO"
+msgstr "MELO"
+
+msgid "ALL"
+msgstr "ທັງໝົດ"
+
+msgid "Preview"
+msgstr "ເບິ່ງຕົວຢ່າງ"
+
+msgid "Tune up"
+msgstr "ປັບຂຶ້ນ"
+
+msgid "Tune down"
+msgstr "ປັບລົງ"
+
+msgid "E.Piano"
+msgstr "E.Piano"
+
+msgid "Chro"
+msgstr "Chro"
+
+msgid "Accord"
+msgstr "ຕົກລົງ"
+
+msgid "Synth"
+msgstr "Synth"
+
+msgid "S.Bass"
+msgstr "S.Bass"
+
+msgid "A.Guitar"
+msgstr "A.Guitar"
+
+msgid "C.Guitar"
+msgstr "ຄ.ກີຕ້າ"
+
+msgid "G.Jazz"
+msgstr "G.Jazz"
+
+msgid "G.Over"
+msgstr "G.Over"
+
+msgid "G.Dist"
+msgstr "G.Dist"
+
+msgid "Violin"
+msgstr "ໄວໂອລິນ"
+
+msgid "Choir"
+msgstr "ຮ້ອງເພງ"
+
+msgid "Trumpet"
+msgstr "ແຕງ"
+
+msgid "Sax"
+msgstr "Sax"
+
+msgid "Perc"
+msgstr "Perc"
+
+msgid "FX"
+msgstr "FX"
+
+msgid "H.Tom"
+msgstr "H.Tom"
+
+msgid "M.Tom"
+msgstr "ມ.ທ"
+
+msgid "F.Tom"
+msgstr "F.Tom"
+
+msgid "Cow"
+msgstr "ງົວ"
+
+msgid "Conga.B"
+msgstr "Conga.B"
+
+msgid "Hand.P"
+msgstr "Hand.P"
+
+msgid "Misc.P"
+msgstr "ອື່ນໆ"
+
+msgid "Ching"
+msgstr "ຊິງ"
+
+msgid "Chap"
+msgstr "ບົດ"
+
+msgid "Acoustic Bass Drum"
+msgstr "ກະຕໍ້ສຽງດັງ"
+
+msgid "Electric Bass Drum"
+msgstr "Drum Bass ໄຟຟ້າ"
+
+msgid "Side Stick"
+msgstr "Side Stick"
+
+msgid "Drum sticks"
+msgstr "ໄມ້ກອງ"
+
+msgid "Metronome Bell"
+msgstr "Metronome Bell"
+
+msgid "Acoustic Snare"
+msgstr "Acoustic Snare"
+
+msgid "Electric Snare"
+msgstr "ເຫຍື່ອໄຟຟ້າ"
+
+msgid "High Tom"
+msgstr "ສູງ Tom"
+
+msgid "High-Mid Tom"
+msgstr "ສູງ-ກາງ Tom"
+
+msgid "Low-Mid Tom"
+msgstr "ຕ່ຳ-ກາງ Tom"
+
+msgid "Low Tom"
+msgstr "ຕ່ອມ ທອມ"
+
+msgid "High Floor Tom"
+msgstr "ຊັ້ນສູງ Tom"
+
+msgid "Low Floor Tom"
+msgstr "ຕ້ອມ ຕອມ"
+
+msgid "High Bongo"
+msgstr "Bongo ສູງ"
+
+msgid "Low Bongo"
+msgstr "ຕ່ໍາ Bongo"
+
+msgid "Mute High Conga"
+msgstr "ປິດສຽງ Conga ສູງ"
+
+msgid "Open High Conga"
+msgstr "ເປີດ High Conga"
+
+msgid "Low Conga"
+msgstr "ກົງກາຕ່ຳ"
+
+msgid "Brass"
+msgstr "ທອງເຫຼືອງ"
+
+msgid "Ethnic"
+msgstr "ຊົນເຜົ່າ"
+
+msgid "Reed"
+msgstr "ລີດ"
+
+msgid "Pipe"
+msgstr "ທໍ່"
+
+msgid "Send"
+msgstr "ສົ່ງ"
+
+msgid "Open Insert / Send"
+msgstr "ເປີດ Insert / ສົ່ງ"
+
+msgid "Drag to set the send level"
+msgstr "ລາກເພື່ອກໍານົດລະດັບການສົ່ງ"
+
+msgid "Route this strip to an Insert bus"
+msgstr "ເສັ້ນທາງເສັ້ນນີ້ໄປຫາ Insert bus"
+
+msgid "Effect send"
+msgstr "ສົ່ງຜົນກະທົບ"
+
+msgid "Parametric EQ"
+msgstr "Parametric EQ"
+
+msgid "Compressor"
+msgstr "ຄອມ"
+
+msgid "Freq."
+msgstr "ຄວາມຖີ່"
+
+msgid "Gain"
+msgstr "ໄດ້ຮັບ"
+
+msgid "Q"
+msgstr "ຖາມ"
+
+msgid "Low"
+msgstr "ຕໍ່າ"
+
+msgid "L-Mid"
+msgstr "L-ກາງ"
+
+msgid "H-Mid"
+msgstr "H-ກາງ"
+
+msgid "High"
+msgstr "ສູງ"
+
+msgid "Low Cut"
+msgstr "ຕັດຕ່ຳ"
+
+msgid "High Cut"
+msgstr "ຕັດສູງ"
+
+msgid "Threshold"
+msgstr "ເກນ"
+
+msgid "Attack"
+msgstr "ການໂຈມຕີ"
+
+msgid "Ratio"
+msgstr "ອັດຕາສ່ວນ"
+
+msgid "Release"
+msgstr "ປ່ອຍ"
+
+msgid "Plugin"
+msgstr "ປລັກອິນ"
+
+msgid "Low Shelf"
+msgstr "ຊັ້ນວາງຕ່ຳ"
+
+msgid "High Shelf"
+msgstr "ຊັ້ນວາງສູງ"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "ຊ່ອງສຽບປລັກອິນ (VST2 - 32/64 ບິດ)"
+
+msgid "Bypass all"
+msgstr "ຂ້າມທັງຫມົດ"
+
+msgid "Scroll to move up or down"
+msgstr "ເລື່ອນເພື່ອເລື່ອນຂຶ້ນ ຫຼື ລົງ"
+
+msgid "Add a VST2 plugin"
+msgstr "ເພີ່ມປລັກອິນ VST2"
+
+msgid "Integrated (LUFS)"
+msgstr "ປະສົມປະສານ (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "ໄລຍະສັ້ນ (LUFS)"
+
+msgid "Master effects"
+msgstr "ຜົນກະທົບຕົ້ນສະບັບ"
+
+msgid "Solo is not available on the master"
+msgstr "Solo ແມ່ນບໍ່ມີຢູ່ໃນແມ່ບົດ"
+
+msgid "RustySynth SoundFont"
+msgstr "RustySynth SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP · {} BPM · {} ສາຍ"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3 · {} BPM · {} ສາຍ"
+
+msgid "MP3 Audio"
+msgstr "ສຽງ MP3"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "CHORD [{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "ການຂົນສົ່ງ [{}]"
+
+msgid "Latency"
+msgstr "ເວລາແຝງ"
+
+msgid "samples"
+msgstr "ຕົວຢ່າງ"
+
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "ຊ່ອງສຽບປລັກອິນ (VST2 / VST3 / Stock)"
+
+msgid "Add VST3"
+msgstr "ເພີ່ມ VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "ເພີ່ມປລັກອິນ VST3"
+
+msgid "Sidechain: Off"
+msgstr "Sidechain: ປິດ"
+
+msgid "Off"
+msgstr "ປິດ"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "ເສັ້ນທາງລົດເມນີ້ໄປຫາອາຈານຫຼືລົດເມອື່ນ"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "ຄລິກເພື່ອຈື່, Shift+ຄລິກເພື່ອບັນທຶກພາບລວມຂອງເຄື່ອງປະສົມນີ້"
+
+msgid "Restore the last mixer move"
+msgstr "ຟື້ນຟູການເຄື່ອນໄຫວ mixer ສຸດທ້າຍ"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "ປິດ / ອ່ານອັດຕະໂນມັດ / ຂຽນອັດຕະໂນມັດສໍາລັບເພງນີ້"
+
+msgid "Clear automation for this song"
+msgstr "ລຶບລ້າງອັດຕະໂນມັດສຳລັບເພງນີ້"
+
+msgid "UNDO"
+msgstr "ຍົກເລີກ"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "ເພີ່ມປລັກອິນ VST2 ຫຼື VST3"
+
+msgid "UI scale"
+msgstr "ຂະໜາດ UI"
+
+msgid "Missing"
+msgstr "ຫາຍໄປ"
+
+msgid "Locate file…"
+msgstr "ຊອກຫາໄຟລ໌..."
+
+msgid "Locate the missing file"
+msgstr "ຊອກຫາໄຟລ໌ທີ່ຂາດຫາຍໄປ"
+
+msgid "Point this entry at the file's new location"
+msgstr "ຊີ້ລາຍການນີ້ໃສ່ບ່ອນໃໝ່ຂອງໄຟລ໌"
+
+msgid "File relinked"
+msgstr "ເຊື່ອມຕໍ່ໄຟລ໌ຄືນໃໝ່ແລ້ວ"
+
+msgid "MP3 lyric delay"
+msgstr "ຄວາມລ່າຊ້າຂອງເນື້ອເພງ MP3"
+
+msgid "Plugin Browser"
+msgstr "Plugin Browser"
+
+msgid "Name or vendor"
+msgstr "ຊື່ຫຼືຜູ້ຂາຍ"
+
+msgid "All formats"
+msgstr "ຮູບແບບທັງໝົດ"
+
+msgid "Scan"
+msgstr "ສະແກນ"
+
+msgid "Add folder..."
+msgstr "ເພີ່ມໂຟນເດີ..."
+
+msgid "Load from file..."
+msgstr "ໂຫລດຈາກໄຟລ໌..."
+
+msgid "Scanning..."
+msgstr "ກຳລັງສະແກນ..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "ບໍ່ມີປລັກອິນເທື່ອ. ກົດ Scan."
+
+msgid "{} plug-ins"
+msgstr "{} ປລັກອິນ"
+
+msgid "Add a plug-in folder"
+msgstr "ເພີ່ມໂຟນເດີ plug-in"
+
+msgid "Folders"
+msgstr "ໂຟນເດີ"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "ບໍ່ຮອງຮັບເຄື່ອງມື VSTi (ຜົນກະທົບເທົ່ານັ້ນ)."
+
+msgid "Open editor"
+msgstr "ເປີດບັນນາທິການ"
+
+msgid "Save preset..."
+msgstr "ບັນທຶກທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ..."
+
+msgid "Load preset..."
+msgstr "ໂຫຼດທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ..."
+
+msgid "Save preset"
+msgstr "ບັນທຶກທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Load preset"
+msgstr "ໂຫຼດ preset"
+
+msgid "Right-click for presets"
+msgstr "ຄລິກຂວາສໍາລັບການຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Undo"
+msgstr "ຍົກເລີກ"
+
+msgid "Redo"
+msgstr "ເຮັດຄືນ"
+
+msgid "Apply"
+msgstr "ສະໝັກ"
+
+msgid "Chord editor"
+msgstr "ບັນນາທິການ chord"
+
+msgid "Open the chord editor for this song"
+msgstr "ເປີດ​ຕົວ​ແກ້​ໄຂ chord ສໍາ​ລັບ​ເພງ​ນີ້​"
+
+msgid "Open a song before starting the chord editor"
+msgstr "ເປີດເພງກ່ອນທີ່ຈະເລີ່ມບັນນາທິການ chord"
+
+msgid "Could not start the chord editor"
+msgstr "ບໍ່ສາມາດເລີ່ມຕົວແກ້ໄຂ chord ໄດ້"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "ບໍ່ພົບ chord-editor.exe (ສ້າງມັນຫຼືຕັ້ງ DONTREECRAB_CHORD_EDITOR)"
+
+msgid "Transpose chords and notes"
+msgstr "Transpose chords ແລະບັນທຶກ"
+
+msgid "Transpose chords and notes…"
+msgstr "ແປ chords ແລະບັນທຶກ..."
+
+msgid "Semitones"
+msgstr "ເຊມິໂທນ"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "ແປໂດຍ {} semitone(s)"
+
+msgid "Selected range only"
+msgstr "ຊ່ວງທີ່ເລືອກເທົ່ານັ້ນ"
+
+msgid "Selection (shift-click)"
+msgstr "ການເລືອກ (ກົດ Shift-click)"
+
+msgid "Select whole song"
+msgstr "ເລືອກເພງທັງໝົດ"
+
+msgid "Copy selection"
+msgstr "ຄັດລອກການເລືອກ"
+
+msgid "Paste at selection"
+msgstr "ວາງໃສ່ການເລືອກ"
+
+msgid "Fill selection…"
+msgstr "ຕື່ມຂໍ້ມູນໃສ່ການເລືອກ..."
+
+msgid "Fill selection"
+msgstr "ຕື່ມຂໍ້ມູນໃສ່ການຄັດເລືອກ"
+
+msgid "Clear selection"
+msgstr "ລຶບການເລືອກ"
+
+msgid "Chord"
+msgstr "Chord"
+
+msgid "Filled the selection"
+msgstr "ຕື່ມ​ໃສ່​ການ​ຄັດ​ເລືອກ​"
+
+msgid "Pasted chords"
+msgstr "ວາງ chords"
+
+msgid "Copied {} chord(s)"
+msgstr "ສຳເນົາ {} chord"
+
+msgid "Cleared {} cell(s)"
+msgstr "ລຶບລ້າງ {} ຕາລາງ"
+
+msgid "Recently played"
+msgstr "ຫຼິ້ນບໍ່ດົນມານີ້"
+
+msgid "Song settings…"
+msgstr "ການຕັ້ງຄ່າເພງ..."
+
+msgid "Song settings"
+msgstr "ການຕັ້ງຄ່າເພງ"
+
+msgid "Audio layout"
+msgstr "ຮູບແບບສຽງ"
+
+msgid "From file"
+msgstr "ຈາກໄຟລ໌"
+
+msgid "Stereo"
+msgstr "ສະເຕຣິໂອ"
+
+msgid "Dual mono"
+msgstr "ໂມໂນຄູ່"
+
+msgid "Vocal side"
+msgstr "ດ້ານສຽງ"
+
+msgid "Left"
+msgstr "ຊ້າຍ"
+
+msgid "Right"
+msgstr "ສິດ"
+
+msgid "Lyric delay"
+msgstr "ຄວາມລ່າຊ້າຂອງເນື້ອເພງ"
+
+msgid "Offset"
+msgstr "ຊົດເຊີຍ"
+
+msgid "Estimate from audio"
+msgstr "ຄາດຄະເນຈາກສຽງ"
+
+msgid "Estimated delay"
+msgstr "ຄວາມລ່າຊ້າທີ່ຄາດຄະເນ"
+
+msgid "Clear override"
+msgstr "ລຶບລ້າງການລົບລ້າງ"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "ບໍ່ພົບການເລີ່ມຕົ້ນສຽງສອງໂມໂນ; ກໍານົດການຊັກຊ້າດ້ວຍມື."
+
+msgid "This file has no lyric timing."
+msgstr "ໄຟລ໌ນີ້ບໍ່ມີເວລາເພງ."
+
+msgid "First-time setup"
+msgstr "ການ​ຕັ້ງ​ຄ່າ​ຄັ້ງ​ທໍາ​ອິດ​"
+
+msgid "Welcome to DontreeCrab"
+msgstr "ຍິນດີຕ້ອນຮັບສູ່ DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "ເລືອກ SoundFont ແລະໂຟນເດີທີ່ຖືເພງ karaoke ຂອງທ່ານ. ທ່ານສາມາດປ່ຽນອັນນີ້ພາຍຫຼັງໃນການຕັ້ງຄ່າ."
+
+msgid "Choose a SoundFont"
+msgstr "ເລືອກ SoundFont"
+
+msgid "Song folders"
+msgstr "ໂຟນເດີເພງ"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "ປ່ອຍໃຫ້ແຖວຢູ່ຄົນດຽວເພື່ອໃຊ້ໂຟນເດີເລີ່ມຕົ້ນທີ່ຢູ່ຂ້າງໂຄງການ."
+
+msgid "Not set"
+msgstr "ບໍ່ໄດ້ຕັ້ງ"
+
+msgid "Choose…"
+msgstr "ເລືອກ..."
+
+msgid "Interface"
+msgstr "ການໂຕ້ຕອບ"
+
+msgid "Skip for now"
+msgstr "ຂ້າມໄປດຽວນີ້"
+
+msgid "Start using DontreeCrab"
+msgstr "ເລີ່ມນຳໃຊ້ DontreeCrab"
+
+msgid "Retry"
+msgstr "ລອງໃໝ່"
+
+msgid "Continue with MP3"
+msgstr "ສືບຕໍ່ດ້ວຍ MP3"
+
+msgid "Skip"
+msgstr "ຂ້າມ"
+
+msgid "Checking the song library…"
+msgstr "ກຳລັງກວດເບິ່ງຫ້ອງສະໝຸດເພງ..."
+
+msgid "Restoring mixer plug-ins…"
+msgstr "ກຳລັງຟື້ນຟູປລັກອິນເຄື່ອງປະສົມ..."
+
+msgid "SoundFont loading is taking too long"
+msgstr "SoundFont ການໂຫຼດໃຊ້ເວລາດົນເກີນໄປ"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "ເລືອກ SoundFont ຫຼືສືບຕໍ່ໂດຍບໍ່ມີອັນໃດອັນໜຶ່ງ"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont ການໂຫຼດໝົດເວລາ"
+
+msgid "Startup"
+msgstr "ການເລີ່ມຕົ້ນ"
+
+msgid "Show splash on startup"
+msgstr "ສະແດງ splash ໃນຕອນເລີ່ມຕົ້ນ"
+
+msgid "Song editing"
+msgstr "ການ​ແກ້​ໄຂ​ເພງ​"
+
+msgid "Selection"
+msgstr "ການຄັດເລືອກ"
+
+msgid "Mixer settings"
+msgstr "ການຕັ້ງຄ່າເຄື່ອງປະສົມ"
+
+msgid "Import mixer settings…"
+msgstr "ນຳເຂົ້າການຕັ້ງຄ່າເຄື່ອງປະສົມ..."
+
+msgid "Save mixer settings…"
+msgstr "ບັນທຶກການຕັ້ງຄ່າ mixer..."
+
+msgid "Clear all mixer settings"
+msgstr "ລຶບລ້າງການຕັ້ງຄ່າເຄື່ອງປະສົມທັງໝົດ"
+
+msgid "Clear all mixer settings?"
+msgstr "ລຶບລ້າງການຕັ້ງຄ່າເຄື່ອງປະສົມທັງໝົດບໍ?"
+
+msgid "Clear everything"
+msgstr "ລຶບລ້າງທຸກຢ່າງ"
+
+msgid "Import mixer settings"
+msgstr "ນໍາເຂົ້າການຕັ້ງຄ່າ mixer"
+
+msgid "Save mixer settings"
+msgstr "ບັນທຶກການຕັ້ງຄ່າ mixer"
+
+msgid "Mixer settings file"
+msgstr "ໄຟລ໌ການຕັ້ງຄ່າ mixer"
+
+msgid "Mixer settings imported"
+msgstr "ນຳເຂົ້າການຕັ້ງຄ່າເຄື່ອງປະສົມແລ້ວ"
+
+msgid "Mixer settings saved"
+msgstr "ບັນທຶກການຕັ້ງຄ່າເຄື່ອງປະສົມແລ້ວ"
+
+msgid "All mixer settings were cleared"
+msgstr "ການຕັ້ງຄ່າເຄື່ອງປະສົມທັງໝົດຖືກລຶບລ້າງແລ້ວ"
+
+msgid "Could not import mixer settings"
+msgstr "ບໍ່ສາມາດນຳເຂົ້າການຕັ້ງຄ່າເຄື່ອງປະສົມໄດ້"
+
+msgid "Could not save mixer settings"
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າເຄື່ອງປະສົມໄດ້"
+
+msgid "Instrument & drum strips"
+msgstr "ເຄື່ອງດົນຕີ ແລະແຖບກອງ"
+
+msgid "Show all strips"
+msgstr "ສະແດງແຖບທັງໝົດ"
+
+msgid "Only strips used in this song"
+msgstr "ພຽງແຕ່ແຖບທີ່ໃຊ້ໃນເພງນີ້"
+
+msgid "AUTO: OFF"
+msgstr "ອັດຕະໂນມັດ: ປິດ"
+
+msgid "AUTO: READ"
+msgstr "ອັດຕະໂນມັດ: ອ່ານ"
+
+msgid "AUTO: WRITE"
+msgstr "ອັດຕະໂນມັດ: ຂຽນ"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "ຊຸດ CBK"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK · {} BPM · {} ສາຍ"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "ໂໝດສົດ"
+
+msgid "MIDI mode"
+msgstr "ໂໝດ MIDI"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG · {} BPM · {} ສາຍ"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID · {} BPM · {} ສາຍ"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "ໂຟນເດີ NCN, KMID, KAR, MKC, CBK ແລະ MKG ທີ່ເລືອກຈະຖືກລຶບລ້າງ."
+
+msgid "MKG Pack"
+msgstr "ຊຸດ MKG"
+
+msgid "Midi Karaoke OGG"
+msgstr "Midi Karaoke OGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: ໄຟລ໌ MIDI ນຶ່ງອັນ ບວກກັບເພງ Ogg Vorbis ປະສົມອັນເຕັມອັນ. ຊ່ອງ 10 (ກອງ) ຢູ່ໃນດ້ານ MIDI ສະເໝີ."
+
+msgid "Choose source…"
+msgstr "ເລືອກແຫຼ່ງ…"
+
+msgid "No source"
+msgstr "ບໍ່ມີແຫຼ່ງ"
+
+msgid "Choose Ogg audio…"
+msgstr "ເລືອກສຽງ Ogg…"
+
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+msgid "No audio"
+msgstr "ບໍ່ມີສຽງ"
+
+msgid "Choose output…"
+msgstr "ເລືອກຜົນຜະລິດ..."
+
+msgid "No output"
+msgstr "ບໍ່ມີຜົນຜະລິດ"
+
+msgid "Replaced MIDI channels"
+msgstr "ແທນທີ່ຊ່ອງ MIDI"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "ຊ່ອງທີ່ກວດສອບແລ້ວຖືກປິດສຽງຢູ່ໃນໂໝດສົດ ແລະຫຼິ້ນຈາກ Ogg mix. ຊ່ອງ 10 ແມ່ນ MIDI ສະເໝີ."
+
+msgid "Channel 10"
+msgstr "ຊ່ອງ 10"
+
+msgid "Drums (always MIDI)"
+msgstr "Drums (ສະເຫມີ MIDI)"
+
+msgid "Channel {}"
+msgstr "ຊ່ອງ {}"
+
+msgid "Pack .mkg"
+msgstr "ຊອງ .mkg"
+
+msgid "Validate output"
+msgstr "ກວດສອບຜົນຜະລິດ"
+
+msgid "Output is valid"
+msgstr "ຜົນຜະລິດແມ່ນຖືກຕ້ອງ"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "ເລືອກແຫຼ່ງ MIDI/MKC/CBK"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "ເລືອກໄຟລ໌ Ogg Vorbis"
+
+msgid "Choose an output file"
+msgstr "ເລືອກໄຟລ໌ຜົນຜະລິດ"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "ຂຽນ {} ({} bytes, {} ເສັ້ນເນື້ອເພງ)"
+
+msgid "Song files"
+msgstr "ໄຟລ໌ເພງ"
+
+msgid "Source"
+msgstr "ທີ່ມາ"
+
+msgid "Audio"
+msgstr "ສຽງ"
+
+msgid "Output"
+msgstr "ຜົນຜະລິດ"
+
+msgid "Channels 1–8"
+msgstr "ຊ່ອງ 1–8"
+
+msgid "Channels 9–16"
+msgstr "ຊ່ອງ 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "ບໍ່ມີຊ່ອງໃດຖືກເລືອກຕາມຄ່າເລີ່ມຕົ້ນ. ໝາຍເອົາຊ່ອງທີ່ສຽງຄວນປ່ຽນແທນ."
+
+msgid "Clear all"
+msgstr "ລຶບລ້າງທັງໝົດ"
+
+msgid "{} channels selected"
+msgstr "ເລືອກ {} ຊ່ອງແລ້ວ"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "SFX"
+
+msgid "No sound effect loaded"
+msgstr "ບໍ່ມີການໂຫຼດເອັບເຟັກສຽງ"
+
+msgid "No sound effect loaded in this slot"
+msgstr "ບໍ່ມີເອັບເຟັກສຽງທີ່ໂຫລດຢູ່ໃນຊ່ອງນີ້"
+
+msgid "No audio output available for sound effects"
+msgstr "ບໍ່ມີສຽງອອກສໍາລັບຜົນກະທົບສຽງ"
+
+msgid "Stop sound effect"
+msgstr "ຢຸດຜົນກະທົບສຽງ"
+
+msgid "Working…"
+msgstr "ກຳລັງເຮັດວຽກ..."
+
+msgid "Rebuilding audio"
+msgstr "ກຳລັງສ້າງສຽງຄືນໃໝ່"
+
+msgid "The database check stopped unexpectedly"
+msgstr "ການກວດສອບຖານຂໍ້ມູນຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Scanning plug-ins"
+msgstr "ກຳລັງສະແກນປລັກອິນ"
+
+msgid "Scan cancelled"
+msgstr "ຍົກເລີກການສະແກນແລ້ວ"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "ການສະແກນ plug-in ຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Loading plug-in: {}"
+msgstr "ກຳລັງໂຫຼດປລັກອິນ: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "ກຳລັງເລີ່ມປລັກອິນ, ກະລຸນາລໍຖ້າ..."
+
+msgid "Reading plug-in: {}"
+msgstr "ການອ່ານປລັກອິນ: {}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "ກຳລັງອ່ານຫ້ອງຮຽນ plug-in, ກະລຸນາລໍຖ້າ..."
+
+msgid "Reading cancelled"
+msgstr "ຍົກເລີກການອ່ານແລ້ວ"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "ການອ່ານປລັກອິນໝົດເວລາ. ມັນອາດຈະບໍ່ເຂົ້າກັນໄດ້ ຫຼືລໍຖ້າກ່ອງໂຕ້ຕອບໃບອະນຸຍາດ."
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "ປລັກອິນຢຸດໃນຂະນະທີ່ຫ້ອງຮຽນຂອງມັນກໍາລັງອ່ານ."
+
+msgid "Loading cancelled"
+msgstr "ຍົກເລີກການໂຫຼດແລ້ວ"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "ການໂຫຼດປລັກອິນໝົດເວລາ. ມັນອາດຈະບໍ່ເຂົ້າກັນໄດ້ ຫຼືລໍຖ້າກ່ອງໂຕ້ຕອບໃບອະນຸຍາດ."
+
+msgid "Please wait, the application is still working."
+msgstr "ກະລຸນາລໍຖ້າ, ແອັບພລິເຄຊັນຍັງເຮັດວຽກຢູ່."
+
+msgid "Cancelling…"
+msgstr "ກຳລັງຍົກເລີກ..."
+
+msgid "Auto Balance"
+msgstr "ຍອດເງິນອັດຕະໂນມັດ"
+
+msgid "32-bit Floating-Point"
+msgstr "32-bit Floating-Point"
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "ຮັກສາເຄື່ອງດົນຕີ ແລະ drum ໄວ້ໃກ້ຈຸດສູງສຸດອັນດຽວກັນເພື່ອບໍ່ໃຫ້ມີຄລິບ."
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "ເຄື່ອງປະສົມເຮັດວຽກຢູ່ໃນ 32-bit float. ການປິດນີ້ເຮັດໃຫ້ປະລິມານຜົນຜະລິດເປັນ 16-bit."
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} s"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "ແນະນຳ: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+
+msgid "Audio Device"
+msgstr "ອຸປະກອນສຽງ"
+
+msgid "Control Panel"
+msgstr "ກະດານຄວບຄຸມ"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "ກະດານຄວບຄຸມແມ່ນມີພຽງແຕ່ສໍາລັບອຸປະກອນ ASIO; ການກໍ່ສ້າງນີ້ໃຊ້ໂຫມດແບ່ງປັນ WASAPI."
+
+msgid "Sample rate (Hz)"
+msgstr "ອັດຕາຕົວຢ່າງ (Hz)"
+
+msgid "Driver"
+msgstr "ຄົນຂັບລົດ"
+
+msgid "Driver = use the device default"
+msgstr "Driver = ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງອຸປະກອນ"
+
+msgid "Buffer length"
+msgstr "ຄວາມຍາວຂອງບັຟເຟີ"
+
+msgid "35 ms - Performance"
+msgstr "35 ms - ການປະຕິບັດ"
+
+msgid "80 ms - Balanced"
+msgstr "80 ms - ດຸ່ນດ່ຽງ"
+
+msgid "150 ms - Stable"
+msgstr "150 ms - ສະຖຽນລະພາບ"
+
+msgid "SoundFont error"
+msgstr "SoundFont ຜິດພາດ"
+
+msgid "driver default"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງໄດເວີ"
+
+msgid "default"
+msgstr "ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "No audio stream is open yet."
+msgstr "ບໍ່ມີການຖ່າຍທອດສຽງເທື່ອ."
+
+msgid "Release audio device in background"
+msgstr "ປ່ອຍອຸປະກອນສຽງໃນພື້ນຫຼັງ"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "ເມື່ອບໍ່ມີເພງໃດກຳລັງຫຼິ້ນ ແລະໜ້າຈໍຢູ່ໃນພື້ນຫຼັງ, ອຸປະກອນຈະຖືກປ່ອຍອອກມາຫຼັງຈາກ 30 ວິນາທີ."
+
+msgid "saved device was not found, using the default"
+msgstr "ບໍ່ພົບອຸປະກອນທີ່ບັນທຶກໄວ້, ໂດຍໃຊ້ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Audio device released while idle in the background."
+msgstr "ອຸ​ປະ​ກອນ​ສຽງ​ຖືກ​ປ່ອຍ​ອອກ​ມາ​ໃນ​ຂະ​ນະ​ທີ່​ບໍ່​ໄດ້​ເຮັດ​ວຽກ​ໃນ​ພື້ນ​ຖານ​."
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "ບໍ່ຮອງຮັບ buffer ສຽງຂອງ {} frames; ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງໄດເວີ"
+
+msgid "Status"
+msgstr "ສະຖານະ"
+
+msgid "open at"
+msgstr "ເປີດຢູ່"
+
+msgid "blocks of"
+msgstr "ຕັນຂອງ"
+
+msgid "the driver default buffer"
+msgstr "ໄດເວີ buffer ເລີ່ມຕົ້ນ"
+
+msgid "Back"
+msgstr "ກັບຄືນໄປບ່ອນ"
+
+msgid "Choose a plug-in"
+msgstr "ເລືອກປລັກອິນ"
+
+msgid "Search this module"
+msgstr "ຊອກຫາໂມດູນນີ້"
+
+msgid "No matching plug-ins"
+msgstr "ບໍ່ມີປລັກອິນທີ່ກົງກັນ"
+
+msgid "This module has no effect plug-ins."
+msgstr "ໂມດູນນີ້ບໍ່ມີຜົນຕໍ່ປລັກອິນ."
+
+msgid "not found"
+msgstr "ບໍ່ພົບ"
+
+msgid "The plug-in was not found."
+msgstr "ບໍ່ພົບປລັກອິນ."
+
+msgid "Right-click to locate it"
+msgstr "ຄລິກຂວາເພື່ອຊອກຫາມັນ"
+
+msgid "Locate plug-in..."
+msgstr "ຊອກຫາປລັກອິນ..."
+
+msgid "Locate plug-in"
+msgstr "ຊອກຫາ plug-in"
+
+msgid "Remove"
+msgstr "ເອົາອອກ"
+
+msgid "Finding plug-in: {}"
+msgstr "ຊອກຫາປລັກອິນ: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "{} ບໍ່ພົບປລັກອິນ"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "{} plug-ins ຍ້າຍໄປເສັ້ນທາງໃຫມ່"
+
+msgid "Plug-in relocated: {}"
+msgstr "ຍ້າຍປລັກອິນແລ້ວ: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "ບໍ່ພົບປລັກອິນ: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "ກຳລັງກວດສອບປລັກອິນທີ່ຢູ່..."
+
+msgid "Hide Virtual Piano"
+msgstr "ເຊື່ອງ Piano ສະເໝືອນ"
+
+msgid "Show Virtual Piano"
+msgstr "ສະແດງເປຍໂນສະເໝືອນ"
+
+msgid "Dual screen"
+msgstr "ໜ້າຈໍຄູ່"
+
+msgid "Single screen"
+msgstr "ໜ້າຈໍດຽວ"
+
+msgid "Window"
+msgstr "ປ່ອງຢ້ຽມ"
+
+msgid "Swap screens"
+msgstr "ສະຫຼັບໜ້າຈໍ"
+
+msgid "Lyrics display"
+msgstr "ສະແດງເນື້ອເພງ"
+
+msgid "Chords display"
+msgstr "ການສະແດງ Chords"
+
+msgid "Main screen"
+msgstr "ໜ້າຈໍຫຼັກ"
+
+msgid "Secondary screen"
+msgstr "ໜ້າຈໍສຳຮອງ"
+
+msgid "Both screens"
+msgstr "ທັງສອງຫນ້າຈໍ"
+
+msgid "Playlist on screen 2"
+msgstr "ລາຍການຫຼິ້ນໃນໜ້າຈໍ 2"
+
+msgid "Search popup on screen 2"
+msgstr "ຄົ້ນຫາປັອບອັບໃນໜ້າຈໍ 2"
+
+msgid "Karaoke Display"
+msgstr "ການສະແດງຄາຣາໂອເກະ"
+
+msgid "No second monitor found."
+msgstr "ບໍ່ພົບຈໍພາບທີສອງ."
+
+msgid "Playlist is empty"
+msgstr "ລາຍການຫຼິ້ນຫວ່າງເປົ່າ"
+
+msgid "No results"
+msgstr "ບໍ່ມີຜົນໄດ້ຮັບ"
+
+msgid "Search on the main window"
+msgstr "ຄົ້ນຫາຢູ່ໃນປ່ອງຢ້ຽມຕົ້ນຕໍ"
+
+msgid "Click again to hide"
+msgstr "ຄລິກອີກຄັ້ງເພື່ອເຊື່ອງ"
+
+msgid "TOP BAR [{}]"
+msgstr "ແຖບເທິງ [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "ເມໂທຣໂນມ [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG (ໄຟລ໌ດຽວ)"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab ເຄື່ອງມື"
+
+msgid "MKC / CBK Converter"
+msgstr "MKC / CBK Converter"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "ຄາຣາໂອເກະເຖິງ MKC ຫຼື CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "ການແປງຊຸດ: MKC ໃຊ້ ZIP/Deflate; CBK ຍອມຮັບແຫຼ່ງ NCN ແລະ CBK."
+
+msgid "Output format"
+msgstr "ຮູບແບບຜົນຜະລິດ"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "ໄຟລ໌ຈະຖືກສ້າງຂື້ນພາຍໃຕ້ໂຟເດີຄໍານໍາຫນ້າ CBK"
+
+msgid "Overwrite existing .cbk files"
+msgstr "ຂຽນທັບໄຟລ໌ .cbk ທີ່ມີຢູ່ແລ້ວ"
+
+msgid "Convert to CBK"
+msgstr "ປ່ຽນເປັນ CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: ຜົນຜະລິດ CBK ປະຈຸບັນຮອງຮັບແຫຼ່ງ NCN ແລະ CBK ເທົ່ານັ້ນ"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "ແປງ {} ເພງ), {} ລົ້ມເຫລວ, {} ຂ້າມໄປ"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1 · MIDI + LYR + CUR ໃນໄຟລ໌ດຽວ"
+
+msgid "NCN trio in one file"
+msgstr "NCN trio ໃນໄຟລ໌ດຽວ"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "ການແປງຊຸດ: MKC ໃຊ້ ZIP/Deflate; CBK ບັນຈຸ MIDI, ເນື້ອເພງ ແລະຕົວກະພິບເຂົ້າໄປໃນໄຟລ໌ດຽວ."
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: ແຫຼ່ງ MP3 ບໍ່ສາມາດກາຍເປັນ CBK (ບໍ່ມີ MIDI)"
+
+msgid "Pack messages"
+msgstr "ຫຸ້ມຫໍ່ຂໍ້ຄວາມ"
+
+msgid "Source: {}"
+msgstr "ທີ່ມາ: {}"
+
+msgid "Audio: {}"
+msgstr "ສຽງ: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID (ໜຶ່ງໄຟລ໌)"
+
+msgid "Guitar live OGG"
+msgstr "ກີຕ້າສົດ OGG"
+
+msgid "Guitar MIDI"
+msgstr "ກີຕ້າ MIDI"
+
+msgid "Audio {}"
+msgstr "ສຽງ {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "ຫນຶ່ງແຫຼ່ງ MIDI ບວກກັບ 1-3 guitar Ogg ເພງ; ໂປຣແກຣມ 25–32 ຖືກແທນທີ່ໂດຍອັດຕະໂນມັດ."
+
+msgid "Choose Ogg…"
+msgstr "ເລືອກ Ogg…"
+
+msgid "No guitar audio"
+msgstr "ບໍ່ມີສຽງກີຕ້າ"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "ແທນທີ່ໂຄງການກີຕ້າ GM (ຄົງທີ່)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "ບໍ່ຈໍາເປັນຕ້ອງເລືອກຊ່ອງ MIDI; ບັນທຶກຖືກກັ່ນຕອງໂດຍການປ່ຽນແປງໂຄງການ."
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "ເລືອກໄຟລ໌ Ogg ກີຕ້າຢ່າງໜ້ອຍໜຶ່ງອັນ"
+
+msgid "Add OGG file…"
+msgstr "ເພີ່ມໄຟລ໌ OGG…"
+
+msgid "Change OGG file…"
+msgstr "ປ່ຽນໄຟລ໌ OGG..."
+
+msgid "Defaults"
+msgstr "ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "ຂຽນ {} ({} bytes, {} ເພງສຽງ), {} ເສັ້ນເນື້ອເພງ)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "ຕົກລົງ: {} ({} bytes, {} ເພງສຽງ), ໂປຣແກຣມກີຕ້າ 25–32)"
+
+msgid "Pack .gtmid"
+msgstr "ຊອງ .gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID (ກີຕ້າສົດ OGG)"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "ສຽງ {}: {}"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab ເຄື່ອງມື: MKG (Midi Karaoke OGG) ແລະ GTMID (Guitar MIDI) ອາດຈະໃຊ້ກັບຜົນງານທີ່ທ່ານສ້າງເອງ ຫຼືມີສິດນຳໃຊ້ເທົ່ານັ້ນ.\n\nພວກເຮົາບໍ່ສະໜັບສະໜູນ ຫຼື ຍອມຮັບການນຳໃຊ້ໄຟລ໌ສຽງ ຫຼື ການບັນທຶກຂອງໂປຣແກຣມນີ້ເພື່ອຈຸດປະສົງທີ່ບໍ່ເໝາະສົມ ລວມທັງການຄັດລອກ ຫຼື ນຳເຂົ້າສຽງ ຫຼື ການບັນທຶກຈາກໂປຣແກຣມອື່ນໂດຍບໍ່ໄດ້ຮັບອະນຸຍາດ ເຊັ່ນ: XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) ແລະ SOG (Sonic Karaoke) ຫຼື ໂປຣແກຣມໃດກໍໄດ້ໃຊ້ເພື່ອແຈກຢາຍ ຫຼື ຜະລິດເນື້ອຫາໂດຍບໍ່ໄດ້ຮັບອະນຸຍາດຈາກເຈົ້າຂອງລິຂະສິດ.\n\nຜູ້ໃດທີ່ໃຊ້ມັນໃນທາງດັ່ງກ່າວ, ຫຼືດັດແປງມັນສໍາລັບຈຸດປະສົງເຫຼົ່ານັ້ນ, ຮັບຜິດຊອບພຽງແຕ່ສໍາລັບການກະທໍາຂອງຕົນເອງ; ນັກພັດທະນາແລະຜູ້ປະກອບສ່ວນຍອມຮັບບໍ່ມີຄວາມຮັບຜິດຊອບ."
+
+msgid "Don't show this again"
+msgstr "ຢ່າສະແດງອັນນີ້ອີກ"
+
+msgid "I understand"
+msgstr "ຂ້ອຍເຂົ້າໃຈ"
+
+msgid "Audio decoding"
+msgstr "ການຖອດລະຫັດສຽງ"
+
+msgid "Time stretching"
+msgstr "ການຍືດເວລາ"
+
+msgid "SF3 Ogg decoding"
+msgstr "ການຖອດລະຫັດ SF3 Ogg"
+
+msgid "Audio ring buffers"
+msgstr "ບັຟເຟີວົງແຫວນສຽງ"
+
+msgid "CBK compression"
+msgstr "ການບີບອັດ CBK"
+
+msgid "Search text normalization"
+msgstr "ຄົ້ນຫາຂໍ້ຄວາມປົກກະຕິ"
+
+msgid "Text segmentation"
+msgstr "ການແບ່ງສ່ວນຂໍ້ຄວາມ"
+
+msgid "Plug-in state"
+msgstr "ສະຖານະປລັກອິນ"
+
+msgid "VST3 hosting"
+msgstr "VST3 ໂຮດຕິ້ງ"
+
+msgid "VST3 bindings"
+msgstr "ການຜູກມັດ VST3"
+
+msgid "Dynamic library loading"
+msgstr "ກຳລັງໂຫຼດຫ້ອງສະໝຸດແບບໄດນາມິກ"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "ເນື້ອເພງ / UI ຟອນສຳຮອງ"
+
+msgid "Update check stopped unexpectedly"
+msgstr "ຢຸດການກວດສອບການອັບເດດໂດຍບໍ່ຄາດຄິດ"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "ບໍ່ສາມາດຊອກຫາ DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "ບໍ່ສາມາດຊອກຫາໂຟນເດີຂອງໂປຣແກຣມໄດ້"
+
+msgid "The update package is missing"
+msgstr "ຂາດຊຸດອັບເດດ"
+
+msgid "Version {} is available"
+msgstr "ລຸ້ນ {} ມີໃຫ້"
+
+msgid "View"
+msgstr "ເບິ່ງ"
+
+msgid "View update"
+msgstr "ເບິ່ງອັບເດດ"
+
+msgid "Later"
+msgstr "ຕໍ່ມາ"
+
+msgid "Program update"
+msgstr "ອັບເດດໂຄງການ"
+
+msgid "Current version:"
+msgstr "ສະ​ບັບ​ປະ​ຈຸ​ບັນ​:"
+
+msgid "Checking for updates…"
+msgstr "ກຳລັງກວດສອບການອັບເດດ..."
+
+msgid "You have the latest version"
+msgstr "ທ່ານມີເວີຊັນຫຼ້າສຸດ"
+
+msgid "Downloading update…"
+msgstr "ກຳລັງດາວໂຫລດອັບເດດ..."
+
+msgid "Version {} is ready to install"
+msgstr "ເວີຊັນ {} ພ້ອມຕິດຕັ້ງແລ້ວ"
+
+msgid "Check GitHub for a newer build"
+msgstr "ກວດເບິ່ງ GitHub ສໍາລັບການກໍ່ສ້າງໃຫມ່"
+
+msgid "Download and install"
+msgstr "ດາວໂຫລດແລະຕິດຕັ້ງ"
+
+msgid "Restart and install"
+msgstr "Restart ແລະຕິດຕັ້ງ"
+
+msgid "Check for updates"
+msgstr "ກວດສອບການອັບເດດ"
+
+msgid "Update download"
+msgstr "ອັບເດດການດາວໂຫຼດ"
+
+msgid "Update extraction"
+msgstr "ອັບເດດການສະກັດເອົາ"
+
+msgid "Update checksum"
+msgstr "ອັບເດດ checksum"
+
+msgid "Version comparison"
+msgstr "ການ​ປຽບ​ທຽບ​ສະ​ບັບ​"
+
+msgid "Send message"
+msgstr "ສົ່ງຂໍ້ຄວາມ"
+
+msgid "Message"
+msgstr "ຂໍ້ຄວາມ"
+
+msgid "Options"
+msgstr "ທາງເລືອກ"
+
+msgid "Type one message per line"
+msgstr "ພິມຫນຶ່ງຂໍ້ຄວາມຕໍ່ແຖວ"
+
+msgid "Display mode"
+msgstr "ໂໝດສະແດງຜົນ"
+
+msgid "Normal"
+msgstr "ປົກກະຕິ"
+
+msgid "Blink"
+msgstr "ກະພິບ"
+
+msgid "Scroll"
+msgstr "ເລື່ອນ"
+
+msgid "Seconds before end"
+msgstr "ວິນາທີກ່ອນສິ້ນສຸດ"
+
+msgid "Message colors"
+msgstr "ສີຂໍ້ຄວາມ"
+
+msgid "Normal time"
+msgstr "ເວລາປົກກະຕິ"
+
+msgid "Blink time"
+msgstr "ເວລາກະພິບ"
+
+msgid "Blink count"
+msgstr "ນັບກະພິບ"
+
+msgid "Scroll time"
+msgstr "ເລື່ອນເວລາ"
+
+msgid "Scroll count"
+msgstr "ເລື່ອນນັບ"
+
+msgid "No next song in playlist"
+msgstr "ບໍ່ມີເພງຕໍ່ໄປໃນລາຍການຫຼິ້ນ"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "ເພງຕໍ່ໄປ : {} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "ນັກສິລະປິນທີ່ບໍ່ຮູ້ຈັກ"
+
+msgid "Play"
+msgstr "ຫຼິ້ນ"
+
+msgid "Stop"
+msgstr "ຢຸດ"
+
+msgid "Play (Space)"
+msgstr "ຫຼິ້ນ (Space)"
+
+msgid "Pause (Space)"
+msgstr "ຢຸດຊົ່ວຄາວ (ຍະຫວ່າງ)"
+
+msgid "Record (F5)"
+msgstr "ບັນທຶກ (F5)"
+
+msgid "Show next song"
+msgstr "ສະແດງເພງຕໍ່ໄປ"
+
+msgid "Choose an external font"
+msgstr "ເລືອກຟອນພາຍນອກ"
+
+msgid "KMID Info"
+msgstr "ຂໍ້ມູນ KMID"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "ກວດເບິ່ງເມຕາເດຕາຂອງເນື້ອເພງ KMID ແລະຂໍ້ມູນໄຟລ໌ MIDI ທົ່ວໄປ."
+
+msgid "Open MIDI / KMID…"
+msgstr "ເປີດ MIDI / KMID…"
+
+msgid "No MIDI file selected"
+msgstr "ບໍ່ໄດ້ເລືອກໄຟລ໌ MIDI"
+
+msgid "Could not read file: {}"
+msgstr "ບໍ່ສາມາດອ່ານໄຟລ໌: {}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr "ເປີດໄຟລ໌ .mid, .midi ຫຼື .kmid ເພື່ອກວດສອບເມຕາເດຕາຂອງມັນ."
+
+msgid "File size"
+msgstr "ຂະໜາດໄຟລ໌"
+
+msgid "SMF format"
+msgstr "ຮູບແບບ SMF"
+
+msgid "PPQN / division"
+msgstr "PPQN / ພະແນກ"
+
+msgid "Tracks"
+msgstr "ເພງ"
+
+msgid "Duration"
+msgstr "ໄລຍະເວລາ"
+
+msgid "KMID metadata"
+msgstr "KMID metadata"
+
+msgid "Title"
+msgstr "ຫົວຂໍ້"
+
+msgid "Creator"
+msgstr "ຜູ້ສ້າງ"
+
+msgid "Year"
+msgstr "ປີ"
+
+msgid "Vocal channel"
+msgstr "ຊ່ອງສຽງ"
+
+msgid "Time format"
+msgstr "ຮູບແບບເວລາ"
+
+msgid "KMID version"
+msgstr "ລຸ້ນ KMID"
+
+msgid "Lyrics summary"
+msgstr "ສະຫຼຸບເນື້ອເພງ"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} ແຖວ, {} ຄໍາ(s)"
+
+msgid "First lyric"
+msgstr "ເນື້ອເພງທໍາອິດ"
+
+msgid "Last lyric"
+msgstr "ເນື້ອເພງສຸດທ້າຍ"
+
+msgid "XML INFO fields (raw)"
+msgstr "ຊ່ອງຂໍ້ມູນ XML (ດິບ)"
+
+msgid "No INFO fields"
+msgstr "ບໍ່ມີຊ່ອງຂໍ້ມູນ"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "ບໍ່ພົບ payload KMID LyrHdr ໃນໄຟລ໌ MIDI ນີ້. metadata MIDI ທົ່ວໄປແມ່ນສະແດງໃຫ້ເຫັນຂ້າງລຸ່ມນີ້."
+
+msgid "Copy / save metadata"
+msgstr "ຄັດລອກ / ບັນທຶກ metadata"
+
+msgid "Copy JSON"
+msgstr "ສຳເນົາ JSON"
+
+msgid "Save JSON…"
+msgstr "ບັນທຶກ JSON…"
+
+msgid "Copy XML"
+msgstr "ສຳເນົາ XML"
+
+msgid "Save XML…"
+msgstr "ບັນທຶກ XML…"
+
+msgid "Copy lyrics"
+msgstr "ສຳເນົາເນື້ອເພງ"
+
+msgid "Save lyrics…"
+msgstr "ບັນທຶກເນື້ອເພງ..."
+
+msgid "MIDI metadata"
+msgstr "MIDI metadata"
+
+msgid "Initial tempo"
+msgstr "ຊ່ວງເລີ່ມຕົ້ນ"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM ({} ການປ່ຽນແປງ)"
+
+msgid "Time signature"
+msgstr "ລາຍເຊັນເວລາ"
+
+msgid "Note-ons"
+msgstr "ບັນທຶກ"
+
+msgid "Control changes"
+msgstr "ຄວບຄຸມການປ່ຽນແປງ"
+
+msgid "Events"
+msgstr "ເຫດການ"
+
+msgid "Text events"
+msgstr "ຂໍ້ຄວາມເຫດການ"
+
+msgid "Chord symbols"
+msgstr "ສັນຍາລັກຂອງ Chord"
+
+msgid "Channels"
+msgstr "ຊ່ອງ"
+
+msgid "Programs"
+msgstr "ໂຄງການ"
+
+msgid "Max tick"
+msgstr "ໝາຍຕິກສູງສຸດ"
+
+msgid "Text meta events ({})"
+msgstr "ຂໍ້ຄວາມເຫດການ meta ({})"
+
+msgid "No text meta events"
+msgstr "ບໍ່ມີເຫດການ meta ຂໍ້ຄວາມ"
+
+msgid "Raw KMID XML"
+msgstr "KMID XML ດິບ"
+
+msgid "Copied JSON to clipboard"
+msgstr "ສຳເນົາ JSON ໄປໃສ່ຄລິບບອດແລ້ວ"
+
+msgid "Copied XML to clipboard"
+msgstr "ສຳເນົາ XML ໃສ່ຄລິບບອດແລ້ວ"
+
+msgid "Copied lyrics to clipboard"
+msgstr "ສຳເນົາເນື້ອເພງໃສ່ຄລິບບອດແລ້ວ"
+
+msgid "Save JSON"
+msgstr "ບັນທຶກ JSON"
+
+msgid "Save XML"
+msgstr "ບັນທຶກ XML"
+
+msgid "Save lyrics"
+msgstr "ບັນທຶກເນື້ອເພງ"
+
+msgid "Saved {}"
+msgstr "ບັນທຶກແລ້ວ {}"
+
+msgid "Could not save {}: {}"
+msgstr "ບໍ່ສາມາດບັນທຶກ {}: {}"
+
+msgid "Nothing to undo"
+msgstr "ບໍ່ມີຫຍັງທີ່ຈະຍົກເລີກ"
+
+msgid "Undid the last edit"
+msgstr "ຍົກເລີກການແກ້ໄຂຄັ້ງສຸດທ້າຍ"
+
+msgid "Nothing to redo"
+msgstr "ບໍ່ມີຫຍັງທີ່ຈະເຮັດຄືນ"
+
+msgid "Redid the edit"
+msgstr "ແກ້ໄຂຄືນ"
+
+msgid "Recording stopped"
+msgstr "ຢຸດການບັນທຶກ"
+
+msgid "Open a KMID file first"
+msgstr "ເປີດໄຟລ໌ KMID ກ່ອນ"
+
+msgid "Playback started"
+msgstr "ເລີ່ມຫຼິ້ນແລ້ວ"
+
+msgid "Playback paused"
+msgstr "ຢຸດການຫຼິ້ນຊົ່ວຄາວ"
+
+msgid "Playback resumed"
+msgstr "ສືບຕໍ່ການຫຼິ້ນຄືນ"
+
+msgid "Stopped"
+msgstr "ຢຸດເຊົາ"
+
+msgid "No lyrics lines"
+msgstr "ບໍ່ມີເສັ້ນເນື້ອເພງ"
+
+msgid "No words to record on the selected line"
+msgstr "ບໍ່ມີຄໍາທີ່ຈະບັນທຶກໃນແຖວທີ່ເລືອກ"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "ການ​ບັນ​ທຶກ​ເລີ່ມ​ຕົ້ນ​ຈາກ​ແຖວ {} — ກົດ > ຫຼື​ລູກ​ສອນ​ຂວາ​ເພື່ອ​ສະ​ແຕມ​ແຕ່​ລະ​ຄໍາ"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "ເສັ້ນປະທັບຕາ {} ຄໍາ {}: {}"
+
+msgid "All words stamped"
+msgstr "ຄໍາ​ສັບ​ຕ່າງໆ​ທັງ​ຫມົດ​ປະ​ທັບ​ຕາ​"
+
+msgid "Opened {}"
+msgstr "ເປີດແລ້ວ {}"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "ບໍ່ແມ່ນໄຟລ໌ KMID (ບໍ່ພົບການໂຫຼດ LyrHdr)"
+
+msgid "Line deleted"
+msgstr "ລຶບເສັ້ນແລ້ວ"
+
+msgid "Line added"
+msgstr "ເພີ່ມແຖວແລ້ວ"
+
+msgid "Line updated"
+msgstr "ອັບເດດແຖວແລ້ວ"
+
+msgid "Unsaved lyrics changes"
+msgstr "ການປ່ຽນແປງເນື້ອເພງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "ເນື້ອເພງມີການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້. ຖ້າທ່ານເປີດໄຟລ໌ອື່ນ, ພວກມັນຈະຖືກສູນເສຍ."
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "ເນື້ອເພງມີການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້. ຕໍ່ໄປປິດໂຄງການບໍ?"
+
+msgid "Lyrics Editor"
+msgstr "ບັນນາທິການເນື້ອເພງ"
+
+msgid "File"
+msgstr "ໄຟລ໌"
+
+msgid "No lyrics lines yet"
+msgstr "ບໍ່ມີເສັ້ນເນື້ອເພງເທື່ອ"
+
+msgid "Before selected"
+msgstr "ກ່ອນທີ່ຈະເລືອກ"
+
+msgid "After selected"
+msgstr "ຫຼັງຈາກເລືອກ"
+
+msgid "Delete"
+msgstr "ລຶບ"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "ປິດສຽງຊ່ອງ (ຊ່ອງ 9)"
+
+msgid "Record"
+msgstr "ບັນທຶກ"
+
+msgid "Song data"
+msgstr "ຂໍ້ມູນເພງ"
+
+msgid "Lyric preview"
+msgstr "ຕົວຢ່າງເນື້ອເພງ"
+
+msgid "Melody muted"
+msgstr "ປິດສຽງເພງແລ້ວ"
+
+msgid "Melody unmuted"
+msgstr "ເປີດສຽງເພງແລ້ວ"
+
+msgid "REC"
+msgstr "REC"
+
+msgid "Add lyrics"
+msgstr "ເພີ່ມເນື້ອເພງ"
+
+msgid "Read file"
+msgstr "ອ່ານໄຟລ໌"
+
+msgid "Import text"
+msgstr "ນຳເຂົ້າຂໍ້ຄວາມ"
+
+msgid "Open lyrics text"
+msgstr "ເປີດຂໍ້ຄວາມເນື້ອເພງ"
+
+msgid "No lyrics text to import"
+msgstr "ບໍ່ມີຂໍ້ຄວາມເນື້ອເພງທີ່ຈະນໍາເຂົ້າ"
+
+msgid "Imported {} lines"
+msgstr "ນຳເຂົ້າແລ້ວ {} ເສັ້ນ"
+
+msgid "Album"
+msgstr "ອະລະບໍ້າ"
+
+msgid "Author"
+msgstr "ຜູ້ຂຽນ"
+
+msgid "Genre"
+msgstr "ປະເພດ"
+
+msgid "Rhythm"
+msgstr "ຈັງຫວະ"
+
+msgid "Company"
+msgstr "ບໍລິສັດ"
+
+msgid "Year (AD)"
+msgstr "ປີ (AD)"
+
+msgid "Melody channel"
+msgstr "ຊ່ອງ Melody"
+
+msgid "Save file"
+msgstr "ບັນທຶກໄຟລ໌"
+
+msgid "Format"
+msgstr "ຮູບແບບ"
+
+msgid "Encoding"
+msgstr "ການເຂົ້າລະຫັດ"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr "ສ້າງໂຟນເດີໃໝ່ດ້ວຍໄຟລ໌ .mid, .lyr ແລະ .cur"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "ຫຸ້ມຫໍ່ເພງທີ່ດັດແກ້ເປັນໄຟລ໌ .mkc"
+
+msgid "Save NCN"
+msgstr "ບັນທຶກ NCN"
+
+msgid "Save MKC"
+msgstr "ບັນທຶກ MKC"
+
+msgid "Saved NCN folder {}"
+msgstr "ບັນທຶກໂຟນເດີ NCN {}"
+
+msgid "Save as KMID…"
+msgstr "ບັນທຶກເປັນ KMID…"
+
+msgid "Save as NCN…"
+msgstr "ບັນທຶກເປັນ NCN..."
+
+msgid "Save as MKC…"
+msgstr "ບັນທຶກເປັນ MKC…"
+
+msgid "Edit chords"
+msgstr "ແກ້ໄຂ chords"
+
+msgid "Chord events"
+msgstr "ເຫດການ Chord"
+
+msgid "No chords"
+msgstr "ບໍ່ມີ chords"
+
+msgid "Bar {}"
+msgstr "ແຖບ {}"
+
+msgid "Clear all chords"
+msgstr "ລຶບລ້າງທຸກ chords"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "ລຶບທຸກ chord ໃນຕາຂ່າຍ? ພຽງແຕ່ສັນຍາລັກ chord ຖືກໂຍກຍ້າຍ; ເນື້ອເພງແລະຂໍ້ຄວາມອື່ນໆຢູ່."
+
+msgid "Save as MP3…"
+msgstr "ບັນທຶກເປັນ MP3…"
+
+msgid "Save MP3"
+msgstr "ບັນທຶກ MP3"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "ເປີດໄຟລ໌ KMID ຫຼື MP3 ກ່ອນ"
+
+msgid "Mono left"
+msgstr "ໂມໂນຊ້າຍ"
+
+msgid "Mono right"
+msgstr "Mono ສິດ"
+
+msgid "Add audio"
+msgstr "ເພີ່ມສຽງ"
+
+msgid "Add audio file first"
+msgstr "ເພີ່ມໄຟລ໌ສຽງກ່ອນ"
+
+msgid "Audio file"
+msgstr "ໄຟລ໌ສຽງ"
+
+msgid "Choose OGG file…"
+msgstr "ເລືອກໄຟລ໌ OGG..."
+
+msgid "Replaced channels"
+msgstr "ຊ່ອງທີ່ປ່ຽນແທນ"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "ຊ່ອງ 10 (ກອງ) ຢູ່ໃນດ້ານ MIDI ສະເໝີ."
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "ຕ້ອງການສະເຕຣິໂອ Ogg Vorbis 44.1 kHz."
+
+msgid "Use {} format?"
+msgstr "ໃຊ້ຮູບແບບ {} ບໍ?"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "ຫຼັງຈາກເລືອກ {}, ທ່ານສາມາດບັນທຶກເປັນ {} ເທົ່ານັ້ນ. KMID, NCN ແລະ MKC ຈະຖືກລັອກ."
+
+msgid "Continue"
+msgstr "ສືບຕໍ່"
+
+msgid "Save as MKG…"
+msgstr "ບັນທຶກເປັນ MKG…"
+
+msgid "Save as GTMID…"
+msgstr "ບັນທຶກເປັນ GTMID…"
+
+msgid "Save MKG"
+msgstr "ບັນທຶກ MKG"
+
+msgid "Save GTMID"
+msgstr "ບັນທຶກ GTMID"
+
+msgid "Playback mode"
+msgstr "ໂໝດຫຼິ້ນ"
+
+msgid "Attached {} audio"
+msgstr "ແນບ {} ສຽງ"
+
+msgid "Warnings before saving"
+msgstr "ຄຳເຕືອນກ່ອນບັນທຶກ"
+
+msgid "Line {} is empty"
+msgstr "ແຖວ {} ຫວ່າງເປົ່າ"
+
+msgid "Line {} has an empty word"
+msgstr "ແຖວ {} ມີຄຳຫວ່າງເປົ່າ"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "ແຖວ {}: ເວລາໄປກັບຫຼັງທີ່ຄຳ {}"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "ແຖວ {}: ເວລາຊໍ້າກັນຢູ່ທີ່ຄຳ {}"
+
+msgid "Line {} starts before the previous line"
+msgstr "ແຖວ {} ເລີ່ມກ່ອນແຖວກ່ອນໜ້າ"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "ບາງຕົວອັກສອນບໍ່ສາມາດຖືກບັນທຶກເປັນ TIS-620; ເລືອກ UTF-8 ເພື່ອຄວາມເຂົ້າກັນໄດ້ຢ່າງເຕັມທີ່."
+
+msgid "Language & UI scale"
+msgstr "ພາສາ ແລະຂະໜາດ UI"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "ແຕ່ລະການແຈ້ງເຕືອນໃນໜ້າຈໍຈະເຫັນໄດ້ດົນປານໃດ."
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "ປ່ຽນເນື້ອເພງກັບສຽງ MP3 ທີ່ຖອດລະຫັດໄວ້."
+
+msgid "Show or hide parts of the player window."
+msgstr "ສະ​ແດງ​ຫຼື​ເຊື່ອງ​ສ່ວນ​ຂອງ​ປ່ອງ​ຢ້ຽມ​ຜູ້ນ​."
+
+msgid "Display options"
+msgstr "ຕົວເລືອກການສະແດງ"
+
+msgid "Active SoundFont and polyphony."
+msgstr "SoundFont ແລະ polyphony ທີ່ໃຊ້ຢູ່."
+
+msgid "SoundFont effects"
+msgstr "SoundFont ຜົນກະທົບ"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "Reverb ແລະ chorus ສົ່ງສໍາລັບເຄື່ອງມືແລະ drums."
+
+msgid "Output device used for the main stream."
+msgstr "ອຸ​ປະ​ກອນ​ຜະ​ລິດ​ຕະ​ພັນ​ການ​ນໍາ​ໃຊ້​ສໍາ​ລັບ​ການ​ນ​້​ໍ​າ​ຕົ້ນ​ຕໍ​."
+
+msgid "Sample rate and buffer length."
+msgstr "ອັດຕາຕົວຢ່າງ ແລະຄວາມຍາວ buffer."
+
+msgid "Background playback"
+msgstr "ການຫຼິ້ນໃນພື້ນຫຼັງ"
+
+msgid "Font size and lyric layout."
+msgstr "ຂະໜາດຕົວອັກສອນ ແລະຮູບແບບເນື້ອເພງ."
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "ຕົວອັກສອນແຍກຕ່າງຫາກສໍາລັບເນື້ອເພງ karaoke."
+
+msgid "Colours"
+msgstr "ສີ"
+
+msgid "Lyrics"
+msgstr "ເນື້ອເພງ"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "MIDI output, locks ສຽງ ແລະ metronome."
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "ຮັກສາໂຄງການທີ່ເລືອກຫຼືບັນທຶກ drum ແກ້ໄຂ."
+
+msgid "Click on every beat."
+msgstr "ກົດເຂົ້າທຸກຄັ້ງ."
+
+msgid "Playlist behaviour between songs."
+msgstr "ພຶດຕິກໍາລາຍການຫຼິ້ນລະຫວ່າງເພງ."
+
+msgid "Key & MIDI Reset"
+msgstr "ຣີເຊັດຄີ ແລະ MIDI"
+
+msgid "Colour or image behind the lyrics."
+msgstr "ສີ ຫຼືຮູບພາບທີ່ຢູ່ເບື້ອງຫຼັງເນື້ອເພງ."
+
+msgid "Folders searched for each song format."
+msgstr "ໂຟນເດີຊອກຫາແຕ່ລະຮູບແບບເພງ."
+
+msgid "Adjust lyric smoothness…"
+msgstr "ປັບຄວາມລຽບຂອງເນື້ອເພງ..."
+
+msgid "Adjust lyric smoothness"
+msgstr "ປັບຄວາມລຽບຂອງເນື້ອເພງ"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "ແຍກບົດເພງທີ່ເປັນຄະແນນເປັນຕ່ອນນ້ອຍລົງເພື່ອໃຫ້ຈຸດເດັ່ນເຄື່ອນທີ່ລຽບງ່າຍກວ່າ. 100% ແບ່ງທຸກຄໍາເປັນຕົວອັກສອນດຽວ."
+
+msgid "Smoothness"
+msgstr "ກ້ຽງ"
+
+msgid "Adjust lyric smoothness?"
+msgstr "ປັບຄວາມລຽບຂອງເນື້ອເພງບໍ?"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "ຄໍາທີ່ໄດ້ຄະແນນຈະຖືກແບ່ງອອກແລະເວລາເລີ່ມຕົ້ນຂອງພວກເຂົາຖືກແຈກຢາຍຄືນ. ນີ້ສາມາດຍົກເລີກໄດ້ດ້ວຍ Ctrl+Z."
+
+msgid "Score the lyrics first"
+msgstr "ໃຫ້ຄະແນນເນື້ອເພງກ່ອນ"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "ເນື້ອເພງຕ້ອງໃຫ້ຄະແນນ (ຄຳສັບທີ່ກຳນົດເວລາ) ກ່ອນທີ່ຈະປັບຄວາມລຽບນຽນ."
+
+msgid "Lyrics are already smooth"
+msgstr "ເນື້ອເພງແມ່ນລຽບແລ້ວ"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "ປັບຄວາມລຽບຂອງເນື້ອເພງ ({} → {} ຄໍາ)"
+
+msgid "Meter colours…"
+msgstr "ວັດແທກສີ…"
+
+msgid "Meter colours"
+msgstr "ແມັດສີ"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "ເລືອກສີ LED ສໍາລັບເຄື່ອງວັດແທກເຄື່ອງປະສົມ ແລະ MIDI Controller."
+
+msgid "Live preview"
+msgstr "ຕົວຢ່າງສົດ"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "ການສາທິດແບບເຄື່ອນໄຫວໃຊ້ພາກສ່ວນດຽວກັນກັບເຄື່ອງວັດແທກເຄື່ອງປະສົມ ແລະ MIDI Controller; ສ່ວນຈຸດສູງສຸດແມ່ນເປັນສີແດງ."
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "ການປ່ຽນແປງນຳໃຊ້ທັນທີຕໍ່ກັບເຄື່ອງວັດແທກເຄື່ອງປະສົມ ແລະ MIDI Controller."
+
+msgid "Lime"
+msgstr "ປູນຂາວ"
+
+msgid "Blue"
+msgstr "ສີຟ້າ"
+
+msgid "Cyan"
+msgstr "ສີຟ້າຂຽວ"
+
+msgid "Green"
+msgstr "ສີຂຽວ"
+
+msgid "Amber"
+msgstr "ອໍາພັນ"
+
+msgid "Orange"
+msgstr "ສີສົ້ມ"
+
+msgid "Pink"
+msgstr "ສີບົວ"
+
+msgid "Purple"
+msgstr "ສີມ່ວງ"
+
+msgid "Red"
+msgstr "ສີແດງ"
+
+msgid "White"
+msgstr "ສີຂາວ"
+
+msgid "Name"
+msgstr "ຊື່"
+
+msgid "Vendor"
+msgstr "ຜູ້ຂາຍ"
+
+msgid "Choose icon"
+msgstr "ເລືອກໄອຄອນ"
+
+msgid "Add icon..."
+msgstr "ເພີ່ມໄອຄອນ..."
+
+msgid "Add an icon image from your computer"
+msgstr "ເພີ່ມຮູບໄອຄອນຈາກຄອມພິວເຕີຂອງທ່ານ"
+
+msgid "Could not add the icon"
+msgstr "ບໍ່ສາມາດເພີ່ມໄອຄອນໄດ້"
+
+msgid "No icons"
+msgstr "ບໍ່ມີໄອຄອນ"
+
+msgid "Drum kit"
+msgstr "ຊຸດກອງ"
+
+msgid "SEARCH : ALL"
+msgstr "ຊອກຫາ: ທັງໝົດ"
+
+msgid "SEARCH : FILE"
+msgstr "ຊອກຫາ: ໄຟລ໌"
+
+msgid "SEARCH : TITLE"
+msgstr "ຄົ້ນຫາ : TITLE"
+
+msgid "SEARCH : ARTIST"
+msgstr "ຄົ້ນຫາ : ສິລະປິນ"
+
+msgid "Installed"
+msgstr "ຕິດຕັ້ງແລ້ວ"
+
+msgid "Installed fonts"
+msgstr "ຟອນທີ່ຕິດຕັ້ງແລ້ວ"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "ເລືອກຟອນທີ່ຕິດຕັ້ງຢູ່ໃນຄອມພິວເຕີເຄື່ອງນີ້ສຳລັບເນື້ອເພງ."
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "ເລືອກຟອນທີ່ຕິດຕັ້ງຢູ່ໃນຄອມພິວເຕີເຄື່ອງນີ້ເພື່ອສົ່ງຂໍ້ຄວາມ."
+
+msgid "Search fonts"
+msgstr "ຊອກຫາຟອນ"
+
+msgid "No fonts found"
+msgstr "ບໍ່ພົບຟອນ"
+
+msgid "Select a font"
+msgstr "ເລືອກຟອນ"
+
+msgid "Use font"
+msgstr "ໃຊ້ຟອນ"
+
+msgid "No installed font"
+msgstr "ບໍ່ມີຟອນທີ່ຕິດຕັ້ງ"
+
+msgid "Choose an installed font"
+msgstr "ເລືອກຟອນທີ່ຕິດຕັ້ງແລ້ວ"
+
+msgid "UI font"
+msgstr "ຟອນ UI"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "ເລືອກຟອນທີ່ຕິດຕັ້ງຢູ່ໃນຄອມພິວເຕີເຄື່ອງນີ້ສໍາລັບການໂຕ້ຕອບ."
+
+msgid "Remote control…"
+msgstr "ການຄວບຄຸມໄລຍະໄກ..."
+
+msgid "Remote control"
+msgstr "ການຄວບຄຸມໄລຍະໄກ"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "ຄວບຄຸມເຄື່ອງຫຼິ້ນຈາກໂທລະສັບ ຫຼືຄອມພິວເຕີຢູ່ໃນ Wi-Fi/LAN ດຽວກັນໂດຍການສະແກນລະຫັດ QR ຫຼືເປີດທີ່ຢູ່."
+
+msgid "Enable remote control"
+msgstr "ເປີດໃຊ້ການຄວບຄຸມໄລຍະໄກ"
+
+msgid "Port"
+msgstr "ທ່າເຮືອ"
+
+msgid "Remote control error"
+msgstr "ການຄວບຄຸມໄລຍະໄກຜິດພາດ"
+
+msgid "Copied"
+msgstr "ສຳເນົາແລ້ວ"
+
+msgid "Copy URL"
+msgstr "ສຳເນົາ URL"
+
+msgid "Connected devices: {}"
+msgstr "ອຸປະກອນທີ່ເຊື່ອມຕໍ່: {}"
+
+msgid "Regenerate token"
+msgstr "ສ້າງໂທເຄັນຄືນໃໝ່"
+
+msgid "Old links stop working after changing the token"
+msgstr "ການເຊື່ອມຕໍ່ເກົ່າຢຸດເຮັດວຽກຫຼັງຈາກການປ່ຽນແປງ token"
+
+msgid "Controller settings"
+msgstr "ການຕັ້ງຄ່າຕົວຄວບຄຸມ"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "ຕັ້ງຄ່າ PIN ຂອງຕົວຄວບຄຸມ ແລະຈັດການອຸປະກອນທີ່ເຂົ້າສູ່ລະບົບແລ້ວ"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "ມີພຽງອຸປະກອນທີ່ເຂົ້າສູ່ລະບົບເປັນຕົວຄວບຄຸມເທົ່ານັ້ນທີ່ສາມາດໃຊ້ເຄື່ອງມື ແລະເຄື່ອງປະສົມໄດ້. ອຸປະກອນອື່ນສາມາດໃຊ້ການຫຼິ້ນ ແລະຊອກຫາ/ລາຍການຫຼິ້ນເທົ່ານັ້ນ."
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "PIN ຖືກຕັ້ງ. ອຸປະກອນທາງໄກຕ້ອງເຂົ້າສູ່ລະບົບດ້ວຍມັນເພື່ອໃຊ້ເຄື່ອງມື ແລະເຄື່ອງປະສົມ."
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "ບໍ່ໄດ້ຕັ້ງ PIN ຄວບຄຸມເທື່ອ. ອຸປະກອນທາງໄກທັງໝົດສາມາດໃຊ້ການຫຼິ້ນ ແລະຊອກຫາ/ລາຍການຫຼິ້ນເທົ່ານັ້ນ."
+
+msgid "New controller PIN (6 digits)"
+msgstr "PIN ຕົວຄວບຄຸມໃໝ່ (6 ຕົວເລກ)"
+
+msgid "Confirm new PIN"
+msgstr "ຢືນຢັນ PIN ໃໝ່"
+
+msgid "Save PIN"
+msgstr "ບັນທຶກ PIN"
+
+msgid "Clear PIN"
+msgstr "ລຶບ PIN"
+
+msgid "Confirm clear PIN"
+msgstr "ຢືນຢັນ PIN ທີ່ຊັດເຈນ"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "PIN ຕ້ອງມີ 6 ຕົວເລກແນ່ນອນ."
+
+msgid "PIN confirmation does not match."
+msgstr "ການຢືນຢັນ PIN ບໍ່ກົງກັນ."
+
+msgid "PIN saved."
+msgstr "ບັນທຶກ PIN ແລ້ວ."
+
+msgid "PIN cleared."
+msgstr "ລ້າງ PIN ແລ້ວ."
+
+msgid "Logged-in controller devices"
+msgstr "ເຂົ້າສູ່ລະບົບອຸປະກອນຄວບຄຸມ"
+
+msgid "No controller devices are logged in."
+msgstr "ບໍ່ມີອຸປະກອນຄວບຄຸມເຂົ້າສູ່ລະບົບ."
+
+msgid "Connected"
+msgstr "ເຊື່ອມຕໍ່"
+
+msgid "Last active"
+msgstr "ການເຄື່ອນໄຫວຫຼ້າສຸດ"
+
+msgid "Revoke"
+msgstr "ຖອນຄືນ"
+
+msgid "Log out all"
+msgstr "ອອກຈາກລະບົບທັງຫມົດ"
+
+msgid "Stock"
+msgstr "ຫຸ້ນ"
+
+msgid "Stock FX Editor"
+msgstr "Stock FX Editor"
+
+msgid "Unknown stock plug-in"
+msgstr "ປລັກອິນຫຼັກຊັບທີ່ບໍ່ຮູ້ຈັກ"
+
+msgid "Gain reduction"
+msgstr "ໄດ້​ຮັບ​ການ​ຫຼຸດ​ຜ່ອນ​"
+
+msgid "Preset name"
+msgstr "ຕັ້ງຊື່"
+
+msgid "Preset saved."
+msgstr "ບັນທຶກລ່ວງໜ້າແລ້ວ."
+
+msgid "Enter a preset name."
+msgstr "ໃສ່ຊື່ທີ່ຕັ້ງໄວ້ກ່ອນ."
+
+msgid "Could not save preset."
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າໄວ້ລ່ວງໜ້າໄດ້."
+
+msgid "Frequency response"
+msgstr "ການຕອບສະໜອງຄວາມຖີ່"
+
+msgid "Slot"
+msgstr "ສະລັອດຕິງ"
+
+msgid "Drag points to adjust"
+msgstr "ລາກຈຸດເພື່ອປັບ"
+
+msgid "Compare A/B"
+msgstr "ປຽບທຽບ A/B"
+
+msgid "Transfer curve"
+msgstr "ເສັ້ນໂຄ້ງການໂອນ"
+
+msgid "Decay"
+msgstr "ເສື່ອມໂຊມ"
+
+msgid "Echoes"
+msgstr "ສຽງສະທ້ອນ"
+
+msgid "LFO waveform"
+msgstr "ຮູບແບບຄື້ນ LFO"
+
+msgid "Waveshaper"
+msgstr "Waveshaper"
+
+msgid "Stereo image"
+msgstr "ຮູບພາບສະເຕີລິໂອ"
+
+msgid "Signal chain"
+msgstr "ລະບົບຕ່ອງໂສ້ສັນຍານ"
+
+msgid "Could not build QR code"
+msgstr "ບໍ່ສາມາດສ້າງລະຫັດ QR ໄດ້"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "ຖ້າ Windows ຖາມ, ອະນຸຍາດໃຫ້ DontreeCrab ຜ່ານ Firewall ສໍາລັບເຄືອຂ່າຍສ່ວນຕົວ."
+
+msgid "Remote control is off."
+msgstr "ການຄວບຄຸມໄລຍະໄກຖືກປິດ."
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "ເປີດມັນຢູ່ເທິງເພື່ອສະແດງທີ່ຢູ່ ແລະລະຫັດ QR."
+
+msgid "1/16"
+msgstr "1/16"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4 ຈຸດ"
+
+msgid "1/8"
+msgstr "1/8"
+
+msgid "1/8 Dotted"
+msgstr "1/8 ຈຸດ"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "8-bit Retro"
+msgstr "Retro 8-ບິດ"
+
+msgid "Air Exciter"
+msgstr "Air Exciter"
+
+msgid "Amount"
+msgstr "ຈໍານວນ"
+
+msgid "Band-pass"
+msgstr "ແຖບຜ່ານ"
+
+msgid "Bits"
+msgstr "ບິດ"
+
+msgid "Bright"
+msgstr "ສົດໃສ"
+
+msgid "Bright Pop"
+msgstr "Bright Pop"
+
+msgid "Ceiling"
+msgstr "ເພດານ"
+
+msgid "Chopper"
+msgstr "ຟັກ"
+
+msgid "Classic Flanger"
+msgstr "Flanger ຄລາສສິກ"
+
+msgid "Clean"
+msgstr "ສະອາດ"
+
+msgid "Crunchy"
+msgstr "ຄັກ"
+
+msgid "Cutoff"
+msgstr "ຕັດອອກ"
+
+msgid "Damping"
+msgstr "ປຽກ"
+
+msgid "Dark"
+msgstr "ມືດ"
+
+msgid "Deep Pulse"
+msgstr "Deep Pulse"
+
+msgid "Deep Sweep"
+msgstr "ກວາດເລິກ"
+
+msgid "Depth"
+msgstr "ຄວາມເລິກ"
+
+msgid "Downsample"
+msgstr "ຕົວຢ່າງລົງ"
+
+msgid "Drive"
+msgstr "ຂັບ"
+
+msgid "Drum Bus"
+msgstr "Drum Bus"
+
+msgid "Dub"
+msgstr "ດຳ"
+
+msgid "Dynamics"
+msgstr "ໄດນາມິກ"
+
+msgid "EQ"
+msgstr "EQ"
+
+msgid "Exciter"
+msgstr "Exciter"
+
+msgid "Fast Pan"
+msgstr "ແພນໄວ"
+
+msgid "Female Vocal"
+msgstr "ນັກຮ້ອງຍິງ"
+
+msgid "Foldback"
+msgstr "ພັບໄດ້"
+
+msgid "Foldback Lead"
+msgstr "Foldback Lead"
+
+msgid "Frequency"
+msgstr "ຄວາມຖີ່"
+
+msgid "Full Mono"
+msgstr "ເຕັມໂມໂນ"
+
+msgid "Gentle"
+msgstr "ອ່ອນໂຍນ"
+
+msgid "Gentle 80 Hz"
+msgstr "ອ່ອນໆ 80 Hz"
+
+msgid "Gentle Glue"
+msgstr "ກາວອ່ອນ"
+
+msgid "Gentle Tremolo"
+msgstr "ເທໂມໂລທີ່ອ່ອນໂຍນ"
+
+msgid "HPF"
+msgstr "HPF"
+
+msgid "Hall"
+msgstr "ຫໍ"
+
+msgid "Hard Clip"
+msgstr "ຄລິບແຂງ"
+
+msgid "Hard Crunch"
+msgstr "ແຂງກະດ້າງ"
+
+msgid "Harsh Cymbals"
+msgstr "ຄີບລຶດ"
+
+msgid "High Freq"
+msgstr "ຄວາມຖີ່ສູງ"
+
+msgid "High Gain"
+msgstr "ໄດ້ຮັບສູງ"
+
+msgid "High-pass"
+msgstr "ຜ່ານສູງ"
+
+msgid "High-pass Clean"
+msgstr "High-pass Clean"
+
+msgid "Hold"
+msgstr "ຖື"
+
+msgid "IN"
+msgstr "IN"
+
+msgid "Input Gain"
+msgstr "Input Gain"
+
+msgid "Invert"
+msgstr "ປີ້ນ"
+
+msgid "Invert Phase"
+msgstr "ໄລຍະປີ້ນ"
+
+msgid "Jet"
+msgstr "jet"
+
+msgid "L"
+msgstr "ລ"
+
+msgid "Lead Vocal"
+msgstr "ນັກຮ້ອງນຳ"
+
+msgid "Left Focus"
+msgstr "ໂຟກັສຊ້າຍ"
+
+msgid "Left Only"
+msgstr "ຊ້າຍເທົ່ານັ້ນ"
+
+msgid "Lo-fi"
+msgstr "ໂລ-ຟີ"
+
+msgid "Loud"
+msgstr "ດັງ"
+
+msgid "Loud Master"
+msgstr "ພຣະອາຈານໃຫຍ່"
+
+msgid "Low Freq"
+msgstr "ຄວາມຖີ່ຕໍ່າ"
+
+msgid "Low Gain"
+msgstr "ລາຍໄດ້ຕໍ່າ"
+
+msgid "Low-pass"
+msgstr "ຕ່ຳຜ່ານ"
+
+msgid "Low-pass Warmth"
+msgstr "ຄວາມອົບອຸ່ນຕໍ່າຜ່ານ"
+
+msgid "Makeup"
+msgstr "ແຕ່ງໜ້າ"
+
+msgid "Male Vocal"
+msgstr "ຜູ້ຊາຍ Vocal"
+
+msgid "Master Safe"
+msgstr "ອາຈານປອດໄພ"
+
+msgid "Mid Freq"
+msgstr "ຄວາມຖີ່ກາງ"
+
+msgid "Mid Gain"
+msgstr "ກໍາໄລກາງ"
+
+msgid "Mid Only"
+msgstr "ກາງເທົ່ານັ້ນ"
+
+msgid "Mid Q"
+msgstr "ກາງ Q"
+
+msgid "Mid only"
+msgstr "ກາງເທົ່ານັ້ນ"
+
+msgid "Mode"
+msgstr "ໂໝດ"
+
+msgid "Modulation"
+msgstr "ໂມດູນ"
+
+msgid "Mono"
+msgstr "ໂມໂນ"
+
+msgid "Mono Bass"
+msgstr "ໂມໂນເບສ"
+
+msgid "Mono Bass 120 Hz"
+msgstr "ໂມໂນເບສ 120 Hz"
+
+msgid "Mono Sum"
+msgstr "ໂມໂນສົມ"
+
+msgid "Narrow"
+msgstr "ແຄບ"
+
+msgid "Negative"
+msgstr "ລົບ"
+
+msgid "Noise Reducer"
+msgstr "ເຄື່ອງຫຼຸດສຽງລົບກວນ"
+
+msgid "OUT"
+msgstr "ອອກ"
+
+msgid "On"
+msgstr "ສຸດ"
+
+msgid "Overdrive"
+msgstr "ຂັບເກີນ"
+
+msgid "Oversampling"
+msgstr "ການເກັບຕົວຢ່າງເກີນ"
+
+msgid "Parallel"
+msgstr "ຂະໜານ"
+
+msgid "Phase"
+msgstr "ໄລຍະ"
+
+msgid "Ping-Pong"
+msgstr "ປິງປອງ"
+
+msgid "Ping-Pong 1/8"
+msgstr "ປິງປອງ 1/8"
+
+msgid "Pivot"
+msgstr "pivot"
+
+msgid "Plate"
+msgstr "ຈານ"
+
+msgid "Podcast"
+msgstr "Podcast"
+
+msgid "Presence"
+msgstr "ປະກົດຕົວ"
+
+msgid "Presence Freq"
+msgstr "ຄວາມຖີ່ຂອງການປະກົດຕົວ"
+
+msgid "Presence Gain"
+msgstr "ປະກົດການໄດ້ຮັບ"
+
+msgid "Punchy"
+msgstr "ຂີ້ຄ້ານ"
+
+msgid "Punchy Drums"
+msgstr "Punchy Drums"
+
+msgid "R"
+msgstr "ຣ"
+
+msgid "Range"
+msgstr "ຊ່ວງ"
+
+msgid "Rate"
+msgstr "ອັດຕາ"
+
+msgid "Resonance"
+msgstr "ສຽງສະທ້ອນ"
+
+msgid "Resonant Sweep"
+msgstr "Resonant Sweep"
+
+msgid "Room"
+msgstr "ຫ້ອງ"
+
+msgid "Safe Master"
+msgstr "ອາຈານປອດໄພ"
+
+msgid "Shape"
+msgstr "ຮູບຮ່າງ"
+
+msgid "Side Gain"
+msgstr "ດ້ານຂ້າງ"
+
+msgid "Side Only"
+msgstr "ດ້ານຂ້າງເທົ່ານັ້ນ"
+
+msgid "Side only"
+msgstr "ດ້ານຂ້າງເທົ່ານັ້ນ"
+
+msgid "Sidechain"
+msgstr "Sidechain"
+
+msgid "Sidechain Duck"
+msgstr "Sidechain ເປັດ"
+
+msgid "Sidechain Mix"
+msgstr "Sidechain ສົມ"
+
+msgid "Sine"
+msgstr "ຊິນ"
+
+msgid "Slapback"
+msgstr "Slapback"
+
+msgid "Slow Pan"
+msgstr "ແຊ່ຊ້າ"
+
+msgid "Smile"
+msgstr "ຍິ້ມ"
+
+msgid "Soft Attack"
+msgstr "ການໂຈມຕີອ່ອນໆ"
+
+msgid "Soft Ballad"
+msgstr "Soft Ballad"
+
+msgid "Soft Clip"
+msgstr "Soft Clip"
+
+msgid "Soft Noise Floor"
+msgstr "ຊັ້ນສຽງລົບກວນອ່ອນ"
+
+msgid "Special"
+msgstr "ພິເສດ"
+
+msgid "Speed"
+msgstr "ຄວາມໄວ"
+
+msgid "Square"
+msgstr "ຮຽບຮ້ອຍ"
+
+msgid "Stereo 1/4"
+msgstr "ສະເຕຣິໂອ 1/4"
+
+msgid "Stereo Phase"
+msgstr "ໄລຍະສະເຕີລິໂອ"
+
+msgid "Stereo Wobble"
+msgstr "Stereo Wobble"
+
+msgid "Sub Boost"
+msgstr "Sub Boost"
+
+msgid "Subtle"
+msgstr "ລະອຽດອ່ອນ"
+
+msgid "Subtle Drive"
+msgstr "Subtle Drive"
+
+msgid "Subtle Grit"
+msgstr "ລະອຽດອ່ອນ"
+
+msgid "Sustain"
+msgstr "ຍືນຍົງ"
+
+msgid "Sustain Boost"
+msgstr "Sustain Boost"
+
+msgid "Swap L/R"
+msgstr "ແລກປ່ຽນ L/R"
+
+msgid "Sync"
+msgstr "ຊິງຄ໌"
+
+msgid "Tape"
+msgstr "ເທບ"
+
+msgid "Tape Glue"
+msgstr "ເທບກາວ"
+
+msgid "Telephone"
+msgstr "ໂທລະສັບ"
+
+msgid "Telephone Band"
+msgstr "ແຖບໂທລະສັບ"
+
+msgid "Tight"
+msgstr "ແຫນ້ນ"
+
+msgid "Tight Drums"
+msgstr "Drums ແຫນ້ນ"
+
+msgid "Tight Kick"
+msgstr "ເຕະແຫນ້ນ"
+
+msgid "Tight Low End"
+msgstr "Tight Low End"
+
+msgid "Tight Pluck"
+msgstr "Puck ແຫນ້ນ"
+
+msgid "Tilt"
+msgstr "ອຽງ"
+
+msgid "Time L"
+msgstr "ເວລາ L"
+
+msgid "Time R"
+msgstr "ເວລາ R"
+
+msgid "Tone"
+msgstr "ໂຕນ"
+
+msgid "Triangle"
+msgstr "ສາມຫຼ່ຽມ"
+
+msgid "Triangle Sweep"
+msgstr "ກວາດສາມຫຼ່ຽມ"
+
+msgid "Tube"
+msgstr "ທໍ່"
+
+msgid "Tube Drive"
+msgstr "Tube Drive"
+
+msgid "Unity"
+msgstr "ສາມັກຄີ"
+
+msgid "Utility"
+msgstr "ປະໂຫຍດ"
+
+msgid "Vintage Phaser"
+msgstr "Vintage Phaser"
+
+msgid "Vocal Chorus"
+msgstr "ນັກຮ້ອງສຽງດີ"
+
+msgid "Vocal Clarity"
+msgstr "ຄວາມຊັດເຈນຂອງສຽງ"
+
+msgid "Vocal Gate"
+msgstr "ປະຕູສຽງ"
+
+msgid "Vocal Presence"
+msgstr "ການສະແດງສຽງ"
+
+msgid "Vocal Punch"
+msgstr "ສຽງດີໃຈ"
+
+msgid "Vocal Sibilance"
+msgstr "Vocal Sibilance"
+
+msgid "Vocal Space"
+msgstr "ຊ່ອງສຽງ"
+
+msgid "Warm"
+msgstr "ອົບອຸ່ນ"
+
+msgid "Warm Bass"
+msgstr "Bass ອຸ່ນ"
+
+msgid "Warm Low End"
+msgstr "ອົບອຸ່ນຕ່ໍາສຸດ"
+
+msgid "Warm Vocal"
+msgstr "ສຽງຮ້ອງທີ່ອົບອຸ່ນ"
+
+msgid "Wide"
+msgstr "ກວ້າງ"
+
+msgid "Wide + Tight Bass"
+msgstr "ກວ້າງ + ສຽງເບສແໜ້ນ"
+
+msgid "Width"
+msgstr "ກວ້າງ"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "ຕົວຈຳກັດສູງສຸດທີ່ໂປ່ງໃສດ້ວຍໄດປ້ອນຂໍ້ມູນ ແລະ ການວັດແທກການຫຼຸດການເພີ່ມ."
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "reverb ສະເຕຣິໂອ algorithmic ກັບຮູບແບບຫ້ອງ, ຫ້ອງ ແລະແຜ່ນ."
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "ຄວາມລ່າຊ້າສະເຕຣິໂອ ແລະ ປິງປອງ ພ້ອມກັບສຽງຕອບຮັບ ແລະ ການຊິງຄ໌ເພງ."
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "ຂັບຮ້ອງສະເຕຣິໂອ ແລະຊຸດປະກອບສຽງຮ້ອງ, ກີຕ້າ ແລະແຜ່ນແພ."
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "ຮູບແບບຄວາມອົບອຸ່ນ, tape, ທໍ່ແລະ exciter ອີ່ມຕົວ."
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "ຄວາມກວ້າງສະເຕີຣິໂອກາງ/ຂ້າງ, ຄວບຄຸມສຽງເບສແບບໂມໂນ ແລະການດຸ່ນດ່ຽງ."
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "ຟີດສົ່ງຕໍ່ compressor ທີ່ມີການແຕ່ງຫນ້າແລະການຄວບຄຸມການປະສົມ."
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "ປະຕູສຽງທີ່ມີການຄວບຄຸມ, ການໂຈມຕີແລະໄລຍະຫ່າງ."
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "ຕົວຂະຫຍາຍທາງລຸ່ມເພື່ອຮັດທາງງຽບ."
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "ຕົວຫຼຸດ sibilance ເລືອກຄວາມຖີ່ສຳລັບສຽງຮ້ອງ."
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "ຮູບຮ່າງການໂຈມຕີແລະຍືນຍົງຂອງ drums ແລະ plucks."
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "EQ ພາຣາມິເຕີສາມແຖບທີ່ມີຊັ້ນວາງຕ່ຳ, ຊັ້ນກາງ ແລະຊັ້ນວາງສູງ."
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "Resonant low-pass, high-pass ແລະ band-pass filter."
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "ການຄວບຄຸມສຽງອຽງຮອບຄວາມຖີ່ຂອງ pivot."
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "Modulated-delay flanger ກັບ stereo LFO ແລະຄໍາຄິດເຫັນ."
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "phaser all-pass ຫຼາຍຂັ້ນຕອນທີ່ມີຄໍາຄຶດຄໍາເຫັນ."
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "tremolo ຄວາມກວ້າງໃຫຍ່ມີ sine, ສາມຫຼ່ຽມແລະຮູບສີ່ຫຼ່ຽມມົນ."
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "ການ panning stereo ອັດຕະໂນມັດດ້ວຍ sine ແລະສາມຫຼ່ຽມ LFOs."
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "Overdrive, ຄລິບແຂງ ແລະການບິດເບືອນການພັບກັບຄືນດ້ວຍການຄວບຄຸມສຽງ."
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "ຄວາມເລິກບິດ ແລະ ການຫຼຸດອັດຕາຕົວຢ່າງສຳລັບໂຄງສ້າງ lo-fi."
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "ຕື່ມການປະສົມກົມກຽວຕ່ໍາດ້ວຍແຖບຕ່ໍາທີ່ອີ່ມຕົວ."
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "ໄດ້ຮັບ, ໄລຍະປີ້ນກັບ, ການແລກປ່ຽນຊ່ອງແລະເສັ້ນທາງ mono/stereo."
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "ຫຍໍ້ຄວາມຖີ່ຕໍ່າລົງເປັນໂມໂນລຸ່ມການຕັດອອກ."
+
+msgid "Mid/side gain and solo controls."
+msgstr "ການ​ເພີ່ມ​ຂຶ້ນ​ເຄິ່ງ​ກາງ / ຂ້າງ​ຄຽງ​ແລະ​ການ​ຄວບ​ຄຸມ solo​."
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "ລະບົບຕ່ອງໂສ້ສຽງ: ການກັ່ນຕອງຜ່ານສູງ, ມີ EQ ແລະເຄື່ອງອັດ."
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "ຕົວຂະຫຍາຍຄວາມດັງສູງສຸດດ້ວຍການຕັດອ່ອນ ແລະເພດານ brickwall."
+
+msgid "Channel"
+msgstr "ຊ່ອງ"
+
+msgid "Color"
+msgstr "ສີ"
+
+msgid "Ensemble"
+msgstr "ປະກອບ"
+
+msgid "Preset"
+msgstr "ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Mid"
+msgstr "ກາງ"
+
+msgid "0.1 ms"
+msgstr "0.1 ມລ"
+
+msgid "0.1 s"
+msgstr "0.1 ວ"
+
+msgid "0.3 ms"
+msgstr "0.3 ມລ"
+
+msgid "0.3 s"
+msgstr "0.3 ວິນາທີ"
+
+msgid "0.6 s"
+msgstr "0.6 ວິນາທີ"
+
+msgid "1 ms"
+msgstr "1 ມລ"
+
+msgid "1.2 s"
+msgstr "1.2 ວ"
+
+msgid "10 ms"
+msgstr "10 ມລ"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2.4 ວ"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3 ມລ"
+
+msgid "30 ms"
+msgstr "30 ມລ"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "Bass Opto"
+
+msgid "Bass Punch"
+msgstr "Bass Punch"
+
+msgid "Bias"
+msgstr "ອະຄະຕິ"
+
+msgid "Bright Spring"
+msgstr "ພາກຮຽນ spring ສົດໃສ"
+
+msgid "Bus Glue"
+msgstr "ລົດເມກາວ"
+
+msgid "Classic Spring"
+msgstr "ພາກຮຽນ spring ຄລາສສິກ"
+
+msgid "Clean Valve"
+msgstr "ເຮັດຄວາມສະອາດວາວ"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "ຖັງ reverb ພາກຮຽນ spring ກະແຈກກະຈາຍທີ່ມີທີ່ຢູ່ອາໃສ, ການເສື່ອມໂຊມແລະໂຕນ."
+
+msgid "Driven Tube"
+msgstr "ທໍ່ຂັບເຄື່ອນ"
+
+msgid "Drum Smash"
+msgstr "Drum Smash"
+
+msgid "Dub Spring"
+msgstr "Dub Spring"
+
+msgid "Dwell"
+msgstr "ອາໄສຢູ່"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "ອັດ FET ໄວທີ່ມີອັດຕາສ່ວນທີ່ເລືອກໄດ້ແລະການປະສົມຂະຫນານ."
+
+msgid "Head Bump"
+msgstr "ຕຳຫົວ"
+
+msgid "Heavy Squash"
+msgstr "Squash ຫນັກ"
+
+msgid "Hiss"
+msgstr "ຮິດ"
+
+msgid "Hot Tape"
+msgstr "ເທບຮ້ອນ"
+
+msgid "Input"
+msgstr "ປ້ອນຂໍ້ມູນ"
+
+msgid "Lo-fi Wobble"
+msgstr "Lo-fi Wobble"
+
+msgid "Long Tank"
+msgstr "ຖັງຍາວ"
+
+msgid "Master Punch"
+msgstr "Master Punch"
+
+msgid "Mix Bus"
+msgstr "ລົດເມປະສົມ"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "Optical compressor ທີ່ມີການປ່ອຍຕົວຂຶ້ນກັບໂຄງການແລະ sidechain high-pass."
+
+msgid "Parallel Bus"
+msgstr "ລົດເມຂະໜານ"
+
+msgid "Parallel Crush"
+msgstr "ປວດຂະຫນານ"
+
+msgid "Peak Reduction"
+msgstr "ການຫຼຸດຜ່ອນສູງສຸດ"
+
+msgid "Sidechain HPF"
+msgstr "Sidechain HPF"
+
+msgid "Smooth Bass"
+msgstr "Bass ກ້ຽງ"
+
+msgid "Studio Tape"
+msgstr "Studio Tape"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "ທໍ່ preamp ມີອະຄະຕິ, ຄວາມອົບອຸ່ນແລະການຄວບຄຸມການປະກົດຕົວ."
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "VCA bus compressor ມີການໂຈມຕີທີ່ເລືອກໄດ້, ການປ່ອຍແລະອັດຕະໂນມັດ."
+
+msgid "Vintage"
+msgstr "Vintage"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "ການອີ່ມຕົວຂອງເທບ Vintage ທີ່ມີຄວາມລໍາອຽງ, ຫົວຕໍາ, wow ແລະ flutter."
+
+msgid "Vocal Control"
+msgstr "ການຄວບຄຸມສຽງ"
+
+msgid "Vocal Leveler"
+msgstr "ລະດັບສຽງ"
+
+msgid "Warm Cassette"
+msgstr "Cassette ອຸ່ນ"
+
+msgid "Warm Console"
+msgstr "ຄອນໂຊນອົບອຸ່ນ"
+
+msgid "Warmth"
+msgstr "ຄວາມອົບອຸ່ນ"
+
+msgid "Wow & Flutter"
+msgstr "ວ້າວ & ກະພິບ"
+
+msgid "Compress"
+msgstr "ບີບອັດ"
+
+msgid "Emphasis"
+msgstr "ເນັ້ນໜັກ"
+
+msgid "Flat"
+msgstr "ຮາບພຽງ"
+
+msgid "Limit"
+msgstr "ຈຳກັດ"
+
+msgid "Power"
+msgstr "ພະລັງງານ"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "ແມັດ"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "ຕົວຈຳກັດສູງສຸດ FET ໄວດ້ວຍອັດຕາທີ່ເລືອກໄດ້ ແລະສະວິດແມັດ GR/+8/+4/OFF."
+
+msgid "Auto Fade"
+msgstr "ອັດ​ຕະ​ໂນ​ມັດ​ມະ​ລາຍ​ຫາຍ​ໄປ​"
+
+msgid "Headroom"
+msgstr "ຫ້ອງຫົວ"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "ສຽງເທບແບບ Vintage ທີ່ມີການລ່າຊ້າຫຼາຍຫົວ, ພາກຮຽນ spring reverb, wow, flutter ແລະຮູບແບບສຽງ."
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "ຕູ້ລໍາໂພງ Rotary ທີ່ມີຄວາມໄວຊ້າ, ໄວແລະເບກ, horn ແລະ drum rotors."
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "ແຜ່ນເຫຼັກ Vintage reverb ມີການປຽກ, ການຊັກຊ້າກ່ອນ, ການຄວບຄຸມສຽງແລະຄວາມກວ້າງ stereo."
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "ເຄື່ອງອັດທໍ່ Vari-mu ທີ່ມີເວລາຄົງທີ່ທີ່ເລືອກໄດ້, ການເຊື່ອມຕໍ່ສະເຕີລິໂອແລະໄດທໍ່."
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "ໂປຣແກມທໍ່ແບບ Passive EQ ດ້ວຍການເພີ່ມ ແລະຕັດຕ່ຳ/ສູງ, ແບນວິດ ແລະເຄື່ອງຫຼຸດສຽງເລືອກ."
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "Dimension D style chorus ສະເຕຣິໂອ ແລະກວ້າງຂຶ້ນດ້ວຍສີ່ໂໝດ."
+
+msgid "Echo Volume"
+msgstr "ປະລິມານສຽງ"
+
+msgid "Reverb Volume"
+msgstr "ປະລິມານ Reverb"
+
+msgid "Repeat Rate"
+msgstr "ອັດຕາການເຮັດຊ້ຳ"
+
+msgid "Intensity"
+msgstr "ຄວາມເຂັ້ມຂຸ້ນ"
+
+msgid "Bass"
+msgstr "ເບສ"
+
+msgid "Treble"
+msgstr "ສຽງດັງ"
+
+msgid "Tape Age"
+msgstr "ອາຍຸເທບ"
+
+msgid "Head 1"
+msgstr "ຫົວ 1"
+
+msgid "Head 2"
+msgstr "ຫົວ 2"
+
+msgid "Head 3"
+msgstr "ຫົວ 3"
+
+msgid "Reverb Only"
+msgstr "Reverb ເທົ່ານັ້ນ"
+
+msgid "Classic Echo"
+msgstr "ຄລາສິກ Echo"
+
+msgid "Dub Tape"
+msgstr "Dub Tape"
+
+msgid "Cosmic Space"
+msgstr "ຍານອະວະກາດ"
+
+msgid "Ramp"
+msgstr "ທາງຍ່າງ"
+
+msgid "Horn / Drum"
+msgstr "Horn / Drum"
+
+msgid "Mic Distance"
+msgstr "ໄລຍະຫ່າງໄມ"
+
+msgid "Slow"
+msgstr "ຊ້າ"
+
+msgid "Fast"
+msgstr "ໄວ"
+
+msgid "Brake"
+msgstr "ເບກ"
+
+msgid "Slow Gospel"
+msgstr "ພຣະກິດຕິຄຸນຊ້າ"
+
+msgid "Fast Rock"
+msgstr "ໄວຣັອກ"
+
+msgid "Brake Ballad"
+msgstr "ເບກ Ballad"
+
+msgid "Overdriven Cab"
+msgstr "ລົດກະບະ Overdriven"
+
+msgid "Pre-Delay"
+msgstr "ເລື່ອນລ່ວງໜ້າ"
+
+msgid "Classic Plate"
+msgstr "ຈານຄລາສສິກ"
+
+msgid "Vocal Plate"
+msgstr "Vocal Plate"
+
+msgid "Drum Plate"
+msgstr "Drum Plate"
+
+msgid "Dark Steel"
+msgstr "ເຫຼັກຊ້ໍາ"
+
+msgid "Time Constant"
+msgstr "ຄົງທີ່ເວລາ"
+
+msgid "Stereo Link"
+msgstr "Stereo Link"
+
+msgid "Balance"
+msgstr "ຍອດເງິນ"
+
+msgid "TC 1"
+msgstr "TC 1"
+
+msgid "TC 2"
+msgstr "TC 2"
+
+msgid "TC 3"
+msgstr "TC 3"
+
+msgid "TC 4"
+msgstr "TC 4"
+
+msgid "TC 5"
+msgstr "TC 5"
+
+msgid "TC 6"
+msgstr "TC 6"
+
+msgid "Independent"
+msgstr "ເອກະລາດ"
+
+msgid "Linked"
+msgstr "ເຊື່ອມຕໍ່"
+
+msgid "Glow Glue"
+msgstr "ກາວ Glow"
+
+msgid "Vocal Level"
+msgstr "ລະດັບສຽງຮ້ອງ"
+
+msgid "Drum Room"
+msgstr "ຫ້ອງ Drum"
+
+msgid "Dual Mono"
+msgstr "ໂມໂນຄູ່"
+
+msgid "Low Boost"
+msgstr "Boost ຕໍ່າ"
+
+msgid "Low Atten"
+msgstr "ເອົາໃຈໃສ່ຕໍ່າ"
+
+msgid "Low Frequency"
+msgstr "ຄວາມຖີ່ຕໍ່າ"
+
+msgid "High Boost"
+msgstr "ເພີ່ມສູງ"
+
+msgid "High Atten"
+msgstr "ເອົາໃຈໃສ່ສູງ"
+
+msgid "High Frequency"
+msgstr "ຄວາມຖີ່ສູງ"
+
+msgid "Bandwidth"
+msgstr "ແບນວິດ"
+
+msgid "Atten Select"
+msgstr "ເອົາໃຈໃສ່ເລືອກ"
+
+msgid "20 Hz"
+msgstr "20 Hz"
+
+msgid "30 Hz"
+msgstr "30 Hz"
+
+msgid "60 Hz"
+msgstr "60 Hz"
+
+msgid "100 Hz"
+msgstr "100 Hz"
+
+msgid "3 kHz"
+msgstr "3 kHz"
+
+msgid "4 kHz"
+msgstr "4 kHz"
+
+msgid "5 kHz"
+msgstr "5 kHz"
+
+msgid "8 kHz"
+msgstr "8 kHz"
+
+msgid "10 kHz"
+msgstr "10 kHz"
+
+msgid "12 kHz"
+msgstr "12 kHz"
+
+msgid "16 kHz"
+msgstr "16 kHz"
+
+msgid "5 dB"
+msgstr "5 dB"
+
+msgid "10 dB"
+msgstr "10 dB"
+
+msgid "20 dB"
+msgstr "20 dB"
+
+msgid "Vocal Air"
+msgstr "Vocal Air"
+
+msgid "Bass Warmth"
+msgstr "Bass ຄວາມອົບອຸ່ນ"
+
+msgid "Kick Punch"
+msgstr "ເຕະດີໃຈ"
+
+msgid "Flat Tube"
+msgstr "ທໍ່ແປ"
+
+msgid "Boost"
+msgstr "ເສີມ"
+
+msgid "Atten"
+msgstr "ເອົາໃຈໃສ່"
+
+msgid "Atten Sel"
+msgstr "Atten Sel"
+
+msgid "Dimension Mode"
+msgstr "ໂໝດມິຕິ"
+
+msgid "Bypass"
+msgstr "ຂ້າມ"
+
+msgid "Mode 1 Subtle"
+msgstr "ໂໝດ 1 ອ່ອນໆ"
+
+msgid "Mode 2 Wide"
+msgstr "ໂໝດ 2 ກວ້າງ"
+
+msgid "Mode 3 Chorus"
+msgstr "ໂໝດ 3 Chorus"
+
+msgid "Mode 4 Lush"
+msgstr "ໂໝດ 4 Lush"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "Mastering EQ ດ້ວຍແຖບຕ່ໍາ, ກາງແລະສູງ, ກາງ Q ແລະການຕັດຜົນຜະລິດ."
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "reverb ດິຈິຕອລຂອງຊຸມປີ 1980 ທີ່ມີແປດໂຄງການ, ການເສື່ອມສະພາບ, ການຊັກຊ້າກ່ອນເວລາແລະການສ້າງສຽງ."
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "vintage pitch shifter ແລະປະສົມກົມກຽວກັບການຊັກຊ້າ, ຄໍາຄຶດຄໍາເຫັນແລະຕ້ານການຕິຊົມ."
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "ການລ່າຊ້າດິຈິຕອນແບບໄດນາມິກດ້ວຍໂມດູນ, ໂໝດສະເຕຣິໂອ ແລະການຄວບຄຸມສຽງ."
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "ຄອນໂຊນ preamp ທີ່ມີຕົວກອງສູງຜ່ານ, EQ ສາມແຖບແລະຜົນຜະລິດ fader."
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "ເຄື່ອງອັດ VCA ທີ່ມີຂອບເຂດ, ການບີບອັດ, ການເພີ່ມຜົນຜະລິດແລະເຄື່ອງວັດແທກທີ່ເລືອກໄດ້."
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "BBD flanger ແລະ doubler ດ້ວຍການກວາດຄູ່ມື, ຄວາມໄວ, ປະສົມແລະການຟື້ນຟູ."
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "Gate ແລະ duck ກັບການກັ່ນຕອງທີ່ສໍາຄັນ, ການໂຈມຕີ, ຖື, ທໍາລາຍແລະການຄວບຄຸມໄລຍະ."
+
+msgid "Low Boost / Cut"
+msgstr "ຕ່ໍາ Boost / ຕັດ"
+
+msgid "Mid Boost / Cut"
+msgstr "ກາງ Boost / ຕັດ"
+
+msgid "Mid Frequency"
+msgstr "ຄວາມຖີ່ກາງ"
+
+msgid "High Boost / Cut"
+msgstr "ເພີ່ມສູງ / ຕັດ"
+
+msgid "40 Hz"
+msgstr "40 Hz"
+
+msgid "70 Hz"
+msgstr "70 Hz"
+
+msgid "150 Hz"
+msgstr "150 Hz"
+
+msgid "250 Hz"
+msgstr "250 Hz"
+
+msgid "500 Hz"
+msgstr "500 Hz"
+
+msgid "1 kHz"
+msgstr "1 kHz"
+
+msgid "2 kHz"
+msgstr "2 kHz"
+
+msgid "Master Flat"
+msgstr "Master Flat"
+
+msgid "Low Warmth"
+msgstr "ຄວາມອົບອຸ່ນຕ່ໍາ"
+
+msgid "Master Polish"
+msgstr "ອາຈານໂປໂລຍ"
+
+msgid "Low Hz"
+msgstr "ຕ່ຳ Hz"
+
+msgid "Mid Hz"
+msgstr "ກາງ Hz"
+
+msgid "High Hz"
+msgstr "Hz ສູງ"
+
+msgid "Program"
+msgstr "ໂຄງການ"
+
+msgid "Cross Over"
+msgstr "ຂ້າມ"
+
+msgid "Treble Decay"
+msgstr "Treble Decay"
+
+msgid "Reverb Diffusion"
+msgstr "ການແຜ່ກະຈາຍ Reverb"
+
+msgid "Mode Enhancement"
+msgstr "ປັບປຸງໂໝດ"
+
+msgid "Decay Optimization"
+msgstr "ການເພີ່ມປະສິດທິພາບການທໍາລາຍ"
+
+msgid "Small Hall"
+msgstr "ຫ້ອງໂຖງນ້ອຍ"
+
+msgid "Large Hall"
+msgstr "ຫ້ອງໂຖງໃຫຍ່"
+
+msgid "Chamber"
+msgstr "ສະພາ"
+
+msgid "Perc Plate"
+msgstr "ແຜ່ນ Perc"
+
+msgid "Rich Hall"
+msgstr "ຫໍອຸດົມສົມບູນ"
+
+msgid "Bright Plate"
+msgstr "ຈານສົດໃສ"
+
+msgid "Hall A"
+msgstr "ຫ້ອງ A"
+
+msgid "Chorus Space"
+msgstr "Chorus Space"
+
+msgid "X-Over"
+msgstr "X-Over"
+
+msgid "Pre-Dly"
+msgstr "ກ່ອນ Dly"
+
+msgid "Pitch"
+msgstr "ສຽງສູງຕ່ຳ"
+
+msgid "Anti-Feedback"
+msgstr "ຕ້ານການຕິຊົມ"
+
+msgid "Input Level"
+msgstr "ລະດັບການປ້ອນຂໍ້ມູນ"
+
+msgid "Delay Only"
+msgstr "ຊັກຊ້າເທົ່ານັ້ນ"
+
+msgid "Additional Delay"
+msgstr "ຄວາມລ່າຊ້າເພີ່ມເຕີມ"
+
+msgid "7.5 ms"
+msgstr "7.5 ມລ"
+
+msgid "15 ms"
+msgstr "15 ມລ"
+
+msgid "60 ms"
+msgstr "60 ມລ"
+
+msgid "Octave Up"
+msgstr "Octave ຂຶ້ນ"
+
+msgid "Fifth Up"
+msgstr "ທີຫ້າຂຶ້ນ"
+
+msgid "Octave Down"
+msgstr "Octave ລົງ"
+
+msgid "Anti-Fb"
+msgstr "ຕ້ານ Fb"
+
+msgid "Delay Time"
+msgstr "ເລື່ອນເວລາ"
+
+msgid "Clean Digital"
+msgstr "ສະອາດດິຈິຕອນ"
+
+msgid "Ping Pong"
+msgstr "ປິງປອງ"
+
+msgid "Short Slap"
+msgstr "Slap ສັ້ນ"
+
+msgid "Long Mod"
+msgstr "Mod ຍາວ"
+
+msgid "High Pass"
+msgstr "ບັດສູງ"
+
+msgid "360 Hz"
+msgstr "360 Hz"
+
+msgid "700 Hz"
+msgstr "700 Hz"
+
+msgid "1.6 kHz"
+msgstr "1.6 kHz"
+
+msgid "3.2 kHz"
+msgstr "3.2 kHz"
+
+msgid "4.8 kHz"
+msgstr "4.8 kHz"
+
+msgid "7.2 kHz"
+msgstr "7.2 kHz"
+
+msgid "35 Hz"
+msgstr "35 Hz"
+
+msgid "110 Hz"
+msgstr "110 Hz"
+
+msgid "220 Hz"
+msgstr "220 Hz"
+
+msgid "80 Hz"
+msgstr "80 Hz"
+
+msgid "160 Hz"
+msgstr "160 Hz"
+
+msgid "300 Hz"
+msgstr "300 Hz"
+
+msgid "Console Flat"
+msgstr "Console Flat"
+
+msgid "Bass DI"
+msgstr "ເບສ DI"
+
+msgid "Driven Pre"
+msgstr "ຂັບເຄື່ອນກ່ອນ"
+
+msgid "Compression"
+msgstr "ການບີບອັດ"
+
+msgid "Output Gain"
+msgstr "ຜົນ​ໄດ້​ຮັບ​"
+
+msgid "Gain Change"
+msgstr "ໄດ້ຮັບການປ່ຽນແປງ"
+
+msgid "Bass Level"
+msgstr "ລະດັບສຽງເບດ"
+
+msgid "BELOW"
+msgstr "ຂ້າງລຸ່ມ"
+
+msgid "ABOVE"
+msgstr "ຂ້າງເທິງ"
+
+msgid "GAIN CHG"
+msgstr "ໄດ້ຮັບ CHG"
+
+msgid "Manual"
+msgstr "ຄູ່ມື"
+
+msgid "Sweep"
+msgstr "ກວາດ"
+
+msgid "Regen"
+msgstr "Regen"
+
+msgid "Flanger"
+msgstr "Flanger"
+
+msgid "Doubler"
+msgstr "ສອງເທົ່າ"
+
+msgid "Classic Flange"
+msgstr "Flange ຄລາສິກ"
+
+msgid "Jet Sweep"
+msgstr "Jet Sweep"
+
+msgid "Subtle Doubler"
+msgstr "ຄູ່ທີ່ລະອຽດອ່ອນ"
+
+msgid "Metallic"
+msgstr "ໂລຫະ"
+
+msgid "Key Low"
+msgstr "ປຸ່ມຕ່ຳ"
+
+msgid "Key High"
+msgstr "ຄີສູງ"
+
+msgid "Key Listen"
+msgstr "Key Listen"
+
+msgid "Gate"
+msgstr "ປະຕູ"
+
+msgid "Duck"
+msgstr "ເປັດ"
+
+msgid "Drum Gate"
+msgstr "ປະຕູກອງ"
+
+msgid "Vocal Clean"
+msgstr "ສຽງສະອາດ"
+
+msgid "Duck Music"
+msgstr "ດົນຕີເປັດ"
+
+msgid "Tight Snare"
+msgstr "ງ່າມແຫນ້ນ"
+
+msgid "KEY LISTEN"
+msgstr "ຟັງຄີ"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "ສຽງກອງແມ່ເຫຼັກທີ່ມີສີ່ຫົວ, ບວມ, ສຽງ ແລະການຄວບຄຸມ reverb."
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "ດາດຄາສເຊັດ Vintage ມີປະເພດເທບ, ການຫຼຸດຜ່ອນສຽງລົບກວນ, ຄວາມລໍາອຽງແລະເຄື່ອງວັດແທກ VU ຄູ່."
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "ອັດສະລິຍະກຣາບຟິກສິບແຖບທີ່ມີການຕັດອອກ ແລະປຸ່ມ IN/Power."
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "Diode-bridge compressor ແລະ limiter ກັບ threshold, ອັດຕາສ່ວນແລະການຄວບຄຸມການຟື້ນຕົວ."
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "ເຄື່ອງກະຕຸ້ນສຽງດັງ Vintage ມີໂໝດ, ຂັບ, ປບັ ແລະການຄວບຄຸມການປະສົມ."
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "ເຄື່ອງສັງເຄາະ subharmonic ທີ່ມີສອງແຖບ, ໄດແລະການຄວບຄຸມຕ່ໍາຜ່ານ."
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "ຜູ້ອອກແບບຊົ່ວຄາວທີ່ມີການໂຈມຕີ, ຍືນຍົງ, ຜົນຜະລິດແລະການຄວບຄຸມການເຊື່ອມຕໍ່."
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "ໂປເຊດເຊີຜົນກະທົບແບບໄດນາມິກທີ່ມີການບີບອັດ, ຂະຫຍາຍແລະຈໍາກັດ."
+
+msgid "Length of Swell"
+msgstr "ຄວາມຍາວຂອງບວມ"
+
+msgid "Drum Speed"
+msgstr "ຄວາມໄວ Drum"
+
+msgid "Head Selector"
+msgstr "ຕົວເລືອກຫົວ"
+
+msgid "Head 4"
+msgstr "ຫົວ 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "ຫົວຫນ້າທັງຫມົດ"
+
+msgid "Classic Drum Echo"
+msgstr "ຄລາສິກ Drum Echo"
+
+msgid "Long Swell"
+msgstr "ບວມຍາວ"
+
+msgid "Short Heads"
+msgstr "ຫົວສັ້ນ"
+
+msgid "Space Reverb"
+msgstr "Space Reverb"
+
+msgid "Tape Type"
+msgstr "ປະເພດເທບ"
+
+msgid "Type I"
+msgstr "ປະເພດ I"
+
+msgid "Type II"
+msgstr "ປະເພດ II"
+
+msgid "Type IV"
+msgstr "ປະເພດ IV"
+
+msgid "Noise Reduction"
+msgstr "ການຫຼຸດຜ່ອນສິ່ງລົບກວນ"
+
+msgid "Type II Clean"
+msgstr "ປະເພດ II ສະອາດ"
+
+msgid "Metal Studio"
+msgstr "Metal Studio"
+
+msgid "DCVA Graphic 560"
+msgstr "DCVA Graphic 560"
+
+msgid "31 Hz"
+msgstr "31 Hz"
+
+msgid "63 Hz"
+msgstr "63 Hz"
+
+msgid "125 Hz"
+msgstr "125 Hz"
+
+msgid "Bass Boost"
+msgstr "Bass Boost"
+
+msgid "Smile Curve"
+msgstr "Smile Curve"
+
+msgid "Compress Ratio"
+msgstr "ອັດຕາສ່ວນການບີບອັດ"
+
+msgid "Limit Level"
+msgstr "ລະດັບຈໍາກັດ"
+
+msgid "Limit Recovery"
+msgstr "ຈໍາກັດການຟື້ນຕົວ"
+
+msgid "Compress Recovery"
+msgstr "ບີບອັດການຟື້ນຕົວ"
+
+msgid "Gain Make Up"
+msgstr "ຮັບ Make Up"
+
+msgid "Bus Compress"
+msgstr "ບີບອັດລົດເມ"
+
+msgid "Limit Peaks"
+msgstr "ຈຳກັດຈຸດສູງສຸດ"
+
+msgid "Both Gentle"
+msgstr "ອ່ອນໂຍນ"
+
+msgid "Makeup Push"
+msgstr "ຟ້າ Push"
+
+msgid "BP"
+msgstr "BP"
+
+msgid "MIX1"
+msgstr "MIX1"
+
+msgid "MIX2"
+msgstr "MIX2"
+
+msgid "AX"
+msgstr "AX"
+
+msgid "AX Mix"
+msgstr "AX ປະສົມ"
+
+msgid "Tune"
+msgstr "ປບັ"
+
+msgid "Bright Master"
+msgstr "ພຣະອາຈານສົດໃສ"
+
+msgid "Subtle Exciter"
+msgstr "Exciter ອ່ອນໆ"
+
+msgid "Aggressive"
+msgstr "ຮຸກຮານ"
+
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgid "LF Boost"
+msgstr "LF Boost"
+
+msgid "Subharmonics"
+msgstr "Subharmonics"
+
+msgid "Crossover"
+msgstr "ຄອດໂອເວີ"
+
+msgid "Deep Sub"
+msgstr "ຍ່ອຍເລິກ"
+
+msgid "Tight Bass"
+msgstr "ເບສແໜ້ນ"
+
+msgid "Heavy Woofer"
+msgstr "Woofer ໜັກ"
+
+msgid "Punch Drums"
+msgstr "Punch Drums"
+
+msgid "Soft Keys"
+msgstr "Soft Keys"
+
+msgid "Room Control"
+msgstr "ການຄວບຄຸມຫ້ອງ"
+
+msgid "Attack Time"
+msgstr "ເວລາການໂຈມຕີ"
+
+msgid "Release Time"
+msgstr "ເວລາປ່ອຍ"
+
+msgid "Function"
+msgstr "ຟັງຊັນ"
+
+msgid "Atten Limit"
+msgstr "ຈໍາກັດການເຂົ້າຮ່ວມ"
+
+msgid "Gain Limit"
+msgstr "ຮັບຈຳກັດ"
+
+msgid "Bass Cut"
+msgstr "ເບສຕັດ"
+
+msgid "Glue Comp"
+msgstr "ກາວ Comp"
+
+msgid "Expand Drums"
+msgstr "ຂະຫຍາຍ Drums"
+
+msgid "Gate Chop"
+msgstr "Gate Chop"
+
+msgid "Swell"
+msgstr "ບວມ"
+
+msgid "Output Level"
+msgstr "ລະດັບຜົນຜະລິດ"
+
+msgid "Pitch Control"
+msgstr "ການຄວບຄຸມສຽງ"
+
+msgid "Link"
+msgstr "ເຊື່ອມຕໍ່"
+
+msgid "Line"
+msgstr "ສາຍ"
+
+msgid "Input Trim"
+msgstr "ການຕັດຂາເຂົ້າ"
+
+msgid "Output Trim"
+msgstr "ຕັດອອກ"
+
+msgid "DCS MultiBand Comp"
+msgstr "DCS MultiBand Comp"
+
+msgid "DCS Dynamic EQ"
+msgstr "DCS Dynamic EQ"
+
+msgid "DCS TruePeak Limiter"
+msgstr "DCS TruePeak Limiter"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS DeEsser Pro"
+
+msgid "DCS Channel Strip"
+msgstr "DCS Channel Strip"
+
+msgid "DCS MultiBand Drive"
+msgstr "DCS MultiBand Drive"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "ຜ້າອັດດັງສີ່ແຖບທີ່ມີສາຍຂ້າມທີ່ສາມາດປັບໄດ້, ຕໍ່ແຖບ solo ແລະ bypass."
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "ຄວາມເທົ່າທຽມແບບໄດນາມິກສີ່ແຖບທີ່ເພີ່ມຂຶ້ນຕາມລະດັບສັນຍານສູງກວ່າເກນ."
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "Lookahead true-peak limiter ທີ່ມີການກວດຫາຈຸດສູງສຸດລະຫວ່າງຕົວຢ່າງ ແລະການຄວບຄຸມການປ່ອຍ."
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "Split-band de-esser ກັບຄວາມຖີ່ທີ່ເລືອກໄດ້, Q, ໄລຍະ ແລະເວລາ."
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "Preamp, ສາມແຖບ EQ, ອັດແລະປະຕູໃນແຖບຫນຶ່ງຊ່ອງ."
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "tape ສາມແຖບ, ທໍ່ແລະການອີ່ມຕົວຂອງ exciter ກັບຂັບຕໍ່ແຖບແລະປະສົມ."
+
+msgid "X-Over 1"
+msgstr "X-Over 1"
+
+msgid "X-Over 2"
+msgstr "X-Over 2"
+
+msgid "X-Over 3"
+msgstr "X-Over 3"
+
+msgid "Low Threshold"
+msgstr "ເກນຕໍ່າ"
+
+msgid "Low Ratio"
+msgstr "ອັດຕາສ່ວນຕໍ່າ"
+
+msgid "Low Makeup"
+msgstr "ແຕ່ງໜ້າຕໍ່າ"
+
+msgid "Low Solo"
+msgstr "ໂຊໂລຕ່ຳ"
+
+msgid "Low Bypass"
+msgstr "ທາງຜ່ານຕ່ຳ"
+
+msgid "Low-Mid Threshold"
+msgstr "ເກນຕ່ຳ-ກາງ"
+
+msgid "Low-Mid Ratio"
+msgstr "ອັດຕາສ່ວນຕໍ່າ-ກາງ"
+
+msgid "Low-Mid Makeup"
+msgstr "ແຕ່ງໜ້າຕ່ຳ-ກາງ"
+
+msgid "Low-Mid Solo"
+msgstr "ໂຊໂລຕ່ຳ-ກາງ"
+
+msgid "Low-Mid Bypass"
+msgstr "ທາງຜ່ານຕ່ຳ-ກາງ"
+
+msgid "High-Mid Threshold"
+msgstr "ເກນກາງສູງ"
+
+msgid "High-Mid Ratio"
+msgstr "ອັດຕາສ່ວນກາງສູງ"
+
+msgid "High-Mid Makeup"
+msgstr "ແຕ່ງໜ້າສູງກາງ"
+
+msgid "High-Mid Solo"
+msgstr "ສູງ-ກາງ Solo"
+
+msgid "High-Mid Bypass"
+msgstr "ທາງຜ່ານກາງ-ສູງ"
+
+msgid "High Threshold"
+msgstr "ເກນສູງ"
+
+msgid "High Ratio"
+msgstr "ອັດຕາສ່ວນສູງ"
+
+msgid "High Makeup"
+msgstr "ແຕ່ງໜ້າສູງ"
+
+msgid "High Solo"
+msgstr "ສູງ Solo"
+
+msgid "High Bypass"
+msgstr "Bypass ສູງ"
+
+msgid "Low Q"
+msgstr "ຕ່ຳ Q"
+
+msgid "Low-Mid Freq"
+msgstr "ຄວາມຖີ່ຕ່ຳ-ກາງ"
+
+msgid "Low-Mid Gain"
+msgstr "ກໍາໄລກາງຕໍ່າ"
+
+msgid "Low-Mid Q"
+msgstr "ຕ່ຳ-ກາງ Q"
+
+msgid "High-Mid Freq"
+msgstr "ຄວາມຖີ່ສູງ-ກາງ"
+
+msgid "High-Mid Gain"
+msgstr "ກໍາໄລກາງສູງ"
+
+msgid "High-Mid Q"
+msgstr "ສູງ-ກາງ Q"
+
+msgid "High Q"
+msgstr "ຖາມສູງ"
+
+msgid "Lookahead"
+msgstr "ເບິ່ງກ່ອນ"
+
+msgid "Preamp"
+msgstr "Preamp"
+
+msgid "Comp Threshold"
+msgstr "ເກນກຳນົດ"
+
+msgid "Comp Ratio"
+msgstr "ອັດຕາສ່ວນ Comp"
+
+msgid "Comp Attack"
+msgstr "ການໂຈມຕີ Comp"
+
+msgid "Comp Release"
+msgstr "Comp ປ່ອຍ"
+
+msgid "Comp Makeup"
+msgstr "ແຕ່ງໜ້າຄອມ"
+
+msgid "Gate Threshold"
+msgstr "ປະຕູຮົ້ວ"
+
+msgid "Gate Range"
+msgstr "ໄລຍະປະຕູ"
+
+msgid "Gate Attack"
+msgstr "ການໂຈມຕີປະຕູ"
+
+msgid "Gate Release"
+msgstr "ການປ່ອຍປະຕູ"
+
+msgid "X-Over Low"
+msgstr "X-ເກີນຕ່ຳ"
+
+msgid "X-Over High"
+msgstr "X-Over High"
+
+msgid "Low Drive"
+msgstr "ຂັບຕໍ່າ"
+
+msgid "Low Mix"
+msgstr "ປະສົມຕໍ່າ"
+
+msgid "Mid Drive"
+msgstr "ກາງ Drive"
+
+msgid "Mid Mix"
+msgstr "ປະສົມກາງ"
+
+msgid "High Drive"
+msgstr "High Drive"
+
+msgid "High Mix"
+msgstr "ປະສົມສູງ"
+
+msgid "Solo Low"
+msgstr "Solo ຕໍ່າ"
+
+msgid "Vocal De-Mud"
+msgstr "Vocal De-Mud"
+
+msgid "Bass Control"
+msgstr "ການຄວບຄຸມສຽງເບດ"
+
+msgid "Air Lift"
+msgstr "ການຍົກທາງອາກາດ"
+
+msgid "Gentle Tame"
+msgstr "ອ່ອນໂຍນ"
+
+msgid "Streaming Safe"
+msgstr "ການຖ່າຍທອດປອດໄພ"
+
+msgid "Gentle Peak"
+msgstr "ຍອດອ່ອນ"
+
+msgid "Hot Push"
+msgstr "ຍູ້ແຮງ"
+
+msgid "Harsh 5k"
+msgstr "ແຂງ 5 ພັນ"
+
+msgid "Cymbal Tame"
+msgstr "Cymbal Tame"
+
+msgid "Heavy De-Ess"
+msgstr "ໜັກ De-Ess"
+
+msgid "Vocal Channel"
+msgstr "ຊ່ອງສຽງ"
+
+msgid "Kick Channel"
+msgstr "ເຕະຊ່ອງ"
+
+msgid "Snare Channel"
+msgstr "Snare Channel"
+
+msgid "Gentle Bus"
+msgstr "ລົດເມທີ່ອ່ອນໂຍນ"
+
+msgid "Tape Warmth"
+msgstr "ເທບຄວາມອົບອຸ່ນ"
+
+msgid "Exciter Air"
+msgstr "ອາກາດ Exciter"
+
+msgid "Full Spectrum"
+msgstr "Full Spectrum"
+
+msgid "Studio"
+msgstr "ສະຕູດິໂອ"
+
+msgid "DCS DeNoise"
+msgstr "DCS DeNoise"
+
+msgid "DCS DeHum"
+msgstr "DCS DeHum"
+
+msgid "DCS DeClick"
+msgstr "DCS DeClick"
+
+msgid "DCS DeReverb"
+msgstr "DCS DeReverb"
+
+msgid "DCS PhaseScope"
+msgstr "DCS PhaseScope"
+
+msgid "DCS Spectrum"
+msgstr "DCS Spectrum"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "ການຫຼຸດສຽງລົບກວນແບບສະເປກຕາດ້ວຍໂປຣໄຟລສຽງລົບກວນທີ່ສາມາດຮຽນຮູ້ໄດ້ ແລະປັບຄວາມລຽບໄດ້."
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "ເອົາສຽງດັງຫຼັກ 50 Hz ຫຼື 60 Hz ແລະປະສົມກົມກຽວທີ່ເລືອກໄດ້ດ້ວຍການຄວບຄຸມຄວາມເລິກ."
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "ການລຶບຄລິກ ແລະ crackle ໂດຍໃຊ້ການກັ່ນຕອງປານກາງດ້ວຍໂໝດຄລິກ ແລະ Crackle."
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "ຫຼຸດຫາງສຽງສະທ້ອນ ແລະບັນຍາກາດໃນຫ້ອງໃນສຽງທີ່ບັນທຶກໄວ້ ແລະຄາຣາໂອເກະ."
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "ເຄື່ອງວັດແທກສະເຕຣິໂອຜ່ານທາງສະເຕຣິໂອ ທີ່ມີຄວາມສຳພັນໄລຍະແລະການຊູມຂອບເຂດ."
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "ຜ່ານເຄື່ອງວິເຄາະສະເປກຂອງ logarithmic 48-band ທີ່ມີການເສື່ອມສະພາບ ແລະເພີ່ມຂຶ້ນ."
+
+msgid "Learn Noise"
+msgstr "ຮຽນຮູ້ສິ່ງລົບກວນ"
+
+msgid "Reduction"
+msgstr "ການຫຼຸດຜ່ອນ"
+
+msgid "Sensitivity"
+msgstr "ຄວາມອ່ອນໄຫວ"
+
+msgid "Smoothing"
+msgstr "ກ້ຽງ"
+
+msgid "Hum Frequency"
+msgstr "ຄວາມຖີ່ຂອງ Hum"
+
+msgid "Harmonics"
+msgstr "ຮາໂມນິກ"
+
+msgid "Clicks"
+msgstr "ກົດ"
+
+msgid "Crackle"
+msgstr "ຮອຍແຕກ"
+
+msgid "Zoom"
+msgstr "ຊູມ"
+
+msgid "50 Hz"
+msgstr "50 Hz"
+
+msgid "Light Cleanup"
+msgstr "ການອະນາໄມແສງສະຫວ່າງ"
+
+msgid "Medium Denoise"
+msgstr "Denoise ປານກາງ"
+
+msgid "Heavy Denoise"
+msgstr "Denoise ໜັກ"
+
+msgid "50 Hz Hum"
+msgstr "50 Hz Hum"
+
+msgid "60 Hz Hum"
+msgstr "60 Hz Hum"
+
+msgid "Light Hum"
+msgstr "ແສງ Hum"
+
+msgid "Deep Hum"
+msgstr "ເລິກ Hum"
+
+msgid "Light Clicks"
+msgstr "ກົດເບົາໆ"
+
+msgid "Vinyl Crackle"
+msgstr "Vinyl Crackle"
+
+msgid "Heavy Restoration"
+msgstr "ການຟື້ນຟູຢ່າງຮຸນແຮງ"
+
+msgid "Tape Drops"
+msgstr "ຢອດເທບ"
+
+msgid "Gentle De-Reverb"
+msgstr "ອ່ອນໂຍນ De-Reverb"
+
+msgid "Vocal Dry"
+msgstr "ສຽງແຫ້ງ"
+
+msgid "Karaoke Room"
+msgstr "ຫ້ອງຄາລາໂອເກະ"
+
+msgid "Heavy Dry"
+msgstr "ແຫ້ງໜັກ"
+
+msgid "Normal Stereo"
+msgstr "Stereo ປົກກະຕິ"
+
+msgid "Mono Check"
+msgstr "Mono Check"
+
+msgid "Full Range"
+msgstr "ຂອບເຂດເຕັມ"
+
+msgid "Low Focus"
+msgstr "ໂຟກັສຕໍ່າ"
+
+msgid "High Focus"
+msgstr "ສຸມໃສ່ສູງ"
+
+msgid "Slow Decay"
+msgstr "ຊ້າລົງ"
+
+msgid "DCS Convolution"
+msgstr "DCS Convolution"
+
+msgid "DCS PitchFix"
+msgstr "DCS PitchFix"
+
+msgid "DCS Shimmer"
+msgstr "DCS Shimmer"
+
+msgid "DCS Vocoder"
+msgstr "DCS Vocoder"
+
+msgid "DCS RingMod"
+msgstr "DCS RingMod"
+
+msgid "DCS Loudness"
+msgstr "DCS ຄວາມດັງ"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "Convolution reverb ກັບການກໍ່ສ້າງໃນຫ້ອງ, ແຜ່ນ, ຫ້ອງໂຖງ, ວິຫານ, ສະພາແລະພາກຮຽນ spring ຕອບສະຫນອງ."
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "ການແກ້ໄຂສຽງຮ້ອງແບບ monophonic ດ້ວຍປຸ່ມເລືອກ, ຂະໜາດ, ຄວາມໄວໃນການປັບປ່ຽນ ແລະຮູບແບບສຽງ."
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "reverb Shimmer ແລະ freeze ກັບ octave, ຫ້າ ແລະ stacked pitch feedback."
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "vocoder ຫຼາຍແຖບທີ່ມີເລື່ອຍພາຍໃນ, ສິ່ງລົບກວນ, stereo-right ແລະ sidechain carriers."
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "Ring modulator ມີ sine, square ແລະ triangle carriers ບວກ​ກັບ​ການ​ຜະ​ສົມ​ແຫ້ງ / ຊຸ່ມ."
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "ຜ່ານສຽງດັງ ແລະເຄື່ອງວັດແທກສູງສຸດດ້ວຍ LUFS ໄລຍະສັ້ນ ແລະປະສົມປະສານ."
+
+msgid "Space"
+msgstr "ຊ່ອງ"
+
+msgid "Scale"
+msgstr "ຂະໜາດ"
+
+msgid "Retune Speed"
+msgstr "Retune ຄວາມໄວ"
+
+msgid "Formant"
+msgstr "ຮູບແບບ"
+
+msgid "Interval"
+msgstr "ໄລຍະຫ່າງ"
+
+msgid "Shimmer"
+msgstr "ເງົາ"
+
+msgid "Freeze"
+msgstr "ແຊ່ແຂງ"
+
+msgid "Carrier"
+msgstr "ຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Bands"
+msgstr "ວົງດົນຕີ"
+
+msgid "Waveform"
+msgstr "ຮູບແບບຄື້ນ"
+
+msgid "Target"
+msgstr "ເປົ້າໝາຍ"
+
+msgid "Cathedral"
+msgstr "ວິຫານ"
+
+msgid "Spring"
+msgstr "ພາກຮຽນ spring"
+
+msgid "Major"
+msgstr "ວິຊາສະເພາະ"
+
+msgid "Minor"
+msgstr "ເລັກນ້ອຍ"
+
+msgid "Chromatic"
+msgstr "ສີ"
+
+msgid "Octave"
+msgstr "Octave"
+
+msgid "Fifth"
+msgstr "ທີຫ້າ"
+
+msgid "Octave+5th"
+msgstr "Octave+5 ທີ"
+
+msgid "Two Octaves"
+msgstr "ສອງ Octaves"
+
+msgid "Internal Saw"
+msgstr "ເຫັນພາຍໃນ"
+
+msgid "Internal Noise"
+msgstr "ສິ່ງລົບກວນພາຍໃນ"
+
+msgid "Stereo R"
+msgstr "ສະເຕຣິໂອ R"
+
+msgid "Concert Hall"
+msgstr "ຫໍຄອນເສີດ"
+
+msgid "Small Room"
+msgstr "ຫ້ອງຂະຫນາດນ້ອຍ"
+
+msgid "Natural Vocal"
+msgstr "ສຽງທໍາມະຊາດ"
+
+msgid "Pop Tune"
+msgstr "ປັອບປບັ"
+
+msgid "Hard Tune"
+msgstr "ຍາກ Tune"
+
+msgid "Minor Ballad"
+msgstr "Ballad ໜ້ອຍ"
+
+msgid "Shimmer Hall"
+msgstr "Shimmer Hall"
+
+msgid "Freeze Pad"
+msgstr "ແຊ່ແຂງ"
+
+msgid "Angel Choir"
+msgstr "ເທວະດາຮ້ອງເພງ"
+
+msgid "Subtle Shimmer"
+msgstr "ເງົາອ່ອນໆ"
+
+msgid "Classic Vocoder"
+msgstr "Vocoder ຄລາສິກ"
+
+msgid "Robot Voice"
+msgstr "ສຽງຫຸ່ນຍົນ"
+
+msgid "Whisper Noise"
+msgstr "ສຽງກະຊິບ"
+
+msgid "Stereo Carrier"
+msgstr "Stereo Carrier"
+
+msgid "Vintage Ring"
+msgstr "ວົງ Vintage"
+
+msgid "Robot"
+msgstr "ຫຸ່ນຍົນ"
+
+msgid "Bell Tone"
+msgstr "ສຽງລະຄັງ"
+
+msgid "Subtle Mod"
+msgstr "Mod ອ່ອນ"
+
+msgid "Streaming -14"
+msgstr "ກະແສ -14"
+
+msgid "Broadcast -23"
+msgstr "ອອກອາກາດ -23"
+
+msgid "Club -9"
+msgstr "ສະໂມສອນ -9"
+
+msgid "Cinema -27"
+msgstr "ໂຮງໜັງ -27"
+
+msgid "DCS Harmonizer"
+msgstr "DCS Harmonizer"
+
+msgid "DCS Vocal Rider"
+msgstr "DCS Vocal Rider"
+
+msgid "DCS DePlosive"
+msgstr "DCS DePlosive"
+
+msgid "DCS Ensemble"
+msgstr "DCS Ensemble"
+
+msgid "DCS Stereo Delay"
+msgstr "DCS Stereo Delay"
+
+msgid "DCS Stereo Imager"
+msgstr "DCS Stereo Imager"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "ຄີ ແລະຂະໜາດທີ່ຮັບຮູ້ສຽງປະສານສຽງ diatonic ທີ່ມີສອງສຽງປະສົມກົມກຽວກັນ, ຮູບແບບການກະຈາຍສຽງ ແລະສະເຕຣິໂອ."
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "ຜູ້ຂັບຂີ່ລະດັບສຽງອັດຕະໂນມັດທີ່ມີລະດັບເປົ້າຫມາຍ, ຄວາມໄວ, ການເພີ່ມສູງສຸດແລະຂອບເຂດປະຕູ."
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "ໄດນາມິກ plosive ຄວາມຖີ່ຕໍ່າແບບໄດນາມິກ ແລະເຄື່ອງຖອດລົມຫາຍໃຈສຳລັບສຽງຮ້ອງ."
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "ຊຸດສະເຕຣິໂອ chorus ຫຼາຍສຽງທີ່ມີ 2 ຫາ 8 ສຽງ, ຄວາມກວ້າງ, ສຽງ ແລະປະສົມ."
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "ຄວາມລ່າຊ້າສະເຕີລິໂອສອງຊ່ອງດ້ວຍຄໍາຄຶດຄໍາເຫັນຂ້າມ, ການກັ່ນຕອງແລະໂມດູນ."
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "ຄວາມກວ້າງສະເຕຣິໂອສາມແຖບ ແລະຮູບຖ່າຍແບບໂມໂນເບສທີ່ມີຜົນອອກມາ."
+
+msgid "Voice 1"
+msgstr "ສຽງ 1"
+
+msgid "Voice 2"
+msgstr "ສຽງ 2"
+
+msgid "3rd Below"
+msgstr "ທີ 3 ຂ້າງລຸ່ມນີ້"
+
+msgid "3rd Above"
+msgstr "ທີ 3 ຂ້າງເທິງ"
+
+msgid "5th Below"
+msgstr "5 ຂ້າງລຸ່ມນີ້"
+
+msgid "5th Above"
+msgstr "5 ຂ້າງເທິງ"
+
+msgid "Octave Above"
+msgstr "Octave ຂ້າງເທິງ"
+
+msgid "Max Gain"
+msgstr "ກໍາໄລສູງສຸດ"
+
+msgid "Voices"
+msgstr "ສຽງ"
+
+msgid "2 Voices"
+msgstr "2 ສຽງ"
+
+msgid "4 Voices"
+msgstr "4 ສຽງ"
+
+msgid "6 Voices"
+msgstr "6 ສຽງ"
+
+msgid "8 Voices"
+msgstr "8 ສຽງ"
+
+msgid "Cross"
+msgstr "ຂ້າມ"
+
+msgid "Mod"
+msgstr "Mod"
+
+msgid "Low Width"
+msgstr "ຄວາມກວ້າງຕໍ່າ"
+
+msgid "Mid Width"
+msgstr "ຄວາມກວ້າງກາງ"
+
+msgid "High Width"
+msgstr "ຄວາມກວ້າງສູງ"
+
+msgid "Vocal Thirds"
+msgstr "ສຽງທີສາມ"
+
+msgid "Country Fifth"
+msgstr "ປະເທດທີຫ້າ"
+
+msgid "Choir Stack"
+msgstr "Choir Stack"
+
+msgid "Minor Harmony"
+msgstr "ຄວາມກົມກຽວກັນເລັກນ້ອຍ"
+
+msgid "Vocal Smooth"
+msgstr "Vocal Smooth"
+
+msgid "Podcast Level"
+msgstr "ລະດັບ Podcast"
+
+msgid "Loud Lead"
+msgstr "ສຽງດັງ"
+
+msgid "Gentle Ride"
+msgstr "ຂັບ​ເຄື່ອນ​ທີ່​ອ່ອນ​ໂຍນ​"
+
+msgid "Vocal Plosive"
+msgstr "Vocal Plosive"
+
+msgid "Heavy Pop"
+msgstr "ປັອບ ໜັກ"
+
+msgid "Breath Control"
+msgstr "ການຄວບຄຸມລົມຫາຍໃຈ"
+
+msgid "Subtle Clean"
+msgstr "ສະອາດລະອຽດອ່ອນ"
+
+msgid "Lush Ensemble"
+msgstr "Lush Ensemble"
+
+msgid "Subtle Chorus"
+msgstr "ຮ້ອງເພງ Subtle"
+
+msgid "Wide Strings"
+msgstr "Wide Strings"
+
+msgid "Vintage 4-Voice"
+msgstr "Vintage 4-ສຽງ"
+
+msgid "Stereo Echo"
+msgstr "ສະເຕຣິໂອ Echo"
+
+msgid "Wide Dream"
+msgstr "ຄວາມຝັນກວ້າງ"
+
+msgid "Master Wide"
+msgstr "Master Wide"
+
+msgid "Natural Stereo"
+msgstr "ສະເຕີຣິໂອທໍາມະຊາດ"
+
+msgid "Extra Wide"
+msgstr "ກວ້າງພິເສດ"
+
+msgid "Pedal"
+msgstr "Pedal"
+
+msgid "DCGP Overdrive"
+msgstr "DCGP Overdrive"
+
+msgid "DCGP Distortion"
+msgstr "ການບິດເບືອນ DCGP"
+
+msgid "DCGP Fuzz"
+msgstr "DCGP Fuzz"
+
+msgid "DCGP Boost"
+msgstr "DCGP Boost"
+
+msgid "DCGP Compressor"
+msgstr "DCGP Compressor"
+
+msgid "DCGP Noise Gate"
+msgstr "DCGP Noise Gate"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "pedal overdrive ແບບ Tube-screamer ທີ່ມີການຕັດທີ່ສຸມໃສ່ກາງ, ສຽງແລະລະດັບ."
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "pedal ການບິດເບືອນແບບຫນູທີ່ມີການຕັດຍາກ, ໂຕນການກັ່ນຕອງແລະລະດັບ."
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "pedal fuzz ສອງຂັ້ນຕອນທີ່ມີຄວາມຍືນຍົງ, stack tone scooped ແລະລະດັບ."
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "pedal boost ສະອາດແລະ treble ທີ່ມີປະລິມານການຊຸກຍູ້, ສຽງແລະລະດັບຜົນຜະລິດ."
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "pedal compressor Guitar ທີ່ມີຄວາມຍືນຍົງ, ການໂຈມຕີ, ໂຕນແລະລະດັບ."
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "pedal ສຽງ guitar pedal ກັບ threshold, decay ແລະການຄວບຄຸມໄລຍະ."
+
+msgid "Filter"
+msgstr "ການກັ່ນຕອງ"
+
+msgid "Level"
+msgstr "ລະດັບ"
+
+msgid "Distortion"
+msgstr "ການບິດເບືອນ"
+
+msgid "Blues Drive"
+msgstr "Blues Drive"
+
+msgid "Classic Rock"
+msgstr "ຄລາສິກ Rock"
+
+msgid "Warm Boost"
+msgstr "ເພີ່ມຄວາມອົບອຸ່ນ"
+
+msgid "Lead Scream"
+msgstr "ສຽງດັງ"
+
+msgid "Classic Dist"
+msgstr "Classic Dist"
+
+msgid "Punk Crunch"
+msgstr "Punk Crunch"
+
+msgid "Fuzz-ish"
+msgstr "Fuzz-ish"
+
+msgid "Boost Dist"
+msgstr "Boost Dist"
+
+msgid "Muff Wall"
+msgstr "ຝາຜະໜັງ"
+
+msgid "Fuzz Face"
+msgstr "Fuzz ໜ້າ"
+
+msgid "Velcro"
+msgstr "Velcro"
+
+msgid "Doom"
+msgstr "Doom"
+
+msgid "Clean Lift"
+msgstr "Clean Lift"
+
+msgid "Treble Booster"
+msgstr "Treble Booster"
+
+msgid "Solo Boost"
+msgstr "Solo Boost"
+
+msgid "Warm Push"
+msgstr "ການຊຸກຍູ້ທີ່ອົບອຸ່ນ"
+
+msgid "Squash Country"
+msgstr "Squash ປະເທດ"
+
+msgid "Chicken Pickin"
+msgstr "ໄກ່ຕີ"
+
+msgid "Sustain Lead"
+msgstr "ຍືນຍົງຜູ້ນໍາ"
+
+msgid "Pedal Glue"
+msgstr "ກາວ Pedal"
+
+msgid "Tight Gate"
+msgstr "ປະຕູແຫນ້ນ"
+
+msgid "Ambient Cut"
+msgstr "ຕັດສະພາບແວດລ້ອມ"
+
+msgid "Subtle Hiss"
+msgstr "ອ່ອນໂຍນ"
+
+msgid "Hard Mute"
+msgstr "ປິດສຽງຍາກ"
+
+msgid "DCGP Chorus"
+msgstr "DCGP Chorus"
+
+msgid "DCGP Flanger"
+msgstr "DCGP Flanger"
+
+msgid "DCGP Phaser"
+msgstr "DCGP Phaser"
+
+msgid "DCGP Tremolo"
+msgstr "DCGP Tremolo"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP Uni-Vibe"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGP Auto-Wah"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "pedal stereo ແບບອະນາລັອກທີ່ມີອັດຕາ, ຄວາມເລິກ, ປະສົມແລະລະດັບ."
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "pedal flanger ຄລາສສິກທີ່ມີອັດຕາ, ຄວາມເລິກ, ເຊັນຕິຊົມ, ປະສົມແລະລະດັບ."
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "pedal phaser ແບບ analog ສີ່ຂັ້ນຕອນທີ່ມີອັດຕາ, ຄວາມເລິກ, ຄໍາຄຶດຄໍາເຫັນ, ປະສົມແລະລະດັບ."
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "pedal tremolo ແບບ Bias ກັບອັດຕາ, ຄວາມເລິກ, ຮູບຄື່ນແລະລະດັບ."
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "Uni-vibe style chorus/vibrato pedal ມີອັດຕາ, ຄວາມເລິກ, ສຽງ, ໂໝດ ແລະລະດັບ."
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+
+msgid "Vibrato"
+msgstr "Vibrato"
+
+msgid "Low Pass"
+msgstr "Low Pass"
+
+msgid "Band Pass"
+msgstr "Band Pass"
+
+msgid "Vintage Chorus"
+msgstr "Vintage Chorus"
+
+msgid "Lush Wide"
+msgstr "ກວ້າງໃຫຍ່"
+
+msgid "Fast Shimmer"
+msgstr "ເງົາໄວ"
+
+msgid "Jet Plane"
+msgstr "ຍົນ Jet"
+
+msgid "Negative Sweep"
+msgstr "ການກວາດລົບ"
+
+msgid "Phase 90"
+msgstr "ໄລຍະ 90"
+
+msgid "Slow Sweep"
+msgstr "ເລື່ອນຊ້າ"
+
+msgid "Deep"
+msgstr "ເລິກ"
+
+msgid "Vintage Trem"
+msgstr "Vintage Trem"
+
+msgid "Hard Chop"
+msgstr "ຟັກແຂງ"
+
+msgid "Slow Surf"
+msgstr "Slow Surf"
+
+msgid "Classic Vibe"
+msgstr "ຄລາສິກ Vibe"
+
+msgid "Chorus Vibe"
+msgstr "Chorus Vibe"
+
+msgid "Slow Swirl"
+msgstr "Swirl ຊ້າ"
+
+msgid "Funk Wah"
+msgstr "Funk Wah"
+
+msgid "Deep Low"
+msgstr "ຕ່ຳ ເລິກ"
+
+msgid "Touch Wah"
+msgstr "ແຕະ Wah"
+
+msgid "Synth Sweep"
+msgstr "Synth Sweep"
+
+msgid "DCGP Analog Delay"
+msgstr "DCGP Analog Delay"
+
+msgid "DCGP Digital Delay"
+msgstr "DCGP Digital Delay"
+
+msgid "DCGP Spring Reverb"
+msgstr "DCGP Spring Reverb"
+
+msgid "DCGP Plate Reverb"
+msgstr "DCGP Plate Reverb"
+
+msgid "DCGP Octave"
+msgstr "DCGP Octave"
+
+msgid "DCGP Graphic EQ"
+msgstr "DCGP Graphic EQ"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "pedal ການຊັກຊ້າແບບອະນາລັອກທີ່ອົບອຸ່ນກັບເວລາ, ຄໍາຄຶດຄໍາເຫັນ, ໂມດູນ, ປະສົມແລະລະດັບ."
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "ເຮັດຄວາມສະອາດ pedal ຄວາມລ່າຊ້າດິຈິຕອນດ້ວຍເວລາ, ຄໍາຄຶດຄໍາເຫັນ, ໂຕນ, ການປະສົມ, ລະດັບແລະການຊິງຕັນ tempo."
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "Spring tank reverb pedal ມີ dwell, decay, tone, ປະສົມແລະລະດັບ."
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "Plate reverb pedal ມີ decay, tone, pre-delay, ປະສົມແລະລະດັບ."
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "pedal octave ແບບ Polyphonic ມີ octave ແຫ້ງ, sub octave, octave ຂຶ້ນ, ສອງ octave ຂຶ້ນ ແລະ tone."
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "pedal graphic guitar ເຈັດແຖບ EQ ທີ່ມີລະດັບຜົນຜະລິດ."
+
+msgid "Dry"
+msgstr "ແຫ້ງ"
+
+msgid "Sub"
+msgstr "ຍ່ອຍ"
+
+msgid "Up"
+msgstr "ຂຶ້ນ"
+
+msgid "Up 2"
+msgstr "ຂຶ້ນ 2"
+
+msgid "Warm Slap"
+msgstr "Slap ອຸ່ນ"
+
+msgid "Analog Echo"
+msgstr "ແອັກໂກ້ອະນາລັອກ"
+
+msgid "Long Trail"
+msgstr "ເສັ້ນທາງຍາວ"
+
+msgid "Dub Delay"
+msgstr "Dub Delay"
+
+msgid "Clean Delay"
+msgstr "ຊັກຊ້າ"
+
+msgid "Tempo 1/8"
+msgstr "Tempo 1/8"
+
+msgid "Long Digital"
+msgstr "ດິຈິຕອລຍາວ"
+
+msgid "Bright Echo"
+msgstr "ສຽງສະທ້ອນສົດໃສ"
+
+msgid "Surf Tank"
+msgstr "Surf Tank"
+
+msgid "Short Spring"
+msgstr "ລະດູໃບໄມ້ປົ່ງສັ້ນ"
+
+msgid "Drip"
+msgstr "ຢອດ"
+
+msgid "Studio Plate"
+msgstr "Studio Plate"
+
+msgid "Long Plate"
+msgstr "ຈານຍາວ"
+
+msgid "Classic POG"
+msgstr "ຄລາສິກ POG"
+
+msgid "Sub Bass"
+msgstr "ເບສຍ່ອຍ"
+
+msgid "12 String"
+msgstr "12 String"
+
+msgid "Synth Octave"
+msgstr "Synth Octave"
+
+msgid "V Shape"
+msgstr "ຮູບຮ່າງ V"
+
+msgid "Mid Boost"
+msgstr "Mid Boost"
+
+msgid "Loudness"
+msgstr "ຄວາມດັງ"
+
+msgid "DCGP Synth"
+msgstr "DCGP Synth"
+
+msgid "DCGP Harmonizer"
+msgstr "DCGP Harmonizer"
+
+msgid "DCGP RingMod"
+msgstr "DCGP RingMod"
+
+msgid "DCGP Bitcrusher"
+msgstr "DCGP Bitcrusher"
+
+msgid "DCGP Formant"
+msgstr "DCGP ຮູບແບບ"
+
+msgid "DCGP Freeze"
+msgstr "DCGP ແຊ່ແຂງ"
+
+msgid "DCGP Tuner"
+msgstr "DCGP Tuner"
+
+msgid "DCGP Buffer"
+msgstr "DCGP Buffer"
+
+msgid "DCGP Volume"
+msgstr "ປະລິມານ DCGP"
+
+msgid "DCGP Acoustic Sim"
+msgstr "DCGP Acoustic Sim"
+
+msgid "DCGP Bass Driver"
+msgstr "DCGP Bass Driver"
+
+msgid "DCGP Bass Preamp"
+msgstr "DCGP Bass Preamp"
+
+msgid "DCGP Tweed Box"
+msgstr "DCGP Tweed Box"
+
+msgid "DCGP British Box"
+msgstr "DCGP ກ່ອງອັງກິດ"
+
+msgid "DCGP Clean Box"
+msgstr "DCGP Clean Box"
+
+msgid "DCGP Lead Box"
+msgstr "ກ່ອງນໍາ DCGP"
+
+msgid "DCGP Modern Box"
+msgstr "DCGP ກ່ອງທີ່ທັນສະໄຫມ"
+
+msgid "DCGP Cab Sim"
+msgstr "DCGP Cab Sim"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "pedal synth guitar monophonic ທີ່ມີການຕິດຕາມ oscillator saw/square, ການກັ່ນຕອງ, resonance, ປະສົມແລະລະດັບ."
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "pedal ຄວາມກົມກຽວກັນຮັບຮູ້ທີ່ສໍາຄັນແລະຂະຫນາດທີ່ມີຫນຶ່ງ diatonic ສຽງ, ປະສົມແລະລະດັບ."
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "Lo-fi bitcrusher pedal ມີ bits, downsampling, tone, mix ແລະລະດັບ."
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "ຖີບຕົວກັ່ນຕອງຮູບແບບຕົວສະຫຼຽງຂອງ Talkbox ທີ່ມີສະລະ A/E/I/O/U, ກວາດ, ອັດຕາ, ສຽງສະທ້ອນ, ການປະສົມ ແລະລະດັບ."
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "Freeze and drone reverb pedal with freeze switch, ຂະຫນາດ, ໂຕນ, ປະສົມແລະລະດັບ."
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "pedal tuner chromatic ທີ່ມີການອ້າງອິງ A4 ປິດສຽງແລະປັບໄດ້."
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "ສະອາດ buffer ແລະ pedal driver line ມີລະດັບ, tone, ຕັດຕ່ໍາແລະການປະກົດຕົວ."
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "pedal ປະ​ລິ​ມານ​ທີ່​ມີ​ປະ​ລິ​ມານ​, ຕໍາ​່​ສຸດ​ທີ່​, ສຽງ​ແລະ​ເສັ້ນ​ໂຄ້ງ / ເສັ້ນ​ໂຄ້ງ​."
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "pedal simulator guitar acoustic ມີ resonance ຮ່າງກາຍ, ອາກາດ, ສຽງແລະລະດັບ."
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "Bass overdrive pedal ທີ່ມີການຜະສົມທີ່ສະອາດ, ການເພີ່ມຕ່ໍາ, ສຽງແລະລະດັບ."
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "ເບສ preamp ແລະ DI pedal ກັບໄດ, ສາມແຖບ EQ ແລະລະດັບ."
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "pedal amp-in-a-box ແບບ Tweed ທີ່ມີໄດ, ສຽງເບດ, ກາງ, treble ແລະລະດັບ."
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "British crunch amp-in-a-box pedal ທີ່ມີຂັບ, bass, ກາງ, treble ແລະລະດັບ."
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "ສະອາດ ແລະ ຂອບ-of-breakup pedal amp-in-a-box pedal ມີຂັບ, bass, ກາງ, treble ແລະລະດັບ."
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "pedal amp-in-a-box ທີ່ມີກໍາໄລສູງທີ່ມີໄດ, ເບດ, ກາງ, treble ແລະລະດັບ."
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "pedal amp-in-a-box ທີ່ໄດ້ຮັບຄວາມນິຍົມສູງທີ່ທັນສະໄຫມທີ່ມີໄດ, ເບດ, ກາງ, treble ແລະລະດັບ."
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "pedal simulator ໃນຕູ້ທີ່ມີຫ້າສຽງ cab, ສາມສຽງໄມ, ສຽງ, ປະສົມແລະລະດັບ."
+
+msgid "Wave"
+msgstr "ຄື້ນ"
+
+msgid "Saw"
+msgstr "ເຫັນ"
+
+msgid "Saw+Square"
+msgstr "ເຫັນ+ສີ່ຫຼ່ຽມ"
+
+msgid "Voice"
+msgstr "ສຽງ"
+
+msgid "Vowel"
+msgstr "ສະ​ຫນຸກ"
+
+msgid "Mute"
+msgstr "ປິດສຽງ"
+
+msgid "Reference"
+msgstr "ອ້າງອິງ"
+
+msgid "Volume"
+msgstr "ລະດັບສຽງ"
+
+msgid "Minimum"
+msgstr "ຕໍາ່ສຸດທີ່"
+
+msgid "Curve"
+msgstr "ໂຄ້ງ"
+
+msgid "Linear"
+msgstr "ເສັ້ນ"
+
+msgid "Body"
+msgstr "ຮ່າງກາຍ"
+
+msgid "Air"
+msgstr "ອາກາດ"
+
+msgid "Blend"
+msgstr "ປະສົມ"
+
+msgid "Cab"
+msgstr "ລົດກະບະ"
+
+msgid "Mic"
+msgstr "ໄມ"
+
+msgid "1x12 Open"
+msgstr "1x12 ເປີດ"
+
+msgid "1x12 Closed"
+msgstr "1x12 ປິດ"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 ອັງກິດ"
+
+msgid "4x10 Bass"
+msgstr "4x10 Bass"
+
+msgid "Dynamic"
+msgstr "ໄດນາມິກ"
+
+msgid "Ribbon"
+msgstr "ໂບ"
+
+msgid "Condenser"
+msgstr "Condenser"
+
+msgid "Synth Lead"
+msgstr "Synth ນໍາ"
+
+msgid "Square Bass"
+msgstr "Square Bass"
+
+msgid "Saw Stack"
+msgstr "Saw Stack"
+
+msgid "Acid Sweep"
+msgstr "ກວາດອາຊິດ"
+
+msgid "Thirds"
+msgstr "ທີສາມ"
+
+msgid "Fifths"
+msgstr "ທີຫ້າ"
+
+msgid "Minor Thirds"
+msgstr "ທີສາມເລັກນ້ອຍ"
+
+msgid "Lo-Fi Crush"
+msgstr "Lo-Fi Crush"
+
+msgid "Radio Static"
+msgstr "ວິ​ທະ​ຍຸ Static"
+
+msgid "Synth Fizz"
+msgstr "Synth Fizz"
+
+msgid "Bit Solo"
+msgstr "ບິດ Solo"
+
+msgid "Talkbox A"
+msgstr "Talkbox A"
+
+msgid "Vowel Wah"
+msgstr "Vowel ວ"
+
+msgid "Robot E"
+msgstr "ຫຸ່ນຍົນ E"
+
+msgid "Deep O"
+msgstr "ເລິກ O"
+
+msgid "Drone Cloud"
+msgstr "Drone Cloud"
+
+msgid "Glass Halo"
+msgstr "ແກ້ວ Halo"
+
+msgid "Short Freeze"
+msgstr "ແຊ່ແຂງສັ້ນ"
+
+msgid "Standard 440"
+msgstr "ມາດຕະຖານ 440"
+
+msgid "Mute Off"
+msgstr "ປິດສຽງ"
+
+msgid "Flat 432"
+msgstr "ຮາບພຽງ 432"
+
+msgid "Stage Tuner"
+msgstr "Stage Tuner"
+
+msgid "Clean Buffer"
+msgstr "ອະນາໄມ Buffer"
+
+msgid "Line Driver"
+msgstr "ຄົນຂັບລົດສາຍ"
+
+msgid "Bright Boost"
+msgstr "Bright Boost"
+
+msgid "Warm Cable"
+msgstr "ສາຍອຸ່ນ"
+
+msgid "Full On"
+msgstr "ເຕັມ"
+
+msgid "Stage Level"
+msgstr "ລະດັບເວທີ"
+
+msgid "Cut Off"
+msgstr "ຕັດອອກ"
+
+msgid "Steel String"
+msgstr "ສາຍເຫຼັກ"
+
+msgid "Nylon"
+msgstr "ໄນລອນ"
+
+msgid "Bright Acoustic"
+msgstr "ສົດຊື່ນ Acoustic"
+
+msgid "Warm Acoustic"
+msgstr "ອົບອຸ່ນສຽງ"
+
+msgid "Warm Bass Drive"
+msgstr "ຂັບ Bass ອຸ່ນ"
+
+msgid "Growl"
+msgstr "Growl"
+
+msgid "Fuzz Bass"
+msgstr "Fuzz Bass"
+
+msgid "Clean Low Boost"
+msgstr "Clean Low Boost"
+
+msgid "Clean DI"
+msgstr "ອະນາໄມ DI"
+
+msgid "Warm Tube"
+msgstr "ທໍ່ອົບອຸ່ນ"
+
+msgid "Rock Bass"
+msgstr "Rock Bass"
+
+msgid "Scoop"
+msgstr "ຕັກ"
+
+msgid "Tweed Clean"
+msgstr "Tweed ສະອາດ"
+
+msgid "Tweed Blues"
+msgstr "Tweed Blues"
+
+msgid "Tweed Breakup"
+msgstr "ການ​ແບ່ງ​ແຍກ Tweed​"
+
+msgid "Tweed Lead"
+msgstr "Tweed ນໍາ"
+
+msgid "Plexi Crunch"
+msgstr "Plexi Crunch"
+
+msgid "Heavy Crunch"
+msgstr "Crunch ຫນັກ"
+
+msgid "Scooped Rock"
+msgstr "Scooped Rock"
+
+msgid "Clean Headroom"
+msgstr "ອະນາໄມຫ້ອງຫົວ"
+
+msgid "Chime"
+msgstr "ກະດິ່ງ"
+
+msgid "Edge Of Breakup"
+msgstr "ຂອບຂອງການແຕກແຍກ"
+
+msgid "Jangly Clean"
+msgstr "Jangly ສະອາດ"
+
+msgid "Lead Crunch"
+msgstr "Lead Crunch"
+
+msgid "Lead Sustain"
+msgstr "ນໍາພາຄວາມຍືນຍົງ"
+
+msgid "Lead Scoop"
+msgstr "Lead Scoop"
+
+msgid "Lead Metal"
+msgstr "ໂລຫະນໍາ"
+
+msgid "Modern High Gain"
+msgstr "ທັນ​ສະ​ໄຫມ​ໄດ້​ຮັບ​ສູງ​"
+
+msgid "Djent Tight"
+msgstr "Djent ແຫນ້ນ"
+
+msgid "Metal Rhythm"
+msgstr "ຈັງຫວະໂລຫະ"
+
+msgid "Modern Lead"
+msgstr "ຜູ້ນໍາທີ່ທັນສະໄຫມ"
+
+msgid "4x12 Rock"
+msgstr "4x12 Rock"
+
+msgid "1x12 Clean"
+msgstr "1x12 ສະອາດ"
+
+msgid "Bass 4x10"
+msgstr "Bass 4x10"
+
+msgid "Ribbon Warm"
+msgstr "Ribbon ອົບອຸ່ນ"
+
+msgid "Amp"
+msgstr "ແອມ"
+
+msgid "DCAMP Tweed"
+msgstr "DCAMP Tweed"
+
+msgid "DCAMP Blackface"
+msgstr "DCAMP Blackface"
+
+msgid "DCAMP Chime"
+msgstr "ກະດິ່ງ DCAMP"
+
+msgid "DCAMP Plexi"
+msgstr "DCAMP Plex"
+
+msgid "DCAMP JCM Lead"
+msgstr "DCAMP JCM ນໍາ"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP ທັນສະໄຫມ"
+
+msgid "DCAMP Bass"
+msgstr "DCAMP Bass"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 Tweed ເປີດ"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "DCAMP 1x12 Blackface ເປີດ"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 ອັງກິດປິດ"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "DCAMP 4x12 Greenback"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "DCAMP 4x10 Bass"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "ຫົວ amp ກີຕ້າແບບ Tweed ທີ່ມີການແຕກແຍກກ່ອນໄວ, ຄວາມສະອາດອົບອຸ່ນ ແລະຂັບ blues."
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "ຫົວແອມກີຕ້າທີ່ສະອາດແບບ Blackface ມີຫົວສູງ ແລະເປັນປະກາຍສົດໃສ."
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "ຫົວແອມກີຕ້າກະດິ່ງຂອງອັງກິດພ້ອມດ້ວຍແກ້ວທີ່ສະອາດ ແລະຄຶກຄັກ."
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "ຫົວ amp ກີຕ້າແບບ Plexi ຂອງອັງກິດກັບຄລາສສິກ Rock crunch."
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "ຫົວແອມກີຕ້າແບບ JCM ຂອງອັງກິດທີ່ມີສຽງ Rock ແລະສຽງນຳ."
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "ຫົວແອມກີຕ້າທີ່ຫາໄດ້ສູງທັນສະ ໄໝ ພ້ອມດ້ວຍສຽງຕ່ຳທີ່ແໜ້ນໜາ ແລະ ສຽງຫົວທີ່ຮຸກຮານ."
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "ຫົວ amp ກີຕ້າເບສທີ່ມີສຽງທີ່ສະອາດ, ອົບອຸ່ນ ແລະສຽງດັງ."
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "ຕູ້ກີຕ້າແບບເປີດຫຼັງ 1x12 ແບບ tweed ມີລຳໂພງ resonance ແລະຫ້ອງ."
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "ຕູ້ກີຕ້າແບບເປີດຫຼັງແບບ 1x12 ສີດຳ ທີ່ມີການຕອບສະໜອງທີ່ສະອາດສົດໃສ."
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "ຕູ້ກີຕ້າອັງກິດແບບປິດຫຼັງຂະໜາດ 2x12 ທີ່ມີສົ້ນຕ່ຳ ແລະແໜ້ນໜາ."
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "ຕູ້ກີຕ້າ 4x12 ທີ່ມີລຳໂພງສະໄຕລ໌ Greenback ອັງກິດ."
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "ຕູ້ກີຕ້າທີ່ທັນສະໄໝ 4x12 ມີລຳໂພງແບບ V30 ແລະມີທີ່ແຂງແຮງ."
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "ຕູ້ເບດຂະໜາດ 4x10 ທີ່ມີສຽງຕ່ຳເລິກ ແລະຄວບຄຸມໄດ້ສູງ."
+
+msgid "Bright Clean"
+msgstr "ສະອາດສົດໃສ"
+
+msgid "Pedal Platform"
+msgstr "ເວທີ Pedal"
+
+msgid "Chime Clean"
+msgstr "ກະດິ່ງສະອາດ"
+
+msgid "British Invasion"
+msgstr "ການບຸກລຸກຂອງອັງກິດ"
+
+msgid "Top Boost"
+msgstr "Top Boost"
+
+msgid "Jangly Lead"
+msgstr "Jangly ນໍາ"
+
+msgid "Plexi Clean"
+msgstr "ສະອາດ Plxi"
+
+msgid "Plexi Lead"
+msgstr "Plxi ນໍາ"
+
+msgid "JCM Crunch"
+msgstr "JCM Crunch"
+
+msgid "Hard Rock"
+msgstr "ຫີນແຂງ"
+
+msgid "JCM Lead"
+msgstr "JCM ນໍາ"
+
+msgid "Thrash Rhythm"
+msgstr "Thrash Rhythm"
+
+msgid "Modern Clean"
+msgstr "ສະອາດທັນສະໄໝ"
+
+msgid "Modern Rhythm"
+msgstr "ຈັງຫວະທີ່ທັນສະໄຫມ"
+
+msgid "Bass Clean"
+msgstr "Bass ສະອາດ"
+
+msgid "Bass Warm"
+msgstr "Bass ອຸ່ນ"
+
+msgid "Bass Rock"
+msgstr "Bass Rock"
+
+msgid "Bass Growl"
+msgstr "Bass Growl"
+
+msgid "Dynamic Center"
+msgstr "ສູນໄດນາມິກ"
+
+msgid "Room Blend"
+msgstr "ການປະສົມຫ້ອງ"
+
+msgid "Close Edge"
+msgstr "ປິດຂອບ"
+
+msgid "DCAMP Dumble"
+msgstr "DCAMP Dumble"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP ສີສົ້ມ"
+
+msgid "DCAMP Mark"
+msgstr "DCAMP Mark"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP HiWatt"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP Supro"
+
+msgid "DCAMP Bassman"
+msgstr "DCAMP Bassman"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 ຂະໜາດນ້ອຍ"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 ເປີດ"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "DCAMP 1x15 Bass"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "DCAMP 2x10 Bass"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 ເປີດອັງກິດ"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 Alnico"
+
+msgid "DCGP Looper"
+msgstr "DCGP Looper"
+
+msgid "DCS Spectrogram"
+msgstr "DCS Spectrogram"
+
+msgid "DCS Oscilloscope"
+msgstr "DCS Oscilloscope"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "Boutique ຫົວແອມກີຕ້າກ້ຽງພ້ອມການຮ້ອງເພງແບບຍືນຍົງ."
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "ຫົວ amp guitar fuzzy crunch ຂອງອັງກິດ."
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "ຫົວ amp guitar ແບບ Mesa Mark."
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "ຫົວ amp guitar ອັງກິດໃຫຍ່ສະອາດ ແລະດີໃຈ."
+
+msgid "Small vintage American guitar amp head."
+msgstr "ຫົວ amp guitar ອາເມລິກາ vintage ຂະຫນາດນ້ອຍ."
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "ກີຕ້າແບບ Tweed Bassman ແລະຫົວແອມເບສ."
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "ຕູ້ກີຕ້າເປີດຂະໜາດນ້ອຍ 1x8."
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "ເປີດຕູ້ກີຕ້າ 1x10."
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "ຕູ້ເບດເລິກ 1x15."
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "ຕູ້ເບສ 2x10 Punchy."
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "ຕູ້ກີຕ້າອັງກິດແບບເປີດຫຼັງ 2x12."
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "ຕູ້ກີຕ້າລຳໂພງ 4x12 alnico."
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "25 ວິນາທີ stereo looper pedal ມີການບັນທຶກ, ຫຼິ້ນ, overdub ແລະຈະແຈ້ງ."
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "ຜ່ານຕົວວິເຄາະ spectrogram ເລື່ອນ 48 ແຖບ."
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "ຕົວວິເຄາະຮູບຄື້ນ oscilloscope ຜ່ານ."
+
+msgid "Dynamic 421"
+msgstr "ໄດນາມິກ 421"
+
+msgid "Ribbon 121"
+msgstr "ໂບ 121"
+
+msgid "Built-in"
+msgstr "ໃນຕົວ"
+
+msgid "External IR"
+msgstr "IR ພາຍນອກ"
+
+msgid "IR Mode"
+msgstr "ໂໝດ IR"
+
+msgid "Load IR..."
+msgstr "ໂຫລດ IR..."
+
+msgid "Load impulse response"
+msgstr "ໂຫຼດການຕອບໂຕ້ impulse"
+
+msgid "WAV audio"
+msgstr "ສຽງ WAV"
+
+msgid "IR loaded"
+msgstr "ໂຫລດ IR ແລ້ວ"
+
+msgid "Could not load IR"
+msgstr "ບໍ່ສາມາດໂຫຼດ IR ໄດ້"
+
+msgid "Load an external WAV impulse response"
+msgstr "ໂຫຼດການຕອບສະໜອງ WAV ພາຍນອກ"
+
+msgid "No external IR loaded"
+msgstr "ບໍ່ມີການໂຫຼດ IR ພາຍນອກ"
+
+msgid "Loop Level"
+msgstr "ລະດັບວົງ"
+
+msgid "Dry Level"
+msgstr "ລະດັບແຫ້ງ"
+
+msgid "CLEAR"
+msgstr "ອະນາໄມ"
+
+msgid "Loop Ready"
+msgstr "Loop ພ້ອມ"
+
+msgid "Loop Play"
+msgstr "Loop ຫຼິ້ນ"
+
+msgid "Overdub"
+msgstr "Overdub"
+
+msgid "Loop Only"
+msgstr "Loop ເທົ່ານັ້ນ"
+
+msgid "Music"
+msgstr "ດົນຕີ"
+
+msgid "Vocal"
+msgstr "ສຽງຮ້ອງ"
+
+msgid "Dumble Clean"
+msgstr "Dumble Clean"
+
+msgid "Dumble Lead"
+msgstr "Dumble Lead"
+
+msgid "Orange Crunch"
+msgstr "ສີສົ້ມ Crunch"
+
+msgid "Orange Fuzz"
+msgstr "ສີສົ້ມ Fuzz"
+
+msgid "Mark Clean"
+msgstr "Mark Clean"
+
+msgid "Mark Lead"
+msgstr "Mark Lead"
+
+msgid "HiWatt Clean"
+msgstr "HiWatt ສະອາດ"
+
+msgid "HiWatt Punch"
+msgstr "HiWatt Punch"
+
+msgid "Supro Clean"
+msgstr "ສະອາດ Supro"
+
+msgid "Supro Drive"
+msgstr "Supro Drive"
+
+msgid "Bassman Clean"
+msgstr "Bassman ສະອາດ"
+
+msgid "Bassman Drive"
+msgstr "Bassman Drive"
+
+msgid "Balanced"
+msgstr "ດຸ່ນດ່ຽງ"
+
+msgid "Karaoke / Vocal"
+msgstr "ຄາຣາໂອເກະ / ສຽງແຄນ"
+
+msgid "Acoustic / Warm"
+msgstr "Acoustic / ອົບອຸ່ນ"
+
+msgid "Loudness / Master"
+msgstr "ສຽງດັງ / ອາຈານ"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "ເຖິງແມ່ນວ່າການດຸ່ນດ່ຽງໃນທົ່ວອຸປະກອນທັງຫມົດແລະແຖບ drum."
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "ຍົກ melody ແລະກຸ່ມ vocal, ຄວບຄຸມ bass ແລະ drums."
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "ເຮັດໃຫ້ຄວາມສູງທີ່ຮຸນແຮງອ່ອນລົງ ແລະເພີ່ມສຽງທີ່ອົບອຸ່ນ, ມີຫ້ອງ."
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "ປະສົມຄວາມໜາແໜ້ນດ້ວຍການບີບອັດຫຼັກ ແລະເຄື່ອງຈຳກັດສຽງດັງ."
+
+msgid "Auto Mix…"
+msgstr "ປະສົມອັດຕະໂນມັດ..."
+
+msgid "Auto Mix"
+msgstr "ປະສົມອັດຕະໂນມັດ"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "ວິເຄາະການເຄື່ອນໄຫວ SoundFont ແລະດຸ່ນດ່ຽງເຄື່ອງປະສົມອັດຕະໂນມັດ."
+
+msgid "Analyze SoundFont"
+msgstr "ວິເຄາະ SoundFont"
+
+msgid "Analyzing SoundFont…"
+msgstr "ກຳລັງວິເຄາະ SoundFont…"
+
+msgid "Analyzed"
+msgstr "ວິເຄາະ"
+
+msgid "Vol"
+msgstr "ລະດັບສຽງ"
+
+msgid "Comp"
+msgstr "ຄອມ"
+
+msgid "Inserts"
+msgstr "ແຊກ"
+
+msgid "Apply Auto Mix?"
+msgstr "ນຳໃຊ້ Auto Mix ບໍ?"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "Auto Mix ຈະປ່ຽນການຕັ້ງຄ່າເຄື່ອງປະສົມປັດຈຸບັນ. ເອັບເຟັກການແຊກທີ່ມີຢູ່ໃນແຖບ SoundFont ແລະແມ່ບົດສາມາດຖືກລຶບລ້າງ ແລະປ່ຽນແທນດ້ວຍເອັບເຟັກຫຼັກຊັບທີ່ແນະນຳ, ຫຼືຂ້າມ ແລະປະໄວ້ໂດຍບໍ່ໄດ້ສໍາຜັດ."
+
+msgid "Clear insert slots & auto-insert"
+msgstr "ລຶບຊ່ອງສຽບ ແລະໃສ່ອັດຕະໂນມັດ"
+
+msgid "Skip insert slots"
+msgstr "ຂ້າມຊ່ອງໃສ່"
+
+msgid "Auto Mix applied."
+msgstr "ນຳໃຊ້ Auto Mix ແລ້ວ."
+
+msgid "No SoundFont is loaded."
+msgstr "ບໍ່ມີ SoundFont ຖືກໂຫລດ."
+
+msgid "Analysis stopped unexpectedly."
+msgstr "ການວິເຄາະຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ."
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFont ປ່ຽນ. ວິເຄາະອີກຄັ້ງ."
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "ເລືອກໂໝດ, ຈາກນັ້ນວິເຄາະ SoundFont ທີ່ໃຊ້ຢູ່."
+
+msgid "{} strips"
+msgstr "{} ແຖບ"
+
+msgid "Strip"
+msgstr "ແຖບ"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "ທົດແທນການແຊກທີ່ມີຢູ່ແລ້ວດ້ວຍຜົນກະທົບຫຼັກຊັບທີ່ແນະນໍາ."
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "ຮັກສາຊ່ອງສຽບທີ່ມີຢູ່ແລະພຽງແຕ່ນໍາໃຊ້ປະລິມານ, EQ ແລະການບີບອັດ."
+
+msgid "Slideshow"
+msgstr "ສະໄລ້ໂຊ"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "ສີ, ຮູບ ຫຼື slideshow ຢູ່ເບື້ອງຫຼັງເນື້ອເພງ."
+
+msgid "Slideshow images"
+msgstr "ຮູບສະໄລ້ໂຊ"
+
+msgid "Add images…"
+msgstr "ເພີ່ມຮູບ..."
+
+msgid "No images added yet."
+msgstr "ບໍ່ມີການເພີ່ມຮູບພາບເທື່ອ."
+
+msgid "missing"
+msgstr "ຫາຍ"
+
+msgid "Move up"
+msgstr "ຍ້າຍຂຶ້ນ"
+
+msgid "Move down"
+msgstr "ຍ້າຍລົງ"
+
+msgid "Shuffle"
+msgstr "ສຸ່ມ"
+
+msgid "Crossfade"
+msgstr "ຂ້າມ"
+
+msgid "Crossfade time"
+msgstr "ເວລາຂ້າມ"
+
+msgid "Current"
+msgstr "ປະຈຸບັນ"
+
+msgid "Add slideshow images"
+msgstr "ເພີ່ມຮູບສະໄລ້ໂຊ"
+
+msgid "Add slideshow folder"
+msgstr "ເພີ່ມໂຟນເດີ slideshow"
+
+msgid "Images"
+msgstr "ຮູບພາບ"
+
+msgid "No supported images were found in that folder."
+msgstr "ບໍ່ພົບຮູບພາບທີ່ຮອງຮັບຢູ່ໃນໂຟນເດີນັ້ນ."
+
+msgid "Could not load the slideshow image: {}"
+msgstr "ບໍ່ສາມາດໂຫຼດຮູບສະໄລ້ໂຊໄດ້: {}"
+
+msgid "The slideshow image loader stopped."
+msgstr "ຕົວໂຫຼດຮູບພາບສະໄລ້ໂຊຢຸດ."
+
+msgid "No slideshow images were found."
+msgstr "ບໍ່ພົບຮູບພາບສະໄລ້ໂຊ."
+
+msgid "Video"
+msgstr "ວິດີໂອ"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "ສີ, ຮູບພາບ, slideshow ຫຼືວິດີໂອທີ່ຢູ່ເບື້ອງຫຼັງເນື້ອເພງ."
+
+msgid "Background video"
+msgstr "ວິດີໂອພື້ນຫຼັງ"
+
+msgid "Choose video…"
+msgstr "ເລືອກວິດີໂອ..."
+
+msgid "No video selected"
+msgstr "ບໍ່ໄດ້ເລືອກວິດີໂອ"
+
+msgid "Loop"
+msgstr "ວົງ"
+
+msgid "Choose background video"
+msgstr "ເລືອກວິດີໂອພື້ນຫຼັງ"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "ບໍ່ສາມາດເລີ່ມ FFmpeg: {}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg ບໍ່ໄດ້ສະໜອງກະແສຜົນຜະລິດ."
+
+msgid "Could not decode the video file."
+msgstr "ບໍ່ສາມາດຖອດລະຫັດໄຟລ໌ວິດີໂອໄດ້."
+
+msgid "Video playback stopped: {}"
+msgstr "ການຫຼິ້ນວິດີໂອຢຸດ: {}"
+
+msgid "The selected file has no video stream."
+msgstr "ໄຟລ໌ທີ່ເລືອກບໍ່ມີສາຍວິດີໂອ."
+
+msgid "Could not read the video resolution."
+msgstr "ບໍ່ສາມາດອ່ານຄວາມລະອຽດວິດີໂອໄດ້."
+
+msgid "Video aspect ratio"
+msgstr "ອັດຕາສ່ວນວິດີໂອ"
+
+msgid "Auto (Cover)"
+msgstr "ອັດຕະໂນມັດ (Cover)"
+
+msgid "Fit / Original"
+msgstr "ພໍດີ / ຕົ້ນສະບັບ"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "ຍືດຍາວ"
+
+msgid "MP4 Metadata Editor"
+msgstr "MP4 Metadata Editor"
+
+msgid "BPM must be a number"
+msgstr "BPM ຕ້ອງເປັນຕົວເລກ"
+
+msgid "Year must be a number"
+msgstr "ປີຕ້ອງເປັນຕົວເລກ"
+
+msgid "MP4 video/audio"
+msgstr "ວິດີໂອ/ສຽງ MP4"
+
+msgid "Open an MP4 file first"
+msgstr "ເປີດ​ໄຟລ​໌ MP4 ກ່ອນ​"
+
+msgid "Metadata saved"
+msgstr "ບັນທຶກເມຕາເດຕາແລ້ວ"
+
+msgid "Preview channel mode"
+msgstr "ເບິ່ງຕົວຢ່າງຮູບແບບຊ່ອງ"
+
+msgid "Video preview"
+msgstr "ຕົວຢ່າງວິດີໂອ"
+
+msgid "Audio-only file"
+msgstr "ໄຟລ໌ສຽງເທົ່ານັ້ນ"
+
+msgid "Video metadata"
+msgstr "metadata ວິດີໂອ"
+
+msgid "(same as KMID and MP3)"
+msgstr "(ຄືກັນກັບ KMID ແລະ MP3)"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "ເປີດໄຟລ໌ MP4 ເພື່ອແກ້ໄຂ metadata ຂອງມັນ."
+
+msgid "Audio mode"
+msgstr "ໂໝດສຽງ"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "{} ເພງສຽງ), {} ເພງວິດີໂອ · ບໍ່ມີເນື້ອເພງ"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "{} ເພງສຽງ · ສຽງເທົ່ານັ້ນ · ບໍ່ມີເນື້ອເພງ"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4 · {} BPM · {} ສາຍ"
+
+msgid "MP4 Video"
+msgstr "ວິດີໂອ MP4"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "ສະເຕຣິໂອ (LR)"
+
+msgid "Dual mono - vocal left"
+msgstr "ໂມໂນຄູ່ - ສຽງດັງຊ້າຍ"
+
+msgid "Dual mono - vocal right"
+msgstr "ໂມໂນຄູ່ - ສຽງດັງ"
+
+msgid "Video on both screens"
+msgstr "ວິດີໂອໃນທັງສອງຫນ້າຈໍ"
+
+msgid "Pause"
+msgstr "ຢຸດຊົ່ວຄາວ"
+
+msgid "Humanize"
+msgstr "ສ້າງມະນຸດ"
+
+msgid "Drum note humanize"
+msgstr "Drum note humanize"
+
+msgid "Drum Humanize"
+msgstr "Drum Humanize"
+
+msgid "Enable Humanize"
+msgstr "ເປີດໃຊ້ Humanize"
+
+msgid "Adjust drum note weight and timing."
+msgstr "ປັບນ້ຳໜັກບັນທຶກສຽງກອງ ແລະເວລາ."
+
+msgid "Drums"
+msgstr "Drums"
+
+msgid "Percussion"
+msgstr "ເຄື່ອງຕີ"
+
+msgid "Weight"
+msgstr "ນ້ຳໜັກ"
+
+msgid "Timing"
+msgstr "ກຳນົດເວລາ"
+
+msgid "Locks"
+msgstr "ລັອກ"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "Lock Cowbell (ໝາຍເຫດ 56)"
+
+msgid "Lock first-bar kick"
+msgstr "ລັອກການເຕະແຖບທຳອິດ"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "ນຳໃຊ້ກັບບັນທຶກສຽງກອງໃນລະຫວ່າງການຫຼິ້ນເທົ່ານັ້ນ. ໄຟລ໌ເພງບໍ່ໄດ້ຖືກດັດແກ້."
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "faders, pans, routing, effects ແລະ plug-ins ທັງໝົດຈະຖືກຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນຂອງມັນ. ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
+
+msgid "Bus Group"
+msgstr "ກຸ່ມລົດເມ"
+
+msgid "Stereo Rear"
+msgstr "ຫລັງ Stereo"
+
+msgid "Mono Rear Left"
+msgstr "Mono ຫລັງຊ້າຍ"
+
+msgid "Mono Rear Right"
+msgstr "ຂວາຫຼັງໂມໂນ"
+
+msgid "Stereo Center/Sub"
+msgstr "ສູນສະເຕຣິໂອ/ຍ່ອຍ"
+
+msgid "Mono Center"
+msgstr "ສູນໂມໂນ"
+
+msgid "Mono Subwoofer"
+msgstr "Mono Subwoofer"
+
+msgid "Stereo Side"
+msgstr "Stereo Side"
+
+msgid "Mono Side Left"
+msgstr "Mono Side ຊ້າຍ"
+
+msgid "Mono Side Right"
+msgstr "Mono ຂ້າງຂວາ"
+
+msgid "Channel presets"
+msgstr "ຊ່ອງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Built-in presets"
+msgstr "ການຕັ້ງຄ່າລ່ວງໜ້າໃນຕົວ"
+
+msgid "My presets"
+msgstr "presets ຂອງຂ້ອຍ"
+
+msgid "No saved presets"
+msgstr "ບໍ່ມີການຕັ້ງຄ່າລ່ວງໜ້າທີ່ບັນທຶກໄວ້"
+
+msgid "Import preset…"
+msgstr "ນຳເຂົ້າທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ..."
+
+msgid "Export current preset…"
+msgstr "ສົ່ງ​ອອກ​ທີ່​ຕັ້ງ​ໄວ້​ໃນ​ປະ​ຈຸ​ບັນ..."
+
+msgid "Delete preset"
+msgstr "ລຶບ​ທີ່​ຕັ້ງ​ໄວ້​ລ່ວງ​ຫນ້າ​"
+
+msgid "Preset: Neutral"
+msgstr "Preset: ເປັນກາງ"
+
+msgid "Preset: Warm"
+msgstr "Preset: ອຸ່ນ"
+
+msgid "Preset: Bright"
+msgstr "Preset: ສົດໃສ"
+
+msgid "Preset: Soft"
+msgstr "Preset: ອ່ອນ"
+
+msgid "Preset: Punchy"
+msgstr "ກຳນົດລ່ວງໜ້າ: Punchy"
+
+msgid "Preset: Wide"
+msgstr "Preset: ກວ້າງ"
+
+msgid "Preset: Live"
+msgstr "ກຳນົດໄວ້ລ່ວງໜ້າ: ສົດ"
+
+msgid "Preset: Clear"
+msgstr "ຄ່າຕັ້ງຕົ້ນ: ລ້າງ"
+
+msgid "Channel preset applied"
+msgstr "ນຳໃຊ້ຊ່ອງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າແລ້ວ"
+
+msgid "Preset not found"
+msgstr "ບໍ່ພົບການຕັ້ງຄ່າລ່ວງໜ້າ"
+
+msgid "Import channel preset"
+msgstr "ນຳເຂົ້າຊ່ອງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Channel preset file"
+msgstr "ໄຟລ໌ທີ່ຕັ້ງໄວ້ລ່ວງໜ້າຂອງຊ່ອງ"
+
+msgid "Channel preset imported"
+msgstr "ນຳເຂົ້າຊ່ອງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າແລ້ວ"
+
+msgid "Could not import preset"
+msgstr "ບໍ່ສາມາດນຳເຂົ້າທີ່ຕັ້ງໄວ້ລ່ວງໜ້າໄດ້"
+
+msgid "Export channel preset"
+msgstr "ສົ່ງ​ອອກ​ຊ່ອງ​ທາງ​ທີ່​ຕັ້ງ​ໄວ້​"
+
+msgid "Channel preset exported"
+msgstr "ຊ່ອງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າຖືກສົ່ງອອກແລ້ວ"
+
+msgid "Could not export preset"
+msgstr "ບໍ່ສາມາດສົ່ງອອກທີ່ຕັ້ງໄວ້ລ່ວງໜ້າໄດ້"
+
+msgid "Preset deleted"
+msgstr "ລຶບການຕັ້ງຄ່າລ່ວງໜ້າແລ້ວ"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "ກວດເບິ່ງເມຕາເດຕາຂອງເນື້ອເພງ KMID ແລະຂໍ້ມູນໄຟລ໌ MIDI, MP3 ແລະ MP4 ທົ່ວໄປ."
+
+msgid "No file selected"
+msgstr "ບໍ່ໄດ້ເລືອກໄຟລ໌"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr "ເປີດໄຟລ໌ .mid, .midi, .kmid, .mp3 ຫຼື .mp4 ເພື່ອກວດສອບເມຕາເດຕາຂອງມັນ."
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI / KMID / MP3 / MP4"
+
+msgid "MP3 metadata"
+msgstr "ເມຕາເດຕາ MP3"
+
+msgid "MP4 metadata"
+msgstr "MP4 metadata"
+
+msgid "Audio tracks"
+msgstr "ເພງສຽງ"
+
+msgid "Video tracks"
+msgstr "ວິດີໂອຕິດຕາມ"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "ບໍ່ພົບ payload KMID LyrHdr ໃນໄຟລ໌ MP3 ນີ້. metadata MP3 ທົ່ວໄປແມ່ນສະແດງໃຫ້ເຫັນຂ້າງລຸ່ມນີ້."
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "ໄຟລ໌ MP4 ມີ metadata ເທົ່ານັ້ນ; ບໍ່ມີ KMID LyrHdr lyric payload ຖືກຝັງ. metadata MP4 ທົ່ວໄປແມ່ນສະແດງໃຫ້ເຫັນຂ້າງລຸ່ມນີ້."
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "Midi Karaoke Pack"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "ບັນຈຸເພງຄາຣາໂອເກະທີ່ອີງໃສ່ MIDI ເຂົ້າໄປໃນແຟ້ມຈັດເກັບ .mkp."
+
+msgid "Songs to pack"
+msgstr "ເພງທີ່ຈະຫຸ້ມຫໍ່"
+
+msgid "Choose folder…"
+msgstr "ເລືອກໂຟນເດີ..."
+
+msgid "{} selected / {} song(s)"
+msgstr "{} ເລືອກ / {} ເພງ"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "ເລືອກໂຟນເດີເພງ ຫຼືເພີ່ມໄຟລ໌. ຮອງຮັບ: NCN, KMID, MIDI, KAR, MKC, CBK, MKG ແລະ GTMID."
+
+msgid "Karaoke songs"
+msgstr "ເພງ ຄາລາໂອເກະ"
+
+msgid "Pack .mkp"
+msgstr "ຊອງ .mkp"
+
+msgid "Packing…"
+msgstr "ກຳລັງຫຸ້ມຫໍ່..."
+
+msgid "Scanning…"
+msgstr "ກຳລັງສະແກນ..."
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "ສະແກນແລ້ວ {} ເພງ (ເພີ່ມ {})"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "ຂຽນ {} ({} ເພງ), {} bytes)"
+
+msgid "Open MKP pack"
+msgstr "ເປີດຊຸດ MKP"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr "ເປີດຊຸດ .mkp ເພື່ອເບິ່ງເພງຂອງມັນ."
+
+msgid "Loading MKP pack…"
+msgstr "ກຳລັງໂຫລດຊຸດ MKP..."
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "ການໂຫຼດ MKP ຢຸດເຊົາໂດຍບໍ່ຄາດຄິດ"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "ໄຟ DMX"
+
+msgid "Fixture"
+msgstr "Fixture"
+
+msgid "Moving head"
+msgstr "ຍ້າຍຫົວ"
+
+msgid "Par can"
+msgstr "Par can"
+
+msgid "Color mode"
+msgstr "ໂໝດສີ"
+
+msgid "Single color"
+msgstr "ສີດຽວ"
+
+msgid "Per bar"
+msgstr "ຕໍ່ແຖບ"
+
+msgid "Gradient"
+msgstr "Gradient"
+
+msgid "Primary color"
+msgstr "ສີຫຼັກ"
+
+msgid "Secondary color"
+msgstr "ສີຮອງ"
+
+msgid "Brightness step"
+msgstr "ຂັ້ນຕອນຄວາມສະຫວ່າງ"
+
+msgid "Brightness"
+msgstr "ຄວາມສະຫວ່າງ"
+
+msgid "Base glow"
+msgstr "ແສງພື້ນຖານ"
+
+msgid "Song response"
+msgstr "ການ​ຕອບ​ສະ​ຫນອງ​ເພງ​"
+
+msgid "Fade"
+msgstr "ຈືດໆ"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "ສີ, ຮູບພາບ, ສະໄລ້ໂຊ, ວິດີໂອ, ໄຟ DMX ຫຼືຊຸດກອງຢູ່ຫຼັງເນື້ອເພງ."
+
+msgid "Drum Kit"
+msgstr "ຊຸດກອງ"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "ຊຸດ drum ປະຕິບັດຕາມບັນທຶກ drum ຂອງເພງ. ບໍ່ມີການຕັ້ງຄ່າສຳລັບໂໝດນີ້ເທື່ອ."
+
+msgid "Bass visualizer"
+msgstr "ສຽງເບດ"
+
+msgid "BASS [{}]"
+msgstr "ເບສ [{}]"
+
+msgid "Rhythms"
+msgstr "ຈັງຫວະ"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "ເລືອກຈັງຫວະ drum ສໍາລັບເພງຫຼື loop standalone."
+
+msgid "Active rhythm"
+msgstr "ຈັງຫວະທີ່ຫ້າວຫັນ"
+
+msgid "Own drums"
+msgstr "drums ຂອງຕົນເອງ"
+
+msgid "Locked to song BPM"
+msgstr "ລັອກເພງ BPM ແລ້ວ"
+
+msgid "Follows the loaded song's tempo."
+msgstr "ປະຕິບັດຕາມ tempo ຂອງເພງທີ່ໂຫລດ."
+
+msgid "Follows the song tempo: {}"
+msgstr "ປະຕິບັດຕາມ tempo ຂອງເພງ: {}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "tempo drum standalone (ເມື່ອບໍ່ມີເພງຫຼິ້ນ)."
+
+msgid "Rhythm list"
+msgstr "ລາຍການຈັງຫວະ"
+
+msgid "No rhythms found"
+msgstr "ບໍ່ພົບຈັງຫວະ"
+
+msgid "Rhythms folder: {}"
+msgstr "ໂຟນເດີ Rhythm: {}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1: own drums / off F2: ຕື່ມ F3: ປິດ"
+
+msgid "Refresh"
+msgstr "ໂຫຼດຂໍ້ມູນຄືນໃໝ່"
+
+msgid "Could not load rhythm: {}"
+msgstr "ບໍ່ສາມາດໂຫຼດຈັງຫວະ: {}"
+
+msgid "RHYTHM [{}]"
+msgstr "ຈັງຫວະ [{}]"
+
+msgid "FILL IN"
+msgstr "ຕື່ມຂໍ້ມູນໃສ່"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "ຈັງຫວະບໍ່ສາມາດໃຊ້ກັບເພງ MP3/MP4 ໄດ້"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "ຈັງຫວະຕ້ອງການເພງ 4/4"
+
+msgid "Lock BPM"
+msgstr "ລັອກ BPM"
+
+msgid "BPM is locked to this value."
+msgstr "BPM ຖືກລັອກກັບຄ່ານີ້."
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓: ເລືອກ Enter: ໃຊ້ F1: own drums / off F2: ຕື່ມ F3: ປິດ"
+
+msgid "Shortcuts…"
+msgstr "ທາງລັດ..."
+
+msgid "Shortcuts"
+msgstr "ທາງລັດ"
+
+msgid "Keyboard shortcuts"
+msgstr "ປຸ່ມລັດ"
+
+msgid "What each key does in the player."
+msgstr "ແຕ່ລະກະແຈເຮັດຫຍັງຢູ່ໃນເຄື່ອງຫຼິ້ນ."
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "ຊ່ອງຂໍ້ຄວາມຮັກສາທາງລັດ Ctrl/Alt; F1–F9 ຍັງເຮັດວຽກໃນຂະນະທີ່ພິມ."
+
+msgid "Playback"
+msgstr "ຫຼິ້ນຄືນ"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "ຫຼິ້ນ / ຢຸດຊົ່ວຄາວ (ເລີ່ມລາຍການຫຼິ້ນເມື່ອບໍ່ມີຫຍັງຖືກໂຫລດ)"
+
+msgid "Stop and clear the current song"
+msgstr "ຢຸດ ແລະລຶບເພງປັດຈຸບັນອອກ"
+
+msgid "Previous bar / next bar"
+msgstr "ແຖບກ່ອນຫນ້າ / ແຖບຕໍ່ໄປ"
+
+msgid "Reset the MIDI device"
+msgstr "ຣີເຊັດອຸປະກອນ MIDI"
+
+msgid "Mouse wheel"
+msgstr "ລໍ້ຫນູ"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "ລະດັບສຽງຫຼັກ (ຍົກເວັ້ນໃນລາຍການຫຼິ້ນ ຫຼືປັອບອັບ)"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "ກັບຄືນໄປຫາ drums ຂອງເພງຂອງຕົນເອງແລະປິດໂໝດ Rhythm"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "ຫຼິ້ນຈັງຫວະ Fill In ດ້ວຍເວລາຂອງຈັງຫວະປັດຈຸບັນ"
+
+msgid "Open or close the Rhythms window"
+msgstr "ເປີດຫຼືປິດປ່ອງຢ້ຽມ Rhythms"
+
+msgid "Search and playlist"
+msgstr "ຊອກຫາ ແລະລາຍການຫຼິ້ນ"
+
+msgid "Open song search"
+msgstr "ເປີດ​ການ​ຊອກ​ຫາ​ເພງ​"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "ເປີດເຜີຍລາຍການຫຼິ້ນ, ຈາກນັ້ນຍ້າຍການເລືອກ"
+
+msgid "Play the highlighted playlist entry"
+msgstr "ຫຼິ້ນລາຍການຫຼິ້ນທີ່ເນັ້ນໃສ່"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "ເອົາລາຍການທີ່ໄຮໄລ້ ຫຼືຫຼິ້ນລາຍການຫຼິ້ນອອກ"
+
+msgid "Browse song search results"
+msgstr "ຊອກຫາຜົນການຊອກຫາເພງ"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "ຫຼິ້ນ​ຜົນ​ການ​ຊອກ​ຫາ​ທີ່​ເນັ້ນ​ໃສ່ (ເພີ່ມ​ໃສ່ playlist ໃນ​ຂະ​ນະ​ທີ່​ຫຼິ້ນ​)"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "ປ່ຽນພາກສະຫນາມຄົ້ນຫາ: ທັງຫມົດ / ໄຟລ໌ / ຊື່ / ສິລະປິນ"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "ປິດການຊອກຫາ ຫຼືເມນູເປີດ, ປິດບັດເພງ, ປິດລາຍການຫຼິ້ນ"
+
+msgid "Key and tempo"
+msgstr "ຄີ ແລະ tempo"
+
+msgid "Transpose down / up one semitone"
+msgstr "Transpose down / up ຫນຶ່ງ semitone"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "ຫຼຸດລົງ / ເພີ່ມ BPM ໂດຍ 1 (20-200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "ປິດສຽງ/ປິດສຽງເພງ (MIDI ຊ່ອງ 9)"
+
+msgid "View and panels"
+msgstr "ເບິ່ງແລະແຜງ"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "ສະແດງ / ເຊື່ອງຕົວຄວບຄຸມ MIDI"
+
+msgid "Show / hide the chord display"
+msgstr "ສະແດງ / ຊ່ອນການສະແດງ chord"
+
+msgid "Show / hide the transport bar"
+msgstr "ສະແດງ / ເຊື່ອງແຖບການຂົນສົ່ງ"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "ສະແດງ / ເຊື່ອງແຖບດ້ານເທິງ (ເພງໃຊ້ບັດຂໍ້ມູນໃນຂະນະທີ່ເຊື່ອງໄວ້)"
+
+msgid "Turn the metronome on / off"
+msgstr "ເປີດ / ປິດ metronome"
+
+msgid "Toggle playlist repeat"
+msgstr "ສະຫຼັບລາຍການຫຼິ້ນຊ້ຳ"
+
+msgid "Show / hide the bass visualizer"
+msgstr "ສະແດງ / ເຊື່ອງຕົວສະແດງສຽງເບດ"
+
+msgid "Smaller / larger lyric text"
+msgstr "ເນື້ອເພງນ້ອຍກວ່າ/ໃຫຍ່ກວ່າ"
+
+msgid "Zoom the interface out / in"
+msgstr "ຊູມ interface ອອກ / in"
+
+msgid "Reset interface zoom to 100%"
+msgstr "ຣີເຊັດການຊູມສ່ວນຕິດຕໍ່ເປັນ 100%"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "ສະແດງບັດເພງເມື່ອແຖບດ້ານເທິງຖືກເຊື່ອງໄວ້ ຫຼືຂໍ້ມູນເພງຖືກປິດໄວ້"
+
+msgid "Files"
+msgstr "ໄຟລ໌"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "ເປີດໄຟລ໌ເພງ ຫຼືນໍາເຂົ້າລາຍການຫຼິ້ນ JSON"
+
+msgid "Low-poly cube"
+msgstr "cube ໂພລີຕ່ໍາ"
+
+msgid "Flat-shaded icosahedron"
+msgstr "icosahedron ມີຮົ່ມຮາບພຽງ"
+
+msgid "Low-poly terrain flyover"
+msgstr "ຂົວຂ້າມນໍ້າຂອງທີ່ມີໂຄງສ້າງຕ່ຳ"
+
+msgid "Textured low-poly village"
+msgstr "ບ້ານທີ່ມີໂຄງສ້າງຕໍ່າ"
+
+msgid "Triangle stress test"
+msgstr "ການທົດສອບຄວາມກົດດັນສາມຫຼ່ຽມ"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "cube ໂຄງສ້າງຂະຫນາດນ້ອຍ, ຕາຂ່າຍໄຟຟ້າຊັ້ນແລະກ້ອງຖ່າຍຮູບທັດສະນະ."
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "20 ໃບໜ້າທີ່ມີຮົ່ມຮາບພຽງພ້ອມດ້ວຍແສງທິດທາງ."
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "ພູມສັນຖານລະດັບຄວາມສູງທີ່ມີກ້ອງວົງໂຄຈອນທີ່ມີໂພລີຕ່ຳ."
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "ພື້ນດິນ, ເຮືອນທີ່ມີໂຄງສ້າງຂະໜາດນ້ອຍສາມຫຼັງ ແລະ ກ່ອງໄມ້."
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "128 spinning cubes ໂພລີຕ່ໍາ (1,536 ສາມຫຼ່ຽມ) ສໍາລັບການທົດສອບ FPS."
+
+msgid "3D test mode"
+msgstr "ຮູບ​ແບບ​ການ​ທົດ​ສອບ 3D​"
+
+msgid "No 3D tests match"
+msgstr "ບໍ່ມີການທົດສອບ 3D ທີ່ກົງກັນ"
+
+msgid "3D TEST MODE"
+msgstr "ໂໝດທົດສອບ 3D"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "TRI {} · TEX {} · {} FPS ({} ms) · Esc ເພື່ອອອກ"
+
+msgid "Windmill valley"
+msgstr "ຮ່ອມພູສາຍລົມ"
+
+msgid "Low-poly night city"
+msgstr "ເມືອງກາງຄືນທີ່ມີໂພລີຕ່ຳ"
+
+msgid "Floating island campfire"
+msgstr "ໄຟໄໝ້ເກາະລອຍ"
+
+msgid "Alpha-cutout forest"
+msgstr "ປ່າ Alpha-cutout"
+
+msgid "2,000-triangle asteroid field"
+msgstr "ພື້ນທີ່ຮູບດາວ 2,000-ສາມຫຼ່ຽມ"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "ເຄື່ອງຈັກໝູນວຽນ, ນ້ຳມີການເຄື່ອນໄຫວ ແລະຕົ້ນໄມ້ທີ່ຕັດອອກພ້ອມມີໝອກບາງໆ."
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "ທ້ອງຟ້າທີ່ມືດມົວກັບປ່ອງຢ້ຽມ, ປ້າຍບອກ ແລະ ໝອກໄລຍະຫ່າງ."
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "ເກາະ Bobbing, ຕົ້ນໄມ້ທີ່ຕັດອອກ ແລະໄຟໄໝ້ທີ່ເພີ້ມເຕີມ."
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "ປ້າຍໂຄສະນາຕັດຕົ້ນໄມ້ໜາແໜ້ນເພື່ອທົດສອບ alpha ແລະ overdraw."
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "99 spinning rocks poly ຕ່ໍາໃກ້ກັບງົບປະມານ 2,000 ສາມຫຼ່ຽມ."
+
+msgid "Song pre-set"
+msgstr "ເພງທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Start bar"
+msgstr "ແຖບເລີ່ມຕົ້ນ"
+
+msgid "End bar"
+msgstr "ແຖບສິ້ນສຸດ"
+
+msgid "End"
+msgstr "ຈົບ"
+
+msgid "Applied when the song starts"
+msgstr "ນຳໃຊ້ເມື່ອເພງເລີ່ມຕົ້ນ"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "ເປີດ / ປິດ​ປ່ອງ​ທີ່​ຕັ້ງ​ໄວ້​ລ່ວງ​ຫນ້າ​ຂອງ​ເພງ (ປຸ່ມ​, BPM​, ແຖບ​ເລີ່ມ​ຕົ້ນ​ແລະ​ສິ້ນ​ສຸດ​)"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓ ເລືອກ · ← → ປັບ"
+
+msgid "Material & shading lab"
+msgstr "ຫ້ອງທົດລອງວັດສະດຸ & ຮົ່ມ"
+
+msgid "Blend, cutout & fog order"
+msgstr "ປະສົມ, ຕັດອອກ & ຫມອກຄໍາສັ່ງ"
+
+msgid "Transform hierarchy arm"
+msgstr "ຫັນປ່ຽນແຂນລຳດັບ"
+
+msgid "Near-plane clip corridor"
+msgstr "ແລວທາງ clip ໃກ້ຍົນ"
+
+msgid "Geometry edge-case torture"
+msgstr "Geometry edge-case torture"
+
+msgid "UV & precision stress"
+msgstr "UV ແລະຄວາມກົດດັນຄວາມແມ່ນຍໍາ"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "ແສງ, unlit, textured, tinted ແລະວັດສະດຸສອງດ້ານທີ່ມີຫມອກ."
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "ຊັ້ນໃນແຖບໂປ່ງໃສ, ຕົ້ນໄມ້ທີ່ຕັດອອກ, ເພີ່ມຄວາມສະຫວ່າງ ແລະ ໝອກ."
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "ແຂນທຽມ, ຂະໜາດທີ່ບໍ່ເປັນເອກະພາບ ແລະດາວທຽມທີ່ໂຄຈອນ."
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "ບິນຜ່ານອຸໂມງທີ່ມີສາມຫຼ່ຽມໃຫຍ່ຂ້າມຍົນໃກ້."
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "Degenerate, ຂະຫນາດນ້ອຍ, ໃຫຍ່, ສາມຫຼ່ຽມນອກຫນ້າຈໍແລະ coplanar."
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "ການຕິດກະເບື້ອງ UV ເປັນລົບ/ຂະໜາດໃຫຍ່, ໂຄງສ້າງ 16–64 px, ຂອບເຂດ alpha ແລະ ໝອກ."
+
+msgid "Theme colours…"
+msgstr "ສີຮູບແບບສີສັນ..."
+
+msgid "Theme colours"
+msgstr "ສີຂອງທີມ"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "ເລືອກ​ທີ່​ຕັ້ງ​ໄວ້​ລ່ວງ​ຫນ້າ​ຫຼື​ປັບ palette ການ​ໂຕ້​ຕອບ​. ພື້ນຫຼັງ, ເນື້ອເພງ ແລະສີຄາລາໂອເກະຢູ່ໃນການຕັ້ງຄ່າ → ສີ."
+
+msgid "Reset to default"
+msgstr "ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "ບໍ່ມີການຕັ້ງຄ່າລ່ວງໜ້າທີ່ບັນທຶກໄວ້ເທື່ອ. ປັບຮູບແບບສີສັນຂ້າງລຸ່ມນີ້ ແລະບັນທຶກມັນໄວ້ບ່ອນນີ້."
+
+msgid "Theme values"
+msgstr "ຄ່າຫົວຂໍ້"
+
+msgid "Corner radius"
+msgstr "ລັດສະໝີມຸມ"
+
+msgid "Panel opacity"
+msgstr "ຄວາມໂປ່ງໃສຂອງແຜງ"
+
+msgid "Active theme: {}"
+msgstr "ຮູບແບບສີສັນເຄື່ອນໄຫວ: {}"
+
+msgid "Interface colours"
+msgstr "ສີໃນການໂຕ້ຕອບ"
+
+msgid "Sidebar"
+msgstr "ແຖບດ້ານຂ້າງ"
+
+msgid "Card"
+msgstr "ບັດ"
+
+msgid "Control"
+msgstr "ການຄວບຄຸມ"
+
+msgid "Control hover"
+msgstr "ການຄວບຄຸມ hover"
+
+msgid "Border"
+msgstr "ຊາຍແດນ"
+
+msgid "Strong border"
+msgstr "ຊາຍແດນທີ່ເຂັ້ມແຂງ"
+
+msgid "Muted text"
+msgstr "ຂໍ້ຄວາມຖືກປິດສຽງ"
+
+msgid "Accent"
+msgstr "ສຳນຽງ"
+
+msgid "Accent soft"
+msgstr "ສຳນຽງອ່ອນ"
+
+msgid "Accent ink"
+msgstr "ຫມຶກສໍານຽງ"
+
+msgid "Info blue"
+msgstr "ຂໍ້ມູນສີຟ້າ"
+
+msgid "Table header"
+msgstr "ສ່ວນຫົວຕາຕະລາງ"
+
+msgid "Alternate row"
+msgstr "ແຖວສະຫຼັບ"
+
+msgid "Selected"
+msgstr "ເລືອກແລ້ວ"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "ການປ່ຽນແປງນຳໃຊ້ໃນທັນທີ ແລະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ."
+
+msgid "Default theme restored"
+msgstr "ຟື້ນຟູຮູບແບບສີສັນເລີ່ມຕົ້ນແລ້ວ"
+
+msgid "Enter a preset name"
+msgstr "ໃສ່ຊື່ທີ່ຕັ້ງໄວ້ກ່ອນ"
+
+msgid "Preset limit reached (30)."
+msgstr "ຮອດຂີດຈຳກັດລ່ວງໜ້າແລ້ວ (30)."
+
+msgid "Saved preset {}"
+msgstr "ບັນທຶກໄວ້ລ່ວງໜ້າ {}"
+
+msgid "Light"
+msgstr "ແສງສະຫວ່າງ"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab Tech Demo"
+
+msgid "3D demo mode"
+msgstr "ໂໝດສາທິດ 3D"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "​ເຂດ​ຊົນນະບົດ​ທີ່​ສາມ: ປ່າ​ພູດອຍ, ບ້ານ, ​ແມ່​ນ້ຳ ​ແລະ ນ້ຳຕົກ."
+
+msgid "No 3D demo matches"
+msgstr "ບໍ່ມີການແຂ່ງຂັນຕົວຢ່າງ 3D"
+
+msgid "3D DEMO MODE"
+msgstr "ໂໝດຕົວຢ່າງ 3D"
+
+msgid "Mountain forest"
+msgstr "ພູຜາປ່າດົງ"
+
+msgid "Village"
+msgstr "ບ້ານ"
+
+msgid "River & waterfall"
+msgstr "ນ້ໍາ & ນ້ໍາຕົກ"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "ສະແດງ congas, bongos, timbales, bar chimes ແລະ tambourine ໄປທາງຂວາຂອງ drum kit."
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "ຟ້ອນໄທ (ຊາບ/ຊິງ)"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "ສະ​ແດງ​ງາ​ໄທ​ແລະ​ຊິງ​ຊິງ​ຢູ່​ເທິງ​ໂຕະ​ຕ້ອຍ​ຢູ່​ທາງ​ຊ້າຍ​ຂອງ​ກອງ​ກອງ."
+
+msgid "VSTi instrument page"
+msgstr "ຫນ້າເຄື່ອງມື VSTi"
+
+msgid "VSTi instruments…"
+msgstr "ເຄື່ອງ​ມື VSTi…"
+
+msgid "VSTi slots"
+msgstr "ສະລັອດຕິງ VSTi"
+
+msgid "Open instrument / load VSTi"
+msgstr "ເປີດເຄື່ອງມື / ໂຫຼດ VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "ຄລິກສໍາລັບການໃສ່ / ສົ່ງ"
+
+msgid "This module has no instrument plug-ins."
+msgstr "ໂມດູນນີ້ບໍ່ມີປລັກອິນເຄື່ອງມື."
+
+msgid "Load"
+msgstr "ໂຫຼດ"
+
+msgid "Replace"
+msgstr "ແທນທີ່"
+
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "ກຳນົດເສັ້ນທາງຊ່ອງ MIDI, ກຸ່ມ ຫຼືກອງກອງໄປຫາ VSTi ໃນ Split MIDI ເພື່ອຟັງມັນ."
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "ສະແດງໄຟລ໌ VST2 (ພວກມັນອາດຈະເປັນຜົນກະທົບ)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 ບໍ່ສາມາດລາຍງານວ່າ DLL ເປັນເຄື່ອງມືໂດຍບໍ່ມີການໂຫລດມັນ"
+
+msgid "VSTi Instruments"
+msgstr "ເຄື່ອງ​ມື VSTi"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "ໂຫຼດ, ທົດແທນ, ແກ້ໄຂ ຫຼືເອົາຊ່ອງໃສ່ເຄື່ອງ 16 VSTi."
+
+msgid "Luk Thung"
+msgstr "ລູກທົ່ງ"
+
+msgid "Luk Krung"
+msgstr "ລູຄ"
+
+msgid "Puea Cheewit"
+msgstr "ປູ່ຊີວິທັດ"
+
+msgid "60's"
+msgstr "60s"
+
+msgid "International"
+msgstr "ສາກົນ"
+
+msgid "Rock"
+msgstr "ຫີນ"
+
+msgid "Remix"
+msgstr "ຣີມິກ"
+
+msgid "Lam Sing"
+msgstr "ລຳສິງ"
+
+msgid "Jazz"
+msgstr "ແຈສ"
+
+msgid "Thai Music"
+msgstr "ດົນຕີໄທ"
+
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "ການຕັ້ງຄ່າຫຼາຍ SoundFont…"
+
+msgid "Change main SoundFont"
+msgstr "ປ່ຽນຫຼັກ SoundFont"
+
+msgid "Add SoundFonts"
+msgstr "ເພີ່ມ SoundFonts"
+
+msgid "Main"
+msgstr "ຫຼັກ"
+
+msgid "Missing file"
+msgstr "ບໍ່ມີໄຟລ໌"
+
+msgid "Group"
+msgstr "ກຸ່ມ"
+
+msgid "Instrument groups"
+msgstr "ກຸ່ມ​ເຄື່ອງ​ມື​"
+
+msgid "Drum groups"
+msgstr "ກຸ່ມກອງ"
+
+msgid "Instrument Group"
+msgstr "ກຸ່ມເຄື່ອງມື"
+
+msgid "Drum Channel"
+msgstr "Drum Channel"
+
+msgid "Edit preset"
+msgstr "ແກ້ໄຂທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ"
+
+msgid "Playing"
+msgstr "ກຳລັງຫຼິ້ນ"
+
+msgid "Details"
+msgstr "ລາຍລະອຽດ"
+
+msgid "Audio Output"
+msgstr "ສຽງອອກ"
+
+msgid "Stereo Front"
+msgstr "Stereo Front"
+
+msgid "Mono Front Left"
+msgstr "Mono Front ຊ້າຍ"
+
+msgid "Mono Front Right"
+msgstr "Mono Front ສິດ"
+
+msgid "{} output channels"
+msgstr "{} ຊ່ອງອອກ"
+
+msgid "No free LINE outputs on this device"
+msgstr "ບໍ່ມີຜົນຜະລິດ LINE ຟຣີໃນອຸປະກອນນີ້"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "ເສັ້ນທາງຜົນຜະລິດຕ້ອງການ {} ຊ່ອງແຕ່ອຸປະກອນໃຫ້ {} ເທົ່ານັ້ນ"
+
+msgid "Master uses Line 1+2"
+msgstr "ແມ່ບົດໃຊ້ແຖວ 1+2"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "ບໍ່ສາມາດເປີດອຸປະກອນອອກບາງອັນໄດ້: {}"
+
+msgid "Default"
+msgstr "ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Shipped with the player"
+msgstr "ສົ່ງກັບຜູ້ນ"
+
+msgid "Image"
+msgstr "ຮູບພາບ"
+
+msgid "Background image"
+msgstr "ພາບພື້ນຫຼັງ"
+
+msgid "Choose image…"
+msgstr "ເລືອກຮູບ..."
+
+msgid "No image selected"
+msgstr "ບໍ່ໄດ້ເລືອກຮູບ"
+
+msgid "Could not load the background image: {}"
+msgstr "ບໍ່ສາມາດໂຫຼດຮູບພື້ນຫຼັງໄດ້: {}"
+
+msgid "Hide transport bar"
+msgstr "ເຊື່ອງແຖບການຂົນສົ່ງ"
+
+msgid "Show transport bar"
+msgstr "ສະແດງແຖບຂົນສົ່ງ"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab ເປັນພຽງເຄື່ອງຫຼິ້ນ MIDI, ມີຈຸດປະສົງສຳລັບເນື້ອຫາ MIDI ທີ່ທ່ານສ້າງເອງ ຫຼືມີສິດນຳໃຊ້.\n\nພວກເຮົາບໍ່ສະໜັບສະໜູນ ຫຼື ຍອມຮັບການໃຊ້ codebase ນີ້ສຳລັບການອ່ານ, ແປງ, ຫຼິ້ນ, ສຳເນົາ, ຫຼືຮອງຮັບຮູບແບບຄາຣາໂອເກະທາງການຄ້າທີ່ມີການສຳເນົາ-ປ້ອງກັນ ຫຼືຖືກຈຳກັດໂດຍກົດໝາຍ, ເຊັ່ນ EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) ແລະ SMK & SMKL & SMD (Sonic copy Karaoke), ຫຼືໂຄງການໃດໆກໍຕາມທີ່ຖອດລະຫັດປ້ອງກັນການແຈກຢາຍ ຫຼືການຫຼິ້ນເພງ, ຂ້າມໄຟລ໌ລິຂະສິດ. ເຈົ້າຂອງ.\n\nບັນຫາແລະການດຶງຄໍາຮ້ອງຂໍການສະຫນັບສະຫນູນດັ່ງກ່າວຈະຖືກປະຕິເສດທັນທີ. ໃຜກໍ່ຕາມທີ່ໃຊ້ຫຼືດັດແປງຊອບແວນີ້ສໍາລັບຈຸດປະສົງເຫຼົ່ານັ້ນແມ່ນຮັບຜິດຊອບພຽງແຕ່ສໍາລັບການກະທໍາຂອງຕົນເອງ; ນັກພັດທະນາແລະຜູ້ປະກອບສ່ວນຍອມຮັບບໍ່ມີຄວາມຮັບຜິດຊອບ.\n\nຊອບແວນີ້ແມ່ນສະຫນອງໃຫ້ \"ເປັນ\", ໂດຍບໍ່ມີການຮັບປະກັນ, ຕາມທີ່ລະບຸໄວ້ໃນໃບອະນຸຍາດ MIT. ແຈ້ງການນີ້ບໍ່ແມ່ນຄໍາແນະນໍາທາງດ້ານກົດໝາຍ; ກະລຸນາກວດເບິ່ງກົດໝາຍໃນປະເທດຂອງເຈົ້າ."
+
+msgid "Checking files…"
+msgstr "ກຳລັງກວດສອບໄຟລ໌..."
+
+msgid "Compacting…"
+msgstr "ກຳລັງບີບອັດ…"
+
+msgid "Split MIDI"
+msgstr "ແຍກ MIDI"
+
+msgid "Use a closed hi-hat (42) for every beat"
+msgstr "ໃຊ້ໝວກປິດ (42) ທຸກໆຄັ້ງ"
+
+msgid "Change Key"
+msgstr "ປ່ຽນລະຫັດ"
+
+msgid "MIDI Reset System"
+msgstr "MIDI Reset ລະບົບ"
+
+msgid "MIDI RESET"
+msgstr "ຣີເຊັດ MIDI"
+
+msgid "MIDI Channel"
+msgstr "ຊ່ອງ MIDI"
+
+msgid "MIDI Output"
+msgstr "MIDI Output"
+
+msgid "Default Port"
+msgstr "ພອດເລີ່ມຕົ້ນ"
+
+msgid "Reset to defaults"
+msgstr "ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Default Port: {}"
+msgstr "ພອດເລີ່ມຕົ້ນ: {}"
+
+msgid "Click or drag to select channels"
+msgstr "ຄລິກ ຫຼືລາກເພື່ອເລືອກຊ່ອງ"
+
+msgid "Right-click to set MIDI Output"
+msgstr "ຄລິກຂວາເພື່ອຕັ້ງ MIDI Output"
+
+msgid "No MIDI outputs"
+msgstr "ບໍ່ມີຜົນຜະລິດ MIDI"
+
+msgid "Refresh MIDI outputs"
+msgstr "ໂຫຼດຂໍ້ມູນ MIDI ຄືນໃໝ່"
+
+msgid "Could not open MIDI output: {}"
+msgstr "ບໍ່ສາມາດເປີດ MIDI output ໄດ້: {}"
+
+msgid "Drum"
+msgstr "Drum"
+
+msgid "Kick"
+msgstr "ເຕະ"
+
+msgid "Snare"
+msgstr "ບ່າ"
+
+msgid "Tom"
+msgstr "ທອມ"
+
+msgid "Hi-hat"
+msgstr "ໝວກສະບາຍດີ"
+
+msgid "Cowbell"
+msgstr "ງົວເບວ"
+
+msgid "Cymbal"
+msgstr "ງ່າມ"
+
+msgid "Hand Percussion"
+msgstr "ເຄື່ອງຕີມື"
+
+msgid "Misc Percussion"
+msgstr "Percussion ອື່ນໆ"
+
+msgid "Velocity"
+msgstr "ຄວາມໄວ"
+
+msgid "Piano"
+msgstr "ເປຍໂນ"
+
+msgid "Chromatic Percussion"
+msgstr "Chromatic Percussion"
+
+msgid "Organ"
+msgstr "ອະໄວຍະວະ"
+
+msgid "Acoustic Guitar"
+msgstr "ກີຕ້າອາຄູຕິກ"
+
+msgid "Clean Guitar"
+msgstr "ກີຕ້າສະອາດ"
+
+msgid "Jazz Guitar"
+msgstr "ກີຕ້າແຈສ"
+
+msgid "Overdrive Guitar"
+msgstr "Overdrive Guitar"
+
+msgid "Distortion Guitar"
+msgstr "Guitar ບິດເບືອນ"
+
+msgid "Strings"
+msgstr "ສາຍ"
+
+msgid "Synth Pad"
+msgstr "Synth Pad"
+
+msgid "Synth Effects"
+msgstr "ຜົນກະທົບ Synth"
+
+msgid "Percussive"
+msgstr "Percussive"
+
+msgid "Sound Effects"
+msgstr "ຜົນກະທົບສຽງ"
+
+msgid "MIDI Controller"
+msgstr "MIDI Controller"
+
+msgid "Chord display"
+msgstr "ຈໍສະແດງຜົນ Chord"
+
+msgid "Unmute"
+msgstr "ເປີດສຽງ"
+
+msgid "Solo"
+msgstr "ດ່ຽວ"
+
+msgid "Unsolo"
+msgstr "Unsolo"
+
+msgid "Mixer"
+msgstr "ເຄື່ອງປະສົມ"
+
+msgid "Coming soon"
+msgstr "ໄວໆນີ້"
+
+msgid "Effects will be enabled in the next phase"
+msgstr "ເອັບເຟັກຈະຖືກເປີດໃຊ້ໃນຂັ້ນຕອນຕໍ່ໄປ"
+
+msgid "Error handling"
+msgstr "ການຈັດການຄວາມຜິດພາດ"
+
+msgid "WAV rendering"
+msgstr "ການສະແດງຜົນ WAV"
+
+msgid "Image decoding"
+msgstr "ການຖອດລະຫັດຮູບພາບ"
+
+msgid "MIDI ports"
+msgstr "ພອດ MIDI"
+
+msgid "Song database"
+msgstr "ຖານຂໍ້ມູນເພງ"
+
+msgid "Embedded database"
+msgstr "ຖານຂໍ້ມູນຝັງ"
+
+msgid "Windows API"
+msgstr "Windows API"
+
+msgid "Windows registry"
+msgstr "ການລົງທະບຽນ Windows"
+
+msgid "Windows resources"
+msgstr "ຊັບພະຍາກອນ Windows"

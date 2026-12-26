@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1
+
+Adds AI-drafted interface translation catalogs for Japanese (`ja.po`),
+Simplified Chinese (`zh.po`), Korean (`ko.po`), Lao (`lo.po`), Vietnamese
+(`vi.po`), Indonesian (`id.po`) and Malay (`ms.po`) in `locales/` (2,684
+messages each), plus README and 0.3.0 release-notes documentation backfill
+covering the full 0.3.0 feature set.
+
+See [docs/release-notes-0.3.1.md](docs/release-notes-0.3.1.md) for the full
+notes.
+
+
 ## 0.3.0
 
 Major feature release since 0.2.2. See

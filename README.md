@@ -6,7 +6,7 @@ Rust with `eframe`/`egui` and `rustysynth`.
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.3.0
+> **Status:** 0.3.1
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -63,7 +63,7 @@ only uses the network when you ask it to check for updates.
 - Voice locks (bass, drum kit, kick, snare) and a metronome with configurable
   notes.
 - Volume, BPM, font and UI-zoom readouts.
-- Runtime translations from GNU gettext `.po` files (English and Thai included).
+- Runtime translations from GNU gettext `.po` files: English and Thai built in, plus Japanese, Simplified Chinese, Korean, Lao, Vietnamese, Indonesian and Malay catalogs in `locales/`.
 - Window/file associations on Windows.
 - Large, multi-layer SoundFont support with configurable polyphony.
 - Startup splash that waits for the SoundFont and plug-ins and shows progress.
@@ -234,7 +234,12 @@ exits; the new build starts automatically. `soundfonts/`, `soundeffect/` and
 ## Languages
 
 English and Thai are built in. The UI reads `.po` files directly; no `.mo`
-compilation is required.
+compilation is required. The release package also ships AI-drafted catalogs in
+`locales/` for **Japanese** (`ja.po`), **Simplified Chinese** (`zh.po`),
+**Korean** (`ko.po`), **Lao** (`lo.po`), **Vietnamese** (`vi.po`),
+**Indonesian** (`id.po`) and **Malay** (`ms.po`), 2,684 messages each.
+Choose the language in Settings → General → **Language**; missing entries fall
+back to English.
 
 `locales/dontreecrab.pot` is the template. Copy it to `locales/<code>.po`, fill
 the `msgstr` lines, keep the `{}` placeholders, and place the file in one of:

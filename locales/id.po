@@ -1,0 +1,8061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DontreeCrab 0.3.0\n"
+"Language: id\n"
+"Language-Name: Bahasa Indonesia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Prev"
+msgstr "Sebelumnya"
+
+msgid "Previous playlist entry"
+msgstr "Entri daftar putar sebelumnya"
+
+msgid "Next"
+msgstr "Selanjutnya"
+
+msgid "Next playlist entry"
+msgstr "Entri daftar putar berikutnya"
+
+msgid "Repeat"
+msgstr "Ulangi"
+
+msgid "Repeat playlist (Ctrl+R)"
+msgstr "Ulangi daftar putar (Ctrl+R)"
+
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgid "Playlist is empty\nright-click to add songs"
+msgstr "Daftar putar kosong\nklik kanan untuk menambahkan lagu"
+
+msgid "SETTINGS"
+msgstr "PENGATURAN"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Bundled SoundFont"
+msgstr "SoundFont bawaan"
+
+msgid "File format (with permission)"
+msgstr "Format file (dengan izin)"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Player"
+msgstr "Pemutar"
+
+msgid "Background"
+msgstr "Latar belakang"
+
+msgid "Currently active SoundFont"
+msgstr "Saat ini aktif SoundFont"
+
+msgid "No SoundFont"
+msgstr "Tidak ada SoundFont"
+
+msgid "No SoundFont loaded"
+msgstr "Tidak ada SoundFont yang dimuat"
+
+msgid "Browse for a SoundFont"
+msgstr "Telusuri SoundFont"
+
+msgid "MIDI Effects"
+msgstr "Efek MIDI"
+
+msgid "Polyphony"
+msgstr "Polifoni"
+
+msgid "voices"
+msgstr "suara"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Font size"
+msgstr "Ukuran huruf"
+
+msgid "Edge size"
+msgstr "Ukuran tepi"
+
+msgid "Distance"
+msgstr "Jarak"
+
+msgid "Font"
+msgstr "huruf"
+
+msgid "No external font"
+msgstr "Tidak ada font eksternal"
+
+msgid "Choose an external lyric font"
+msgstr "Pilih font lirik eksternal"
+
+msgid "Lyric"
+msgstr "Lirik"
+
+msgid "Edge"
+msgstr "Tepi"
+
+msgid "Cursor"
+msgstr "Kursor"
+
+msgid "Display Time"
+msgstr "Waktu Tampilan"
+
+msgid "Indicator"
+msgstr "Indikator"
+
+msgid "Playlist"
+msgstr "Daftar putar"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "System default"
+msgstr "Bawaan sistem"
+
+msgid "Setting"
+msgstr "Pengaturan"
+
+msgid "Song info"
+msgstr "informasi lagu"
+
+msgid "Bar & beat"
+msgstr "Bar & ketukan"
+
+msgid "Clock"
+msgstr "Jam"
+
+msgid "Confirm exit"
+msgstr "Konfirmasikan keluar"
+
+msgid "Delete played songs"
+msgstr "Hapus lagu yang diputar"
+
+msgid "Play immediately"
+msgstr "Putar segera"
+
+msgid "Automatically play"
+msgstr "Putar otomatis"
+
+msgid "Musical interval"
+msgstr "Interval musik"
+
+msgid "Background Color"
+msgstr "Warna Latar Belakang"
+
+msgid "Preview monitor"
+msgstr "Pratinjau monitor"
+
+msgid "NEXT >>>"
+msgstr "BERIKUTNYA >>>"
+
+msgid "BACK <<<"
+msgstr "KEMBALI <<<"
+
+msgid "PAUSE"
+msgstr "JEDA"
+
+msgid "PLAY"
+msgstr "PUTAR"
+
+msgid "STOP"
+msgstr "BERHENTI"
+
+msgid "OFF"
+msgstr "MATI"
+
+msgid "ON"
+msgstr "AKTIF"
+
+msgid "MELO [{}]"
+msgstr "MELO [{}]"
+
+msgid "UI [{}%]"
+msgstr "UI [{}%]"
+
+msgid "FONT [{}%]"
+msgstr "FONT [{}%]"
+
+msgid "VOL [{}]"
+msgstr "VOL [{}]"
+
+msgid "Untitled"
+msgstr "Tanpa judul"
+
+msgid "No song loaded"
+msgstr "Tidak ada lagu yang dimuat"
+
+msgid "Play/Pause (F5)"
+msgstr "Putar/Jeda (F5)"
+
+msgid "Stop (F6)"
+msgstr "Berhenti (F6)"
+
+msgid "MIDI Common"
+msgstr "MIDI umum"
+
+msgid "KAR  ·  {} BPM  ·  {} lines"
+msgstr "KAR · {} BPM · {} baris"
+
+msgid "NCN  ·  {} BPM  ·  {} lines"
+msgstr "NCN · {} BPM · {} baris"
+
+msgid "KMID  ·  {} BPM  ·  {} lines"
+msgstr "KMID · {} BPM · {} baris"
+
+msgid "Song Player  ›"
+msgstr "Pemutar Lagu ›"
+
+msgid "Exit fullscreen"
+msgstr "Keluar dari layar penuh"
+
+msgid "Fullscreen"
+msgstr "Layar penuh"
+
+msgid "Minimize"
+msgstr "Minimalkan"
+
+msgid "Show cursor"
+msgstr "Tampilkan kursor"
+
+msgid "Hide cursor"
+msgstr "Sembunyikan kursor"
+
+msgid "Hide playlist"
+msgstr "Sembunyikan daftar putar"
+
+msgid "Show playlist"
+msgstr "Tampilkan daftar putar"
+
+msgid "Setting…"
+msgstr "Pengaturan…"
+
+msgid "Exit"
+msgstr "Keluar"
+
+msgid "Remove from playlist"
+msgstr "Hapus dari daftar putar"
+
+msgid "Add files…"
+msgstr "Tambahkan file…"
+
+msgid "Add folder…"
+msgstr "Tambahkan map…"
+
+msgid "Import playlist…"
+msgstr "Impor daftar putar…"
+
+msgid "Export playlist…"
+msgstr "Ekspor daftar putar…"
+
+msgid "Exit DontreeCrab?"
+msgstr "Keluar dari DontreeCrab?"
+
+msgid "Are you sure you want to close the player?"
+msgstr "Apakah Anda yakin ingin menutup pemutar?"
+
+msgid "Cancel"
+msgstr "Batalkan"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Song"
+msgstr "Lagu"
+
+msgid "Artist"
+msgstr "Artis"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Key"
+msgstr "Nada dasar"
+
+msgid "Gender"
+msgstr "Jenis Kelamin"
+
+msgid "Karaoke"
+msgstr "Karaoke"
+
+msgid "Playlist JSON"
+msgstr "Daftar Putar JSON"
+
+msgid "All files"
+msgstr "Semua file"
+
+msgid "Open file…"
+msgstr "Buka berkas…"
+
+msgid "Repeat: On"
+msgstr "Ulangi: Aktif"
+
+msgid "Repeat: Off"
+msgstr "Ulangi: Mati"
+
+msgid "Clear playlist"
+msgstr "Hapus daftar putar"
+
+msgid "Text visibility"
+msgstr "Visibilitas teks"
+
+msgid "Cursor visibility"
+msgstr "Visibilitas kursor"
+
+msgid "Lyric depth"
+msgstr "Kedalaman lirik"
+
+msgid "0% = brightest, 50% = dimmest"
+msgstr "0% = paling terang, 50% = paling redup"
+
+msgid "Center"
+msgstr "Tengah"
+
+msgid "Upper"
+msgstr "Atas"
+
+msgid "Lower"
+msgstr "Bawah"
+
+msgid "Modern Upper"
+msgstr "Modern Atas"
+
+msgid "Legacy Cursor"
+msgstr "Kursor Lama"
+
+msgid "Regular"
+msgstr "Reguler"
+
+msgid "Bold"
+msgstr "Tebal"
+
+msgid "Custom"
+msgstr "Kustom"
+
+msgid " KEY : {} "
+msgstr " NADA DASAR : {} "
+
+msgid "About"
+msgstr "Tentang"
+
+msgid "Software Composer"
+msgstr "Pengembang perangkat lunak"
+
+msgid "Tools Used"
+msgstr "Alat yang Digunakan"
+
+msgid "License"
+msgstr "Lisensi"
+
+msgid "Created"
+msgstr "Dibuat"
+
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "Dibundel dengan DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), font default egui, microGM SoundFont (WTFPL 2.0) dan FFmpeg sebagai sidecar terpisah (LGPL-3.0-atau-yang lebih baru). Lihat Pemberitahuan pihak ketiga untuk daftar lengkapnya."
+
+msgid "Third-party notices"
+msgstr "Pemberitahuan pihak ketiga"
+
+msgid "QR code generation"
+msgstr "Pembuatan kode QR"
+
+msgid "Background video / MP4 preview"
+msgstr "Pratinjau video / MP4 latar belakang"
+
+msgid "Built with"
+msgstr "Dibangun dengan"
+
+msgid "Hardware"
+msgstr "Perangkat keras"
+
+msgid "Licenses"
+msgstr "Lisensi"
+
+msgid "Privacy"
+msgstr "Privasi"
+
+msgid "No telemetry. Works offline."
+msgstr "Tidak ada telemetri. Bekerja offline."
+
+msgid "Tool"
+msgstr "Alat"
+
+msgid "Used for"
+msgstr "Digunakan untuk"
+
+msgid "AI coding assistant"
+msgstr "Asisten pemrograman AI"
+
+msgid "Provider terms"
+msgstr "Ketentuan penyedia"
+
+msgid "Development environment"
+msgstr "Lingkungan pengembangan"
+
+msgid "Programming language"
+msgstr "Bahasa pemrograman"
+
+msgid "GUI and rendering"
+msgstr "GUI dan rendering"
+
+msgid "Audio output"
+msgstr "Keluaran audio"
+
+msgid "SoundFont synthesis"
+msgstr "SoundFont sintesis"
+
+msgid "MIDI parsing"
+msgstr "Penguraian MIDI"
+
+msgid "Configuration and JSON"
+msgstr "Konfigurasi dan JSON"
+
+msgid "KMID decompression"
+msgstr "Dekompresi KMID"
+
+msgid "KMID XML parsing"
+msgstr "Penguraian XML KMID"
+
+msgid "Text encoding"
+msgstr "Pengkodean teks"
+
+msgid "Command-line interface"
+msgstr "Antarmuka baris perintah"
+
+msgid "Native file dialogs"
+msgstr "Dialog file asli"
+
+msgid "Config paths"
+msgstr "Jalur konfigurasi"
+
+msgid "UI / lyric font"
+msgstr "UI / font lirik"
+
+msgid "Clock font"
+msgstr "Font jam"
+
+msgid "Icons"
+msgstr "Ikon"
+
+msgid "UI fallback fonts"
+msgstr "Font pengganti UI"
+
+msgid "Application license: MIT"
+msgstr "Lisensi aplikasi: MIT"
+
+msgid "Starting DontreeCrab"
+msgstr "Memulai DontreeCrab"
+
+msgid "Loading SoundFont"
+msgstr "Memuat SoundFont"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid "SoundFont not loaded"
+msgstr "SoundFont tidak dimuat"
+
+msgid "No SoundFont found"
+msgstr "Tidak ada SoundFont yang ditemukan"
+
+msgid "Open Settings → SoundFont to choose one"
+msgstr "Buka Pengaturan → SoundFont untuk memilih salah satu"
+
+msgid "SoundFont loader stopped unexpectedly"
+msgstr "Pemuat SoundFont berhenti tiba-tiba"
+
+msgid "Important notice"
+msgstr "Pemberitahuan penting"
+
+msgid "Things to know"
+msgstr "Hal yang perlu diketahui"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab hanyalah pemutar MIDI, ditujukan untuk konten MIDI yang Anda buat sendiri atau berhak untuk digunakan.\n\nKami tidak mendukung atau menerima penggunaan basis kode ini untuk membaca, mengonversi, memutar, menyalin, atau mendukung format karaoke komersial yang dilindungi hak cipta atau dibatasi oleh hukum, seperti EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) dan SMK & SMKL & SMD (Sonic Karaoke), atau program apa pun yang mendekripsi atau melewati perlindungan file untuk memutar, mengonversi, menyalin, atau mendistribusikan pustaka lagu tanpa izin dari hak cipta pemilik.\n\nMasalah dan permintaan penarikan yang meminta dukungan tersebut akan segera ditolak. Siapapun yang menggunakan atau memodifikasi perangkat lunak ini untuk tujuan tersebut bertanggung jawab penuh atas tindakan mereka sendiri; pengembang dan kontributor tidak bertanggung jawab.\n\nPerangkat lunak ini disediakan \"sebagaimana adanya\", tanpa jaminan, sebagaimana tercantum dalam Lisensi MIT. Pemberitahuan ini bukan merupakan nasihat hukum; silakan periksa hukum di negara Anda."
+
+msgid "Song Data"
+msgstr "Data Lagu"
+
+msgid "Databases used"
+msgstr "Basis data yang digunakan"
+
+msgid "SQLite"
+msgstr "SQLite"
+
+msgid "dBase (Legacy)"
+msgstr "dBase (Warisan)"
+
+msgid "Database file"
+msgstr "berkas basis data"
+
+msgid "Not selected"
+msgstr "Tidak dipilih"
+
+msgid "Database file not found"
+msgstr "File basis data tidak ditemukan"
+
+msgid "File type"
+msgstr "Jenis berkas"
+
+msgid "Folder path"
+msgstr "Jalur folder"
+
+msgid "NCN MIDI"
+msgstr "NCN MIDI"
+
+msgid "KMID MIDI"
+msgstr "KMID MIDI"
+
+msgid "KAR MIDI"
+msgstr "KAR MIDI"
+
+msgid "MKC MIDI"
+msgstr "MKC MIDI"
+
+msgid "Restore"
+msgstr "Pulihkan"
+
+msgid "Restore folder paths?"
+msgstr "Pulihkan jalur folder?"
+
+msgid "This resets folder paths to the default folders inside the program folder. Songs and the database are not deleted."
+msgstr "Ini mengatur ulang jalur folder ke folder default di dalam folder program. Lagu dan database tidak dihapus."
+
+msgid "Choose folder"
+msgstr "Pilih map"
+
+msgid "No folder selected"
+msgstr "Tidak ada folder yang dipilih"
+
+msgid "Songs are indexed from these folders when you press Scan."
+msgstr "Lagu diindeks dari folder ini ketika Anda menekan Pindai."
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Add a song"
+msgstr "Tambahkan lagu"
+
+msgid "Create a database"
+msgstr "Buat basis data"
+
+msgid "Type"
+msgstr "Jenis"
+
+msgid "No songs yet. Press Create a database."
+msgstr "Belum ada lagu. Tekan Buat database."
+
+msgid "Choose at least one folder first"
+msgstr "Pilih setidaknya satu folder terlebih dahulu"
+
+msgid "The database scan stopped unexpectedly"
+msgstr "Pemindaian basis data berhenti tiba-tiba"
+
+msgid "Scanned {} songs ({} duplicates, {} skipped)"
+msgstr "{} lagu yang dipindai ({} duplikat, {} dilewati)"
+
+msgid "File not found"
+msgstr "Berkas tidak ditemukan"
+
+msgid "{} songs · {} duplicates · {} skipped"
+msgstr "{} lagu · {} duplikat · {} dilewati"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "Search songs"
+msgstr "Cari lagu"
+
+msgid "Code, song or artist"
+msgstr "Kode, lagu atau artis"
+
+msgid "OK"
+msgstr "Oke"
+
+msgid "No songs match your search."
+msgstr "Tidak ada lagu yang cocok dengan pencarian Anda."
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Add"
+msgstr "Tambahkan"
+
+msgid "Select all"
+msgstr "Pilih semua"
+
+msgid "Found {} songs"
+msgstr "Menemukan {} lagu"
+
+msgid "Added {} songs ({} skipped)"
+msgstr "Menambahkan {} lagu ({} dilewati)"
+
+msgid "Select at least one song"
+msgstr "Pilih setidaknya satu lagu"
+
+msgid "The folder scan stopped unexpectedly"
+msgstr "Pemindaian folder berhenti tiba-tiba"
+
+msgid "The import stopped unexpectedly"
+msgstr "Impor berhenti secara tidak terduga"
+
+msgid "Open a folder to add songs."
+msgstr "Buka folder untuk menambahkan lagu."
+
+msgid "No songs match the filter."
+msgstr "Tidak ada lagu yang cocok dengan filter."
+
+msgid "Search lyrics"
+msgstr "Cari lirik"
+
+msgid "No matching lyric"
+msgstr "Tidak ada lirik yang cocok"
+
+msgid "No lyrics in this song"
+msgstr "Tidak ada lirik dalam lagu ini"
+
+msgid "Type lyrics to find a song"
+msgstr "Ketik lirik untuk menemukan lagu"
+
+msgid "No songs match those lyrics"
+msgstr "Tidak ada lagu yang cocok dengan lirik tersebut"
+
+msgid "Syncing lyrics"
+msgstr "Menyinkronkan lirik"
+
+msgid "Enter to play"
+msgstr "Tekan Enter untuk memutar"
+
+msgid "Type to find a song"
+msgstr "Ketik untuk menemukan lagu"
+
+msgid "Added to playlist"
+msgstr "Ditambahkan ke daftar putar"
+
+msgid "Check missing"
+msgstr "Periksa hilang"
+
+msgid "Check missing files"
+msgstr "Periksa file yang hilang"
+
+msgid "{} songs · {} unchanged · {} duplicates · {} skipped"
+msgstr "{} lagu · {} tidak diubah · {} duplikat · {} dilewati"
+
+msgid "{} missing · {} restored"
+msgstr "{} hilang · {} dipulihkan"
+
+msgid "Compact"
+msgstr "Kompak"
+
+msgid "Rebuild the database file and reclaim space"
+msgstr "Bangun kembali file database dan dapatkan kembali ruang"
+
+msgid "Database {} → {}"
+msgstr "Basis data {} → {}"
+
+msgid "Database check failed"
+msgstr "Pemeriksaan basis data gagal"
+
+msgid "Backup"
+msgstr "Cadangan"
+
+msgid "Save a copy of the database to the backups folder"
+msgstr "Simpan salinan database ke folder cadangan"
+
+msgid "Backup saved ({})"
+msgstr "Cadangan disimpan ({})"
+
+msgid "Loading the library..."
+msgstr "Memuat perpustakaan..."
+
+msgid "Search Popup"
+msgstr "Pencarian Popup"
+
+msgid "Opacity"
+msgstr "Opasitas"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "Position"
+msgstr "Posisi"
+
+msgid "Auto"
+msgstr "Otomatis"
+
+msgid "Top"
+msgstr "Atas"
+
+msgid "Bottom"
+msgstr "Bawah"
+
+msgid "No songs match that search"
+msgstr "Tidak ada lagu yang cocok dengan pencarian itu"
+
+msgid "MIDI"
+msgstr "MIDI"
+
+msgid "MIDI Out"
+msgstr "MIDI Keluar"
+
+msgid "Lock bass voice"
+msgstr "Kunci suara bass"
+
+msgid "Lock drum kit"
+msgstr "Kunci drum kit"
+
+msgid "Lock kick"
+msgstr "Tendangan kunci"
+
+msgid "Lock snare"
+msgstr "Kunci jerat"
+
+msgid "Reset MIDI"
+msgstr "Setel ulang MIDI"
+
+msgid "Split voice"
+msgstr "Pisahkan suara"
+
+msgid "Split voice is not available yet"
+msgstr "Suara terpisah belum tersedia"
+
+msgid "Metronome"
+msgstr "Metronom"
+
+msgid "Enable"
+msgstr "Aktifkan"
+
+msgid "First beat"
+msgstr "Ketukan pertama"
+
+msgid "Other beats"
+msgstr "ketukan lainnya"
+
+msgid "Instrument"
+msgstr "Instrumen"
+
+msgid "Bank"
+msgstr "Bank"
+
+msgid "Pan"
+msgstr "Pan"
+
+msgid "Reverb"
+msgstr "Gema"
+
+msgid "Room size"
+msgstr "Ukuran kamar"
+
+msgid "Reverb time"
+msgstr "Waktu gema"
+
+msgid "Pre-delay"
+msgstr "Pra-penundaan"
+
+msgid "Mix"
+msgstr "Campur"
+
+msgid "Damp"
+msgstr "lembab"
+
+msgid "Feedback"
+msgstr "Umpan balik"
+
+msgid "Time"
+msgstr "Waktu"
+
+msgid "Delay"
+msgstr "Penundaan"
+
+msgid "Chorus"
+msgstr "paduan suara"
+
+msgid "Drum bank fixed"
+msgstr "Bank drum diperbaiki"
+
+msgid "Change key"
+msgstr "Ubah kunci"
+
+msgid "Raise semitone [1+]"
+msgstr "Naikkan seminada [1+]"
+
+msgid "Lower semitone [1-]"
+msgstr "Seminada bawah [1-]"
+
+msgid "Raise octave [12+]"
+msgstr "Naikkan oktaf [12+]"
+
+msgid "Lower octave [12-]"
+msgstr "Oktaf lebih rendah [12-]"
+
+msgid "Reset key"
+msgstr "Reset nada dasar"
+
+msgid "Lock MIDI values"
+msgstr "Kunci nilai MIDI"
+
+msgid "Unlock MIDI values"
+msgstr "Buka kunci nilai MIDI"
+
+msgid "MIDI Editor"
+msgstr "Penyunting MIDI"
+
+msgid "Tools"
+msgstr "Alat"
+
+msgid "Reset the song data folders to their defaults?"
+msgstr "Reset folder data lagu ke defaultnya?"
+
+msgid "Reset"
+msgstr "Setel ulang"
+
+msgid "Midi Track Editor"
+msgstr "Editor Trek Midi"
+
+msgid "Track Name"
+msgstr "Nama Lagu"
+
+msgid "Patch Name"
+msgstr "Nama Tambalan"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Save As"
+msgstr "Simpan Sebagai"
+
+msgid "Save MIDI"
+msgstr "Simpan MIDI"
+
+msgid "Overwrite the original file?"
+msgstr "Timpa file asli?"
+
+msgid "Overwrite"
+msgstr "Timpa"
+
+msgid "An existing file will be overwritten. Continue?"
+msgstr "File yang ada akan ditimpa. Melanjutkan?"
+
+msgid "This file is outside the song folders."
+msgstr "File ini berada di luar folder lagu."
+
+msgid "The original file outside the song folders will be overwritten. Continue?"
+msgstr "File asli di luar folder lagu akan ditimpa. Melanjutkan?"
+
+msgid "Saved"
+msgstr "Disimpan"
+
+msgid "Could not save the MIDI file: {}"
+msgstr "Tidak dapat menyimpan file MIDI: {}"
+
+msgid "No song is loaded"
+msgstr "Tidak ada lagu yang dimuat"
+
+msgid "Track {}"
+msgstr "Lacak {}"
+
+msgid "This track has no MIDI channel"
+msgstr "Lagu ini tidak memiliki saluran MIDI"
+
+msgid "Saved, but the song database could not be updated: {}"
+msgstr "Disimpan, namun database lagu tidak dapat diperbarui: {}"
+
+msgid "File name"
+msgstr "Nama berkas"
+
+msgid "Song title"
+msgstr "Judul lagu"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Enter a file name"
+msgstr "Masukkan nama file"
+
+msgid "Saved as {}"
+msgstr "Disimpan sebagai {}"
+
+msgid "Could not save as"
+msgstr "Tidak dapat menyimpan sebagai"
+
+msgid "The NCN lyric/cursor files are missing"
+msgstr "File lirik/kursor NCN hilang"
+
+msgid "Delete songs"
+msgstr "Hapus lagu"
+
+msgid "Delete the selected songs?"
+msgstr "Hapus lagu yang dipilih?"
+
+msgid "{} selected"
+msgstr "{} dipilih"
+
+msgid "Delete from folder also removes the files from disk."
+msgstr "Hapus dari folder juga menghapus file dari disk."
+
+msgid "Delete from folder"
+msgstr "Hapus dari folder"
+
+msgid "Remove from database"
+msgstr "Hapus dari basis data"
+
+msgid "Delete {} songs…"
+msgstr "Hapus {} lagu…"
+
+msgid "Delete…"
+msgstr "Hapus…"
+
+msgid "Remove from the database or delete the files"
+msgstr "Hapus dari database atau hapus file"
+
+msgid "Deleted {} songs"
+msgstr "Menghapus {} lagu"
+
+msgid "Removed {} songs from the database"
+msgstr "Menghapus {} lagu dari database"
+
+msgid "MKC Converter"
+msgstr "Konverter MKC"
+
+msgid "Choose file"
+msgstr "Pilih berkas"
+
+msgid "Include subfolders"
+msgstr "Sertakan subfolder"
+
+msgid "Automatic"
+msgstr "Otomatis"
+
+msgid "Thai (Windows-874)"
+msgstr "Thailand (Windows-874)"
+
+msgid "Japanese (Shift-JIS)"
+msgstr "Jepang (Shift-JIS)"
+
+msgid "Chinese (GB18030)"
+msgstr "Cina (GB18030)"
+
+msgid "Chinese (Big5)"
+msgstr "Cina (5 Besar)"
+
+msgid "Korean (EUC-KR)"
+msgstr "Korea (EUC-KR)"
+
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnam (Windows-1258)"
+
+msgid "Cyrillic (Windows-1251)"
+msgstr "Sirilik (Windows-1251)"
+
+msgid "Latin-1"
+msgstr "Latin-1"
+
+msgid "Auto tries UTF-8, then Shift-JIS, then Thai (Windows-874)"
+msgstr "Otomatis mencoba UTF-8, lalu Shift-JIS, lalu Thai (Windows-874)"
+
+msgid "Browse"
+msgstr "Jelajahi"
+
+msgid "Choose where the .mkc files should go"
+msgstr "Pilih ke mana file .mkc harus disimpan"
+
+msgid "Overwrite existing .mkc files"
+msgstr "Timpa file .mkc yang ada"
+
+msgid "Convert to MKC"
+msgstr "Konversi ke MKC"
+
+msgid "Converting…"
+msgstr "Mengonversi…"
+
+msgid "Looking for karaoke songs…"
+msgstr "Mencari lagu karaoke…"
+
+msgid "Scanning… {} song(s) found"
+msgstr "Memindai… {} lagu ditemukan"
+
+msgid "Converted {} song(s)"
+msgstr "Mengonversi {} lagu"
+
+msgid "Converted {} song(s), {} failed"
+msgstr "Konversi {} lagu, {} gagal"
+
+msgid "Log"
+msgstr "Catatan"
+
+msgid "Ready when you are."
+msgstr "Siap ketika Anda siap."
+
+msgid "Conversion stopped unexpectedly"
+msgstr "Konversi berhenti secara tidak terduga"
+
+msgid "Karaoke to MKC"
+msgstr "Karaoke ke MKC"
+
+msgid "Source karaoke files"
+msgstr "Sumber file karaoke"
+
+msgid "No karaoke file or folder selected"
+msgstr "Tidak ada file atau folder karaoke yang dipilih"
+
+msgid "Choose a karaoke file or folder first"
+msgstr "Pilih file atau folder karaoke terlebih dahulu"
+
+msgid "Choose an output base folder first"
+msgstr "Pilih folder basis keluaran terlebih dahulu"
+
+msgid "Output base folder"
+msgstr "Folder dasar keluaran"
+
+msgid "Files will be created under the MKC prefix folder"
+msgstr "File akan dibuat di bawah folder awalan MKC"
+
+msgid "Choose a karaoke file"
+msgstr "Pilih file karaoke"
+
+msgid "Choose output base folder"
+msgstr "Pilih folder basis keluaran"
+
+msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr "MKC · {} BPM · {} baris"
+
+msgid "Chord Editor"
+msgstr "Editor Akord"
+
+msgid "Play / Pause (F5)"
+msgstr "Putar / Jeda (F5)"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Analyse chords"
+msgstr "Analisis akord"
+
+msgid "Save / clear"
+msgstr "Simpan / hapus"
+
+msgid "Open…"
+msgstr "Buka…"
+
+msgid "Save events as"
+msgstr "Simpan acara sebagai"
+
+msgid "Text Event"
+msgstr "Acara Teks"
+
+msgid "Marker"
+msgstr "Penanda"
+
+msgid "Both"
+msgstr "Keduanya"
+
+msgid "Save As…"
+msgstr "Simpan Sebagai…"
+
+msgid "Clear chords…"
+msgstr "Hapus akord…"
+
+msgid "Analyse by"
+msgstr "Analisis menurut"
+
+msgid "Whole bar"
+msgstr "Seluruh bar"
+
+msgid "Half bar"
+msgstr "Setengah batang"
+
+msgid "Each beat"
+msgstr "Setiap ketukan"
+
+msgid "Include 7th chords"
+msgstr "Sertakan akord ke-7"
+
+msgid "Channels…"
+msgstr "Saluran…"
+
+msgid "Analyse song…"
+msgstr "Analisa lagu…"
+
+msgid "Choose SoundFont…"
+msgstr "Pilih SoundFont…"
+
+msgid "Follow player"
+msgstr "Ikuti pemutar"
+
+msgid "Save over this file?"
+msgstr "Simpan file ini?"
+
+msgid "Clear chords"
+msgstr "Hapus akord"
+
+msgid "Clear which chord events?"
+msgstr "Hapus peristiwa akord yang mana?"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "Hanya simbol akord asli yang dihilangkan; lirik dan teks lainnya tetap."
+
+msgid "Automatic chord analysis"
+msgstr "Analisis akord otomatis"
+
+msgid "one chord per bar"
+msgstr "satu akord per bar"
+
+msgid "two chords per bar"
+msgstr "dua akord per bar"
+
+msgid "one chord per beat"
+msgstr "satu akord per ketukan"
+
+msgid "Overwrite the chord grid?"
+msgstr "Timpa kisi akord?"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "Analisis ini menulis {} dan mengganti chord apa pun yang sudah ada di grid."
+
+msgid "Analyse"
+msgstr "Analisis"
+
+msgid "Channels for chord analysis"
+msgstr "Saluran untuk analisis akord"
+
+msgid "Channels used to guess chords"
+msgstr "Saluran yang digunakan untuk menebak akord"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "Saluran 10 adalah drum dan selalu dikecualikan."
+
+msgid "Bars {}-{}"
+msgstr "Batang {}-{}"
+
+msgid "Seek - {}"
+msgstr "Carilah - {}"
+
+msgid "audio: {}"
+msgstr "audio: {}"
+
+msgid "\"{}\" is not a chord"
+msgstr "\"{}\" bukan akord"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "Menyimpan {} akord ke {}"
+
+msgid "Chords cleared"
+msgstr "Akordnya dibersihkan"
+
+msgid "Automatic chord analysis finished"
+msgstr "Analisis akord otomatis selesai"
+
+msgid "File opened"
+msgstr "Berkas dibuka"
+
+msgid "SoundFont loaded"
+msgstr "SoundFont dimuat"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "Tidak ditemukan SoundFont; pilih satu di Pengaturan"
+
+msgid "Unsaved chord changes"
+msgstr "Perubahan akord yang belum disimpan"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "Kisi akord memiliki perubahan yang belum disimpan. Jika Anda membuka file lain, file tersebut akan hilang."
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "Kisi akord memiliki perubahan yang belum disimpan. Tetap tutup programnya?"
+
+msgid "Discard"
+msgstr "Buang"
+
+msgid "Overwrites the grid with {}."
+msgstr "Menimpa grid dengan {}."
+
+msgid "Play (F5)"
+msgstr "Putar (F5)"
+
+msgid "Pause (F5)"
+msgstr "Jeda (F5)"
+
+msgid "Playback finished"
+msgstr "Pemutaran selesai"
+
+msgid "Tuner"
+msgstr "penyetel"
+
+msgid "Tune the drum sounds"
+msgstr "Sesuaikan suara drum"
+
+msgid "Insert"
+msgstr "Sisipkan"
+
+msgid "Insert bus page"
+msgstr "Sisipkan halaman bus"
+
+msgid "Back to instruments"
+msgstr "Kembali ke instrumen"
+
+msgid "INST"
+msgstr "INST"
+
+msgid "Master"
+msgstr "Guru"
+
+msgid "Double-click to rename"
+msgstr "Klik dua kali untuk mengganti nama"
+
+msgid "Bus {}"
+msgstr "Bis {}"
+
+msgid "MELO"
+msgstr "MELO"
+
+msgid "ALL"
+msgstr "SEMUA"
+
+msgid "Preview"
+msgstr "Pratinjau"
+
+msgid "Tune up"
+msgstr "Sesuaikan"
+
+msgid "Tune down"
+msgstr "Tune down"
+
+msgid "E.Piano"
+msgstr "E.Piano"
+
+msgid "Chro"
+msgstr "Kro"
+
+msgid "Accord"
+msgstr "Kesepakatan"
+
+msgid "Synth"
+msgstr "sintesis"
+
+msgid "S.Bass"
+msgstr "S.Bass"
+
+msgid "A.Guitar"
+msgstr "A. Gitar"
+
+msgid "C.Guitar"
+msgstr "C. Gitar"
+
+msgid "G.Jazz"
+msgstr "G.Jazz"
+
+msgid "G.Over"
+msgstr "G.Over"
+
+msgid "G.Dist"
+msgstr "G.Dist"
+
+msgid "Violin"
+msgstr "Biola"
+
+msgid "Choir"
+msgstr "paduan suara"
+
+msgid "Trumpet"
+msgstr "Terompet"
+
+msgid "Sax"
+msgstr "Saksofon"
+
+msgid "Perc"
+msgstr "Per"
+
+msgid "FX"
+msgstr "FX"
+
+msgid "H.Tom"
+msgstr "H.Tom"
+
+msgid "M.Tom"
+msgstr "M.Tom"
+
+msgid "F.Tom"
+msgstr "F.Tom"
+
+msgid "Cow"
+msgstr "Sapi"
+
+msgid "Conga.B"
+msgstr "Conga.B"
+
+msgid "Hand.P"
+msgstr "Tangan.P"
+
+msgid "Misc.P"
+msgstr "Lain-lain P"
+
+msgid "Ching"
+msgstr "Ching"
+
+msgid "Chap"
+msgstr "Bab"
+
+msgid "Acoustic Bass Drum"
+msgstr "Drum Bass Akustik"
+
+msgid "Electric Bass Drum"
+msgstr "Drum Bass Listrik"
+
+msgid "Side Stick"
+msgstr "Tongkat Samping"
+
+msgid "Drum sticks"
+msgstr "Stik drum"
+
+msgid "Metronome Bell"
+msgstr "Lonceng Metronom"
+
+msgid "Acoustic Snare"
+msgstr "Jerat Akustik"
+
+msgid "Electric Snare"
+msgstr "Jerat Listrik"
+
+msgid "High Tom"
+msgstr "Tom yang tinggi"
+
+msgid "High-Mid Tom"
+msgstr "Tom Menengah Atas"
+
+msgid "Low-Mid Tom"
+msgstr "Tom Rendah-Menengah"
+
+msgid "Low Tom"
+msgstr "Tom Rendah"
+
+msgid "High Floor Tom"
+msgstr "Tom Lantai Atas"
+
+msgid "Low Floor Tom"
+msgstr "Lantai Rendah Tom"
+
+msgid "High Bongo"
+msgstr "Bongo Tinggi"
+
+msgid "Low Bongo"
+msgstr "Bongo Rendah"
+
+msgid "Mute High Conga"
+msgstr "Bisukan Conga Tinggi"
+
+msgid "Open High Conga"
+msgstr "Buka Conga Tinggi"
+
+msgid "Low Conga"
+msgstr "Conga Rendah"
+
+msgid "Brass"
+msgstr "Kuningan"
+
+msgid "Ethnic"
+msgstr "Etnis"
+
+msgid "Reed"
+msgstr "buluh"
+
+msgid "Pipe"
+msgstr "Pipa"
+
+msgid "Send"
+msgstr "Kirim"
+
+msgid "Open Insert / Send"
+msgstr "Buka Sisipkan / Kirim"
+
+msgid "Drag to set the send level"
+msgstr "Seret untuk mengatur tingkat pengiriman"
+
+msgid "Route this strip to an Insert bus"
+msgstr "Rutekan jalur ini ke bus Sisipkan"
+
+msgid "Effect send"
+msgstr "Pengiriman efek"
+
+msgid "Parametric EQ"
+msgstr "EQ Parametrik"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Freq."
+msgstr "Frekuensi."
+
+msgid "Gain"
+msgstr "Keuntungan"
+
+msgid "Q"
+msgstr "T"
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "L-Mid"
+msgstr "L-Pertengahan"
+
+msgid "H-Mid"
+msgstr "H-Pertengahan"
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Low Cut"
+msgstr "Potongan Rendah"
+
+msgid "High Cut"
+msgstr "Potongan Tinggi"
+
+msgid "Threshold"
+msgstr "Ambang batas"
+
+msgid "Attack"
+msgstr "Menyerang"
+
+msgid "Ratio"
+msgstr "Rasio"
+
+msgid "Release"
+msgstr "Lepaskan"
+
+msgid "Plugin"
+msgstr "Pengaya"
+
+msgid "Low Shelf"
+msgstr "Rak Rendah"
+
+msgid "High Shelf"
+msgstr "Rak Tinggi"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "Slot pengaya (VST2 - 32/64 Bit)"
+
+msgid "Bypass all"
+msgstr "Lewati semuanya"
+
+msgid "Scroll to move up or down"
+msgstr "Gulir untuk bergerak ke atas atau ke bawah"
+
+msgid "Add a VST2 plugin"
+msgstr "Tambahkan plugin VST2"
+
+msgid "Integrated (LUFS)"
+msgstr "Terintegrasi (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "Jangka pendek (LUFS)"
+
+msgid "Master effects"
+msgstr "Efek utama"
+
+msgid "Solo is not available on the master"
+msgstr "Solo tidak tersedia di master"
+
+msgid "RustySynth SoundFont"
+msgstr "RustySynth SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP · {} BPM · {} baris"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3 · {} BPM · {} baris"
+
+msgid "MP3 Audio"
+msgstr "Audio MP3"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "CHORD [{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "TRANSPORTASI [{}]"
+
+msgid "Latency"
+msgstr "Latensi"
+
+msgid "samples"
+msgstr "sampel"
+
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "Slot plugin (VST2 / VST3 / Stok)"
+
+msgid "Add VST3"
+msgstr "Tambahkan VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "Tambahkan plugin VST3"
+
+msgid "Sidechain: Off"
+msgstr "Rantai samping: Mati"
+
+msgid "Off"
+msgstr "Mati"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "Rutekan bus ini ke Master atau bus lain"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "Klik untuk mengingat, Shift+klik untuk menyimpan snapshot mixer ini"
+
+msgid "Restore the last mixer move"
+msgstr "Kembalikan gerakan mixer terakhir"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "Otomatisasi mati/baca/otomatisasi tulis untuk lagu ini"
+
+msgid "Clear automation for this song"
+msgstr "Hapus otomatisasi untuk lagu ini"
+
+msgid "UNDO"
+msgstr "BATALKAN"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "Tambahkan plugin VST2 atau VST3"
+
+msgid "UI scale"
+msgstr "skala UI"
+
+msgid "Missing"
+msgstr "Hilang"
+
+msgid "Locate file…"
+msgstr "Temukan berkas…"
+
+msgid "Locate the missing file"
+msgstr "Temukan file yang hilang"
+
+msgid "Point this entry at the file's new location"
+msgstr "Arahkan entri ini ke lokasi baru file"
+
+msgid "File relinked"
+msgstr "File ditautkan kembali"
+
+msgid "MP3 lyric delay"
+msgstr "penundaan lirik MP3"
+
+msgid "Plugin Browser"
+msgstr "Peramban Pengaya"
+
+msgid "Name or vendor"
+msgstr "Nama atau vendor"
+
+msgid "All formats"
+msgstr "Semua format"
+
+msgid "Scan"
+msgstr "Pindai"
+
+msgid "Add folder..."
+msgstr "Tambahkan map..."
+
+msgid "Load from file..."
+msgstr "Muat dari file..."
+
+msgid "Scanning..."
+msgstr "Memindai..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "Belum ada plugin. Tekan Pindai."
+
+msgid "{} plug-ins"
+msgstr "{} plugin"
+
+msgid "Add a plug-in folder"
+msgstr "Tambahkan folder plugin"
+
+msgid "Folders"
+msgstr "Folder"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "Instrumen VSTi tidak didukung (hanya efek)."
+
+msgid "Open editor"
+msgstr "Buka editor"
+
+msgid "Save preset..."
+msgstr "Simpan prasetel..."
+
+msgid "Load preset..."
+msgstr "Muat preset..."
+
+msgid "Save preset"
+msgstr "Simpan preset"
+
+msgid "Load preset"
+msgstr "Muat preset"
+
+msgid "Right-click for presets"
+msgstr "Klik kanan untuk preset"
+
+msgid "Undo"
+msgstr "Membatalkan"
+
+msgid "Redo"
+msgstr "Ulangi"
+
+msgid "Apply"
+msgstr "Terapkan"
+
+msgid "Chord editor"
+msgstr "Editor akord"
+
+msgid "Open the chord editor for this song"
+msgstr "Buka editor akord untuk lagu ini"
+
+msgid "Open a song before starting the chord editor"
+msgstr "Buka lagu sebelum memulai editor akord"
+
+msgid "Could not start the chord editor"
+msgstr "Tidak dapat memulai editor akord"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "chord-editor.exe tidak ditemukan (buat atau setel DONTREECRAB_CHORD_EDITOR)"
+
+msgid "Transpose chords and notes"
+msgstr "Ubah urutan akord dan not"
+
+msgid "Transpose chords and notes…"
+msgstr "Mengubah urutan akord dan not…"
+
+msgid "Semitones"
+msgstr "Seminada"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "Ditransposisikan sebanyak {} seminada"
+
+msgid "Selected range only"
+msgstr "Hanya rentang yang dipilih"
+
+msgid "Selection (shift-click)"
+msgstr "Seleksi (shift-klik)"
+
+msgid "Select whole song"
+msgstr "Pilih seluruh lagu"
+
+msgid "Copy selection"
+msgstr "Salin pilihan"
+
+msgid "Paste at selection"
+msgstr "Tempel pada pilihan"
+
+msgid "Fill selection…"
+msgstr "Isi pilihan…"
+
+msgid "Fill selection"
+msgstr "Isi seleksi"
+
+msgid "Clear selection"
+msgstr "Hapus pilihan"
+
+msgid "Chord"
+msgstr "Akord"
+
+msgid "Filled the selection"
+msgstr "Mengisi pilihan"
+
+msgid "Pasted chords"
+msgstr "Akord yang ditempel"
+
+msgid "Copied {} chord(s)"
+msgstr "Menyalin {} akord"
+
+msgid "Cleared {} cell(s)"
+msgstr "Menghapus {} sel"
+
+msgid "Recently played"
+msgstr "Baru-baru ini diputar"
+
+msgid "Song settings…"
+msgstr "Pengaturan lagu…"
+
+msgid "Song settings"
+msgstr "Pengaturan lagu"
+
+msgid "Audio layout"
+msgstr "Tata letak audio"
+
+msgid "From file"
+msgstr "Dari berkas"
+
+msgid "Stereo"
+msgstr "Stereo"
+
+msgid "Dual mono"
+msgstr "Mono ganda"
+
+msgid "Vocal side"
+msgstr "Sisi vokal"
+
+msgid "Left"
+msgstr "Kiri"
+
+msgid "Right"
+msgstr "Benar"
+
+msgid "Lyric delay"
+msgstr "Penundaan lirik"
+
+msgid "Offset"
+msgstr "Mengimbangi"
+
+msgid "Estimate from audio"
+msgstr "Perkiraan dari audio"
+
+msgid "Estimated delay"
+msgstr "Perkiraan penundaan"
+
+msgid "Clear override"
+msgstr "Hapus penggantian"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "Tidak ditemukan permulaan vokal dual-mono; atur penundaan dengan tangan."
+
+msgid "This file has no lyric timing."
+msgstr "File ini tidak memiliki pengaturan waktu lirik."
+
+msgid "First-time setup"
+msgstr "Pengaturan pertama kali"
+
+msgid "Welcome to DontreeCrab"
+msgstr "Selamat datang di DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "Pilih SoundFont dan folder yang menyimpan lagu karaoke Anda. Anda dapat mengubahnya nanti di Pengaturan."
+
+msgid "Choose a SoundFont"
+msgstr "Pilih SoundFont"
+
+msgid "Song folders"
+msgstr "Folder lagu"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "Biarkan satu baris saja untuk menggunakan folder default di sebelah program."
+
+msgid "Not set"
+msgstr "Tidak disetel"
+
+msgid "Choose…"
+msgstr "Pilih…"
+
+msgid "Interface"
+msgstr "Antarmuka"
+
+msgid "Skip for now"
+msgstr "Lewati untuk saat ini"
+
+msgid "Start using DontreeCrab"
+msgstr "Mulai gunakan DontreeCrab"
+
+msgid "Retry"
+msgstr "Coba lagi"
+
+msgid "Continue with MP3"
+msgstr "Lanjutkan dengan MP3"
+
+msgid "Skip"
+msgstr "Lewati"
+
+msgid "Checking the song library…"
+msgstr "Memeriksa perpustakaan lagu…"
+
+msgid "Restoring mixer plug-ins…"
+msgstr "Memulihkan plug-in mixer…"
+
+msgid "SoundFont loading is taking too long"
+msgstr "Pemuatan SoundFont memakan waktu terlalu lama"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "Pilih SoundFont atau lanjutkan tanpa satu pun"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont waktu pemuatan habis"
+
+msgid "Startup"
+msgstr "Memulai"
+
+msgid "Show splash on startup"
+msgstr "Tampilkan splash saat startup"
+
+msgid "Song editing"
+msgstr "Pengeditan lagu"
+
+msgid "Selection"
+msgstr "Seleksi"
+
+msgid "Mixer settings"
+msgstr "Pengaturan pengaduk"
+
+msgid "Import mixer settings…"
+msgstr "Impor pengaturan mixer…"
+
+msgid "Save mixer settings…"
+msgstr "Simpan pengaturan mixer…"
+
+msgid "Clear all mixer settings"
+msgstr "Hapus semua pengaturan mixer"
+
+msgid "Clear all mixer settings?"
+msgstr "Hapus semua pengaturan mixer?"
+
+msgid "Clear everything"
+msgstr "Hapus semuanya"
+
+msgid "Import mixer settings"
+msgstr "Impor pengaturan mixer"
+
+msgid "Save mixer settings"
+msgstr "Simpan pengaturan mixer"
+
+msgid "Mixer settings file"
+msgstr "File pengaturan pengaduk"
+
+msgid "Mixer settings imported"
+msgstr "Pengaturan mixer diimpor"
+
+msgid "Mixer settings saved"
+msgstr "Pengaturan mixer disimpan"
+
+msgid "All mixer settings were cleared"
+msgstr "Semua pengaturan mixer telah dihapus"
+
+msgid "Could not import mixer settings"
+msgstr "Tidak dapat mengimpor pengaturan mixer"
+
+msgid "Could not save mixer settings"
+msgstr "Tidak dapat menyimpan pengaturan mixer"
+
+msgid "Instrument & drum strips"
+msgstr "Strip instrumen & drum"
+
+msgid "Show all strips"
+msgstr "Tampilkan semua strip"
+
+msgid "Only strips used in this song"
+msgstr "Hanya strip yang digunakan dalam lagu ini"
+
+msgid "AUTO: OFF"
+msgstr "OTOMATIS: MATI"
+
+msgid "AUTO: READ"
+msgstr "OTOMATIS: BACA"
+
+msgid "AUTO: WRITE"
+msgstr "OTOMATIS: MENULIS"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "Paket CBK"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK · {} BPM · {} baris"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "Modus langsung"
+
+msgid "MIDI mode"
+msgstr "Modus MIDI"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG · {} BPM · {} baris"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID · {} BPM · {} baris"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "Folder NCN, KMID, KAR, MKC, CBK dan MKG yang dipilih akan dihapus."
+
+msgid "MKG Pack"
+msgstr "Paket MKG"
+
+msgid "Midi Karaoke OGG"
+msgstr "OGG Karaoke Midi"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG: satu file MIDI ditambah satu lagu Ogg Vorbis campuran penuh. Channel 10 (drum) selalu berada di sisi MIDI."
+
+msgid "Choose source…"
+msgstr "Pilih sumber…"
+
+msgid "No source"
+msgstr "Tidak ada sumber"
+
+msgid "Choose Ogg audio…"
+msgstr "Pilih audio Ogg…"
+
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+msgid "No audio"
+msgstr "Tidak ada audio"
+
+msgid "Choose output…"
+msgstr "Pilih keluaran…"
+
+msgid "No output"
+msgstr "Tidak ada keluaran"
+
+msgid "Replaced MIDI channels"
+msgstr "Saluran MIDI diganti"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "Saluran yang diperiksa dibisukan dalam mode Live dan diputar dari campuran Ogg. Saluran 10 selalu MIDI."
+
+msgid "Channel 10"
+msgstr "Saluran 10"
+
+msgid "Drums (always MIDI)"
+msgstr "Drum (selalu MIDI)"
+
+msgid "Channel {}"
+msgstr "Saluran {}"
+
+msgid "Pack .mkg"
+msgstr "Kemas .mkg"
+
+msgid "Validate output"
+msgstr "Validasi keluaran"
+
+msgid "Output is valid"
+msgstr "Keluaran valid"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "Pilih sumber MIDI/MKC/CBK"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "Pilih file Ogg Vorbis"
+
+msgid "Choose an output file"
+msgstr "Pilih file keluaran"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "Menulis {} ({} byte, {} baris lirik)"
+
+msgid "Song files"
+msgstr "File lagu"
+
+msgid "Source"
+msgstr "Sumber"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Output"
+msgstr "Keluaran"
+
+msgid "Channels 1–8"
+msgstr "Saluran 1–8"
+
+msgid "Channels 9–16"
+msgstr "Saluran 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "Tidak ada saluran yang dipilih secara default. Centang saluran yang harus diganti audionya."
+
+msgid "Clear all"
+msgstr "Hapus semuanya"
+
+msgid "{} channels selected"
+msgstr "{} saluran dipilih"
+
+msgid "MIDI FX"
+msgstr "MIDI FX"
+
+msgid "SFX"
+msgstr "SFX"
+
+msgid "No sound effect loaded"
+msgstr "Tidak ada efek suara yang dimuat"
+
+msgid "No sound effect loaded in this slot"
+msgstr "Tidak ada efek suara yang dimuat di slot ini"
+
+msgid "No audio output available for sound effects"
+msgstr "Tidak ada output audio yang tersedia untuk efek suara"
+
+msgid "Stop sound effect"
+msgstr "Hentikan efek suara"
+
+msgid "Working…"
+msgstr "Bekerja…"
+
+msgid "Rebuilding audio"
+msgstr "Membangun kembali audio"
+
+msgid "The database check stopped unexpectedly"
+msgstr "Pemeriksaan database berhenti tiba-tiba"
+
+msgid "Scanning plug-ins"
+msgstr "Memindai plug-in"
+
+msgid "Scan cancelled"
+msgstr "Pemindaian dibatalkan"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "Pemindaian plug-in berhenti tiba-tiba"
+
+msgid "Loading plug-in: {}"
+msgstr "Memuat plugin: {}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "Memulai plugin, harap tunggu..."
+
+msgid "Reading plug-in: {}"
+msgstr "Plugin membaca: {}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "Membaca kelas plug-in, harap tunggu..."
+
+msgid "Reading cancelled"
+msgstr "Membaca dibatalkan"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "Waktu membaca plugin habis. Ini mungkin tidak kompatibel atau menunggu dialog lisensi."
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "Plug-in berhenti saat kelasnya sedang dibaca."
+
+msgid "Loading cancelled"
+msgstr "Memuat dibatalkan"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "Waktu pemuatan plugin telah habis. Ini mungkin tidak kompatibel atau menunggu dialog lisensi."
+
+msgid "Please wait, the application is still working."
+msgstr "Mohon tunggu, aplikasi masih berfungsi."
+
+msgid "Cancelling…"
+msgstr "Membatalkan…"
+
+msgid "Auto Balance"
+msgstr "Saldo Otomatis"
+
+msgid "32-bit Floating-Point"
+msgstr "Titik Mengambang 32-bit"
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "Jaga agar setiap instrumen dan drum berada di dekat puncak yang sama sehingga tidak ada yang terpotong."
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "Mixer berjalan dalam float 32-bit. Mematikannya akan mengkuantisasi output menjadi 16-bit."
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} dtk"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "Direkomendasikan: Stereo Ogg Vorbis 44100 Hz, 64 kbps"
+
+msgid "Audio Device"
+msgstr "Perangkat Audio"
+
+msgid "Control Panel"
+msgstr "Panel Kontrol"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "Panel Kontrol hanya tersedia untuk perangkat ASIO; build ini menggunakan mode bersama WASAPI."
+
+msgid "Sample rate (Hz)"
+msgstr "Kecepatan sampel (Hz)"
+
+msgid "Driver"
+msgstr "Sopir"
+
+msgid "Driver = use the device default"
+msgstr "Driver = gunakan bawaan perangkat"
+
+msgid "Buffer length"
+msgstr "Panjang penyangga"
+
+msgid "35 ms - Performance"
+msgstr "35 mdtk - Performa"
+
+msgid "80 ms - Balanced"
+msgstr "80 ms - Seimbang"
+
+msgid "150 ms - Stable"
+msgstr "150 mdtk - Stabil"
+
+msgid "SoundFont error"
+msgstr "kesalahan SoundFont"
+
+msgid "driver default"
+msgstr "bawaan pengemudi"
+
+msgid "default"
+msgstr "bawaan"
+
+msgid "No audio stream is open yet."
+msgstr "Belum ada streaming audio yang terbuka."
+
+msgid "Release audio device in background"
+msgstr "Lepaskan perangkat audio di latar belakang"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "Jika tidak ada lagu yang diputar dan jendela berada di latar belakang, perangkat akan dilepaskan setelah 30 detik."
+
+msgid "saved device was not found, using the default"
+msgstr "perangkat yang disimpan tidak ditemukan, menggunakan default"
+
+msgid "Audio device released while idle in the background."
+msgstr "Perangkat audio dilepaskan saat tidak ada aktivitas di latar belakang."
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "Buffer audio dari {} frame tidak didukung; menggunakan driver bawaan"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "open at"
+msgstr "buka di"
+
+msgid "blocks of"
+msgstr "blok dari"
+
+msgid "the driver default buffer"
+msgstr "buffer default pengemudi"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "Choose a plug-in"
+msgstr "Pilih plugin"
+
+msgid "Search this module"
+msgstr "Cari modul ini"
+
+msgid "No matching plug-ins"
+msgstr "Tidak ada plugin yang cocok"
+
+msgid "This module has no effect plug-ins."
+msgstr "Modul ini tidak memiliki plug-in yang berpengaruh."
+
+msgid "not found"
+msgstr "tidak ditemukan"
+
+msgid "The plug-in was not found."
+msgstr "Plug-in tidak ditemukan."
+
+msgid "Right-click to locate it"
+msgstr "Klik kanan untuk menemukannya"
+
+msgid "Locate plug-in..."
+msgstr "Temukan pengaya..."
+
+msgid "Locate plug-in"
+msgstr "Temukan plugin"
+
+msgid "Remove"
+msgstr "Hapus"
+
+msgid "Finding plug-in: {}"
+msgstr "Menemukan plugin: {}"
+
+msgid "{} plug-ins could not be found"
+msgstr "{} plug-in tidak dapat ditemukan"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "Plugin {} dipindahkan ke jalur baru"
+
+msgid "Plug-in relocated: {}"
+msgstr "Plug-in dipindahkan: {}"
+
+msgid "Plug-in not found: {}"
+msgstr "Plugin tidak ditemukan: {}"
+
+msgid "Checking the located plug-in..."
+msgstr "Memeriksa plug-in yang terletak..."
+
+msgid "Hide Virtual Piano"
+msgstr "Sembunyikan Piano Virtual"
+
+msgid "Show Virtual Piano"
+msgstr "Tampilkan Piano Virtual"
+
+msgid "Dual screen"
+msgstr "Layar ganda"
+
+msgid "Single screen"
+msgstr "Layar tunggal"
+
+msgid "Window"
+msgstr "Jendela"
+
+msgid "Swap screens"
+msgstr "Tukar layar"
+
+msgid "Lyrics display"
+msgstr "Tampilan lirik"
+
+msgid "Chords display"
+msgstr "Tampilan akord"
+
+msgid "Main screen"
+msgstr "Layar utama"
+
+msgid "Secondary screen"
+msgstr "Layar sekunder"
+
+msgid "Both screens"
+msgstr "Kedua layar"
+
+msgid "Playlist on screen 2"
+msgstr "Daftar putar di layar 2"
+
+msgid "Search popup on screen 2"
+msgstr "Pencarian popup di layar 2"
+
+msgid "Karaoke Display"
+msgstr "Tampilan Karaoke"
+
+msgid "No second monitor found."
+msgstr "Tidak ada monitor kedua yang ditemukan."
+
+msgid "Playlist is empty"
+msgstr "Daftar putar kosong"
+
+msgid "No results"
+msgstr "Tidak ada hasil"
+
+msgid "Search on the main window"
+msgstr "Cari di jendela utama"
+
+msgid "Click again to hide"
+msgstr "Klik lagi untuk menyembunyikan"
+
+msgid "TOP BAR [{}]"
+msgstr "BAGIAN ATAS [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "METRONOM [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC/CBC"
+
+msgid "MKG (one file)"
+msgstr "MKG (satu berkas)"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab Alat"
+
+msgid "MKC / CBK Converter"
+msgstr "Konverter MKC / CBK"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "Karaoke ke MKC atau CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "Konversi batch: MKC menggunakan ZIP/Deflate; CBK menerima sumber NCN dan CBK."
+
+msgid "Output format"
+msgstr "Format keluaran"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "File akan dibuat di bawah folder awalan CBK"
+
+msgid "Overwrite existing .cbk files"
+msgstr "Timpa file .cbk yang ada"
+
+msgid "Convert to CBK"
+msgstr "Konversikan ke CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}: Output CBK saat ini hanya mendukung sumber NCN dan CBK"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "Mengonversi {} lagu, {} gagal, {} dilewati"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1 · MIDI + LYR + CUR dalam satu file"
+
+msgid "NCN trio in one file"
+msgstr "Trio NCN dalam satu file"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "Konversi batch: MKC menggunakan ZIP/Deflate; CBK mengemas MIDI, lirik dan kursor ke dalam satu file."
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}: Sumber MP3 tidak bisa menjadi CBK (tanpa MIDI)"
+
+msgid "Pack messages"
+msgstr "Kemas pesan"
+
+msgid "Source: {}"
+msgstr "Sumber: {}"
+
+msgid "Audio: {}"
+msgstr "Audio: {}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID (satu file)"
+
+msgid "Guitar live OGG"
+msgstr "Gitar hidup OGG"
+
+msgid "Guitar MIDI"
+msgstr "MIDI Gitar"
+
+msgid "Audio {}"
+msgstr "Audio {}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "Satu sumber MIDI ditambah 1–3 track gitar Ogg; program 25–32 diganti secara otomatis."
+
+msgid "Choose Ogg…"
+msgstr "Pilih Ogg…"
+
+msgid "No guitar audio"
+msgstr "Tidak ada audio gitar"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "Program gitar GM yang diganti (tetap)"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "Tidak diperlukan pemilihan saluran MIDI; catatan disaring berdasarkan perubahan program."
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "Pilih setidaknya satu file Ogg gitar"
+
+msgid "Add OGG file…"
+msgstr "Tambahkan file OGG…"
+
+msgid "Change OGG file…"
+msgstr "Ubah file OGG…"
+
+msgid "Defaults"
+msgstr "Default"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "Menulis {} ({} byte, {} track audio, {} baris lirik)"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "Oke: {} ({} byte, {} track audio, program gitar 25–32)"
+
+msgid "Pack .gtmid"
+msgstr "Kemas .gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID (OGG gitar live)"
+
+msgid "GTMID"
+msgstr "GTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTMID 3"
+
+msgid "Audio {}: {}"
+msgstr "Audio {}: {}"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab Alat: MKG (Midi Karaoke OGG) dan GTMID (Guitar MIDI) hanya dapat digunakan dengan karya yang Anda buat sendiri atau berhak untuk digunakan.\n\nKami tidak mendukung atau menerima penggunaan file atau rekaman audio program ini untuk tujuan yang tidak semestinya, termasuk menyalin atau mengimpor audio atau rekaman dari program lain tanpa izin, seperti XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) dan SOG (Sonic Karaoke), atau program apa pun yang digunakan untuk mendistribusikan atau memproduksi konten tanpa izin pemilik hak cipta.\n\nSiapapun yang menggunakannya sedemikian rupa, atau memodifikasinya untuk tujuan tersebut, bertanggung jawab penuh atas tindakannya sendiri; pengembang dan kontributor tidak bertanggung jawab."
+
+msgid "Don't show this again"
+msgstr "Jangan tampilkan ini lagi"
+
+msgid "I understand"
+msgstr "saya mengerti"
+
+msgid "Audio decoding"
+msgstr "Penguraian audio"
+
+msgid "Time stretching"
+msgstr "Peregangan waktu"
+
+msgid "SF3 Ogg decoding"
+msgstr "Penguraian kode SF3 Ogg"
+
+msgid "Audio ring buffers"
+msgstr "Buffer dering audio"
+
+msgid "CBK compression"
+msgstr "Kompresi CBK"
+
+msgid "Search text normalization"
+msgstr "Normalisasi teks pencarian"
+
+msgid "Text segmentation"
+msgstr "Segmentasi teks"
+
+msgid "Plug-in state"
+msgstr "Status plug-in"
+
+msgid "VST3 hosting"
+msgstr "hosting VST3"
+
+msgid "VST3 bindings"
+msgstr "Ikatan VST3"
+
+msgid "Dynamic library loading"
+msgstr "Pemuatan perpustakaan dinamis"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "Lirik / font pengganti UI"
+
+msgid "Update check stopped unexpectedly"
+msgstr "Pemeriksaan pembaruan berhenti tiba-tiba"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "Tidak dapat menemukan DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "Tidak dapat menemukan folder program"
+
+msgid "The update package is missing"
+msgstr "Paket pembaruan tidak ada"
+
+msgid "Version {} is available"
+msgstr "Versi {} tersedia"
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "View update"
+msgstr "Lihat pembaruan"
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Program update"
+msgstr "Pembaruan program"
+
+msgid "Current version:"
+msgstr "Versi saat ini:"
+
+msgid "Checking for updates…"
+msgstr "Memeriksa pembaruan…"
+
+msgid "You have the latest version"
+msgstr "Anda memiliki versi terbaru"
+
+msgid "Downloading update…"
+msgstr "Mengunduh pembaruan…"
+
+msgid "Version {} is ready to install"
+msgstr "Versi {} siap dipasang"
+
+msgid "Check GitHub for a newer build"
+msgstr "Periksa GitHub untuk versi yang lebih baru"
+
+msgid "Download and install"
+msgstr "Unduh dan instal"
+
+msgid "Restart and install"
+msgstr "Mulai ulang dan instal"
+
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+msgid "Update download"
+msgstr "Perbarui unduhan"
+
+msgid "Update extraction"
+msgstr "Perbarui ekstraksi"
+
+msgid "Update checksum"
+msgstr "Perbarui checksum"
+
+msgid "Version comparison"
+msgstr "Perbandingan versi"
+
+msgid "Send message"
+msgstr "Kirim pesan"
+
+msgid "Message"
+msgstr "Pesan"
+
+msgid "Options"
+msgstr "Pilihan"
+
+msgid "Type one message per line"
+msgstr "Ketik satu pesan per baris"
+
+msgid "Display mode"
+msgstr "Modus tampilan"
+
+msgid "Normal"
+msgstr "Biasa"
+
+msgid "Blink"
+msgstr "Berkedip"
+
+msgid "Scroll"
+msgstr "Gulir"
+
+msgid "Seconds before end"
+msgstr "Detik sebelum berakhir"
+
+msgid "Message colors"
+msgstr "Warna pesan"
+
+msgid "Normal time"
+msgstr "Waktu biasa"
+
+msgid "Blink time"
+msgstr "Waktu berkedip"
+
+msgid "Blink count"
+msgstr "Hitungan kedipan"
+
+msgid "Scroll time"
+msgstr "Waktu gulir"
+
+msgid "Scroll count"
+msgstr "Hitungan gulir"
+
+msgid "No next song in playlist"
+msgstr "Tidak ada lagu berikutnya di playlist"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "Lagu berikutnya : {} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "Artis tidak dikenal"
+
+msgid "Play"
+msgstr "Putar"
+
+msgid "Stop"
+msgstr "Berhenti"
+
+msgid "Play (Space)"
+msgstr "Putar (Spasi)"
+
+msgid "Pause (Space)"
+msgstr "Jeda (Spasi)"
+
+msgid "Record (F5)"
+msgstr "Rekam (F5)"
+
+msgid "Show next song"
+msgstr "Tampilkan lagu berikutnya"
+
+msgid "Choose an external font"
+msgstr "Pilih font eksternal"
+
+msgid "KMID Info"
+msgstr "Info KMID"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "Periksa metadata lirik KMID dan informasi file MIDI umum."
+
+msgid "Open MIDI / KMID…"
+msgstr "Buka MIDI / KMID…"
+
+msgid "No MIDI file selected"
+msgstr "Tidak ada file MIDI yang dipilih"
+
+msgid "Could not read file: {}"
+msgstr "Tidak dapat membaca file: {}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr "Buka file .mid, .midi, atau .kmid untuk memeriksa metadatanya."
+
+msgid "File size"
+msgstr "Ukuran berkas"
+
+msgid "SMF format"
+msgstr "format SMF"
+
+msgid "PPQN / division"
+msgstr "PPQN / divisi"
+
+msgid "Tracks"
+msgstr "Trek"
+
+msgid "Duration"
+msgstr "Durasi"
+
+msgid "KMID metadata"
+msgstr "Metadata KMID"
+
+msgid "Title"
+msgstr "Judul"
+
+msgid "Creator"
+msgstr "Pencipta"
+
+msgid "Year"
+msgstr "Tahun"
+
+msgid "Vocal channel"
+msgstr "Saluran vokal"
+
+msgid "Time format"
+msgstr "Format waktu"
+
+msgid "KMID version"
+msgstr "versi KMID"
+
+msgid "Lyrics summary"
+msgstr "Ringkasan lirik"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} baris, {} kata"
+
+msgid "First lyric"
+msgstr "Lirik pertama"
+
+msgid "Last lyric"
+msgstr "Lirik terakhir"
+
+msgid "XML INFO fields (raw)"
+msgstr "Bidang XML INFO (mentah)"
+
+msgid "No INFO fields"
+msgstr "Tidak ada kolom INFO"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "Tidak ada payload KMID LyrHdr yang ditemukan dalam file MIDI ini. Metadata MIDI umum ditunjukkan di bawah ini."
+
+msgid "Copy / save metadata"
+msgstr "Salin/simpan metadata"
+
+msgid "Copy JSON"
+msgstr "Salin JSON"
+
+msgid "Save JSON…"
+msgstr "Simpan JSON…"
+
+msgid "Copy XML"
+msgstr "Salin XML"
+
+msgid "Save XML…"
+msgstr "Simpan XML…"
+
+msgid "Copy lyrics"
+msgstr "Salin lirik"
+
+msgid "Save lyrics…"
+msgstr "Simpan lirik…"
+
+msgid "MIDI metadata"
+msgstr "Metadata MIDI"
+
+msgid "Initial tempo"
+msgstr "Tempo awal"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM ({} perubahan)"
+
+msgid "Time signature"
+msgstr "Tanda birama"
+
+msgid "Note-ons"
+msgstr "Catatan"
+
+msgid "Control changes"
+msgstr "Kontrol perubahan"
+
+msgid "Events"
+msgstr "Acara"
+
+msgid "Text events"
+msgstr "Peristiwa teks"
+
+msgid "Chord symbols"
+msgstr "Simbol akord"
+
+msgid "Channels"
+msgstr "Saluran"
+
+msgid "Programs"
+msgstr "Program"
+
+msgid "Max tick"
+msgstr "Centang maksimal"
+
+msgid "Text meta events ({})"
+msgstr "Peristiwa meta teks ({})"
+
+msgid "No text meta events"
+msgstr "Tidak ada peristiwa meta teks"
+
+msgid "Raw KMID XML"
+msgstr "XML KMID mentah"
+
+msgid "Copied JSON to clipboard"
+msgstr "Menyalin JSON ke papan klip"
+
+msgid "Copied XML to clipboard"
+msgstr "Menyalin XML ke papan klip"
+
+msgid "Copied lyrics to clipboard"
+msgstr "Lirik disalin ke clipboard"
+
+msgid "Save JSON"
+msgstr "Simpan JSON"
+
+msgid "Save XML"
+msgstr "Simpan XML"
+
+msgid "Save lyrics"
+msgstr "Simpan lirik"
+
+msgid "Saved {}"
+msgstr "Disimpan {}"
+
+msgid "Could not save {}: {}"
+msgstr "Tidak dapat menyimpan {}: {}"
+
+msgid "Nothing to undo"
+msgstr "Tidak ada yang perlu dibatalkan"
+
+msgid "Undid the last edit"
+msgstr "Membatalkan pengeditan terakhir"
+
+msgid "Nothing to redo"
+msgstr "Tidak ada yang perlu diulang"
+
+msgid "Redid the edit"
+msgstr "Ulangi hasil editnya"
+
+msgid "Recording stopped"
+msgstr "Perekaman dihentikan"
+
+msgid "Open a KMID file first"
+msgstr "Buka file KMID terlebih dahulu"
+
+msgid "Playback started"
+msgstr "Pemutaran dimulai"
+
+msgid "Playback paused"
+msgstr "Pemutaran dijeda"
+
+msgid "Playback resumed"
+msgstr "Pemutaran dilanjutkan"
+
+msgid "Stopped"
+msgstr "Berhenti"
+
+msgid "No lyrics lines"
+msgstr "Tidak ada baris lirik"
+
+msgid "No words to record on the selected line"
+msgstr "Tidak ada kata untuk direkam pada baris yang dipilih"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "Perekaman dimulai dari baris {} — tekan > atau Panah Kanan untuk memberi stempel pada setiap kata"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "Baris yang dicap {} kata {}: {}"
+
+msgid "All words stamped"
+msgstr "Semua kata dicap"
+
+msgid "Opened {}"
+msgstr "Dibuka {}"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "Bukan file KMID (tidak ditemukan muatan LyrHdr)"
+
+msgid "Line deleted"
+msgstr "Jalur dihapus"
+
+msgid "Line added"
+msgstr "Baris ditambahkan"
+
+msgid "Line updated"
+msgstr "Jalur diperbarui"
+
+msgid "Unsaved lyrics changes"
+msgstr "Lirik yang belum disimpan berubah"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "Liriknya memiliki perubahan yang belum disimpan. Jika Anda membuka file lain, file tersebut akan hilang."
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "Liriknya memiliki perubahan yang belum disimpan. Tetap tutup programnya?"
+
+msgid "Lyrics Editor"
+msgstr "Editor Lirik"
+
+msgid "File"
+msgstr "Mengajukan"
+
+msgid "No lyrics lines yet"
+msgstr "Belum ada baris lirik"
+
+msgid "Before selected"
+msgstr "Sebelum dipilih"
+
+msgid "After selected"
+msgstr "Setelah dipilih"
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "Menonaktifkan saluran melodi (saluran 9)"
+
+msgid "Record"
+msgstr "Rekam"
+
+msgid "Song data"
+msgstr "Data lagu"
+
+msgid "Lyric preview"
+msgstr "Pratinjau lirik"
+
+msgid "Melody muted"
+msgstr "Melodi terdiam"
+
+msgid "Melody unmuted"
+msgstr "Melodi berbunyi"
+
+msgid "REC"
+msgstr "REKAM"
+
+msgid "Add lyrics"
+msgstr "Tambahkan lirik"
+
+msgid "Read file"
+msgstr "Baca berkas"
+
+msgid "Import text"
+msgstr "Impor teks"
+
+msgid "Open lyrics text"
+msgstr "Buka teks lirik"
+
+msgid "No lyrics text to import"
+msgstr "Tidak ada teks lirik untuk diimpor"
+
+msgid "Imported {} lines"
+msgstr "Baris {} yang diimpor"
+
+msgid "Album"
+msgstr "Album"
+
+msgid "Author"
+msgstr "Penulis"
+
+msgid "Genre"
+msgstr "Aliran"
+
+msgid "Rhythm"
+msgstr "Irama"
+
+msgid "Company"
+msgstr "Perusahaan"
+
+msgid "Year (AD)"
+msgstr "Tahun (AD)"
+
+msgid "Melody channel"
+msgstr "Saluran melodi"
+
+msgid "Save file"
+msgstr "Simpan berkas"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Encoding"
+msgstr "Pengkodean"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr "Membuat folder baru dengan file .mid, .lyr dan .cur"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "Kemas lagu yang diedit sebagai satu file .mkc"
+
+msgid "Save NCN"
+msgstr "Simpan NCN"
+
+msgid "Save MKC"
+msgstr "Simpan MKC"
+
+msgid "Saved NCN folder {}"
+msgstr "Folder NCN yang disimpan {}"
+
+msgid "Save as KMID…"
+msgstr "Simpan sebagai KMID…"
+
+msgid "Save as NCN…"
+msgstr "Simpan sebagai NCN…"
+
+msgid "Save as MKC…"
+msgstr "Simpan sebagai MKC…"
+
+msgid "Edit chords"
+msgstr "Sunting akord"
+
+msgid "Chord events"
+msgstr "Acara akord"
+
+msgid "No chords"
+msgstr "Tidak ada akord"
+
+msgid "Bar {}"
+msgstr "Bilah {}"
+
+msgid "Clear all chords"
+msgstr "Hapus semua akord"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "Hapus setiap akord di grid? Hanya simbol akord yang dihilangkan; lirik dan teks lainnya tetap."
+
+msgid "Save as MP3…"
+msgstr "Simpan sebagai MP3…"
+
+msgid "Save MP3"
+msgstr "Simpan MP3"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "Buka file KMID atau MP3 terlebih dahulu"
+
+msgid "Mono left"
+msgstr "Mono kiri"
+
+msgid "Mono right"
+msgstr "Mono benar"
+
+msgid "Add audio"
+msgstr "Tambahkan audio"
+
+msgid "Add audio file first"
+msgstr "Tambahkan file audio terlebih dahulu"
+
+msgid "Audio file"
+msgstr "berkas audio"
+
+msgid "Choose OGG file…"
+msgstr "Pilih file OGG…"
+
+msgid "Replaced channels"
+msgstr "Saluran yang diganti"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "Channel 10 (drum) selalu berada di sisi MIDI."
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "Diperlukan stereo Ogg Vorbis 44,1 kHz."
+
+msgid "Use {} format?"
+msgstr "Gunakan format {}?"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "Setelah memilih {}, Anda hanya bisa menyimpan sebagai {}. KMID, NCN dan MKC akan dikunci."
+
+msgid "Continue"
+msgstr "Lanjutkan"
+
+msgid "Save as MKG…"
+msgstr "Simpan sebagai MKG…"
+
+msgid "Save as GTMID…"
+msgstr "Simpan sebagai GTMID…"
+
+msgid "Save MKG"
+msgstr "Simpan MKG"
+
+msgid "Save GTMID"
+msgstr "Simpan GTMID"
+
+msgid "Playback mode"
+msgstr "Modus pemutaran"
+
+msgid "Attached {} audio"
+msgstr "Audio {} terlampir"
+
+msgid "Warnings before saving"
+msgstr "Peringatan sebelum menyimpan"
+
+msgid "Line {} is empty"
+msgstr "Baris {} kosong"
+
+msgid "Line {} has an empty word"
+msgstr "Baris {} memiliki kata kosong"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "Baris {}: waktu berjalan mundur pada kata {}"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "Baris {}: duplikat waktu pada kata {}"
+
+msgid "Line {} starts before the previous line"
+msgstr "Baris {} dimulai sebelum baris sebelumnya"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "Beberapa karakter tidak dapat disimpan sebagai TIS-620; pilih UTF-8 untuk kompatibilitas penuh."
+
+msgid "Language & UI scale"
+msgstr "Skala bahasa & UI"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "Berapa lama setiap pemberitahuan di layar tetap terlihat."
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "Geser lirik ke audio MP3 yang didekodekan."
+
+msgid "Show or hide parts of the player window."
+msgstr "Menampilkan atau menyembunyikan bagian jendela pemutar."
+
+msgid "Display options"
+msgstr "Opsi tampilan"
+
+msgid "Active SoundFont and polyphony."
+msgstr "SoundFont aktif dan polifoni."
+
+msgid "SoundFont effects"
+msgstr "SoundFont efek"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "Reverb dan chorus dikirimkan untuk instrumen dan drum."
+
+msgid "Output device used for the main stream."
+msgstr "Perangkat keluaran yang digunakan untuk aliran utama."
+
+msgid "Sample rate and buffer length."
+msgstr "Kecepatan sampel dan panjang buffer."
+
+msgid "Background playback"
+msgstr "Pemutaran di latar belakang"
+
+msgid "Font size and lyric layout."
+msgstr "Ukuran font dan tata letak lirik."
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "Pisahkan font untuk lirik karaoke."
+
+msgid "Colours"
+msgstr "Warna"
+
+msgid "Lyrics"
+msgstr "Lirik"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "Output MIDI, kunci suara, dan metronom."
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "Jaga agar program atau nada drum yang dipilih tetap."
+
+msgid "Click on every beat."
+msgstr "Klik pada setiap ketukan."
+
+msgid "Playlist behaviour between songs."
+msgstr "Perilaku daftar putar antar lagu."
+
+msgid "Key & MIDI Reset"
+msgstr "Reset nada dasar & MIDI"
+
+msgid "Colour or image behind the lyrics."
+msgstr "Warna atau gambar di balik lirik."
+
+msgid "Folders searched for each song format."
+msgstr "Folder dicari untuk setiap format lagu."
+
+msgid "Adjust lyric smoothness…"
+msgstr "Sesuaikan kehalusan lirik…"
+
+msgid "Adjust lyric smoothness"
+msgstr "Sesuaikan kehalusan lirik"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "Pisahkan kata-kata lirik yang diberi skor menjadi bagian-bagian yang lebih kecil sehingga sorotan bergerak lebih lancar. 100% membagi setiap kata menjadi satu huruf."
+
+msgid "Smoothness"
+msgstr "Kelancaran"
+
+msgid "Adjust lyric smoothness?"
+msgstr "Sesuaikan kehalusan lirik?"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "Kata-kata yang diberi skor akan dibagi dan waktu mulainya akan didistribusikan ulang. Ini dapat dibatalkan dengan Ctrl+Z."
+
+msgid "Score the lyrics first"
+msgstr "Skor liriknya terlebih dahulu"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "Lirik harus diberi skor (kata-kata dengan batas waktu) sebelum menyesuaikan kehalusan."
+
+msgid "Lyrics are already smooth"
+msgstr "Lirik sudah lancar"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "Kelancaran lirik disesuaikan ({} → {} kata)"
+
+msgid "Meter colours…"
+msgstr "Warna meteran…"
+
+msgid "Meter colours"
+msgstr "Warna meteran"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "Pilih warna LED untuk meter Mixer dan Pengontrol MIDI."
+
+msgid "Live preview"
+msgstr "Pratinjau langsung"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "Demo animasi menggunakan segmen yang sama dengan meter Mixer dan MIDI Controller; segmen puncak atas tetap berwarna merah."
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "Perubahan segera berlaku pada meteran Mixer dan Pengontrol MIDI."
+
+msgid "Lime"
+msgstr "jeruk nipis"
+
+msgid "Blue"
+msgstr "Biru"
+
+msgid "Cyan"
+msgstr "Sian"
+
+msgid "Green"
+msgstr "Hijau"
+
+msgid "Amber"
+msgstr "kuning"
+
+msgid "Orange"
+msgstr "Oranye"
+
+msgid "Pink"
+msgstr "Merah Jambu"
+
+msgid "Purple"
+msgstr "Ungu"
+
+msgid "Red"
+msgstr "Merah"
+
+msgid "White"
+msgstr "Putih"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Vendor"
+msgstr "Penjual"
+
+msgid "Choose icon"
+msgstr "Pilih ikon"
+
+msgid "Add icon..."
+msgstr "Tambahkan ikon..."
+
+msgid "Add an icon image from your computer"
+msgstr "Tambahkan gambar ikon dari komputer Anda"
+
+msgid "Could not add the icon"
+msgstr "Tidak dapat menambahkan ikon"
+
+msgid "No icons"
+msgstr "Tidak ada ikon"
+
+msgid "Drum kit"
+msgstr "perlengkapan drum"
+
+msgid "SEARCH : ALL"
+msgstr "CARI: SEMUA"
+
+msgid "SEARCH : FILE"
+msgstr "CARI: FILE"
+
+msgid "SEARCH : TITLE"
+msgstr "CARI: JUDUL"
+
+msgid "SEARCH : ARTIST"
+msgstr "CARI : ARTIS"
+
+msgid "Installed"
+msgstr "Dipasang"
+
+msgid "Installed fonts"
+msgstr "Font yang diinstal"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "Pilih font yang diinstal di komputer ini untuk liriknya."
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "Pilih font yang diinstal di komputer ini untuk Kirim pesan."
+
+msgid "Search fonts"
+msgstr "Cari font"
+
+msgid "No fonts found"
+msgstr "Tidak ada font yang ditemukan"
+
+msgid "Select a font"
+msgstr "Pilih font"
+
+msgid "Use font"
+msgstr "Gunakan font"
+
+msgid "No installed font"
+msgstr "Tidak ada font yang diinstal"
+
+msgid "Choose an installed font"
+msgstr "Pilih font yang diinstal"
+
+msgid "UI font"
+msgstr "font UI"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "Pilih font yang diinstal di komputer ini untuk antarmuka."
+
+msgid "Remote control…"
+msgstr "Kendali jarak jauh…"
+
+msgid "Remote control"
+msgstr "Kendali jarak jauh"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "Kontrol pemutar dari ponsel atau komputer pada Wi-Fi/LAN yang sama dengan memindai kode QR atau membuka alamatnya."
+
+msgid "Enable remote control"
+msgstr "Aktifkan kendali jarak jauh"
+
+msgid "Port"
+msgstr "Pelabuhan"
+
+msgid "Remote control error"
+msgstr "Kesalahan kendali jarak jauh"
+
+msgid "Copied"
+msgstr "Disalin"
+
+msgid "Copy URL"
+msgstr "Salin URL"
+
+msgid "Connected devices: {}"
+msgstr "Perangkat yang terhubung: {}"
+
+msgid "Regenerate token"
+msgstr "Regenerasi token"
+
+msgid "Old links stop working after changing the token"
+msgstr "Tautan lama berhenti berfungsi setelah mengubah token"
+
+msgid "Controller settings"
+msgstr "Pengaturan pengontrol"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "Atur PIN pengontrol dan kelola perangkat yang masuk"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "Hanya perangkat yang masuk sebagai pengontrol yang dapat menggunakan Alat dan Mixer. Perangkat lain hanya dapat menggunakan Pemutaran dan Pencarian/Daftar Putar."
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "PIN telah disetel. Perangkat jarak jauh harus masuk untuk menggunakan Alat dan Mixer."
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "Belum ada PIN pengontrol yang disetel. Semua perangkat jarak jauh hanya dapat menggunakan Pemutaran dan Pencarian/Daftar Putar."
+
+msgid "New controller PIN (6 digits)"
+msgstr "PIN pengontrol baru (6 digit)"
+
+msgid "Confirm new PIN"
+msgstr "Konfirmasikan PIN baru"
+
+msgid "Save PIN"
+msgstr "Simpan PIN"
+
+msgid "Clear PIN"
+msgstr "Hapus PIN"
+
+msgid "Confirm clear PIN"
+msgstr "Konfirmasikan PIN yang jelas"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "PIN harus tepat 6 digit."
+
+msgid "PIN confirmation does not match."
+msgstr "Konfirmasi PIN tidak cocok."
+
+msgid "PIN saved."
+msgstr "PIN disimpan."
+
+msgid "PIN cleared."
+msgstr "PIN dihapus."
+
+msgid "Logged-in controller devices"
+msgstr "Perangkat pengontrol yang masuk"
+
+msgid "No controller devices are logged in."
+msgstr "Tidak ada perangkat pengontrol yang masuk."
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Last active"
+msgstr "Terakhir aktif"
+
+msgid "Revoke"
+msgstr "Cabut"
+
+msgid "Log out all"
+msgstr "Keluar semua"
+
+msgid "Stock"
+msgstr "Stok"
+
+msgid "Stock FX Editor"
+msgstr "Editor FX Saham"
+
+msgid "Unknown stock plug-in"
+msgstr "Plugin stok tidak dikenal"
+
+msgid "Gain reduction"
+msgstr "Dapatkan pengurangan"
+
+msgid "Preset name"
+msgstr "Nama yang telah ditetapkan"
+
+msgid "Preset saved."
+msgstr "Prasetel disimpan."
+
+msgid "Enter a preset name."
+msgstr "Masukkan nama prasetel."
+
+msgid "Could not save preset."
+msgstr "Tidak dapat menyimpan preset."
+
+msgid "Frequency response"
+msgstr "Respon frekuensi"
+
+msgid "Slot"
+msgstr "celah"
+
+msgid "Drag points to adjust"
+msgstr "Tarik titik untuk menyesuaikan"
+
+msgid "Compare A/B"
+msgstr "Bandingkan A/B"
+
+msgid "Transfer curve"
+msgstr "Kurva perpindahan"
+
+msgid "Decay"
+msgstr "Pembusukan"
+
+msgid "Echoes"
+msgstr "Gema"
+
+msgid "LFO waveform"
+msgstr "Bentuk gelombang LFO"
+
+msgid "Waveshaper"
+msgstr "Pembentuk gelombang"
+
+msgid "Stereo image"
+msgstr "Gambar stereo"
+
+msgid "Signal chain"
+msgstr "Rantai sinyal"
+
+msgid "Could not build QR code"
+msgstr "Tidak dapat membuat kode QR"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "Jika Windows meminta, izinkan DontreeCrab melalui firewall untuk jaringan pribadi."
+
+msgid "Remote control is off."
+msgstr "Kendali jarak jauh tidak aktif."
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "Aktifkan di atas untuk menampilkan alamat dan kode QR."
+
+msgid "1/16"
+msgstr "1/16"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4 bertitik"
+
+msgid "1/8"
+msgstr "1/8"
+
+msgid "1/8 Dotted"
+msgstr "1/8 Bertitik"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "8-bit Retro"
+msgstr "Retro 8-bit"
+
+msgid "Air Exciter"
+msgstr "Penggetar Udara"
+
+msgid "Amount"
+msgstr "Jumlah"
+
+msgid "Band-pass"
+msgstr "Tiket masuk band"
+
+msgid "Bits"
+msgstr "sedikit"
+
+msgid "Bright"
+msgstr "Cerah"
+
+msgid "Bright Pop"
+msgstr "Pop Cerah"
+
+msgid "Ceiling"
+msgstr "Langit-langit"
+
+msgid "Chopper"
+msgstr "helikopter"
+
+msgid "Classic Flanger"
+msgstr "Flanger Klasik"
+
+msgid "Clean"
+msgstr "Bersih"
+
+msgid "Crunchy"
+msgstr "Renyah"
+
+msgid "Cutoff"
+msgstr "Pemutusan"
+
+msgid "Damping"
+msgstr "Redaman"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Deep Pulse"
+msgstr "Denyut Nadi Dalam"
+
+msgid "Deep Sweep"
+msgstr "Sapu Dalam"
+
+msgid "Depth"
+msgstr "Kedalaman"
+
+msgid "Downsample"
+msgstr "Turunkan sampel"
+
+msgid "Drive"
+msgstr "Berkendara"
+
+msgid "Drum Bus"
+msgstr "Bus Drum"
+
+msgid "Dub"
+msgstr "sulih suara"
+
+msgid "Dynamics"
+msgstr "Dinamika"
+
+msgid "EQ"
+msgstr "persamaan"
+
+msgid "Exciter"
+msgstr "penggembira"
+
+msgid "Fast Pan"
+msgstr "Pan Cepat"
+
+msgid "Female Vocal"
+msgstr "Vokal Wanita"
+
+msgid "Foldback"
+msgstr "Lipat kembali"
+
+msgid "Foldback Lead"
+msgstr "Timbal Lipat"
+
+msgid "Frequency"
+msgstr "Frekuensi"
+
+msgid "Full Mono"
+msgstr "Mono Penuh"
+
+msgid "Gentle"
+msgstr "Lembut"
+
+msgid "Gentle 80 Hz"
+msgstr "Lembut 80 Hz"
+
+msgid "Gentle Glue"
+msgstr "Lem Lembut"
+
+msgid "Gentle Tremolo"
+msgstr "Tremolo yang lembut"
+
+msgid "HPF"
+msgstr "HPF"
+
+msgid "Hall"
+msgstr "aula"
+
+msgid "Hard Clip"
+msgstr "Klip Keras"
+
+msgid "Hard Crunch"
+msgstr "Krisis Keras"
+
+msgid "Harsh Cymbals"
+msgstr "Simbal yang Keras"
+
+msgid "High Freq"
+msgstr "Frekuensi Tinggi"
+
+msgid "High Gain"
+msgstr "Keuntungan Tinggi"
+
+msgid "High-pass"
+msgstr "Lulus tinggi"
+
+msgid "High-pass Clean"
+msgstr "Pembersihan tingkat tinggi"
+
+msgid "Hold"
+msgstr "Tahan"
+
+msgid "IN"
+msgstr "DI"
+
+msgid "Input Gain"
+msgstr "Penguatan Masukan"
+
+msgid "Invert"
+msgstr "Membalikkan"
+
+msgid "Invert Phase"
+msgstr "Fase Pembalikan"
+
+msgid "Jet"
+msgstr "Jet"
+
+msgid "L"
+msgstr "L"
+
+msgid "Lead Vocal"
+msgstr "Vokal Utama"
+
+msgid "Left Focus"
+msgstr "Fokus Kiri"
+
+msgid "Left Only"
+msgstr "Hanya Tersisa"
+
+msgid "Lo-fi"
+msgstr "Lo-fi"
+
+msgid "Loud"
+msgstr "Keras"
+
+msgid "Loud Master"
+msgstr "Tuan yang Keras"
+
+msgid "Low Freq"
+msgstr "Frekuensi Rendah"
+
+msgid "Low Gain"
+msgstr "Keuntungan Rendah"
+
+msgid "Low-pass"
+msgstr "Lulus rendah"
+
+msgid "Low-pass Warmth"
+msgstr "Kehangatan tingkat rendah"
+
+msgid "Makeup"
+msgstr "Riasan"
+
+msgid "Male Vocal"
+msgstr "Vokal Pria"
+
+msgid "Master Safe"
+msgstr "Tuan Aman"
+
+msgid "Mid Freq"
+msgstr "Frekuensi Tengah"
+
+msgid "Mid Gain"
+msgstr "Keuntungan Pertengahan"
+
+msgid "Mid Only"
+msgstr "Hanya Pertengahan"
+
+msgid "Mid Q"
+msgstr "Pertengahan Q"
+
+msgid "Mid only"
+msgstr "Hanya pertengahan"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Modulation"
+msgstr "Modulasi"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "Mono Bass"
+msgstr "Bass Mono"
+
+msgid "Mono Bass 120 Hz"
+msgstr "Mono Bass 120Hz"
+
+msgid "Mono Sum"
+msgstr "Jumlah Mono"
+
+msgid "Narrow"
+msgstr "Sempit"
+
+msgid "Negative"
+msgstr "Negatif"
+
+msgid "Noise Reducer"
+msgstr "Peredam Kebisingan"
+
+msgid "OUT"
+msgstr "KELUAR"
+
+msgid "On"
+msgstr "Aktif"
+
+msgid "Overdrive"
+msgstr "Berkendara berlebihan"
+
+msgid "Oversampling"
+msgstr "Pengambilan sampel berlebihan"
+
+msgid "Parallel"
+msgstr "Paralel"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Ping-Pong"
+msgstr "Ping-Pong"
+
+msgid "Ping-Pong 1/8"
+msgstr "Ping-Pong 1/8"
+
+msgid "Pivot"
+msgstr "Berputar"
+
+msgid "Plate"
+msgstr "Piring"
+
+msgid "Podcast"
+msgstr "Podcast"
+
+msgid "Presence"
+msgstr "Kehadiran"
+
+msgid "Presence Freq"
+msgstr "Frekuensi Kehadiran"
+
+msgid "Presence Gain"
+msgstr "Keuntungan Kehadiran"
+
+msgid "Punchy"
+msgstr "kuat"
+
+msgid "Punchy Drums"
+msgstr "Drum yang Punch"
+
+msgid "R"
+msgstr "R"
+
+msgid "Range"
+msgstr "Jangkauan"
+
+msgid "Rate"
+msgstr "Nilai"
+
+msgid "Resonance"
+msgstr "Resonansi"
+
+msgid "Resonant Sweep"
+msgstr "Sapu Resonansi"
+
+msgid "Room"
+msgstr "Kamar"
+
+msgid "Safe Master"
+msgstr "Tuan yang Aman"
+
+msgid "Shape"
+msgstr "Bentuk"
+
+msgid "Side Gain"
+msgstr "Keuntungan Sampingan"
+
+msgid "Side Only"
+msgstr "Hanya Sisi"
+
+msgid "Side only"
+msgstr "Hanya sisi"
+
+msgid "Sidechain"
+msgstr "Rantai samping"
+
+msgid "Sidechain Duck"
+msgstr "Bebek Rantai Samping"
+
+msgid "Sidechain Mix"
+msgstr "Campuran Rantai Samping"
+
+msgid "Sine"
+msgstr "sinus"
+
+msgid "Slapback"
+msgstr "tamparan balik"
+
+msgid "Slow Pan"
+msgstr "Pan Lambat"
+
+msgid "Smile"
+msgstr "Tersenyumlah"
+
+msgid "Soft Attack"
+msgstr "Serangan Lembut"
+
+msgid "Soft Ballad"
+msgstr "Balada Lembut"
+
+msgid "Soft Clip"
+msgstr "Klip Lembut"
+
+msgid "Soft Noise Floor"
+msgstr "Lantai Kebisingan Lembut"
+
+msgid "Special"
+msgstr "Istimewa"
+
+msgid "Speed"
+msgstr "Kecepatan"
+
+msgid "Square"
+msgstr "Persegi"
+
+msgid "Stereo 1/4"
+msgstr "Stereo 1/4"
+
+msgid "Stereo Phase"
+msgstr "Fase Stereo"
+
+msgid "Stereo Wobble"
+msgstr "Goyangan Stereo"
+
+msgid "Sub Boost"
+msgstr "Sub Peningkatan"
+
+msgid "Subtle"
+msgstr "Halus"
+
+msgid "Subtle Drive"
+msgstr "Drive Halus"
+
+msgid "Subtle Grit"
+msgstr "Pasir Halus"
+
+msgid "Sustain"
+msgstr "Mempertahankan"
+
+msgid "Sustain Boost"
+msgstr "Peningkatan Berkelanjutan"
+
+msgid "Swap L/R"
+msgstr "Tukar Kiri/Kanan"
+
+msgid "Sync"
+msgstr "Sinkronisasi"
+
+msgid "Tape"
+msgstr "Pita"
+
+msgid "Tape Glue"
+msgstr "Lem Pita"
+
+msgid "Telephone"
+msgstr "Telepon"
+
+msgid "Telephone Band"
+msgstr "Pita Telepon"
+
+msgid "Tight"
+msgstr "Ketat"
+
+msgid "Tight Drums"
+msgstr "Drum Ketat"
+
+msgid "Tight Kick"
+msgstr "Tendangan Ketat"
+
+msgid "Tight Low End"
+msgstr "Kelas Rendah Ketat"
+
+msgid "Tight Pluck"
+msgstr "Pemetikan Ketat"
+
+msgid "Tilt"
+msgstr "Miringkan"
+
+msgid "Time L"
+msgstr "Waktu L"
+
+msgid "Time R"
+msgstr "Waktu R"
+
+msgid "Tone"
+msgstr "Nada"
+
+msgid "Triangle"
+msgstr "Segitiga"
+
+msgid "Triangle Sweep"
+msgstr "Sapu Segitiga"
+
+msgid "Tube"
+msgstr "Tabung"
+
+msgid "Tube Drive"
+msgstr "Penggerak Tabung"
+
+msgid "Unity"
+msgstr "Persatuan"
+
+msgid "Utility"
+msgstr "Utilitas"
+
+msgid "Vintage Phaser"
+msgstr "Phaser Antik"
+
+msgid "Vocal Chorus"
+msgstr "Paduan Suara"
+
+msgid "Vocal Clarity"
+msgstr "Kejelasan Vokal"
+
+msgid "Vocal Gate"
+msgstr "Gerbang Vokal"
+
+msgid "Vocal Presence"
+msgstr "Kehadiran Vokal"
+
+msgid "Vocal Punch"
+msgstr "Pukulan Vokal"
+
+msgid "Vocal Sibilance"
+msgstr "Persaudaraan Vokal"
+
+msgid "Vocal Space"
+msgstr "Ruang Vokal"
+
+msgid "Warm"
+msgstr "Hangat"
+
+msgid "Warm Bass"
+msgstr "Bass Hangat"
+
+msgid "Warm Low End"
+msgstr "Kelas Rendah yang Hangat"
+
+msgid "Warm Vocal"
+msgstr "Vokal Hangat"
+
+msgid "Wide"
+msgstr "Lebar"
+
+msgid "Wide + Tight Bass"
+msgstr "Bass Lebar + Ketat"
+
+msgid "Width"
+msgstr "Lebar"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "Pembatas puncak transparan dengan penggerak input dan pengukuran penguatan-pengurangan."
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "Reverb algoritmik stereo dengan mode Hall, Room, dan Plate."
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "Penundaan stereo dan ping-pong dengan nada umpan balik dan sinkronisasi tempo lagu."
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "Paduan suara stereo dan ansambel untuk vokal, gitar, dan pad."
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "Mode saturasi hangat, pita, tabung, dan eksitasi."
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "Lebar stereo tengah/samping, kontrol dan keseimbangan bass mono."
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "Kompresor umpan maju dengan penguatan riasan dan kontrol campuran."
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "Gerbang kebisingan dengan kontrol penahan, serangan, dan jangkauan."
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "Ekspander ke bawah untuk memperketat jalur yang sepi."
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "Peredam sibilance selektif frekuensi untuk vokal."
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "Membentuk serangan dan penopang drum dan petikan."
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "EQ parametrik tiga pita dengan rak rendah, puncak tengah, dan rak tinggi."
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "Filter low-pass, high-pass, dan band-pass resonansi."
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "Kontrol nada miring di sekitar frekuensi pivot."
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "Flange penundaan termodulasi dengan LFO stereo dan umpan balik."
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "Phaser all-pass multi-tahap dengan umpan balik."
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "Tremolo amplitudo dengan bentuk sinus, segitiga dan persegi."
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "Panning stereo otomatis dengan LFO sinus dan segitiga."
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "Overdrive, klip keras, dan distorsi lipat dengan kontrol nada."
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "Pengurangan kedalaman bit dan kecepatan sampel untuk tekstur lo-fi."
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "Menambahkan harmonik low-end dengan pita rendah jenuh."
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "Penguatan, pembalikan fase, pertukaran saluran, dan perutean mono/stereo."
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "Meruntuhkan frekuensi rendah menjadi mono di bawah batas tertentu."
+
+msgid "Mid/side gain and solo controls."
+msgstr "Penguatan tengah/samping dan kontrol solo."
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "Rantai vokal: filter high-pass, kehadiran EQ dan kompresor."
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "Pemaksimal kenyaringan dengan kliping lembut dan langit-langit dinding bata."
+
+msgid "Channel"
+msgstr "Saluran"
+
+msgid "Color"
+msgstr "Warna"
+
+msgid "Ensemble"
+msgstr "ansambel"
+
+msgid "Preset"
+msgstr "Prasetel"
+
+msgid "Mid"
+msgstr "Pertengahan"
+
+msgid "0.1 ms"
+msgstr "0,1 ms"
+
+msgid "0.1 s"
+msgstr "0,1 detik"
+
+msgid "0.3 ms"
+msgstr "0,3 ms"
+
+msgid "0.3 s"
+msgstr "0,3 detik"
+
+msgid "0.6 s"
+msgstr "0,6 detik"
+
+msgid "1 ms"
+msgstr "1 ms"
+
+msgid "1.2 s"
+msgstr "1,2 detik"
+
+msgid "10 ms"
+msgstr "10 ms"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2,4 detik"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3 ms"
+
+msgid "30 ms"
+msgstr "30 ms"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "Bass Opto"
+
+msgid "Bass Punch"
+msgstr "Pukulan Bass"
+
+msgid "Bias"
+msgstr "Bias"
+
+msgid "Bright Spring"
+msgstr "Musim Semi yang Cerah"
+
+msgid "Bus Glue"
+msgstr "Lem Bus"
+
+msgid "Classic Spring"
+msgstr "Musim Semi Klasik"
+
+msgid "Clean Valve"
+msgstr "Katup Bersih"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "Tangki reverb pegas dispersif dengan diam, peluruhan, dan nada."
+
+msgid "Driven Tube"
+msgstr "Tabung Berpenggerak"
+
+msgid "Drum Smash"
+msgstr "Pukulan Drum"
+
+msgid "Dub Spring"
+msgstr "Dub Musim Semi"
+
+msgid "Dwell"
+msgstr "Tinggal"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "Kompresor FET cepat dengan rasio yang dapat dipilih dan campuran paralel."
+
+msgid "Head Bump"
+msgstr "Benjolan di Kepala"
+
+msgid "Heavy Squash"
+msgstr "Labu Berat"
+
+msgid "Hiss"
+msgstr "mendesis"
+
+msgid "Hot Tape"
+msgstr "Pita Panas"
+
+msgid "Input"
+msgstr "Masukan"
+
+msgid "Lo-fi Wobble"
+msgstr "Goyangan Lo-fi"
+
+msgid "Long Tank"
+msgstr "Tangki Panjang"
+
+msgid "Master Punch"
+msgstr "Tuan Pukulan"
+
+msgid "Mix Bus"
+msgstr "Campuran Bus"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "Kompresor optik dengan pelepasan yang bergantung pada program dan high-pass sidechain."
+
+msgid "Parallel Bus"
+msgstr "Bus Paralel"
+
+msgid "Parallel Crush"
+msgstr "Penghancuran Paralel"
+
+msgid "Peak Reduction"
+msgstr "Pengurangan Puncak"
+
+msgid "Sidechain HPF"
+msgstr "HPF rantai samping"
+
+msgid "Smooth Bass"
+msgstr "Bass Halus"
+
+msgid "Studio Tape"
+msgstr "Pita Studio"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "Preamp tabung dengan kontrol bias, kehangatan dan kehadiran."
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "Kompresor bus VCA dengan serangan, pelepasan, dan pelepasan otomatis yang dapat dipilih."
+
+msgid "Vintage"
+msgstr "antik"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "Saturasi rekaman vintage dengan bias, head bump, wow, dan flutter."
+
+msgid "Vocal Control"
+msgstr "Kontrol Vokal"
+
+msgid "Vocal Leveler"
+msgstr "Perata Vokal"
+
+msgid "Warm Cassette"
+msgstr "Kaset Hangat"
+
+msgid "Warm Console"
+msgstr "Konsol Hangat"
+
+msgid "Warmth"
+msgstr "Kehangatan"
+
+msgid "Wow & Flutter"
+msgstr "Wow & Bergetar"
+
+msgid "Compress"
+msgstr "Kompres"
+
+msgid "Emphasis"
+msgstr "Penekanan"
+
+msgid "Flat"
+msgstr "Datar"
+
+msgid "Limit"
+msgstr "Batasi"
+
+msgid "Power"
+msgstr "Kekuatan"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "Meteran"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "Pembatas puncak FET cepat dengan rasio yang dapat dipilih dan sakelar meter GR/+8/+4/OFF."
+
+msgid "Auto Fade"
+msgstr "Memudar Otomatis"
+
+msgid "Headroom"
+msgstr "Ruang kepala"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "Pita antik bergema dengan penundaan multi-head, gema pegas, wow, flutter, dan pembentukan nada."
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "Kabinet speaker putar dengan kecepatan lambat, cepat dan rem, rotor klakson dan drum."
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "Reverb pelat baja antik dengan redaman, pra-penundaan, kontrol nada, dan lebar stereo."
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "Kompresor tabung vari-mu dengan konstanta waktu yang dapat dipilih, tautan stereo, dan penggerak tabung."
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "EQ program tabung pasif dengan boost dan cut rendah/tinggi, pemilihan bandwidth dan attenuator."
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "Paduan suara stereo gaya Dimensi D dan perluasan spasial dengan empat mode."
+
+msgid "Echo Volume"
+msgstr "Volume Gema"
+
+msgid "Reverb Volume"
+msgstr "Volume Gema"
+
+msgid "Repeat Rate"
+msgstr "Tingkat Pengulangan"
+
+msgid "Intensity"
+msgstr "Intensitas"
+
+msgid "Bass"
+msgstr "Bas"
+
+msgid "Treble"
+msgstr "tiga kali lipat"
+
+msgid "Tape Age"
+msgstr "Usia Pita"
+
+msgid "Head 1"
+msgstr "Kepala 1"
+
+msgid "Head 2"
+msgstr "Kepala 2"
+
+msgid "Head 3"
+msgstr "Kepala 3"
+
+msgid "Reverb Only"
+msgstr "Hanya Gaung"
+
+msgid "Classic Echo"
+msgstr "Gema Klasik"
+
+msgid "Dub Tape"
+msgstr "Pita Suara"
+
+msgid "Cosmic Space"
+msgstr "Ruang Kosmik"
+
+msgid "Ramp"
+msgstr "Jalan"
+
+msgid "Horn / Drum"
+msgstr "Klakson / Gendang"
+
+msgid "Mic Distance"
+msgstr "Jarak Mikrofon"
+
+msgid "Slow"
+msgstr "Lambat"
+
+msgid "Fast"
+msgstr "Cepat"
+
+msgid "Brake"
+msgstr "Rem"
+
+msgid "Slow Gospel"
+msgstr "Injil Lambat"
+
+msgid "Fast Rock"
+msgstr "Batu Cepat"
+
+msgid "Brake Ballad"
+msgstr "Balada Rem"
+
+msgid "Overdriven Cab"
+msgstr "Kabin Berkendara berlebihan"
+
+msgid "Pre-Delay"
+msgstr "Pra-Penundaan"
+
+msgid "Classic Plate"
+msgstr "Piring Klasik"
+
+msgid "Vocal Plate"
+msgstr "Pelat Vokal"
+
+msgid "Drum Plate"
+msgstr "Piring Drum"
+
+msgid "Dark Steel"
+msgstr "Baja Gelap"
+
+msgid "Time Constant"
+msgstr "Konstanta Waktu"
+
+msgid "Stereo Link"
+msgstr "Tautan Stereo"
+
+msgid "Balance"
+msgstr "Keseimbangan"
+
+msgid "TC 1"
+msgstr "PERTANYAAN 1"
+
+msgid "TC 2"
+msgstr "tidak 2"
+
+msgid "TC 3"
+msgstr "TS 3"
+
+msgid "TC 4"
+msgstr "PERTANYAAN 4"
+
+msgid "TC 5"
+msgstr "PERTANYAAN 5"
+
+msgid "TC 6"
+msgstr "PERTANYAAN 6"
+
+msgid "Independent"
+msgstr "Mandiri"
+
+msgid "Linked"
+msgstr "Tertaut"
+
+msgid "Glow Glue"
+msgstr "Lem Cahaya"
+
+msgid "Vocal Level"
+msgstr "Tingkat Vokal"
+
+msgid "Drum Room"
+msgstr "Ruang Gendang"
+
+msgid "Dual Mono"
+msgstr "Mono Ganda"
+
+msgid "Low Boost"
+msgstr "Peningkatan Rendah"
+
+msgid "Low Atten"
+msgstr "Perhatian Rendah"
+
+msgid "Low Frequency"
+msgstr "Frekuensi Rendah"
+
+msgid "High Boost"
+msgstr "Peningkatan Tinggi"
+
+msgid "High Atten"
+msgstr "Perhatian Tinggi"
+
+msgid "High Frequency"
+msgstr "Frekuensi Tinggi"
+
+msgid "Bandwidth"
+msgstr "Bandwidth"
+
+msgid "Atten Select"
+msgstr "Perhatian Pilih"
+
+msgid "20 Hz"
+msgstr "20Hz"
+
+msgid "30 Hz"
+msgstr "30Hz"
+
+msgid "60 Hz"
+msgstr "60Hz"
+
+msgid "100 Hz"
+msgstr "100Hz"
+
+msgid "3 kHz"
+msgstr "3kHz"
+
+msgid "4 kHz"
+msgstr "4kHz"
+
+msgid "5 kHz"
+msgstr "5 kHz"
+
+msgid "8 kHz"
+msgstr "8 kHz"
+
+msgid "10 kHz"
+msgstr "10 kHz"
+
+msgid "12 kHz"
+msgstr "12 kHz"
+
+msgid "16 kHz"
+msgstr "16 kHz"
+
+msgid "5 dB"
+msgstr "5dB"
+
+msgid "10 dB"
+msgstr "10dB"
+
+msgid "20 dB"
+msgstr "20dB"
+
+msgid "Vocal Air"
+msgstr "Udara Vokal"
+
+msgid "Bass Warmth"
+msgstr "Kehangatan Bass"
+
+msgid "Kick Punch"
+msgstr "Tendangan Pukulan"
+
+msgid "Flat Tube"
+msgstr "Tabung Datar"
+
+msgid "Boost"
+msgstr "Tingkatkan"
+
+msgid "Atten"
+msgstr "Perhatian"
+
+msgid "Atten Sel"
+msgstr "Perhatian Sel"
+
+msgid "Dimension Mode"
+msgstr "Modus Dimensi"
+
+msgid "Bypass"
+msgstr "Lewati"
+
+msgid "Mode 1 Subtle"
+msgstr "Mode 1 Halus"
+
+msgid "Mode 2 Wide"
+msgstr "Mode 2 Lebar"
+
+msgid "Mode 3 Chorus"
+msgstr "Mode 3 Paduan Suara"
+
+msgid "Mode 4 Lush"
+msgstr "Mode 4 Subur"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "Menguasai EQ dengan band rendah, menengah dan tinggi, Q menengah dan trim output."
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "Reverb digital tahun 1980-an dengan delapan program, peluruhan, pra-penundaan, dan pembentukan nada."
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "Pengalih nada dan harmonisasi antik dengan penundaan, umpan balik, dan anti-umpan balik."
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "Penundaan digital dinamis dengan modulasi, mode stereo, dan kontrol nada."
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "Preamp konsol dengan filter high-pass, EQ tiga band, dan fader keluaran."
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "Kompresor VCA dengan ambang batas, kompresi, penguatan keluaran, dan pengukur yang dapat dipilih."
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "Flanger dan pengganda BBD dengan sapuan manual, kecepatan, pencampuran dan regenerasi."
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "Gerbang dan pengelak dengan filter kunci, serangan, penahan, peluruhan, dan kontrol jangkauan."
+
+msgid "Low Boost / Cut"
+msgstr "Peningkatan / Pemotongan Rendah"
+
+msgid "Mid Boost / Cut"
+msgstr "Peningkatan / Pemotongan Sedang"
+
+msgid "Mid Frequency"
+msgstr "Frekuensi Menengah"
+
+msgid "High Boost / Cut"
+msgstr "Peningkatan / Pemotongan Tinggi"
+
+msgid "40 Hz"
+msgstr "40Hz"
+
+msgid "70 Hz"
+msgstr "70Hz"
+
+msgid "150 Hz"
+msgstr "150Hz"
+
+msgid "250 Hz"
+msgstr "250Hz"
+
+msgid "500 Hz"
+msgstr "500Hz"
+
+msgid "1 kHz"
+msgstr "1kHz"
+
+msgid "2 kHz"
+msgstr "2kHz"
+
+msgid "Master Flat"
+msgstr "Tuan Flat"
+
+msgid "Low Warmth"
+msgstr "Kehangatan Rendah"
+
+msgid "Master Polish"
+msgstr "Tuan Polandia"
+
+msgid "Low Hz"
+msgstr "Hz rendah"
+
+msgid "Mid Hz"
+msgstr "Pertengahan Hz"
+
+msgid "High Hz"
+msgstr "Hz tinggi"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "Cross Over"
+msgstr "Menyeberang"
+
+msgid "Treble Decay"
+msgstr "Peluruhan Trebel"
+
+msgid "Reverb Diffusion"
+msgstr "Difusi Gema"
+
+msgid "Mode Enhancement"
+msgstr "Peningkatan Mode"
+
+msgid "Decay Optimization"
+msgstr "Optimasi Peluruhan"
+
+msgid "Small Hall"
+msgstr "Aula Kecil"
+
+msgid "Large Hall"
+msgstr "Aula Besar"
+
+msgid "Chamber"
+msgstr "Kamar"
+
+msgid "Perc Plate"
+msgstr "Piring Perc"
+
+msgid "Rich Hall"
+msgstr "Aula Kaya"
+
+msgid "Bright Plate"
+msgstr "Piring Cerah"
+
+msgid "Hall A"
+msgstr "aula A"
+
+msgid "Chorus Space"
+msgstr "Ruang Paduan Suara"
+
+msgid "X-Over"
+msgstr "X-Atas"
+
+msgid "Pre-Dly"
+msgstr "Pra-Dly"
+
+msgid "Pitch"
+msgstr "Nada"
+
+msgid "Anti-Feedback"
+msgstr "Anti-Umpan Balik"
+
+msgid "Input Level"
+msgstr "Tingkat Masukan"
+
+msgid "Delay Only"
+msgstr "Hanya Penundaan"
+
+msgid "Additional Delay"
+msgstr "Penundaan Tambahan"
+
+msgid "7.5 ms"
+msgstr "7,5 ms"
+
+msgid "15 ms"
+msgstr "15 ms"
+
+msgid "60 ms"
+msgstr "60 ms"
+
+msgid "Octave Up"
+msgstr "Oktaf Naik"
+
+msgid "Fifth Up"
+msgstr "Kelima Naik"
+
+msgid "Octave Down"
+msgstr "Oktaf Turun"
+
+msgid "Anti-Fb"
+msgstr "Anti-Fb"
+
+msgid "Delay Time"
+msgstr "Waktu Tunda"
+
+msgid "Clean Digital"
+msgstr "Bersih Digital"
+
+msgid "Ping Pong"
+msgstr "Ping Pong"
+
+msgid "Short Slap"
+msgstr "Tamparan Pendek"
+
+msgid "Long Mod"
+msgstr "Mod Panjang"
+
+msgid "High Pass"
+msgstr "Lulus Tinggi"
+
+msgid "360 Hz"
+msgstr "360Hz"
+
+msgid "700 Hz"
+msgstr "700Hz"
+
+msgid "1.6 kHz"
+msgstr "1,6kHz"
+
+msgid "3.2 kHz"
+msgstr "3,2 kHz"
+
+msgid "4.8 kHz"
+msgstr "4,8 kHz"
+
+msgid "7.2 kHz"
+msgstr "7,2 kHz"
+
+msgid "35 Hz"
+msgstr "35Hz"
+
+msgid "110 Hz"
+msgstr "110Hz"
+
+msgid "220 Hz"
+msgstr "220Hz"
+
+msgid "80 Hz"
+msgstr "80Hz"
+
+msgid "160 Hz"
+msgstr "160Hz"
+
+msgid "300 Hz"
+msgstr "300Hz"
+
+msgid "Console Flat"
+msgstr "Konsol Datar"
+
+msgid "Bass DI"
+msgstr "Bass DI"
+
+msgid "Driven Pre"
+msgstr "Didorong Pra"
+
+msgid "Compression"
+msgstr "Kompresi"
+
+msgid "Output Gain"
+msgstr "Keuntungan Keluaran"
+
+msgid "Gain Change"
+msgstr "Dapatkan Perubahan"
+
+msgid "Bass Level"
+msgstr "Tingkat Bass"
+
+msgid "BELOW"
+msgstr "DI BAWAH"
+
+msgid "ABOVE"
+msgstr "DI ATAS"
+
+msgid "GAIN CHG"
+msgstr "DAPATKAN CHG"
+
+msgid "Manual"
+msgstr "petunjuk"
+
+msgid "Sweep"
+msgstr "Menyapu"
+
+msgid "Regen"
+msgstr "Regen"
+
+msgid "Flanger"
+msgstr "pengikat"
+
+msgid "Doubler"
+msgstr "Pengganda"
+
+msgid "Classic Flange"
+msgstr "Flensa Klasik"
+
+msgid "Jet Sweep"
+msgstr "Sapu Jet"
+
+msgid "Subtle Doubler"
+msgstr "Pengganda Halus"
+
+msgid "Metallic"
+msgstr "Metalik"
+
+msgid "Key Low"
+msgstr "Kunci Rendah"
+
+msgid "Key High"
+msgstr "Kunci Tinggi"
+
+msgid "Key Listen"
+msgstr "Kunci Dengarkan"
+
+msgid "Gate"
+msgstr "Gerbang"
+
+msgid "Duck"
+msgstr "Bebek"
+
+msgid "Drum Gate"
+msgstr "Gerbang Gendang"
+
+msgid "Vocal Clean"
+msgstr "Bersih Vokal"
+
+msgid "Duck Music"
+msgstr "Musik Bebek"
+
+msgid "Tight Snare"
+msgstr "Jerat Ketat"
+
+msgid "KEY LISTEN"
+msgstr "DENGARKAN KUNCI"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "Gema drum magnetik dengan empat kepala, kontrol swell, nada dan reverb."
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "Dek kaset antik dengan tipe pita, peredam bising, bias, dan pengukur VU ganda."
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "Equalizer grafis sepuluh band dengan trim keluaran dan sakelar IN/Daya."
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "Kompresor dan pembatas jembatan dioda dengan kontrol ambang batas, rasio, dan pemulihan."
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "Exciter aural antik dengan kontrol mode, drive, tune, dan mix."
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "Synthesizer subharmonik dengan dua band, drive dan kontrol low-pass."
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "Perancang sementara dengan kontrol serangan, keberlanjutan, keluaran, dan tautan."
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "Prosesor efek dinamis dengan kompresi, ekspansi, dan pembatasan."
+
+msgid "Length of Swell"
+msgstr "Panjang Gelombang"
+
+msgid "Drum Speed"
+msgstr "Kecepatan Drum"
+
+msgid "Head Selector"
+msgstr "Pemilih Kepala"
+
+msgid "Head 4"
+msgstr "Kepala 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "Semua Kepala"
+
+msgid "Classic Drum Echo"
+msgstr "Gema Drum Klasik"
+
+msgid "Long Swell"
+msgstr "Gelombang Panjang"
+
+msgid "Short Heads"
+msgstr "Kepala Pendek"
+
+msgid "Space Reverb"
+msgstr "Gema Luar Angkasa"
+
+msgid "Tape Type"
+msgstr "Jenis Pita"
+
+msgid "Type I"
+msgstr "Tipe I"
+
+msgid "Type II"
+msgstr "Tipe II"
+
+msgid "Type IV"
+msgstr "Tipe IV"
+
+msgid "Noise Reduction"
+msgstr "Pengurangan Kebisingan"
+
+msgid "Type II Clean"
+msgstr "Tipe II Bersih"
+
+msgid "Metal Studio"
+msgstr "Studio Logam"
+
+msgid "DCVA Graphic 560"
+msgstr "Grafik DCVA 560"
+
+msgid "31 Hz"
+msgstr "31Hz"
+
+msgid "63 Hz"
+msgstr "63Hz"
+
+msgid "125 Hz"
+msgstr "125Hz"
+
+msgid "Bass Boost"
+msgstr "Peningkatan Bass"
+
+msgid "Smile Curve"
+msgstr "Kurva Senyum"
+
+msgid "Compress Ratio"
+msgstr "Rasio Kompres"
+
+msgid "Limit Level"
+msgstr "Batasi Tingkat"
+
+msgid "Limit Recovery"
+msgstr "Batasi Pemulihan"
+
+msgid "Compress Recovery"
+msgstr "Pemulihan Kompres"
+
+msgid "Gain Make Up"
+msgstr "Dapatkan Riasan"
+
+msgid "Bus Compress"
+msgstr "Kompres Bus"
+
+msgid "Limit Peaks"
+msgstr "Batasi Puncak"
+
+msgid "Both Gentle"
+msgstr "Keduanya Lembut"
+
+msgid "Makeup Push"
+msgstr "Dorong Riasan"
+
+msgid "BP"
+msgstr "BP"
+
+msgid "MIX1"
+msgstr "CAMPURAN1"
+
+msgid "MIX2"
+msgstr "CAMPURAN2"
+
+msgid "AX"
+msgstr "kapak"
+
+msgid "AX Mix"
+msgstr "Campuran Kapak"
+
+msgid "Tune"
+msgstr "Lagu"
+
+msgid "Bright Master"
+msgstr "Tuan yang Cerah"
+
+msgid "Subtle Exciter"
+msgstr "Penggembira Halus"
+
+msgid "Aggressive"
+msgstr "Agresif"
+
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgid "LF Boost"
+msgstr "Peningkatan LF"
+
+msgid "Subharmonics"
+msgstr "Subharmonik"
+
+msgid "Crossover"
+msgstr "Persimpangan"
+
+msgid "Deep Sub"
+msgstr "Sub Dalam"
+
+msgid "Tight Bass"
+msgstr "Bass Ketat"
+
+msgid "Heavy Woofer"
+msgstr "Woofer Berat"
+
+msgid "Punch Drums"
+msgstr "Pukulan Drum"
+
+msgid "Soft Keys"
+msgstr "Tombol Lunak"
+
+msgid "Room Control"
+msgstr "Kontrol Ruangan"
+
+msgid "Attack Time"
+msgstr "Waktu Serangan"
+
+msgid "Release Time"
+msgstr "Waktu Rilis"
+
+msgid "Function"
+msgstr "Fungsi"
+
+msgid "Atten Limit"
+msgstr "Batas Perhatian"
+
+msgid "Gain Limit"
+msgstr "Batas Keuntungan"
+
+msgid "Bass Cut"
+msgstr "Potongan Bass"
+
+msgid "Glue Comp"
+msgstr "Lem Komp"
+
+msgid "Expand Drums"
+msgstr "Perluas Drum"
+
+msgid "Gate Chop"
+msgstr "Pemotongan Gerbang"
+
+msgid "Swell"
+msgstr "Membengkak"
+
+msgid "Output Level"
+msgstr "Tingkat Keluaran"
+
+msgid "Pitch Control"
+msgstr "Kontrol Nada"
+
+msgid "Link"
+msgstr "Tautan"
+
+msgid "Line"
+msgstr "Garis"
+
+msgid "Input Trim"
+msgstr "Potongan Masukan"
+
+msgid "Output Trim"
+msgstr "Pemangkasan Keluaran"
+
+msgid "DCS MultiBand Comp"
+msgstr "Komp. DCS MultiBand"
+
+msgid "DCS Dynamic EQ"
+msgstr "EQ Dinamis DCS"
+
+msgid "DCS TruePeak Limiter"
+msgstr "Pembatas TruePeak DCS"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS DeEsser Pro"
+
+msgid "DCS Channel Strip"
+msgstr "Jalur Saluran DCS"
+
+msgid "DCS MultiBand Drive"
+msgstr "Penggerak MultiBand DCS"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "Kompresor empat band dengan crossover yang dapat disesuaikan, solo dan bypass per band."
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "Equalizer dinamis empat band yang penguatannya mengikuti level sinyal di atas ambang batas."
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "Pembatas puncak sesungguhnya dengan deteksi puncak antar sampel dan kontrol pelepasan."
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "De-esser split-band dengan frekuensi, Q, jangkauan, dan waktu yang dapat dipilih."
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "Preamp, EQ tiga band, kompresor dan gerbang dalam satu strip saluran."
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "Pita tiga pita, saturasi tabung dan eksiter dengan penggerak dan campuran per-band."
+
+msgid "X-Over 1"
+msgstr "X-Lebih 1"
+
+msgid "X-Over 2"
+msgstr "X-Lebih 2"
+
+msgid "X-Over 3"
+msgstr "X-Lebih 3"
+
+msgid "Low Threshold"
+msgstr "Ambang Batas Rendah"
+
+msgid "Low Ratio"
+msgstr "Rasio Rendah"
+
+msgid "Low Makeup"
+msgstr "Riasan Rendah"
+
+msgid "Low Solo"
+msgstr "Solo Rendah"
+
+msgid "Low Bypass"
+msgstr "Bypass Rendah"
+
+msgid "Low-Mid Threshold"
+msgstr "Ambang Batas Rendah-Menengah"
+
+msgid "Low-Mid Ratio"
+msgstr "Rasio Rendah-Menengah"
+
+msgid "Low-Mid Makeup"
+msgstr "Riasan Rendah-Menengah"
+
+msgid "Low-Mid Solo"
+msgstr "Solo Rendah-Menengah"
+
+msgid "Low-Mid Bypass"
+msgstr "Bypass Rendah-Menengah"
+
+msgid "High-Mid Threshold"
+msgstr "Ambang Batas Tinggi-Menengah"
+
+msgid "High-Mid Ratio"
+msgstr "Rasio Tinggi-Menengah"
+
+msgid "High-Mid Makeup"
+msgstr "Riasan Tinggi-Menengah"
+
+msgid "High-Mid Solo"
+msgstr "Solo Tinggi-Menengah"
+
+msgid "High-Mid Bypass"
+msgstr "Bypass Tinggi-Menengah"
+
+msgid "High Threshold"
+msgstr "Ambang Batas Tinggi"
+
+msgid "High Ratio"
+msgstr "Rasio Tinggi"
+
+msgid "High Makeup"
+msgstr "Riasan Tinggi"
+
+msgid "High Solo"
+msgstr "Solo Tinggi"
+
+msgid "High Bypass"
+msgstr "Bypass Tinggi"
+
+msgid "Low Q"
+msgstr "Q rendah"
+
+msgid "Low-Mid Freq"
+msgstr "Frekuensi Rendah-Menengah"
+
+msgid "Low-Mid Gain"
+msgstr "Keuntungan Rendah-Menengah"
+
+msgid "Low-Mid Q"
+msgstr "Q Rendah-Menengah"
+
+msgid "High-Mid Freq"
+msgstr "Frekuensi Tinggi-Menengah"
+
+msgid "High-Mid Gain"
+msgstr "Keuntungan Tinggi-Menengah"
+
+msgid "High-Mid Q"
+msgstr "Q Tinggi-Menengah"
+
+msgid "High Q"
+msgstr "Q tinggi"
+
+msgid "Lookahead"
+msgstr "Lihatlah ke depan"
+
+msgid "Preamp"
+msgstr "Preamp"
+
+msgid "Comp Threshold"
+msgstr "Ambang Komp"
+
+msgid "Comp Ratio"
+msgstr "Rasio Komp"
+
+msgid "Comp Attack"
+msgstr "Serangan Komp"
+
+msgid "Comp Release"
+msgstr "Rilis Komp"
+
+msgid "Comp Makeup"
+msgstr "Komp Riasan"
+
+msgid "Gate Threshold"
+msgstr "Ambang Gerbang"
+
+msgid "Gate Range"
+msgstr "Rentang Gerbang"
+
+msgid "Gate Attack"
+msgstr "Serangan Gerbang"
+
+msgid "Gate Release"
+msgstr "Pelepasan Gerbang"
+
+msgid "X-Over Low"
+msgstr "X-Lebih Rendah"
+
+msgid "X-Over High"
+msgstr "X-Lebih Tinggi"
+
+msgid "Low Drive"
+msgstr "Drive Rendah"
+
+msgid "Low Mix"
+msgstr "Campuran Rendah"
+
+msgid "Mid Drive"
+msgstr "Pertengahan perjalanan"
+
+msgid "Mid Mix"
+msgstr "Campuran Tengah"
+
+msgid "High Drive"
+msgstr "Drive Tinggi"
+
+msgid "High Mix"
+msgstr "Campuran Tinggi"
+
+msgid "Solo Low"
+msgstr "Sendirian Rendah"
+
+msgid "Vocal De-Mud"
+msgstr "Vokal De-Mud"
+
+msgid "Bass Control"
+msgstr "Kontrol Bass"
+
+msgid "Air Lift"
+msgstr "Angkat Udara"
+
+msgid "Gentle Tame"
+msgstr "Jinak yang Lembut"
+
+msgid "Streaming Safe"
+msgstr "Streaming Aman"
+
+msgid "Gentle Peak"
+msgstr "Puncak Lembut"
+
+msgid "Hot Push"
+msgstr "Dorong Panas"
+
+msgid "Harsh 5k"
+msgstr "5k yang keras"
+
+msgid "Cymbal Tame"
+msgstr "Simbal Jinak"
+
+msgid "Heavy De-Ess"
+msgstr "De-Ess Berat"
+
+msgid "Vocal Channel"
+msgstr "Saluran Vokal"
+
+msgid "Kick Channel"
+msgstr "Saluran Tendangan"
+
+msgid "Snare Channel"
+msgstr "Saluran Jerat"
+
+msgid "Gentle Bus"
+msgstr "Bus Lembut"
+
+msgid "Tape Warmth"
+msgstr "Pita Kehangatan"
+
+msgid "Exciter Air"
+msgstr "Udara Exciter"
+
+msgid "Full Spectrum"
+msgstr "Spektrum Penuh"
+
+msgid "Studio"
+msgstr "Studio"
+
+msgid "DCS DeNoise"
+msgstr "DCS DeNoise"
+
+msgid "DCS DeHum"
+msgstr "DCS DeHum"
+
+msgid "DCS DeClick"
+msgstr "DCS DeKlik"
+
+msgid "DCS DeReverb"
+msgstr "DCS DeReverb"
+
+msgid "DCS PhaseScope"
+msgstr "Cakupan Fase DCS"
+
+msgid "DCS Spectrum"
+msgstr "Spektrum DCS"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "Pengurangan noise spektral dengan profil noise yang dapat dipelajari dan penghalusan yang dapat disesuaikan."
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "Menghilangkan dengungan listrik 50 Hz atau 60 Hz dan harmonik yang dapat dipilih dengan kontrol kedalaman."
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "Penghapusan klik dan kresek menggunakan median filtering dengan mode Clicks dan Crackle."
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "Mengurangi efek reverb dan suasana ruangan dalam rekaman audio dan karaoke."
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "Goniometer stereo tembus dengan korelasi fase dan zoom cakupan."
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "Penganalisis spektrum logaritmik 48-band pass-through dengan peluruhan dan penguatan."
+
+msgid "Learn Noise"
+msgstr "Pelajari Kebisingan"
+
+msgid "Reduction"
+msgstr "Pengurangan"
+
+msgid "Sensitivity"
+msgstr "Sensitivitas"
+
+msgid "Smoothing"
+msgstr "Menghaluskan"
+
+msgid "Hum Frequency"
+msgstr "Frekuensi Hum"
+
+msgid "Harmonics"
+msgstr "Harmonisa"
+
+msgid "Clicks"
+msgstr "Klik"
+
+msgid "Crackle"
+msgstr "Kresek"
+
+msgid "Zoom"
+msgstr "Perbesar"
+
+msgid "50 Hz"
+msgstr "50Hz"
+
+msgid "Light Cleanup"
+msgstr "Pembersihan Ringan"
+
+msgid "Medium Denoise"
+msgstr "Denoise Sedang"
+
+msgid "Heavy Denoise"
+msgstr "Denoise Berat"
+
+msgid "50 Hz Hum"
+msgstr "50 Hz bersenandung"
+
+msgid "60 Hz Hum"
+msgstr "60Hz Bersenandung"
+
+msgid "Light Hum"
+msgstr "Hum Ringan"
+
+msgid "Deep Hum"
+msgstr "Hum yang dalam"
+
+msgid "Light Clicks"
+msgstr "Klik Ringan"
+
+msgid "Vinyl Crackle"
+msgstr "Kresek Vinil"
+
+msgid "Heavy Restoration"
+msgstr "Restorasi Besar-besaran"
+
+msgid "Tape Drops"
+msgstr "Tetesan Pita"
+
+msgid "Gentle De-Reverb"
+msgstr "De-Reverb yang Lembut"
+
+msgid "Vocal Dry"
+msgstr "Vokal Kering"
+
+msgid "Karaoke Room"
+msgstr "Ruang Karaoke"
+
+msgid "Heavy Dry"
+msgstr "Kering Berat"
+
+msgid "Normal Stereo"
+msgstr "Stereo Biasa"
+
+msgid "Mono Check"
+msgstr "Periksa Mono"
+
+msgid "Full Range"
+msgstr "Jangkauan Penuh"
+
+msgid "Low Focus"
+msgstr "Fokus Rendah"
+
+msgid "High Focus"
+msgstr "Fokus Tinggi"
+
+msgid "Slow Decay"
+msgstr "Peluruhan Lambat"
+
+msgid "DCS Convolution"
+msgstr "Konvolusi DCS"
+
+msgid "DCS PitchFix"
+msgstr "Perbaikan Pitch DCS"
+
+msgid "DCS Shimmer"
+msgstr "DCS Berkilau"
+
+msgid "DCS Vocoder"
+msgstr "Vocoder DCS"
+
+msgid "DCS RingMod"
+msgstr "Mod Cincin DCS"
+
+msgid "DCS Loudness"
+msgstr "Kenyaringan DCS"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "Reverb konvolusi dengan respons ruangan, pelat, aula, katedral, ruang, dan pegas bawaan."
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "Koreksi nada vokal monofonik dengan kunci, skala, kecepatan penyetelan ulang, dan formant yang dapat dipilih."
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "Berkilau dan bekukan reverb dengan umpan balik nada oktaf, kelima, dan bertumpuk."
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "Vocoder multi-band dengan gergaji internal, noise, stereo-kanan, dan pembawa sidechain."
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "Modulator cincin dengan pembawa sinus, persegi dan segitiga ditambah campuran kering/basah."
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "Kenyaringan pass-through dan pengukur puncak sebenarnya dengan LUFS jangka pendek dan terintegrasi."
+
+msgid "Space"
+msgstr "Luar angkasa"
+
+msgid "Scale"
+msgstr "Skala"
+
+msgid "Retune Speed"
+msgstr "Kecepatan Penyetelan Ulang"
+
+msgid "Formant"
+msgstr "Forman"
+
+msgid "Interval"
+msgstr "selang waktu"
+
+msgid "Shimmer"
+msgstr "Berkilau"
+
+msgid "Freeze"
+msgstr "Bekukan"
+
+msgid "Carrier"
+msgstr "Pembawa"
+
+msgid "Bands"
+msgstr "Band"
+
+msgid "Waveform"
+msgstr "Bentuk gelombang"
+
+msgid "Target"
+msgstr "Sasaran"
+
+msgid "Cathedral"
+msgstr "Katedral"
+
+msgid "Spring"
+msgstr "Musim semi"
+
+msgid "Major"
+msgstr "Mayor"
+
+msgid "Minor"
+msgstr "Kecil"
+
+msgid "Chromatic"
+msgstr "berwarna"
+
+msgid "Octave"
+msgstr "Oktaf"
+
+msgid "Fifth"
+msgstr "Kelima"
+
+msgid "Octave+5th"
+msgstr "Oktaf+5"
+
+msgid "Two Octaves"
+msgstr "Dua Oktaf"
+
+msgid "Internal Saw"
+msgstr "Gergaji Internal"
+
+msgid "Internal Noise"
+msgstr "Kebisingan Internal"
+
+msgid "Stereo R"
+msgstr "Stereo R"
+
+msgid "Concert Hall"
+msgstr "Aula Konser"
+
+msgid "Small Room"
+msgstr "Kamar Kecil"
+
+msgid "Natural Vocal"
+msgstr "Vokal Alami"
+
+msgid "Pop Tune"
+msgstr "Lagu Pop"
+
+msgid "Hard Tune"
+msgstr "Lagu Keras"
+
+msgid "Minor Ballad"
+msgstr "Balada Kecil"
+
+msgid "Shimmer Hall"
+msgstr "Aula Berkilau"
+
+msgid "Freeze Pad"
+msgstr "Bekukan Pad"
+
+msgid "Angel Choir"
+msgstr "Paduan Suara Malaikat"
+
+msgid "Subtle Shimmer"
+msgstr "Kilau Halus"
+
+msgid "Classic Vocoder"
+msgstr "Vocoder Klasik"
+
+msgid "Robot Voice"
+msgstr "Suara Robot"
+
+msgid "Whisper Noise"
+msgstr "Kebisingan Bisikan"
+
+msgid "Stereo Carrier"
+msgstr "Pembawa Stereo"
+
+msgid "Vintage Ring"
+msgstr "Cincin Antik"
+
+msgid "Robot"
+msgstr "robot"
+
+msgid "Bell Tone"
+msgstr "Nada Lonceng"
+
+msgid "Subtle Mod"
+msgstr "Mod Halus"
+
+msgid "Streaming -14"
+msgstr "Streaming -14"
+
+msgid "Broadcast -23"
+msgstr "Siaran -23"
+
+msgid "Club -9"
+msgstr "Klub -9"
+
+msgid "Cinema -27"
+msgstr "Bioskop -27"
+
+msgid "DCS Harmonizer"
+msgstr "Harmonisasi DCS"
+
+msgid "DCS Vocal Rider"
+msgstr "Pengendara Vokal DCS"
+
+msgid "DCS DePlosive"
+msgstr "Deplosif DCS"
+
+msgid "DCS Ensemble"
+msgstr "Ansambel DCS"
+
+msgid "DCS Stereo Delay"
+msgstr "Penundaan Stereo DCS"
+
+msgid "DCS Stereo Imager"
+msgstr "Pencitra Stereo DCS"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "Harmonizer vokal diatonis yang sadar kunci dan skala dengan dua suara harmoni, formant dan penyebaran stereo."
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "Pengendara level vokal otomatis dengan level target, kecepatan, penguatan maksimum, dan ambang batas gerbang."
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "Peledak frekuensi rendah dinamis dan penghilang nafas untuk vokal."
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "Ansambel paduan suara stereo multi-suara dengan 2 hingga 8 suara, lebar, nada, dan campuran."
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "Penundaan stereo saluran ganda dengan umpan balik silang, pemfilteran, dan modulasi."
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "Lebar stereo tiga band dan imager mono bass dengan penguatan output."
+
+msgid "Voice 1"
+msgstr "Suara 1"
+
+msgid "Voice 2"
+msgstr "Suara 2"
+
+msgid "3rd Below"
+msgstr "ke-3 Di Bawah"
+
+msgid "3rd Above"
+msgstr "ke-3 Di Atas"
+
+msgid "5th Below"
+msgstr "5 Di Bawah"
+
+msgid "5th Above"
+msgstr "ke-5 Di Atas"
+
+msgid "Octave Above"
+msgstr "Oktaf Di Atas"
+
+msgid "Max Gain"
+msgstr "Keuntungan Maks"
+
+msgid "Voices"
+msgstr "Suara"
+
+msgid "2 Voices"
+msgstr "2 Suara"
+
+msgid "4 Voices"
+msgstr "4 Suara"
+
+msgid "6 Voices"
+msgstr "6 Suara"
+
+msgid "8 Voices"
+msgstr "8 Suara"
+
+msgid "Cross"
+msgstr "Salib"
+
+msgid "Mod"
+msgstr "Mod"
+
+msgid "Low Width"
+msgstr "Lebar Rendah"
+
+msgid "Mid Width"
+msgstr "Lebar Tengah"
+
+msgid "High Width"
+msgstr "Lebar Tinggi"
+
+msgid "Vocal Thirds"
+msgstr "Sepertiga Vokal"
+
+msgid "Country Fifth"
+msgstr "Negara Kelima"
+
+msgid "Choir Stack"
+msgstr "Tumpukan Paduan Suara"
+
+msgid "Minor Harmony"
+msgstr "Harmoni Kecil"
+
+msgid "Vocal Smooth"
+msgstr "Vokal Halus"
+
+msgid "Podcast Level"
+msgstr "Tingkat Podcast"
+
+msgid "Loud Lead"
+msgstr "Timbal Keras"
+
+msgid "Gentle Ride"
+msgstr "Perjalanan Lembut"
+
+msgid "Vocal Plosive"
+msgstr "Vokal Plosif"
+
+msgid "Heavy Pop"
+msgstr "Pop Berat"
+
+msgid "Breath Control"
+msgstr "Kontrol Nafas"
+
+msgid "Subtle Clean"
+msgstr "Bersih Halus"
+
+msgid "Lush Ensemble"
+msgstr "Ansambel yang subur"
+
+msgid "Subtle Chorus"
+msgstr "Paduan Suara Halus"
+
+msgid "Wide Strings"
+msgstr "Senar Lebar"
+
+msgid "Vintage 4-Voice"
+msgstr "Vintage 4-Suara"
+
+msgid "Stereo Echo"
+msgstr "Gema Stereo"
+
+msgid "Wide Dream"
+msgstr "Mimpi Luas"
+
+msgid "Master Wide"
+msgstr "Guru Luas"
+
+msgid "Natural Stereo"
+msgstr "Stereo Alami"
+
+msgid "Extra Wide"
+msgstr "Ekstra Lebar"
+
+msgid "Pedal"
+msgstr "Mengayuh"
+
+msgid "DCGP Overdrive"
+msgstr "Overdrive DCGP"
+
+msgid "DCGP Distortion"
+msgstr "Distorsi DCGP"
+
+msgid "DCGP Fuzz"
+msgstr "DCGP Fuzz"
+
+msgid "DCGP Boost"
+msgstr "Peningkatan DCGP"
+
+msgid "DCGP Compressor"
+msgstr "Kompresor DCGP"
+
+msgid "DCGP Noise Gate"
+msgstr "Gerbang Kebisingan DCGP"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "Pedal overdrive bergaya tube-screamer dengan kliping, nada, dan level fokus tengah."
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "Pedal distorsi bergaya tikus dengan kliping keras, nada filter, dan level."
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "Pedal fuzz dua tahap dengan tumpukan nada dan level yang berkelanjutan dan tersendok."
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "Pedal boost bersih dan trebel dengan jumlah boost, nada, dan level output."
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "Pedal kompresor gitar dengan keberlanjutan, serangan, nada dan level."
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "Pedal gerbang kebisingan gitar dengan kontrol ambang batas, peluruhan, dan jangkauan."
+
+msgid "Filter"
+msgstr "Menyaring"
+
+msgid "Level"
+msgstr "Tingkat"
+
+msgid "Distortion"
+msgstr "Distorsi"
+
+msgid "Blues Drive"
+msgstr "Penggerak Blues"
+
+msgid "Classic Rock"
+msgstr "Batu Klasik"
+
+msgid "Warm Boost"
+msgstr "Peningkatan Hangat"
+
+msgid "Lead Scream"
+msgstr "Jeritan Pemimpin"
+
+msgid "Classic Dist"
+msgstr "Distrik Klasik"
+
+msgid "Punk Crunch"
+msgstr "Punk Crunch"
+
+msgid "Fuzz-ish"
+msgstr "Tidak jelas"
+
+msgid "Boost Dist"
+msgstr "Tingkatkan Dist"
+
+msgid "Muff Wall"
+msgstr "dinding sarung tangan"
+
+msgid "Fuzz Face"
+msgstr "Wajah Halus"
+
+msgid "Velcro"
+msgstr "Velcro"
+
+msgid "Doom"
+msgstr "malapetaka"
+
+msgid "Clean Lift"
+msgstr "Angkat Bersih"
+
+msgid "Treble Booster"
+msgstr "Penguat Trebel"
+
+msgid "Solo Boost"
+msgstr "Peningkatan Tunggal"
+
+msgid "Warm Push"
+msgstr "Dorongan Hangat"
+
+msgid "Squash Country"
+msgstr "Negara Labu"
+
+msgid "Chicken Pickin"
+msgstr "Petik Ayam"
+
+msgid "Sustain Lead"
+msgstr "Mempertahankan Pemimpin"
+
+msgid "Pedal Glue"
+msgstr "Lem Pedal"
+
+msgid "Tight Gate"
+msgstr "Gerbang Ketat"
+
+msgid "Ambient Cut"
+msgstr "Pemotongan Sekitar"
+
+msgid "Subtle Hiss"
+msgstr "Desis Halus"
+
+msgid "Hard Mute"
+msgstr "Keras Bisu"
+
+msgid "DCGP Chorus"
+msgstr "Paduan Suara DCGP"
+
+msgid "DCGP Flanger"
+msgstr "Flanger DCGP"
+
+msgid "DCGP Phaser"
+msgstr "Fase DCGP"
+
+msgid "DCGP Tremolo"
+msgstr "DCGP Tremolo"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP Uni-Vibe"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGP Auto-Wah"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "Pedal chorus stereo bergaya analog dengan rate, depth, mix, dan level."
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "Pedal flanger klasik dengan kecepatan, kedalaman, umpan balik bertanda tangan, campuran, dan level."
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "Pedal faser bergaya analog empat tahap dengan laju, kedalaman, umpan balik, campuran, dan level."
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "Pedal tremolo bergaya bias dengan kecepatan, kedalaman, bentuk gelombang, dan level."
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "Pedal chorus/vibrato gaya uni-vibe dengan rate, depth, tone, mode dan level."
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "Pedal filter auto-wah yang dikontrol amplop dengan sensitivitas, resonansi, mode, campuran, dan level."
+
+msgid "Vibrato"
+msgstr "bergetar"
+
+msgid "Low Pass"
+msgstr "Lulus Rendah"
+
+msgid "Band Pass"
+msgstr "Tiket Masuk"
+
+msgid "Vintage Chorus"
+msgstr "Paduan Suara Antik"
+
+msgid "Lush Wide"
+msgstr "Luas Luas"
+
+msgid "Fast Shimmer"
+msgstr "Kilau Cepat"
+
+msgid "Jet Plane"
+msgstr "Pesawat Jet"
+
+msgid "Negative Sweep"
+msgstr "Sapuan Negatif"
+
+msgid "Phase 90"
+msgstr "Fase 90"
+
+msgid "Slow Sweep"
+msgstr "Sapu Lambat"
+
+msgid "Deep"
+msgstr "Dalam"
+
+msgid "Vintage Trem"
+msgstr "Trem Antik"
+
+msgid "Hard Chop"
+msgstr "Potongan Keras"
+
+msgid "Slow Surf"
+msgstr "Berselancar Lambat"
+
+msgid "Classic Vibe"
+msgstr "Getaran Klasik"
+
+msgid "Chorus Vibe"
+msgstr "Getaran Paduan Suara"
+
+msgid "Slow Swirl"
+msgstr "Putaran Lambat"
+
+msgid "Funk Wah"
+msgstr "Funk Wah"
+
+msgid "Deep Low"
+msgstr "Sangat Rendah"
+
+msgid "Touch Wah"
+msgstr "Sentuh Wah"
+
+msgid "Synth Sweep"
+msgstr "Sapu Synth"
+
+msgid "DCGP Analog Delay"
+msgstr "Penundaan Analog DCGP"
+
+msgid "DCGP Digital Delay"
+msgstr "Penundaan Digital DCGP"
+
+msgid "DCGP Spring Reverb"
+msgstr "Gema Pegas DCGP"
+
+msgid "DCGP Plate Reverb"
+msgstr "Reverb Pelat DCGP"
+
+msgid "DCGP Octave"
+msgstr "Oktaf DCGP"
+
+msgid "DCGP Graphic EQ"
+msgstr "EQ Grafis DCGP"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "Pedal penundaan bergaya analog yang hangat dengan waktu, umpan balik, modulasi, campuran, dan level."
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "Bersihkan pedal penundaan digital dengan sinkronisasi waktu, umpan balik, nada, campuran, level, dan tempo host."
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "Pedal reverb tangki pegas dengan diam, peluruhan, nada, campuran, dan level."
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "Pedal reverb pelat dengan peluruhan, nada, pra-penundaan, campuran, dan level."
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "Pedal oktaf bergaya polifonik dengan kering, sub oktaf, oktaf naik, dua oktaf naik dan nada."
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "Pedal EQ grafis gitar tujuh band dengan level output."
+
+msgid "Dry"
+msgstr "Kering"
+
+msgid "Sub"
+msgstr "Sub"
+
+msgid "Up"
+msgstr "Naik"
+
+msgid "Up 2"
+msgstr "Naik 2"
+
+msgid "Warm Slap"
+msgstr "Tamparan Hangat"
+
+msgid "Analog Echo"
+msgstr "Gema Analog"
+
+msgid "Long Trail"
+msgstr "Jalur Panjang"
+
+msgid "Dub Delay"
+msgstr "Penundaan Dub"
+
+msgid "Clean Delay"
+msgstr "Penundaan Bersih"
+
+msgid "Tempo 1/8"
+msgstr "Tempo 1/8"
+
+msgid "Long Digital"
+msgstr "Digital Panjang"
+
+msgid "Bright Echo"
+msgstr "Gema Cerah"
+
+msgid "Surf Tank"
+msgstr "Tangki Selancar"
+
+msgid "Short Spring"
+msgstr "Musim Semi Pendek"
+
+msgid "Drip"
+msgstr "Tetes"
+
+msgid "Studio Plate"
+msgstr "Pelat Studio"
+
+msgid "Long Plate"
+msgstr "Piring Panjang"
+
+msgid "Classic POG"
+msgstr "POG klasik"
+
+msgid "Sub Bass"
+msgstr "Sub Bass"
+
+msgid "12 String"
+msgstr "12 Tali"
+
+msgid "Synth Octave"
+msgstr "Sint Oktaf"
+
+msgid "V Shape"
+msgstr "Bentuk V"
+
+msgid "Mid Boost"
+msgstr "Peningkatan Sedang"
+
+msgid "Loudness"
+msgstr "Kenyaringan"
+
+msgid "DCGP Synth"
+msgstr "Sintesis DCGP"
+
+msgid "DCGP Harmonizer"
+msgstr "Harmonisasi DCGP"
+
+msgid "DCGP RingMod"
+msgstr "Mod Cincin DCGP"
+
+msgid "DCGP Bitcrusher"
+msgstr "Penghancur Bit DCGP"
+
+msgid "DCGP Formant"
+msgstr "Formulir DCGP"
+
+msgid "DCGP Freeze"
+msgstr "Pembekuan DCGP"
+
+msgid "DCGP Tuner"
+msgstr "Penyetel DCGP"
+
+msgid "DCGP Buffer"
+msgstr "Penyangga DCGP"
+
+msgid "DCGP Volume"
+msgstr "Volume DCGP"
+
+msgid "DCGP Acoustic Sim"
+msgstr "Sim Akustik DCGP"
+
+msgid "DCGP Bass Driver"
+msgstr "Pengemudi Bass DCGP"
+
+msgid "DCGP Bass Preamp"
+msgstr "Preamp Bass DCGP"
+
+msgid "DCGP Tweed Box"
+msgstr "Kotak Wol DCGP"
+
+msgid "DCGP British Box"
+msgstr "Kotak Inggris DCGP"
+
+msgid "DCGP Clean Box"
+msgstr "Kotak Bersih DCGP"
+
+msgid "DCGP Lead Box"
+msgstr "Kotak Timbal DCGP"
+
+msgid "DCGP Modern Box"
+msgstr "Kotak Moden DCGP"
+
+msgid "DCGP Cab Sim"
+msgstr "Sim Taksi DCGP"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "Pedal synth gitar monofonik dengan pelacakan osilator gergaji/persegi, filter, resonansi, mix dan level."
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "Pedal harmoni sadar kunci dan skala dengan satu suara diatonis, campuran dan level."
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "Pedal modulator cincin dengan frekuensi, pembawa sinus/persegi/segitiga, campuran dan level."
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "Pedal bitcrusher lo-fi dengan bit, downsampling, nada, campuran, dan level."
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "Pedal filter formant vokal bergaya Talkbox dengan vokal A/E/I/O/U, sapuan, laju, resonansi, campuran, dan level."
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "Pedal reverb beku dan drone dengan sakelar beku, ukuran, nada, campuran, dan level."
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "Pedal tuner kromatik dengan referensi A4 yang senyap dan dapat disesuaikan."
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "Bersihkan buffer dan pedal driver garis dengan level, nada, potongan rendah, dan keberadaan."
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "Pedal volume dengan volume, minimum, nada dan kurva linier/log."
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "Pedal simulator gitar akustik dengan resonansi tubuh, udara, nada dan level."
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "Pedal bass overdrive dengan perpaduan bersih, dorongan rendah, nada dan level."
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "Preamp bass dan pedal DI dengan penggerak, EQ dan level tiga band."
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Pedal amp-in-a-box bergaya tweed dengan drive, bass, mid, treble, dan level."
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Pedal amp-in-a-box British crunch dengan drive, bass, mid, treble, dan level."
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Pedal amp-in-a-box yang bersih dan edge-of-breakup dengan drive, bass, mid, treble, dan level."
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Pedal amp-in-a-box lead gain tinggi dengan drive, bass, mid, treble, dan level."
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Pedal amp-in-a-box gain tinggi modern dengan drive, bass, mid, treble, dan level."
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "Pedal simulator kabinet internal dengan lima suara kabin, tiga suara mikrofon, nada, campuran, dan level."
+
+msgid "Wave"
+msgstr "Gelombang"
+
+msgid "Saw"
+msgstr "Melihat"
+
+msgid "Saw+Square"
+msgstr "Gergaji+Kotak"
+
+msgid "Voice"
+msgstr "Suara"
+
+msgid "Vowel"
+msgstr "vokal"
+
+msgid "Mute"
+msgstr "Bisu"
+
+msgid "Reference"
+msgstr "Referensi"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Minimum"
+msgstr "Minimal"
+
+msgid "Curve"
+msgstr "Kurva"
+
+msgid "Linear"
+msgstr "Linier"
+
+msgid "Body"
+msgstr "Tubuh"
+
+msgid "Air"
+msgstr "Udara"
+
+msgid "Blend"
+msgstr "Campuran"
+
+msgid "Cab"
+msgstr "Taksi"
+
+msgid "Mic"
+msgstr "Mikrofon"
+
+msgid "1x12 Open"
+msgstr "1x12 Terbuka"
+
+msgid "1x12 Closed"
+msgstr "1x12 Tertutup"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 Inggris"
+
+msgid "4x10 Bass"
+msgstr "bas 4x10"
+
+msgid "Dynamic"
+msgstr "Dinamis"
+
+msgid "Ribbon"
+msgstr "Pita"
+
+msgid "Condenser"
+msgstr "Kondensor"
+
+msgid "Synth Lead"
+msgstr "Pemimpin Synth"
+
+msgid "Square Bass"
+msgstr "Bass Persegi"
+
+msgid "Saw Stack"
+msgstr "Melihat Tumpukan"
+
+msgid "Acid Sweep"
+msgstr "Sapu Asam"
+
+msgid "Thirds"
+msgstr "Ketiga"
+
+msgid "Fifths"
+msgstr "Kelima"
+
+msgid "Minor Thirds"
+msgstr "Sepertiga Kecil"
+
+msgid "Lo-Fi Crush"
+msgstr "Penghancuran Lo-Fi"
+
+msgid "Radio Static"
+msgstr "Radio Statis"
+
+msgid "Synth Fizz"
+msgstr "Synth mendesis"
+
+msgid "Bit Solo"
+msgstr "Sedikit Sendirian"
+
+msgid "Talkbox A"
+msgstr "Kotak Bicara A"
+
+msgid "Vowel Wah"
+msgstr "Vokal Wah"
+
+msgid "Robot E"
+msgstr "Robot E"
+
+msgid "Deep O"
+msgstr "O dalam"
+
+msgid "Drone Cloud"
+msgstr "Awan Drone"
+
+msgid "Glass Halo"
+msgstr "Halo Kaca"
+
+msgid "Short Freeze"
+msgstr "Pembekuan Singkat"
+
+msgid "Standard 440"
+msgstr "Standar 440"
+
+msgid "Mute Off"
+msgstr "Matikan Suara"
+
+msgid "Flat 432"
+msgstr "Datar 432"
+
+msgid "Stage Tuner"
+msgstr "Penyetel Panggung"
+
+msgid "Clean Buffer"
+msgstr "Penyangga Bersih"
+
+msgid "Line Driver"
+msgstr "Pengemudi Jalur"
+
+msgid "Bright Boost"
+msgstr "Peningkatan Cerah"
+
+msgid "Warm Cable"
+msgstr "Kabel Hangat"
+
+msgid "Full On"
+msgstr "Penuh Aktif"
+
+msgid "Stage Level"
+msgstr "Tingkat Panggung"
+
+msgid "Cut Off"
+msgstr "Potong"
+
+msgid "Steel String"
+msgstr "Tali Baja"
+
+msgid "Nylon"
+msgstr "Nilon"
+
+msgid "Bright Acoustic"
+msgstr "Akustik Cerah"
+
+msgid "Warm Acoustic"
+msgstr "Akustik Hangat"
+
+msgid "Warm Bass Drive"
+msgstr "Penggerak Bass Hangat"
+
+msgid "Growl"
+msgstr "menggeram"
+
+msgid "Fuzz Bass"
+msgstr "bass halus"
+
+msgid "Clean Low Boost"
+msgstr "Bersihkan Peningkatan Rendah"
+
+msgid "Clean DI"
+msgstr "Bersihkan DI"
+
+msgid "Warm Tube"
+msgstr "Tabung Hangat"
+
+msgid "Rock Bass"
+msgstr "Bass Batu"
+
+msgid "Scoop"
+msgstr "Ambil"
+
+msgid "Tweed Clean"
+msgstr "Wol Bersih"
+
+msgid "Tweed Blues"
+msgstr "Biru Wol"
+
+msgid "Tweed Breakup"
+msgstr "Perpisahan Wol"
+
+msgid "Tweed Lead"
+msgstr "Timbal Wol"
+
+msgid "Plexi Crunch"
+msgstr "Plexi Crunch"
+
+msgid "Heavy Crunch"
+msgstr "Krisis Berat"
+
+msgid "Scooped Rock"
+msgstr "Batu yang Diambil"
+
+msgid "Clean Headroom"
+msgstr "Ruang Kepala Bersih"
+
+msgid "Chime"
+msgstr "Berpadu"
+
+msgid "Edge Of Breakup"
+msgstr "Tepi Perpisahan"
+
+msgid "Jangly Clean"
+msgstr "Jangly Bersih"
+
+msgid "Lead Crunch"
+msgstr "Krisis Timbal"
+
+msgid "Lead Sustain"
+msgstr "Pimpin Keberlanjutan"
+
+msgid "Lead Scoop"
+msgstr "Sendok Utama"
+
+msgid "Lead Metal"
+msgstr "Logam Timbal"
+
+msgid "Modern High Gain"
+msgstr "Keuntungan Tinggi Modern"
+
+msgid "Djent Tight"
+msgstr "Djent Ketat"
+
+msgid "Metal Rhythm"
+msgstr "Irama Logam"
+
+msgid "Modern Lead"
+msgstr "Pemimpin Modern"
+
+msgid "4x12 Rock"
+msgstr "Batu 4x12"
+
+msgid "1x12 Clean"
+msgstr "1x12 Bersih"
+
+msgid "Bass 4x10"
+msgstr "Bas 4x10"
+
+msgid "Ribbon Warm"
+msgstr "Pita Hangat"
+
+msgid "Amp"
+msgstr "Amp"
+
+msgid "DCAMP Tweed"
+msgstr "Wol DCAMP"
+
+msgid "DCAMP Blackface"
+msgstr "DCAMP Wajah Hitam"
+
+msgid "DCAMP Chime"
+msgstr "DCAMP Berpadu"
+
+msgid "DCAMP Plexi"
+msgstr "Plexi DCAMP"
+
+msgid "DCAMP JCM Lead"
+msgstr "Pimpinan DCAMP JCM"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP Modern"
+
+msgid "DCAMP Bass"
+msgstr "Bass DCAMP"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 Tweed Terbuka"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "DCAMP 1x12 Wajah Hitam Terbuka"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 Inggris Tertutup"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "DCAMP 4x12 Dolar"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "DCAMP 4x10 Bass"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "Kepala ampli gitar bergaya tweed dengan breakup awal, pembersihan hangat, dan penggerak blues."
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "Kepala ampli gitar bersih bergaya Blackface dengan ruang kepala tinggi dan kilau cerah."
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "Kepala ampli gitar berpadu Inggris dengan pembersihan seperti kaca dan crunch ringan."
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "Kepala ampli gitar gaya Plexi Inggris dengan rock crunch klasik."
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "Kepala ampli gitar gaya JCM Inggris dengan nada rock dan lead."
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "Head ampli gitar modern dengan gain tinggi dengan nada rendah yang kencang dan suara lead yang agresif."
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "Kepala ampli gitar bass dengan suara yang bersih, hangat, dan menggeram."
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "Kabinet gitar model tweed berukuran 1x12 dengan bagian belakang terbuka dengan resonansi speaker dan ruangan."
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "Kabinet gitar bergaya blackface 1x12 bagian belakang terbuka dengan respons bersih yang cerah."
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "Kabinet gitar Inggris 2x12 dengan bagian belakang tertutup dengan ujung bawah yang rapat dan crunch."
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "Kabinet gitar 4x12 dengan speaker vintage bergaya British Greenback."
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "Kabinet gitar modern 4x12 dengan speaker bergaya V30 dan kehadiran yang kuat."
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "Kabinet bass 4x10 dengan nada rendah yang dalam dan nada tinggi yang terkontrol."
+
+msgid "Bright Clean"
+msgstr "Bersih Cerah"
+
+msgid "Pedal Platform"
+msgstr "Platform Pedal"
+
+msgid "Chime Clean"
+msgstr "Lonceng Bersih"
+
+msgid "British Invasion"
+msgstr "Invasi Inggris"
+
+msgid "Top Boost"
+msgstr "Peningkatan Teratas"
+
+msgid "Jangly Lead"
+msgstr "Jangly memimpin"
+
+msgid "Plexi Clean"
+msgstr "Plexi Bersih"
+
+msgid "Plexi Lead"
+msgstr "Pemimpin Plexi"
+
+msgid "JCM Crunch"
+msgstr "Krisis JCM"
+
+msgid "Hard Rock"
+msgstr "Batu Keras"
+
+msgid "JCM Lead"
+msgstr "Pemimpin JCM"
+
+msgid "Thrash Rhythm"
+msgstr "Irama Thrash"
+
+msgid "Modern Clean"
+msgstr "Bersih Modern"
+
+msgid "Modern Rhythm"
+msgstr "Irama Modern"
+
+msgid "Bass Clean"
+msgstr "Bass Bersih"
+
+msgid "Bass Warm"
+msgstr "Bass Hangat"
+
+msgid "Bass Rock"
+msgstr "Bass Batu"
+
+msgid "Bass Growl"
+msgstr "Geraman Bass"
+
+msgid "Dynamic Center"
+msgstr "Pusat Dinamis"
+
+msgid "Room Blend"
+msgstr "Campuran Ruangan"
+
+msgid "Close Edge"
+msgstr "Tutup Tepi"
+
+msgid "DCAMP Dumble"
+msgstr "DCAMP Bodoh"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP Oranye"
+
+msgid "DCAMP Mark"
+msgstr "Tanda DCAMP"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP HiWatt"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP Supro"
+
+msgid "DCAMP Bassman"
+msgstr "Bassman DCAMP"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 Kecil"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 Terbuka"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "DCAMP 1x15 Bass"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "DCAMP 2x10 Bass"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 Terbuka Inggris"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 Alnico"
+
+msgid "DCGP Looper"
+msgstr "Pengulang DCGP"
+
+msgid "DCS Spectrogram"
+msgstr "Spektogram DCS"
+
+msgid "DCS Oscilloscope"
+msgstr "Osiloskop DCS"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "Kepala ampli gitar halus butik dengan dukungan nyanyian."
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "Kepala ampli gitar fuzzy crunch Inggris."
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "Kepala ampli gitar utama gaya Mesa Mark."
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "Kepala ampli gitar Inggris yang besar, bersih dan kuat."
+
+msgid "Small vintage American guitar amp head."
+msgstr "Kepala ampli gitar Amerika antik kecil."
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "Gitar gaya Tweed Bassman dan kepala ampli bass."
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "Kabinet gitar terbuka kecil 1x8."
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "Buka lemari gitar 1x10."
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "Kabinet bass dalam 1x15."
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "Kabinet bass 2x10 yang kuat."
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "Kabinet gitar Inggris 2x12 punggung terbuka."
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "Kabinet gitar speaker alnico 4x12."
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "Pedal looper stereo 25 detik dengan rekam, putar, overdub, dan jernih."
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "Penganalisis spektogram gulir 48-band pass-through."
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "Penganalisis bentuk gelombang osiloskop pass-through."
+
+msgid "Dynamic 421"
+msgstr "Dinamis 421"
+
+msgid "Ribbon 121"
+msgstr "Pita 121"
+
+msgid "Built-in"
+msgstr "Bawaan"
+
+msgid "External IR"
+msgstr "IR Eksternal"
+
+msgid "IR Mode"
+msgstr "Modus IR"
+
+msgid "Load IR..."
+msgstr "Muat IR..."
+
+msgid "Load impulse response"
+msgstr "Respon impuls beban"
+
+msgid "WAV audio"
+msgstr "audio WAV"
+
+msgid "IR loaded"
+msgstr "IR dimuat"
+
+msgid "Could not load IR"
+msgstr "Tidak dapat memuat IR"
+
+msgid "Load an external WAV impulse response"
+msgstr "Muat respons impuls WAV eksternal"
+
+msgid "No external IR loaded"
+msgstr "Tidak ada IR eksternal yang dimuat"
+
+msgid "Loop Level"
+msgstr "Tingkat Lingkaran"
+
+msgid "Dry Level"
+msgstr "Tingkat Kering"
+
+msgid "CLEAR"
+msgstr "JELAS"
+
+msgid "Loop Ready"
+msgstr "Lingkaran Siap"
+
+msgid "Loop Play"
+msgstr "Putar Ulang"
+
+msgid "Overdub"
+msgstr "Overdub"
+
+msgid "Loop Only"
+msgstr "Hanya Lingkaran"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Vocal"
+msgstr "vokal"
+
+msgid "Dumble Clean"
+msgstr "Bersih Bodoh"
+
+msgid "Dumble Lead"
+msgstr "Pemimpin Bodoh"
+
+msgid "Orange Crunch"
+msgstr "Kegentingan Jeruk"
+
+msgid "Orange Fuzz"
+msgstr "Bulu Oranye"
+
+msgid "Mark Clean"
+msgstr "Tandai Bersih"
+
+msgid "Mark Lead"
+msgstr "Tandai Pimpinan"
+
+msgid "HiWatt Clean"
+msgstr "HaiWatt Bersih"
+
+msgid "HiWatt Punch"
+msgstr "HaiWatt Pukulan"
+
+msgid "Supro Clean"
+msgstr "Supro Bersih"
+
+msgid "Supro Drive"
+msgstr "Supro Drive"
+
+msgid "Bassman Clean"
+msgstr "Bassman Bersih"
+
+msgid "Bassman Drive"
+msgstr "Bassman Drive"
+
+msgid "Balanced"
+msgstr "Seimbang"
+
+msgid "Karaoke / Vocal"
+msgstr "Karaoke / Vokal"
+
+msgid "Acoustic / Warm"
+msgstr "Akustik / Hangat"
+
+msgid "Loudness / Master"
+msgstr "Kenyaringan / Guru"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "Keseimbangan merata di seluruh instrumen dan strip drum."
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "Mengangkat melodi dan grup vokal, mengontrol bass dan drum."
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "Melembutkan nada tinggi yang keras dan menambahkan nada yang hangat dan lapang."
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "Campuran yang lebih padat dengan kompresi master dan pembatas yang keras."
+
+msgid "Auto Mix…"
+msgstr "Campuran Otomatis…"
+
+msgid "Auto Mix"
+msgstr "Campuran Otomatis"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "Analisis SoundFont yang aktif dan seimbangkan mixer secara otomatis."
+
+msgid "Analyze SoundFont"
+msgstr "Analisis SoundFont"
+
+msgid "Analyzing SoundFont…"
+msgstr "Menganalisis SoundFont…"
+
+msgid "Analyzed"
+msgstr "Dianalisis"
+
+msgid "Vol"
+msgstr "Vol"
+
+msgid "Comp"
+msgstr "Komp"
+
+msgid "Inserts"
+msgstr "Sisipan"
+
+msgid "Apply Auto Mix?"
+msgstr "Terapkan Campuran Otomatis?"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "Auto Mix akan mengubah pengaturan mixer saat ini. Efek sisipan yang ada pada strip dan master SoundFont dapat dihapus dan diganti dengan efek stok yang direkomendasikan, atau dilewati dan dibiarkan tidak tersentuh."
+
+msgid "Clear insert slots & auto-insert"
+msgstr "Hapus slot sisipan & sisipkan otomatis"
+
+msgid "Skip insert slots"
+msgstr "Lewati slot penyisipan"
+
+msgid "Auto Mix applied."
+msgstr "Campuran Otomatis diterapkan."
+
+msgid "No SoundFont is loaded."
+msgstr "Tidak ada SoundFont yang dimuat."
+
+msgid "Analysis stopped unexpectedly."
+msgstr "Analisis berhenti tiba-tiba."
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFont berubah. Analisis lagi."
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "Pilih mode, lalu analisis SoundFont yang aktif."
+
+msgid "{} strips"
+msgstr "{} strip"
+
+msgid "Strip"
+msgstr "Mengupas"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "Ganti sisipan yang ada dengan efek stok yang direkomendasikan."
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "Pertahankan sisipan yang ada dan hanya terapkan volume, EQ, dan kompresi."
+
+msgid "Slideshow"
+msgstr "Tayangan slide"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "Warna, gambar, atau tayangan slide di balik lirik."
+
+msgid "Slideshow images"
+msgstr "Gambar tayangan slide"
+
+msgid "Add images…"
+msgstr "Tambahkan gambar…"
+
+msgid "No images added yet."
+msgstr "Belum ada gambar yang ditambahkan."
+
+msgid "missing"
+msgstr "hilang"
+
+msgid "Move up"
+msgstr "Naik"
+
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+msgid "Shuffle"
+msgstr "Acak"
+
+msgid "Crossfade"
+msgstr "memudar silang"
+
+msgid "Crossfade time"
+msgstr "Waktu memudar silang"
+
+msgid "Current"
+msgstr "Saat ini"
+
+msgid "Add slideshow images"
+msgstr "Tambahkan gambar tayangan slide"
+
+msgid "Add slideshow folder"
+msgstr "Tambahkan folder tayangan slide"
+
+msgid "Images"
+msgstr "Gambar"
+
+msgid "No supported images were found in that folder."
+msgstr "Tidak ada gambar yang didukung ditemukan di folder itu."
+
+msgid "Could not load the slideshow image: {}"
+msgstr "Tidak dapat memuat gambar slideshow: {}"
+
+msgid "The slideshow image loader stopped."
+msgstr "Pemuat gambar tayangan slide berhenti."
+
+msgid "No slideshow images were found."
+msgstr "Tidak ada gambar tayangan slide yang ditemukan."
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "Warna, gambar, tayangan slide, atau video di balik lirik."
+
+msgid "Background video"
+msgstr "Video latar belakang"
+
+msgid "Choose video…"
+msgstr "Pilih video…"
+
+msgid "No video selected"
+msgstr "Tidak ada video yang dipilih"
+
+msgid "Loop"
+msgstr "Lingkaran"
+
+msgid "Choose background video"
+msgstr "Pilih video latar belakang"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "Tidak dapat memulai FFmpeg: {}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg tidak menyediakan aliran keluaran."
+
+msgid "Could not decode the video file."
+msgstr "Tidak dapat memecahkan kode file video."
+
+msgid "Video playback stopped: {}"
+msgstr "Pemutaran video terhenti: {}"
+
+msgid "The selected file has no video stream."
+msgstr "File yang dipilih tidak memiliki aliran video."
+
+msgid "Could not read the video resolution."
+msgstr "Tidak dapat membaca resolusi video."
+
+msgid "Video aspect ratio"
+msgstr "Rasio aspek video"
+
+msgid "Auto (Cover)"
+msgstr "Otomatis (Penutup)"
+
+msgid "Fit / Original"
+msgstr "Cocok / Asli"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "Peregangan"
+
+msgid "MP4 Metadata Editor"
+msgstr "Editor Metadata MP4"
+
+msgid "BPM must be a number"
+msgstr "BPM harus berupa angka"
+
+msgid "Year must be a number"
+msgstr "Tahun harus berupa angka"
+
+msgid "MP4 video/audio"
+msgstr "Video/audio MP4"
+
+msgid "Open an MP4 file first"
+msgstr "Buka file MP4 terlebih dahulu"
+
+msgid "Metadata saved"
+msgstr "Metadata disimpan"
+
+msgid "Preview channel mode"
+msgstr "Pratinjau mode saluran"
+
+msgid "Video preview"
+msgstr "Pratinjau video"
+
+msgid "Audio-only file"
+msgstr "File audio saja"
+
+msgid "Video metadata"
+msgstr "Metadata video"
+
+msgid "(same as KMID and MP3)"
+msgstr "(sama seperti KMID dan MP3)"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "Buka file MP4 untuk mengedit metadatanya."
+
+msgid "Audio mode"
+msgstr "Modus audio"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "{} trek audio, {} trek video · tanpa lirik"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "{} trek audio · audio saja · tanpa lirik"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4 · {} BPM · {} baris"
+
+msgid "MP4 Video"
+msgstr "Video MP4"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "Stereo (LR)"
+
+msgid "Dual mono - vocal left"
+msgstr "Mono ganda - vokal kiri"
+
+msgid "Dual mono - vocal right"
+msgstr "Mono ganda - hak vokal"
+
+msgid "Video on both screens"
+msgstr "Video di kedua layar"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Humanize"
+msgstr "Memanusiakan"
+
+msgid "Drum note humanize"
+msgstr "Catatan drum memanusiakan"
+
+msgid "Drum Humanize"
+msgstr "Drum Memanusiakan"
+
+msgid "Enable Humanize"
+msgstr "Aktifkan Memanusiakan"
+
+msgid "Adjust drum note weight and timing."
+msgstr "Sesuaikan berat dan waktu nada drum."
+
+msgid "Drums"
+msgstr "Drum"
+
+msgid "Percussion"
+msgstr "Perkusi"
+
+msgid "Weight"
+msgstr "Berat"
+
+msgid "Timing"
+msgstr "Waktu"
+
+msgid "Locks"
+msgstr "Kunci"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "Kunci Cowbell (catatan 56)"
+
+msgid "Lock first-bar kick"
+msgstr "Kunci tendangan bar pertama"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "Berlaku untuk not drum selama pemutaran saja. File lagu tidak diubah."
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "Semua fader, pan, routing, efek dan plug-in akan diatur ulang ke defaultnya. Hal ini tidak dapat dibatalkan."
+
+msgid "Bus Group"
+msgstr "Grup Bus"
+
+msgid "Stereo Rear"
+msgstr "Stereo Belakang"
+
+msgid "Mono Rear Left"
+msgstr "Mono Belakang Kiri"
+
+msgid "Mono Rear Right"
+msgstr "Mono Belakang Kanan"
+
+msgid "Stereo Center/Sub"
+msgstr "Pusat/Sub Stereo"
+
+msgid "Mono Center"
+msgstr "Pusat Mono"
+
+msgid "Mono Subwoofer"
+msgstr "Subwoofer Mono"
+
+msgid "Stereo Side"
+msgstr "Sisi Stereo"
+
+msgid "Mono Side Left"
+msgstr "Mono Sisi Kiri"
+
+msgid "Mono Side Right"
+msgstr "Mono Sisi Kanan"
+
+msgid "Channel presets"
+msgstr "Preset saluran"
+
+msgid "Built-in presets"
+msgstr "Preset bawaan"
+
+msgid "My presets"
+msgstr "Preset saya"
+
+msgid "No saved presets"
+msgstr "Tidak ada preset yang disimpan"
+
+msgid "Import preset…"
+msgstr "Impor prasetel…"
+
+msgid "Export current preset…"
+msgstr "Ekspor preset saat ini…"
+
+msgid "Delete preset"
+msgstr "Hapus preset"
+
+msgid "Preset: Neutral"
+msgstr "Prasetel: Netral"
+
+msgid "Preset: Warm"
+msgstr "Prasetel: Hangat"
+
+msgid "Preset: Bright"
+msgstr "Prasetel: Cerah"
+
+msgid "Preset: Soft"
+msgstr "Prasetel: Lembut"
+
+msgid "Preset: Punchy"
+msgstr "Preset: Punchy"
+
+msgid "Preset: Wide"
+msgstr "Prasetel: Lebar"
+
+msgid "Preset: Live"
+msgstr "Prasetel: Langsung"
+
+msgid "Preset: Clear"
+msgstr "Prasetel: Bersihkan"
+
+msgid "Channel preset applied"
+msgstr "Prasetel saluran diterapkan"
+
+msgid "Preset not found"
+msgstr "Prasetel tidak ditemukan"
+
+msgid "Import channel preset"
+msgstr "Impor preset saluran"
+
+msgid "Channel preset file"
+msgstr "File preset saluran"
+
+msgid "Channel preset imported"
+msgstr "Prasetel saluran diimpor"
+
+msgid "Could not import preset"
+msgstr "Tidak dapat mengimpor preset"
+
+msgid "Export channel preset"
+msgstr "Ekspor preset saluran"
+
+msgid "Channel preset exported"
+msgstr "Prasetel saluran diekspor"
+
+msgid "Could not export preset"
+msgstr "Tidak dapat mengekspor preset"
+
+msgid "Preset deleted"
+msgstr "Prasetel dihapus"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "Periksa metadata lirik KMID dan informasi umum file MIDI, MP3 dan MP4."
+
+msgid "No file selected"
+msgstr "Tidak ada berkas yang dipilih"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr "Buka file .mid, .midi, .kmid, .mp3 atau .mp4 untuk memeriksa metadatanya."
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI/KMID/MP3/MP4"
+
+msgid "MP3 metadata"
+msgstr "Metadata MP3"
+
+msgid "MP4 metadata"
+msgstr "Metadata MP4"
+
+msgid "Audio tracks"
+msgstr "trek audio"
+
+msgid "Video tracks"
+msgstr "trek video"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "Tidak ada muatan KMID LyrHdr yang ditemukan dalam file MP3 ini. Metadata MP3 umum ditunjukkan di bawah ini."
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "File MP4 hanya membawa metadata; tidak ada muatan lirik KMID LyrHdr yang disematkan. Metadata MP4 umum ditunjukkan di bawah ini."
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "Paket Karaoke Midi"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "Kemas lagu karaoke berbasis MIDI ke dalam satu arsip .mkp."
+
+msgid "Songs to pack"
+msgstr "Lagu untuk dikemas"
+
+msgid "Choose folder…"
+msgstr "Pilih map…"
+
+msgid "{} selected / {} song(s)"
+msgstr "{} dipilih / {} lagu"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "Pilih folder lagu atau tambahkan file. Didukung: NCN, KMID, MIDI, KAR, MKC, CBK, MKG dan GTMID."
+
+msgid "Karaoke songs"
+msgstr "Lagu karaoke"
+
+msgid "Pack .mkp"
+msgstr "Kemas .mkp"
+
+msgid "Packing…"
+msgstr "Pengepakan…"
+
+msgid "Scanning…"
+msgstr "Memindai…"
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "Memindai {} lagu ({} ditambahkan)"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "Menulis {} ({} lagu, {} byte)"
+
+msgid "Open MKP pack"
+msgstr "Buka paket MKP"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr "Buka paket .mkp untuk melihat lagunya."
+
+msgid "Loading MKP pack…"
+msgstr "Memuat paket MKP…"
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "Pemuatan MKP berhenti tiba-tiba"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "Lampu DMX"
+
+msgid "Fixture"
+msgstr "Perlengkapan"
+
+msgid "Moving head"
+msgstr "Menggerakan kepala"
+
+msgid "Par can"
+msgstr "Sama bisa"
+
+msgid "Color mode"
+msgstr "Modus warna"
+
+msgid "Single color"
+msgstr "Warna tunggal"
+
+msgid "Per bar"
+msgstr "Per batang"
+
+msgid "Gradient"
+msgstr "Gradien"
+
+msgid "Primary color"
+msgstr "Warna primer"
+
+msgid "Secondary color"
+msgstr "Warna sekunder"
+
+msgid "Brightness step"
+msgstr "Langkah kecerahan"
+
+msgid "Brightness"
+msgstr "Kecerahan"
+
+msgid "Base glow"
+msgstr "Cahaya dasar"
+
+msgid "Song response"
+msgstr "Tanggapan lagu"
+
+msgid "Fade"
+msgstr "Memudar"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "Warna, gambar, tayangan slide, video, lampu DMX, atau perangkat drum di balik lirik."
+
+msgid "Drum Kit"
+msgstr "Perangkat Drum"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "Perangkat drum mengikuti nada drum lagu. Belum ada pengaturan untuk mode ini."
+
+msgid "Bass visualizer"
+msgstr "Visualisator bass"
+
+msgid "BASS [{}]"
+msgstr "BASS [{}]"
+
+msgid "Rhythms"
+msgstr "Irama"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "Pilih ritme drum untuk lagu atau loop mandiri."
+
+msgid "Active rhythm"
+msgstr "Irama aktif"
+
+msgid "Own drums"
+msgstr "Drum sendiri"
+
+msgid "Locked to song BPM"
+msgstr "Terkunci ke lagu BPM"
+
+msgid "Follows the loaded song's tempo."
+msgstr "Mengikuti tempo lagu yang dimuat."
+
+msgid "Follows the song tempo: {}"
+msgstr "Mengikuti tempo lagu: {}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "Tempo drum mandiri (saat tidak ada lagu yang diputar)."
+
+msgid "Rhythm list"
+msgstr "Daftar ritme"
+
+msgid "No rhythms found"
+msgstr "Tidak ada ritme yang ditemukan"
+
+msgid "Rhythms folder: {}"
+msgstr "Folder ritme: {}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1: drum sendiri/mati F2: Isi F3: tutup"
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Could not load rhythm: {}"
+msgstr "Tidak dapat memuat ritme: {}"
+
+msgid "RHYTHM [{}]"
+msgstr "Irama [{}]"
+
+msgid "FILL IN"
+msgstr "ISI"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "Irama tidak dapat digunakan dengan lagu MP3/MP4"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "Irama membutuhkan lagu 4/4"
+
+msgid "Lock BPM"
+msgstr "Kunci BPM"
+
+msgid "BPM is locked to this value."
+msgstr "BPM dikunci pada nilai ini."
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓: pilih Enter: gunakan F1: drum sendiri / mati F2: Isi F3: tutup"
+
+msgid "Shortcuts…"
+msgstr "Pintasan…"
+
+msgid "Shortcuts"
+msgstr "Jalan pintas"
+
+msgid "Keyboard shortcuts"
+msgstr "Pintasan keyboard"
+
+msgid "What each key does in the player."
+msgstr "Apa yang dilakukan setiap kunci di pemutar."
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "Bidang teks menyimpan pintasan Ctrl/Alt; F1–F9 masih berfungsi saat mengetik."
+
+msgid "Playback"
+msgstr "Pemutaran"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "Putar / jeda (memulai entri daftar putar ketika tidak ada yang dimuat)"
+
+msgid "Stop and clear the current song"
+msgstr "Hentikan dan hapus lagu saat ini"
+
+msgid "Previous bar / next bar"
+msgstr "Bilah sebelumnya / bilah berikutnya"
+
+msgid "Reset the MIDI device"
+msgstr "Setel ulang perangkat MIDI"
+
+msgid "Mouse wheel"
+msgstr "Roda tikus"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "Volume master (kecuali pada playlist atau popup)"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "Kembali ke drum lagu itu sendiri dan matikan mode Irama"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "Putar isian ritme menggunakan waktu ketukan saat ini"
+
+msgid "Open or close the Rhythms window"
+msgstr "Buka atau tutup jendela Irama"
+
+msgid "Search and playlist"
+msgstr "Pencarian dan daftar putar"
+
+msgid "Open song search"
+msgstr "Buka pencarian lagu"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "Buka playlistnya, lalu pindahkan pilihannya"
+
+msgid "Play the highlighted playlist entry"
+msgstr "Putar entri daftar putar yang disorot"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "Hapus entri daftar putar yang disorot atau diputar"
+
+msgid "Browse song search results"
+msgstr "Telusuri hasil pencarian lagu"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "Putar hasil pencarian yang disorot (tambahkan ke daftar putar saat memutar)"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "Ubah kolom pencarian: Semua / File / Judul / Artis"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "Tutup pencarian atau menu terbuka, tutup kartu lagu, tutup daftar putar"
+
+msgid "Key and tempo"
+msgstr "Kunci dan tempo"
+
+msgid "Transpose down / up one semitone"
+msgstr "Ubah urutan ke bawah/naik satu seminada"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "Menurunkan/menaikkan BPM sebanyak 1 (20–200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "Mematikan / membunyikan trek melodi (saluran MIDI 9)"
+
+msgid "View and panels"
+msgstr "Lihat dan panel"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "Tampilkan / sembunyikan Pengontrol MIDI"
+
+msgid "Show / hide the chord display"
+msgstr "Menampilkan/menyembunyikan tampilan akord"
+
+msgid "Show / hide the transport bar"
+msgstr "Tampilkan / sembunyikan bilah transportasi"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "Tampilkan / sembunyikan bilah atas (lagu menggunakan kartu info saat disembunyikan)"
+
+msgid "Turn the metronome on / off"
+msgstr "Menghidupkan/mematikan metronom"
+
+msgid "Toggle playlist repeat"
+msgstr "Alihkan pengulangan daftar putar"
+
+msgid "Show / hide the bass visualizer"
+msgstr "Menampilkan/menyembunyikan visualisator bass"
+
+msgid "Smaller / larger lyric text"
+msgstr "Teks lirik lebih kecil / lebih besar"
+
+msgid "Zoom the interface out / in"
+msgstr "Perbesar / perkecil antarmuka"
+
+msgid "Reset interface zoom to 100%"
+msgstr "Setel ulang zoom antarmuka ke 100%"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "Tampilkan kartu lagu ketika bilah atas disembunyikan atau info lagu tidak aktif"
+
+msgid "Files"
+msgstr "File"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "Buka file lagu atau impor playlist JSON"
+
+msgid "Low-poly cube"
+msgstr "Kubus poli rendah"
+
+msgid "Flat-shaded icosahedron"
+msgstr "Icosahedron berbayang datar"
+
+msgid "Low-poly terrain flyover"
+msgstr "Jalan layang medan poli rendah"
+
+msgid "Textured low-poly village"
+msgstr "Desa poli rendah bertekstur"
+
+msgid "Triangle stress test"
+msgstr "Tes stres segitiga"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "Kubus bertekstur kecil, kisi lantai, dan kamera perspektif."
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "20 wajah berbayang datar dengan pencahayaan terarah."
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "Medan bidang tinggi dengan kamera poli rendah yang mengorbit."
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "Tanah, tiga rumah kecil bertekstur dan peti kayu."
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "128 kubus poli rendah berputar (1.536 segitiga) untuk pengujian FPS."
+
+msgid "3D test mode"
+msgstr "Modus uji 3D"
+
+msgid "No 3D tests match"
+msgstr "Tidak ada tes 3D yang cocok"
+
+msgid "3D TEST MODE"
+msgstr "MODE UJI 3D"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "TRI {} · TEX {} · {} FPS ({} ms) · Esc untuk keluar"
+
+msgid "Windmill valley"
+msgstr "Lembah kincir angin"
+
+msgid "Low-poly night city"
+msgstr "Kota malam dengan poli rendah"
+
+msgid "Floating island campfire"
+msgstr "Api unggun pulau terapung"
+
+msgid "Alpha-cutout forest"
+msgstr "Hutan penebangan alfa"
+
+msgid "2,000-triangle asteroid field"
+msgstr "Bidang asteroid 2.000 segitiga"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "Kincir angin berputar, animasi air, dan potongan pohon dengan kabut tipis."
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "Cakrawala gelap dengan jendela emisif, rambu, dan kabut jarak jauh."
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "Pulau terombang-ambing, penebangan pohon, dan percikan api tambahan."
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "Papan reklame pohon potong yang padat untuk menguji alfa dan overdraw."
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "99 memutar batu poli rendah mendekati anggaran 2.000 segitiga."
+
+msgid "Song pre-set"
+msgstr "Lagu yang telah ditentukan sebelumnya"
+
+msgid "Start bar"
+msgstr "Bilah mulai"
+
+msgid "End bar"
+msgstr "Bilah akhir"
+
+msgid "End"
+msgstr "Akhir"
+
+msgid "Applied when the song starts"
+msgstr "Diterapkan saat lagu dimulai"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "Buka/tutup kotak preset lagu (key, BPM, start dan end bar)"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓ pilih · ←→ sesuaikan"
+
+msgid "Material & shading lab"
+msgstr "Lab bahan & peneduh"
+
+msgid "Blend, cutout & fog order"
+msgstr "Campuran, potongan & tatanan kabut"
+
+msgid "Transform hierarchy arm"
+msgstr "Transformasikan lengan hierarki"
+
+msgid "Near-plane clip corridor"
+msgstr "Koridor klip dekat pesawat"
+
+msgid "Geometry edge-case torture"
+msgstr "Penyiksaan kasus tepi geometri"
+
+msgid "UV & precision stress"
+msgstr "Stres UV & presisi"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "Bahan menyala, tidak menyala, bertekstur, berwarna, dan dua sisi dengan kabut."
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "Panel transparan berlapis, potongan pohon, cahaya tambahan, dan kabut."
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "Senjata artikulasi, skala tidak seragam, dan satelit yang mengorbit."
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "Terbang melalui terowongan yang segitiga besarnya melintasi bidang dekat."
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "Segitiga merosot, kecil, besar, di luar layar, dan koplanar."
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "Ubin UV negatif/besar, tekstur 16–64 piksel, jalur alfa, dan batas kabut."
+
+msgid "Theme colours…"
+msgstr "Warna tema…"
+
+msgid "Theme colours"
+msgstr "Warna tema"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "Pilih preset atau sesuaikan palet antarmuka. Latar belakang, lirik, dan warna karaoke tetap ada di Pengaturan → Warna."
+
+msgid "Reset to default"
+msgstr "Atur ulang ke default"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "Belum ada preset yang disimpan. Sesuaikan tema di bawah dan simpan di sini."
+
+msgid "Theme values"
+msgstr "Nilai tema"
+
+msgid "Corner radius"
+msgstr "Jari-jari sudut"
+
+msgid "Panel opacity"
+msgstr "Opasitas panel"
+
+msgid "Active theme: {}"
+msgstr "Tema aktif: {}"
+
+msgid "Interface colours"
+msgstr "Warna antarmuka"
+
+msgid "Sidebar"
+msgstr "Bilah samping"
+
+msgid "Card"
+msgstr "Kartu"
+
+msgid "Control"
+msgstr "Kontrol"
+
+msgid "Control hover"
+msgstr "Kontrol melayang"
+
+msgid "Border"
+msgstr "Perbatasan"
+
+msgid "Strong border"
+msgstr "Perbatasan yang kuat"
+
+msgid "Muted text"
+msgstr "Teks dibungkam"
+
+msgid "Accent"
+msgstr "Aksen"
+
+msgid "Accent soft"
+msgstr "Aksennya lembut"
+
+msgid "Accent ink"
+msgstr "Tinta aksen"
+
+msgid "Info blue"
+msgstr "Infonya biru"
+
+msgid "Table header"
+msgstr "Tajuk tabel"
+
+msgid "Alternate row"
+msgstr "Baris alternatif"
+
+msgid "Selected"
+msgstr "Dipilih"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "Perubahan segera berlaku dan disimpan secara otomatis."
+
+msgid "Default theme restored"
+msgstr "Tema default dipulihkan"
+
+msgid "Enter a preset name"
+msgstr "Masukkan nama prasetel"
+
+msgid "Preset limit reached (30)."
+msgstr "Batas preset tercapai (30)."
+
+msgid "Saved preset {}"
+msgstr "Prasetel tersimpan {}"
+
+msgid "Light"
+msgstr "Ringan"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab Demo Teknologi"
+
+msgid "3D demo mode"
+msgstr "Modus demo 3D"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "Lingkaran pedesaan orang ketiga: hutan pegunungan, desa, sungai, dan air terjun."
+
+msgid "No 3D demo matches"
+msgstr "Tidak ada demo 3D yang cocok"
+
+msgid "3D DEMO MODE"
+msgstr "MODE DEMO 3D"
+
+msgid "Mountain forest"
+msgstr "Hutan pegunungan"
+
+msgid "Village"
+msgstr "Desa"
+
+msgid "River & waterfall"
+msgstr "Sungai & air terjun"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "Perlihatkan congas, bongo, timbales, bar chimes dan rebana di sebelah kanan drum kit."
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "Simbal Thailand (Chab / Ching)"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "Perlihatkan simbal Thai chab dan ching di meja rendah di sebelah kiri drum kit."
+
+msgid "VSTi instrument page"
+msgstr "Halaman instrumen VSTi"
+
+msgid "VSTi instruments…"
+msgstr "Instrumen VSTi…"
+
+msgid "VSTi slots"
+msgstr "Slot VSTi"
+
+msgid "Open instrument / load VSTi"
+msgstr "Buka instrumen / muat VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "Klik untuk Sisipkan / Kirim"
+
+msgid "This module has no instrument plug-ins."
+msgstr "Modul ini tidak memiliki plug-in instrumen."
+
+msgid "Load"
+msgstr "Memuat"
+
+msgid "Replace"
+msgstr "Ganti"
+
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "Rutekan saluran MIDI, grup, atau grup drum ke VSTi di Split MIDI untuk mendengarkannya."
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "Tampilkan file VST2 (mungkin berupa efek)"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 tidak dapat melaporkan apakah DLL merupakan instrumen tanpa memuatnya"
+
+msgid "VSTi Instruments"
+msgstr "Instrumen VSTi"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "Muat, ganti, edit, atau hapus 16 slot instrumen VSTi."
+
+msgid "Luk Thung"
+msgstr "Luk Thung"
+
+msgid "Luk Krung"
+msgstr "Luk Krung"
+
+msgid "Puea Cheewit"
+msgstr "Puea Cheewit"
+
+msgid "60's"
+msgstr "60an"
+
+msgid "International"
+msgstr "Internasional"
+
+msgid "Rock"
+msgstr "Batu"
+
+msgid "Remix"
+msgstr "campuran"
+
+msgid "Lam Sing"
+msgstr "Lam Bernyanyi"
+
+msgid "Jazz"
+msgstr "jaz"
+
+msgid "Thai Music"
+msgstr "Musik Thailand"
+
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "Pengaturan multi SoundFont…"
+
+msgid "Change main SoundFont"
+msgstr "Ubah SoundFont utama"
+
+msgid "Add SoundFonts"
+msgstr "Tambahkan SoundFonts"
+
+msgid "Main"
+msgstr "Utama"
+
+msgid "Missing file"
+msgstr "Berkas hilang"
+
+msgid "Group"
+msgstr "Kelompok"
+
+msgid "Instrument groups"
+msgstr "Kelompok instrumen"
+
+msgid "Drum groups"
+msgstr "Kelompok drum"
+
+msgid "Instrument Group"
+msgstr "Grup Instrumen"
+
+msgid "Drum Channel"
+msgstr "Saluran Drum"
+
+msgid "Edit preset"
+msgstr "Edit prasetel"
+
+msgid "Playing"
+msgstr "Sedang diputar"
+
+msgid "Details"
+msgstr "Detail"
+
+msgid "Audio Output"
+msgstr "Keluaran Audio"
+
+msgid "Stereo Front"
+msgstr "Stereo Depan"
+
+msgid "Mono Front Left"
+msgstr "Mono Depan Kiri"
+
+msgid "Mono Front Right"
+msgstr "Mono Depan Kanan"
+
+msgid "{} output channels"
+msgstr "{} saluran keluaran"
+
+msgid "No free LINE outputs on this device"
+msgstr "Tidak ada keluaran LINE gratis pada perangkat ini"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "Perutean output memerlukan {} saluran namun perangkat hanya menyediakan {}"
+
+msgid "Master uses Line 1+2"
+msgstr "Guru menggunakan Jalur 1+2"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "Beberapa perangkat keluaran tidak bisa dibuka: {}"
+
+msgid "Default"
+msgstr "Bawaan"
+
+msgid "Shipped with the player"
+msgstr "Dikirim bersama pemain"
+
+msgid "Image"
+msgstr "Gambar"
+
+msgid "Background image"
+msgstr "Gambar latar belakang"
+
+msgid "Choose image…"
+msgstr "Pilih gambar…"
+
+msgid "No image selected"
+msgstr "Tidak ada gambar yang dipilih"
+
+msgid "Could not load the background image: {}"
+msgstr "Tidak dapat memuat gambar latar belakang: {}"
+
+msgid "Hide transport bar"
+msgstr "Sembunyikan bilah transportasi"
+
+msgid "Show transport bar"
+msgstr "Tampilkan bilah transportasi"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab hanyalah pemutar MIDI, ditujukan untuk konten MIDI yang Anda buat sendiri atau berhak untuk digunakan.\n\nKami tidak mendukung atau menerima penggunaan basis kode ini untuk membaca, mengonversi, memutar, menyalin, atau mendukung format karaoke komersial yang dilindungi hak cipta atau dibatasi oleh hukum, seperti EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) dan SMK & SMKL & SMD (Sonic Karaoke), atau program apa pun yang mendekripsi atau melewati perlindungan file untuk memutar, mengonversi, menyalin, atau mendistribusikan pustaka lagu tanpa izin dari pemilik hak cipta.\n\nMasalah dan permintaan penarikan yang meminta dukungan tersebut akan segera ditolak. Siapapun yang menggunakan atau memodifikasi perangkat lunak ini untuk tujuan tersebut bertanggung jawab penuh atas tindakan mereka sendiri; pengembang dan kontributor tidak bertanggung jawab.\n\nPerangkat lunak ini disediakan \"sebagaimana adanya\", tanpa jaminan, sebagaimana tercantum dalam Lisensi MIT. Pemberitahuan ini bukan merupakan nasihat hukum; silakan periksa hukum di negara Anda."
+
+msgid "Checking files…"
+msgstr "Memeriksa file…"
+
+msgid "Compacting…"
+msgstr "Memadat…"
+
+msgid "Split MIDI"
+msgstr "Pisahkan MIDI"
+
+msgid "Use a closed hi-hat (42) for every beat"
+msgstr "Gunakan hi-hat tertutup (42) untuk setiap ketukan"
+
+msgid "Change Key"
+msgstr "Ubah Kunci"
+
+msgid "MIDI Reset System"
+msgstr "Sistem Reset MIDI"
+
+msgid "MIDI RESET"
+msgstr "RESET MIDI"
+
+msgid "MIDI Channel"
+msgstr "Saluran MIDI"
+
+msgid "MIDI Output"
+msgstr "Keluaran MIDI"
+
+msgid "Default Port"
+msgstr "Pelabuhan Bawaan"
+
+msgid "Reset to defaults"
+msgstr "Atur ulang ke default"
+
+msgid "Default Port: {}"
+msgstr "Pelabuhan Bawaan: {}"
+
+msgid "Click or drag to select channels"
+msgstr "Klik atau seret untuk memilih saluran"
+
+msgid "Right-click to set MIDI Output"
+msgstr "Klik kanan untuk mengatur Output MIDI"
+
+msgid "No MIDI outputs"
+msgstr "Tidak ada keluaran MIDI"
+
+msgid "Refresh MIDI outputs"
+msgstr "Segarkan keluaran MIDI"
+
+msgid "Could not open MIDI output: {}"
+msgstr "Tidak dapat membuka keluaran MIDI: {}"
+
+msgid "Drum"
+msgstr "gendang"
+
+msgid "Kick"
+msgstr "Tendangan"
+
+msgid "Snare"
+msgstr "Jerat"
+
+msgid "Tom"
+msgstr "Tom"
+
+msgid "Hi-hat"
+msgstr "Hai, topi"
+
+msgid "Cowbell"
+msgstr "lonceng sapi"
+
+msgid "Cymbal"
+msgstr "simbal"
+
+msgid "Hand Percussion"
+msgstr "Perkusi tangan"
+
+msgid "Misc Percussion"
+msgstr "Perkusi Lain-Lain"
+
+msgid "Velocity"
+msgstr "Kecepatan"
+
+msgid "Piano"
+msgstr "piano"
+
+msgid "Chromatic Percussion"
+msgstr "Perkusi Berwarna"
+
+msgid "Organ"
+msgstr "Organ"
+
+msgid "Acoustic Guitar"
+msgstr "Gitar Akustik"
+
+msgid "Clean Guitar"
+msgstr "Gitar Bersih"
+
+msgid "Jazz Guitar"
+msgstr "Gitar Jazz"
+
+msgid "Overdrive Guitar"
+msgstr "Gitar Overdrive"
+
+msgid "Distortion Guitar"
+msgstr "Gitar Distorsi"
+
+msgid "Strings"
+msgstr "string"
+
+msgid "Synth Pad"
+msgstr "Sintaks Pad"
+
+msgid "Synth Effects"
+msgstr "Efek Synth"
+
+msgid "Percussive"
+msgstr "Perkusi"
+
+msgid "Sound Effects"
+msgstr "Efek Suara"
+
+msgid "MIDI Controller"
+msgstr "Pengontrol MIDI"
+
+msgid "Chord display"
+msgstr "Tampilan akord"
+
+msgid "Unmute"
+msgstr "Suarakan"
+
+msgid "Solo"
+msgstr "Sendirian"
+
+msgid "Unsolo"
+msgstr "Tidak sendirian"
+
+msgid "Mixer"
+msgstr "pengaduk"
+
+msgid "Coming soon"
+msgstr "Segera hadir"
+
+msgid "Effects will be enabled in the next phase"
+msgstr "Efek akan diaktifkan pada fase berikutnya"
+
+msgid "Error handling"
+msgstr "Penanganan kesalahan"
+
+msgid "WAV rendering"
+msgstr "rendering WAV"
+
+msgid "Image decoding"
+msgstr "Penguraian kode gambar"
+
+msgid "MIDI ports"
+msgstr "Port MIDI"
+
+msgid "Song database"
+msgstr "Basis data lagu"
+
+msgid "Embedded database"
+msgstr "Basis data tertanam"
+
+msgid "Windows API"
+msgstr "API Windows"
+
+msgid "Windows registry"
+msgstr "Registri Windows"
+
+msgid "Windows resources"
+msgstr "Sumber daya Windows"

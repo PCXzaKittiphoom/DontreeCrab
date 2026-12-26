@@ -1,0 +1,8061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DontreeCrab 0.3.0\n"
+"Language: zh\n"
+"Language-Name: 中文（简体）\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Prev"
+msgstr "上一篇"
+
+msgid "Previous playlist entry"
+msgstr "上一个播放列表条目"
+
+msgid "Next"
+msgstr "下一步"
+
+msgid "Next playlist entry"
+msgstr "下一个播放列表条目"
+
+msgid "Repeat"
+msgstr "重复"
+
+msgid "Repeat playlist (Ctrl+R)"
+msgstr "重复播放列表 (Ctrl+R)"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Playlist is empty\nright-click to add songs"
+msgstr "播放列表为空\n右键添加歌曲"
+
+msgid "SETTINGS"
+msgstr "设置"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Bundled SoundFont"
+msgstr "内置 SoundFont"
+
+msgid "File format (with permission)"
+msgstr "文件格式（经许可）"
+
+msgid "SoundFont"
+msgstr "SoundFont"
+
+msgid "Player"
+msgstr "播放器"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Currently active SoundFont"
+msgstr "目前活跃 SoundFont"
+
+msgid "No SoundFont"
+msgstr "无 SoundFont"
+
+msgid "No SoundFont loaded"
+msgstr "未加载 SoundFont"
+
+msgid "Browse for a SoundFont"
+msgstr "浏览 SoundFont"
+
+msgid "MIDI Effects"
+msgstr "MIDI 效果"
+
+msgid "Polyphony"
+msgstr "复音数"
+
+msgid "voices"
+msgstr "复音"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Font size"
+msgstr "字体大小"
+
+msgid "Edge size"
+msgstr "边缘尺寸"
+
+msgid "Distance"
+msgstr "距离"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "No external font"
+msgstr "无外部字体"
+
+msgid "Choose an external lyric font"
+msgstr "选择外部歌词字体"
+
+msgid "Lyric"
+msgstr "歌词"
+
+msgid "Edge"
+msgstr "边缘"
+
+msgid "Cursor"
+msgstr "光标"
+
+msgid "Display Time"
+msgstr "显示时间"
+
+msgid "Indicator"
+msgstr "指标"
+
+msgid "Playlist"
+msgstr "播放列表"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "System default"
+msgstr "系统默认"
+
+msgid "Setting"
+msgstr "设置"
+
+msgid "Song info"
+msgstr "歌曲信息"
+
+msgid "Bar & beat"
+msgstr "小节与拍子"
+
+msgid "Clock"
+msgstr "时钟"
+
+msgid "Confirm exit"
+msgstr "确认退出"
+
+msgid "Delete played songs"
+msgstr "删除播放的歌曲"
+
+msgid "Play immediately"
+msgstr "立即播放"
+
+msgid "Automatically play"
+msgstr "自动播放"
+
+msgid "Musical interval"
+msgstr "音程"
+
+msgid "Background Color"
+msgstr "背景颜色"
+
+msgid "Preview monitor"
+msgstr "预览监视器"
+
+msgid "NEXT >>>"
+msgstr "下一个>>>"
+
+msgid "BACK <<<"
+msgstr "返回<<<"
+
+msgid "PAUSE"
+msgstr "暂停"
+
+msgid "PLAY"
+msgstr "播放"
+
+msgid "STOP"
+msgstr "停止"
+
+msgid "OFF"
+msgstr "关闭"
+
+msgid "ON"
+msgstr "开"
+
+msgid "MELO [{}]"
+msgstr "梅洛[{}]"
+
+msgid "UI [{}%]"
+msgstr "用户界面 [{}%]"
+
+msgid "FONT [{}%]"
+msgstr "字体 [{}%]"
+
+msgid "VOL [{}]"
+msgstr "音量 [{}]"
+
+msgid "Untitled"
+msgstr "无题"
+
+msgid "No song loaded"
+msgstr "没有加载歌曲"
+
+msgid "Play/Pause (F5)"
+msgstr "播放/暂停 (F5)"
+
+msgid "Stop (F6)"
+msgstr "停止 (F6)"
+
+msgid "MIDI Common"
+msgstr "MIDI 通用"
+
+msgid "KAR  ·  {} BPM  ·  {} lines"
+msgstr "KAR · {} BPM · {} 行"
+
+msgid "NCN  ·  {} BPM  ·  {} lines"
+msgstr "NCN · {} BPM · {} 行"
+
+msgid "KMID  ·  {} BPM  ·  {} lines"
+msgstr "KMID · {} BPM · {} 行"
+
+msgid "Song Player  ›"
+msgstr "歌曲播放器 ›"
+
+msgid "Exit fullscreen"
+msgstr "退出全屏"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Show cursor"
+msgstr "显示光标"
+
+msgid "Hide cursor"
+msgstr "隐藏光标"
+
+msgid "Hide playlist"
+msgstr "隐藏播放列表"
+
+msgid "Show playlist"
+msgstr "显示播放列表"
+
+msgid "Setting…"
+msgstr "设置…"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Remove from playlist"
+msgstr "从播放列表中删除"
+
+msgid "Add files…"
+msgstr "添加文件..."
+
+msgid "Add folder…"
+msgstr "添加文件夹..."
+
+msgid "Import playlist…"
+msgstr "导入播放列表..."
+
+msgid "Export playlist…"
+msgstr "导出播放列表..."
+
+msgid "Exit DontreeCrab?"
+msgstr "退出DontreeCrab？"
+
+msgid "Are you sure you want to close the player?"
+msgstr "您确定要关闭播放器吗？"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Song"
+msgstr "宋"
+
+msgid "Artist"
+msgstr "艺术家"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "Key"
+msgstr "调号"
+
+msgid "Gender"
+msgstr "性别"
+
+msgid "Karaoke"
+msgstr "卡拉OK"
+
+msgid "Playlist JSON"
+msgstr "播放列表 JSON"
+
+msgid "All files"
+msgstr "所有文件"
+
+msgid "Open file…"
+msgstr "打开文件…"
+
+msgid "Repeat: On"
+msgstr "重复：开"
+
+msgid "Repeat: Off"
+msgstr "重复：关闭"
+
+msgid "Clear playlist"
+msgstr "清除播放列表"
+
+msgid "Text visibility"
+msgstr "文本可见性"
+
+msgid "Cursor visibility"
+msgstr "光标可见性"
+
+msgid "Lyric depth"
+msgstr "歌词深度"
+
+msgid "0% = brightest, 50% = dimmest"
+msgstr "0% = 最亮，50% = 最暗"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Upper"
+msgstr "上"
+
+msgid "Lower"
+msgstr "下"
+
+msgid "Modern Upper"
+msgstr "现代（上）"
+
+msgid "Legacy Cursor"
+msgstr "旧版光标"
+
+msgid "Regular"
+msgstr "常规"
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid " KEY : {} "
+msgstr " 调号 : {} "
+
+msgid "About"
+msgstr "关于"
+
+msgid "Software Composer"
+msgstr "软件作者"
+
+msgid "Tools Used"
+msgstr "使用的工具"
+
+msgid "License"
+msgstr "许可证"
+
+msgid "Created"
+msgstr "已创建"
+
+msgid "Bundled with DontreeCrab: Sarabun/E1234 (OFL-1.1), Lucide (ISC), Noto Sans JP/KR/SC/Lao (OFL-1.1), egui default fonts, microGM SoundFont (WTFPL 2.0) and FFmpeg as a separate sidecar (LGPL-3.0-or-later). See Third-party notices for the full list."
+msgstr "捆绑 DontreeCrab：Sarabun/E1234 (OFL-1.1)、Lucide (ISC)、Noto Sans JP/KR/SC/Lao (OFL-1.1)、egui 默认字体、microGM SoundFont (WTFPL 2.0) 和 FFmpeg 作为单独的 sidecar（LGPL-3.0 或更高版本）。有关完整列表，请参阅第三方通知。"
+
+msgid "Third-party notices"
+msgstr "第三方通知"
+
+msgid "QR code generation"
+msgstr "二维码生成"
+
+msgid "Background video / MP4 preview"
+msgstr "背景视频/MP4预览"
+
+msgid "Built with"
+msgstr "内置"
+
+msgid "Hardware"
+msgstr "硬件"
+
+msgid "Licenses"
+msgstr "许可证"
+
+msgid "Privacy"
+msgstr "隐私"
+
+msgid "No telemetry. Works offline."
+msgstr "没有遥测。离线工作。"
+
+msgid "Tool"
+msgstr "工具"
+
+msgid "Used for"
+msgstr "用于"
+
+msgid "AI coding assistant"
+msgstr "AI 编程助手"
+
+msgid "Provider terms"
+msgstr "提供商条款"
+
+msgid "Development environment"
+msgstr "开发环境"
+
+msgid "Programming language"
+msgstr "编程语言"
+
+msgid "GUI and rendering"
+msgstr "GUI 和渲染"
+
+msgid "Audio output"
+msgstr "音频输出"
+
+msgid "SoundFont synthesis"
+msgstr "SoundFont合成"
+
+msgid "MIDI parsing"
+msgstr "MIDI 解析"
+
+msgid "Configuration and JSON"
+msgstr "配置和 JSON"
+
+msgid "KMID decompression"
+msgstr "KMID 解压"
+
+msgid "KMID XML parsing"
+msgstr "KMID XML 解析"
+
+msgid "Text encoding"
+msgstr "文本编码"
+
+msgid "Command-line interface"
+msgstr "命令行界面"
+
+msgid "Native file dialogs"
+msgstr "本机文件对话框"
+
+msgid "Config paths"
+msgstr "配置路径"
+
+msgid "UI / lyric font"
+msgstr "UI/歌词字体"
+
+msgid "Clock font"
+msgstr "时钟字体"
+
+msgid "Icons"
+msgstr "图标"
+
+msgid "UI fallback fonts"
+msgstr "UI 后备字体"
+
+msgid "Application license: MIT"
+msgstr "应用许可：麻省理工学院"
+
+msgid "Starting DontreeCrab"
+msgstr "开始 DontreeCrab"
+
+msgid "Loading SoundFont"
+msgstr "正在加载SoundFont"
+
+msgid "Ready"
+msgstr "准备好"
+
+msgid "SoundFont not loaded"
+msgstr "SoundFont未加载"
+
+msgid "No SoundFont found"
+msgstr "未找到 SoundFont"
+
+msgid "Open Settings → SoundFont to choose one"
+msgstr "打开设置 → SoundFont 选择一项"
+
+msgid "SoundFont loader stopped unexpectedly"
+msgstr "SoundFont装载机意外停止"
+
+msgid "Important notice"
+msgstr "重要通知"
+
+msgid "Things to know"
+msgstr "要知道的事情"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIB/SIBK Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab 只是一个 MIDI 播放器，适用于您自己创建或有权使用的 MIDI 内容。\n\n我们不支持或接受任何使用此代码库来读取、转换、播放、复制或支持受版权保护或受法律限制的商业卡拉 OK 格式，例如 EMK & XMK (eXtreme Karaoke)、SIB & SIBKL (SIB/SIBK Karaoke) 和 SMK & SMKL & SMD (Sonic Karaoke)，或任何解密或绕过文件保护以在未经版权所有者许可的情况下播放、转换、复制或分发歌曲库的程序。\n\n请求此类支持的问题和拉取请求将立即被拒绝。任何出于这些目的使用或修改本软件的人应对自己的行为承担全部责任；开发者和贡献者不承担任何责任。\n\n如 MIT 许可证中所述，本软件“按原样”提供，不提供任何保证。本通知并非法律建议；请检查您所在国家/地区的法律。"
+
+msgid "Song Data"
+msgstr "歌曲数据"
+
+msgid "Databases used"
+msgstr "使用的数据库"
+
+msgid "SQLite"
+msgstr "SQLite"
+
+msgid "dBase (Legacy)"
+msgstr "dBase（旧版）"
+
+msgid "Database file"
+msgstr "数据库文件"
+
+msgid "Not selected"
+msgstr "未选择"
+
+msgid "Database file not found"
+msgstr "未找到数据库文件"
+
+msgid "File type"
+msgstr "文件类型"
+
+msgid "Folder path"
+msgstr "文件夹路径"
+
+msgid "NCN MIDI"
+msgstr "NCN MIDI"
+
+msgid "KMID MIDI"
+msgstr "KMID MIDI"
+
+msgid "KAR MIDI"
+msgstr "KAR MIDI"
+
+msgid "MKC MIDI"
+msgstr "MKC MIDI"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "Restore folder paths?"
+msgstr "恢复文件夹路径？"
+
+msgid "This resets folder paths to the default folders inside the program folder. Songs and the database are not deleted."
+msgstr "这会将文件夹路径重置为程序文件夹内的默认文件夹。歌曲和数据库不会被删除。"
+
+msgid "Choose folder"
+msgstr "选择文件夹"
+
+msgid "No folder selected"
+msgstr "未选择文件夹"
+
+msgid "Songs are indexed from these folders when you press Scan."
+msgstr "当您按“扫描”时，将从这些文件夹中索引歌曲。"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Add a song"
+msgstr "添加歌曲"
+
+msgid "Create a database"
+msgstr "创建数据库"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "No songs yet. Press Create a database."
+msgstr "还没有歌曲。按创建数据库。"
+
+msgid "Choose at least one folder first"
+msgstr "首先至少选择一个文件夹"
+
+msgid "The database scan stopped unexpectedly"
+msgstr "数据库扫描意外停止"
+
+msgid "Scanned {} songs ({} duplicates, {} skipped)"
+msgstr "已扫描 {} 首歌曲（{} 首重复歌曲，{} 已跳过）"
+
+msgid "File not found"
+msgstr "找不到文件"
+
+msgid "{} songs · {} duplicates · {} skipped"
+msgstr "{} 首歌曲 · {} 首重复歌曲 · {} 已跳过"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Search songs"
+msgstr "搜索歌曲"
+
+msgid "Code, song or artist"
+msgstr "代码、歌曲或艺术家"
+
+msgid "OK"
+msgstr "好的"
+
+msgid "No songs match your search."
+msgstr "没有歌曲符合您的搜索。"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Select all"
+msgstr "选择全部"
+
+msgid "Found {} songs"
+msgstr "找到 {} 首歌曲"
+
+msgid "Added {} songs ({} skipped)"
+msgstr "添加了 {} 首歌曲（已跳过 {} 首）"
+
+msgid "Select at least one song"
+msgstr "至少选择一首歌曲"
+
+msgid "The folder scan stopped unexpectedly"
+msgstr "文件夹扫描意外停止"
+
+msgid "The import stopped unexpectedly"
+msgstr "导入意外停止"
+
+msgid "Open a folder to add songs."
+msgstr "打开文件夹以添加歌曲。"
+
+msgid "No songs match the filter."
+msgstr "没有歌曲符合过滤器。"
+
+msgid "Search lyrics"
+msgstr "搜索歌词"
+
+msgid "No matching lyric"
+msgstr "没有匹配的歌词"
+
+msgid "No lyrics in this song"
+msgstr "这首歌没有歌词"
+
+msgid "Type lyrics to find a song"
+msgstr "输入歌词来查找歌曲"
+
+msgid "No songs match those lyrics"
+msgstr "没有歌曲与这些歌词相符"
+
+msgid "Syncing lyrics"
+msgstr "同步歌词"
+
+msgid "Enter to play"
+msgstr "按 Enter 播放"
+
+msgid "Type to find a song"
+msgstr "输入查找歌曲"
+
+msgid "Added to playlist"
+msgstr "已添加到播放列表"
+
+msgid "Check missing"
+msgstr "支票缺失"
+
+msgid "Check missing files"
+msgstr "检查丢失的文件"
+
+msgid "{} songs · {} unchanged · {} duplicates · {} skipped"
+msgstr "{} 首歌曲 · {} 未更改 · {} 重复 · {} 已跳过"
+
+msgid "{} missing · {} restored"
+msgstr "{} 缺失 · {} 已恢复"
+
+msgid "Compact"
+msgstr "紧凑型"
+
+msgid "Rebuild the database file and reclaim space"
+msgstr "重建数据库文件并回收空间"
+
+msgid "Database {} → {}"
+msgstr "数据库 {} → {}"
+
+msgid "Database check failed"
+msgstr "数据库检查失败"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Save a copy of the database to the backups folder"
+msgstr "将数据库的副本保存到备份文件夹"
+
+msgid "Backup saved ({})"
+msgstr "已保存备份 ({})"
+
+msgid "Loading the library..."
+msgstr "正在加载库..."
+
+msgid "Search Popup"
+msgstr "搜索弹出窗口"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Size"
+msgstr "尺寸"
+
+msgid "Position"
+msgstr "职位"
+
+msgid "Auto"
+msgstr "汽车"
+
+msgid "Top"
+msgstr "顶部"
+
+msgid "Bottom"
+msgstr "底部"
+
+msgid "No songs match that search"
+msgstr "没有与该搜索匹配的歌曲"
+
+msgid "MIDI"
+msgstr "MIDI"
+
+msgid "MIDI Out"
+msgstr "MIDI 输出"
+
+msgid "Lock bass voice"
+msgstr "锁定低音"
+
+msgid "Lock drum kit"
+msgstr "锁鼓套件"
+
+msgid "Lock kick"
+msgstr "锁踢"
+
+msgid "Lock snare"
+msgstr "锁圈套"
+
+msgid "Reset MIDI"
+msgstr "重置 MIDI"
+
+msgid "Split voice"
+msgstr "分声"
+
+msgid "Split voice is not available yet"
+msgstr "分割语音尚不可用"
+
+msgid "Metronome"
+msgstr "节拍器"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "First beat"
+msgstr "第一拍"
+
+msgid "Other beats"
+msgstr "其他节拍"
+
+msgid "Instrument"
+msgstr "仪器仪表"
+
+msgid "Bank"
+msgstr "银行"
+
+msgid "Pan"
+msgstr "潘"
+
+msgid "Reverb"
+msgstr "混响"
+
+msgid "Room size"
+msgstr "房间面积"
+
+msgid "Reverb time"
+msgstr "混响时间"
+
+msgid "Pre-delay"
+msgstr "预延迟"
+
+msgid "Mix"
+msgstr "混合"
+
+msgid "Damp"
+msgstr "潮湿"
+
+msgid "Feedback"
+msgstr "反馈意见"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Delay"
+msgstr "延迟"
+
+msgid "Chorus"
+msgstr "合唱团"
+
+msgid "Drum bank fixed"
+msgstr "鼓组固定"
+
+msgid "Change key"
+msgstr "更改密钥"
+
+msgid "Raise semitone [1+]"
+msgstr "提高半音 [1+]"
+
+msgid "Lower semitone [1-]"
+msgstr "低半音 [1-]"
+
+msgid "Raise octave [12+]"
+msgstr "提高八度 [12+]"
+
+msgid "Lower octave [12-]"
+msgstr "低八度 [12-]"
+
+msgid "Reset key"
+msgstr "重置调号"
+
+msgid "Lock MIDI values"
+msgstr "锁定 MIDI 值"
+
+msgid "Unlock MIDI values"
+msgstr "解锁 MIDI 值"
+
+msgid "MIDI Editor"
+msgstr "MIDI 编辑器"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Reset the song data folders to their defaults?"
+msgstr "将歌曲数据文件夹重置为默认值？"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Midi Track Editor"
+msgstr "MIDI 轨道编辑器"
+
+msgid "Track Name"
+msgstr "曲目名称"
+
+msgid "Patch Name"
+msgstr "补丁名称"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save As"
+msgstr "另存为"
+
+msgid "Save MIDI"
+msgstr "保存 MIDI"
+
+msgid "Overwrite the original file?"
+msgstr "覆盖原文件？"
+
+msgid "Overwrite"
+msgstr "覆盖"
+
+msgid "An existing file will be overwritten. Continue?"
+msgstr "现有文件将被覆盖。继续？"
+
+msgid "This file is outside the song folders."
+msgstr "该文件位于歌曲文件夹之外。"
+
+msgid "The original file outside the song folders will be overwritten. Continue?"
+msgstr "歌曲文件夹外的原始文件将被覆盖。继续？"
+
+msgid "Saved"
+msgstr "已保存"
+
+msgid "Could not save the MIDI file: {}"
+msgstr "无法保存 MIDI 文件：{}"
+
+msgid "No song is loaded"
+msgstr "没有加载歌曲"
+
+msgid "Track {}"
+msgstr "轨道{}"
+
+msgid "This track has no MIDI channel"
+msgstr "该曲目没有 MIDI 通道"
+
+msgid "Saved, but the song database could not be updated: {}"
+msgstr "已保存，但无法更新歌曲数据库：{}"
+
+msgid "File name"
+msgstr "文件名"
+
+msgid "Song title"
+msgstr "歌名"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Enter a file name"
+msgstr "输入文件名"
+
+msgid "Saved as {}"
+msgstr "另存为 {}"
+
+msgid "Could not save as"
+msgstr "无法另存为"
+
+msgid "The NCN lyric/cursor files are missing"
+msgstr "NCN 歌词/光标文件丢失"
+
+msgid "Delete songs"
+msgstr "删除歌曲"
+
+msgid "Delete the selected songs?"
+msgstr "删除选定的歌曲？"
+
+msgid "{} selected"
+msgstr "已选择 {}"
+
+msgid "Delete from folder also removes the files from disk."
+msgstr "从文件夹中删除也会从磁盘中删除文件。"
+
+msgid "Delete from folder"
+msgstr "从文件夹中删除"
+
+msgid "Remove from database"
+msgstr "从数据库中删除"
+
+msgid "Delete {} songs…"
+msgstr "删除 {} 首歌曲..."
+
+msgid "Delete…"
+msgstr "删除..."
+
+msgid "Remove from the database or delete the files"
+msgstr "从数据库中删除或删除文件"
+
+msgid "Deleted {} songs"
+msgstr "已删除 {} 首歌曲"
+
+msgid "Removed {} songs from the database"
+msgstr "已从数据库中删除 {} 首歌曲"
+
+msgid "MKC Converter"
+msgstr "MKC转换器"
+
+msgid "Choose file"
+msgstr "选择文件"
+
+msgid "Include subfolders"
+msgstr "包括子文件夹"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Thai (Windows-874)"
+msgstr "泰语 (Windows-874)"
+
+msgid "Japanese (Shift-JIS)"
+msgstr "日语 (Shift-JIS)"
+
+msgid "Chinese (GB18030)"
+msgstr "中文（GB18030）"
+
+msgid "Chinese (Big5)"
+msgstr "中文（大五）"
+
+msgid "Korean (EUC-KR)"
+msgstr "韩语 (EUC-KR)"
+
+msgid "Vietnamese (Windows-1258)"
+msgstr "越南语 (Windows-1258)"
+
+msgid "Cyrillic (Windows-1251)"
+msgstr "西里尔字母 (Windows-1251)"
+
+msgid "Latin-1"
+msgstr "拉丁语1"
+
+msgid "Auto tries UTF-8, then Shift-JIS, then Thai (Windows-874)"
+msgstr "自动尝试 UTF-8，然后是 Shift-JIS，然后是泰语 (Windows-874)"
+
+msgid "Browse"
+msgstr "浏览"
+
+msgid "Choose where the .mkc files should go"
+msgstr "选择 .mkc 文件的存放位置"
+
+msgid "Overwrite existing .mkc files"
+msgstr "覆盖现有的 .mkc 文件"
+
+msgid "Convert to MKC"
+msgstr "转换为MKC"
+
+msgid "Converting…"
+msgstr "转换…"
+
+msgid "Looking for karaoke songs…"
+msgstr "寻找卡拉 OK 歌曲..."
+
+msgid "Scanning… {} song(s) found"
+msgstr "正在扫描…找到 {} 首歌曲"
+
+msgid "Converted {} song(s)"
+msgstr "已转换的 {} 首歌曲"
+
+msgid "Converted {} song(s), {} failed"
+msgstr "转换了 {} 首歌曲，{} 失败"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Ready when you are."
+msgstr "当你准备好时。"
+
+msgid "Conversion stopped unexpectedly"
+msgstr "转换意外停止"
+
+msgid "Karaoke to MKC"
+msgstr "卡拉 OK 到 MKC"
+
+msgid "Source karaoke files"
+msgstr "卡拉OK源文件"
+
+msgid "No karaoke file or folder selected"
+msgstr "未选择卡拉 OK 文件或文件夹"
+
+msgid "Choose a karaoke file or folder first"
+msgstr "首先选择卡拉 OK 文件或文件夹"
+
+msgid "Choose an output base folder first"
+msgstr "首先选择输出基本文件夹"
+
+msgid "Output base folder"
+msgstr "输出基本文件夹"
+
+msgid "Files will be created under the MKC prefix folder"
+msgstr "文件将在MKC前缀文件夹下创建"
+
+msgid "Choose a karaoke file"
+msgstr "选择卡拉 OK 文件"
+
+msgid "Choose output base folder"
+msgstr "选择输出基本文件夹"
+
+msgid "MKC  ·  {} BPM  ·  {} lines"
+msgstr "MKC · {} BPM · {} 行"
+
+msgid "Chord Editor"
+msgstr "和弦编辑器"
+
+msgid "Play / Pause (F5)"
+msgstr "播放/暂停 (F5)"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Analyse chords"
+msgstr "分析和弦"
+
+msgid "Save / clear"
+msgstr "保存/清除"
+
+msgid "Open…"
+msgstr "打开…"
+
+msgid "Save events as"
+msgstr "将事件另存为"
+
+msgid "Text Event"
+msgstr "文本事件"
+
+msgid "Marker"
+msgstr "标记"
+
+msgid "Both"
+msgstr "两者都"
+
+msgid "Save As…"
+msgstr "另存为..."
+
+msgid "Clear chords…"
+msgstr "清晰的和弦..."
+
+msgid "Analyse by"
+msgstr "分析依据"
+
+msgid "Whole bar"
+msgstr "整条小节"
+
+msgid "Half bar"
+msgstr "半条"
+
+msgid "Each beat"
+msgstr "每个节拍"
+
+msgid "Include 7th chords"
+msgstr "包括七和弦"
+
+msgid "Channels…"
+msgstr "频道…"
+
+msgid "Analyse song…"
+msgstr "分析歌曲..."
+
+msgid "Choose SoundFont…"
+msgstr "选择SoundFont..."
+
+msgid "Follow player"
+msgstr "跟随播放器"
+
+msgid "Save over this file?"
+msgstr "保存该文件吗？"
+
+msgid "Clear chords"
+msgstr "清晰的和弦"
+
+msgid "Clear which chord events?"
+msgstr "清除哪些和弦事件？"
+
+msgid "Only real chord symbols are removed; lyrics and other text stay."
+msgstr "仅删除真正的和弦符号；歌词和其他文字保留。"
+
+msgid "Automatic chord analysis"
+msgstr "自动和弦分析"
+
+msgid "one chord per bar"
+msgstr "每小节一个和弦"
+
+msgid "two chords per bar"
+msgstr "每小节两个和弦"
+
+msgid "one chord per beat"
+msgstr "每拍一个和弦"
+
+msgid "Overwrite the chord grid?"
+msgstr "覆盖和弦网格？"
+
+msgid "The analysis writes {} and replaces any chord already in the grid."
+msgstr "分析会写入 {} 并替换网格中已有的任何和弦。"
+
+msgid "Analyse"
+msgstr "分析"
+
+msgid "Channels for chord analysis"
+msgstr "和弦分析通道"
+
+msgid "Channels used to guess chords"
+msgstr "用于猜测和弦的通道"
+
+msgid "Channel 10 is drums and is always excluded."
+msgstr "通道 10 是鼓通道，始终被排除在外。"
+
+msgid "Bars {}-{}"
+msgstr "条形 {}-{}"
+
+msgid "Seek - {}"
+msgstr "寻找 - {}"
+
+msgid "audio: {}"
+msgstr "音频：{}"
+
+msgid "\"{}\" is not a chord"
+msgstr "“{}”不是和弦"
+
+msgid "Saved {} chord(s) to {}"
+msgstr "已将 {} 个和弦保存到 {}"
+
+msgid "Chords cleared"
+msgstr "和弦已清除"
+
+msgid "Automatic chord analysis finished"
+msgstr "自动和弦分析完成"
+
+msgid "File opened"
+msgstr "文件已打开"
+
+msgid "SoundFont loaded"
+msgstr "SoundFont已加载"
+
+msgid "No SoundFont found; choose one in Settings"
+msgstr "未找到 SoundFont；在“设置”中选择一项"
+
+msgid "Unsaved chord changes"
+msgstr "未保存的和弦更改"
+
+msgid "The chord grid has unsaved changes. If you open another file, they will be lost."
+msgstr "和弦网格有未保存的更改。如果您打开另一个文件，它们将会丢失。"
+
+msgid "The chord grid has unsaved changes. Close the program anyway?"
+msgstr "和弦网格有未保存的更改。还是关闭程序吗？"
+
+msgid "Discard"
+msgstr "丢弃"
+
+msgid "Overwrites the grid with {}."
+msgstr "用 {} 覆盖网格。"
+
+msgid "Play (F5)"
+msgstr "播放 (F5)"
+
+msgid "Pause (F5)"
+msgstr "暂停 (F5)"
+
+msgid "Playback finished"
+msgstr "播放完毕"
+
+msgid "Tuner"
+msgstr "调音器"
+
+msgid "Tune the drum sounds"
+msgstr "调整鼓的声音"
+
+msgid "Insert"
+msgstr "插入"
+
+msgid "Insert bus page"
+msgstr "插入总线页面"
+
+msgid "Back to instruments"
+msgstr "返回仪器"
+
+msgid "INST"
+msgstr "研究所"
+
+msgid "Master"
+msgstr "大师"
+
+msgid "Double-click to rename"
+msgstr "双击重命名"
+
+msgid "Bus {}"
+msgstr "总线{}"
+
+msgid "MELO"
+msgstr "梅洛"
+
+msgid "ALL"
+msgstr "全部"
+
+msgid "Preview"
+msgstr "预览"
+
+msgid "Tune up"
+msgstr "调整"
+
+msgid "Tune down"
+msgstr "调低"
+
+msgid "E.Piano"
+msgstr "电钢琴"
+
+msgid "Chro"
+msgstr "铬"
+
+msgid "Accord"
+msgstr "雅阁"
+
+msgid "Synth"
+msgstr "合成器"
+
+msgid "S.Bass"
+msgstr "巴斯"
+
+msgid "A.Guitar"
+msgstr "A.吉他"
+
+msgid "C.Guitar"
+msgstr "C.吉他"
+
+msgid "G.Jazz"
+msgstr "爵士乐"
+
+msgid "G.Over"
+msgstr "奥弗"
+
+msgid "G.Dist"
+msgstr "G.迪斯特"
+
+msgid "Violin"
+msgstr "小提琴"
+
+msgid "Choir"
+msgstr "合唱团"
+
+msgid "Trumpet"
+msgstr "小号"
+
+msgid "Sax"
+msgstr "萨克斯管"
+
+msgid "Perc"
+msgstr "全氯乙烯"
+
+msgid "FX"
+msgstr "外汇"
+
+msgid "H.Tom"
+msgstr "汤姆"
+
+msgid "M.Tom"
+msgstr "汤姆"
+
+msgid "F.Tom"
+msgstr "汤姆"
+
+msgid "Cow"
+msgstr "牛"
+
+msgid "Conga.B"
+msgstr "康佳B"
+
+msgid "Hand.P"
+msgstr "手.P"
+
+msgid "Misc.P"
+msgstr "杂项P"
+
+msgid "Ching"
+msgstr "清"
+
+msgid "Chap"
+msgstr "章"
+
+msgid "Acoustic Bass Drum"
+msgstr "原声大鼓"
+
+msgid "Electric Bass Drum"
+msgstr "电底鼓"
+
+msgid "Side Stick"
+msgstr "侧杆"
+
+msgid "Drum sticks"
+msgstr "鼓棒"
+
+msgid "Metronome Bell"
+msgstr "节拍器铃"
+
+msgid "Acoustic Snare"
+msgstr "军鼓"
+
+msgid "Electric Snare"
+msgstr "电军鼓"
+
+msgid "High Tom"
+msgstr "高汤姆"
+
+msgid "High-Mid Tom"
+msgstr "中高汤姆"
+
+msgid "Low-Mid Tom"
+msgstr "中低汤姆"
+
+msgid "Low Tom"
+msgstr "低汤姆"
+
+msgid "High Floor Tom"
+msgstr "高层汤姆"
+
+msgid "Low Floor Tom"
+msgstr "低层汤姆"
+
+msgid "High Bongo"
+msgstr "高邦戈"
+
+msgid "Low Bongo"
+msgstr "低邦戈"
+
+msgid "Mute High Conga"
+msgstr "静音高康加舞"
+
+msgid "Open High Conga"
+msgstr "开放高康加舞"
+
+msgid "Low Conga"
+msgstr "低康加舞"
+
+msgid "Brass"
+msgstr "黄铜"
+
+msgid "Ethnic"
+msgstr "民族"
+
+msgid "Reed"
+msgstr "芦苇"
+
+msgid "Pipe"
+msgstr "管材"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Open Insert / Send"
+msgstr "打开插入/发送"
+
+msgid "Drag to set the send level"
+msgstr "拖动以设置发送电平"
+
+msgid "Route this strip to an Insert bus"
+msgstr "将此条路由到插入总线"
+
+msgid "Effect send"
+msgstr "效果发送"
+
+msgid "Parametric EQ"
+msgstr "参数均衡器"
+
+msgid "Compressor"
+msgstr "压缩机"
+
+msgid "Freq."
+msgstr "频率。"
+
+msgid "Gain"
+msgstr "增益"
+
+msgid "Q"
+msgstr "问"
+
+msgid "Low"
+msgstr "低"
+
+msgid "L-Mid"
+msgstr "L-中"
+
+msgid "H-Mid"
+msgstr "H-中频"
+
+msgid "High"
+msgstr "高"
+
+msgid "Low Cut"
+msgstr "低切"
+
+msgid "High Cut"
+msgstr "高切"
+
+msgid "Threshold"
+msgstr "阈值"
+
+msgid "Attack"
+msgstr "攻击"
+
+msgid "Ratio"
+msgstr "比率"
+
+msgid "Release"
+msgstr "发布"
+
+msgid "Plugin"
+msgstr "插件"
+
+msgid "Low Shelf"
+msgstr "低架子"
+
+msgid "High Shelf"
+msgstr "高架"
+
+msgid "Plugin slot (VST2 - 32/64 Bit)"
+msgstr "插件插槽（VST2 - 32/64 位）"
+
+msgid "Bypass all"
+msgstr "绕过所有"
+
+msgid "Scroll to move up or down"
+msgstr "滚动以向上或向下移动"
+
+msgid "Add a VST2 plugin"
+msgstr "添加 VST2 插件"
+
+msgid "Integrated (LUFS)"
+msgstr "集成 (LUFS)"
+
+msgid "Short-term (LUFS)"
+msgstr "短期 (LUFS)"
+
+msgid "Master effects"
+msgstr "主效果"
+
+msgid "Solo is not available on the master"
+msgstr "主控上不支持独奏"
+
+msgid "RustySynth SoundFont"
+msgstr "RustySynth SoundFont"
+
+msgid "EMP  ·  {} BPM  ·  {} lines"
+msgstr "EMP · {} BPM · {} 行"
+
+msgid "MP3  ·  {} BPM  ·  {} lines"
+msgstr "MP3 · {} BPM · {} 行"
+
+msgid "MP3 Audio"
+msgstr "MP3音频"
+
+msgid "MIDI [{}]"
+msgstr "MIDI [{}]"
+
+msgid "CHORD [{}]"
+msgstr "和弦 [{}]"
+
+msgid "TRANSPORT [{}]"
+msgstr "交通 [{}]"
+
+msgid "Latency"
+msgstr "延迟"
+
+msgid "samples"
+msgstr "样品"
+
+msgid "Plugin slot (VST2 / VST3 / Stock)"
+msgstr "插件插槽（VST2 / VST3 / 库存）"
+
+msgid "Add VST3"
+msgstr "添加VST3"
+
+msgid "Add a VST3 plugin"
+msgstr "添加 VST3 插件"
+
+msgid "Sidechain: Off"
+msgstr "侧链：关闭"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Route this bus to the Master or another bus"
+msgstr "将此总线路由至 Master 或另一总线"
+
+msgid "Click to recall, Shift+click to store this mixer snapshot"
+msgstr "单击可调用，Shift+单击可存储此混音器快照"
+
+msgid "Restore the last mixer move"
+msgstr "恢复上次搅拌机移动"
+
+msgid "Off / read automation / write automation for this song"
+msgstr "关闭/读取自动化/写入这首歌的自动化"
+
+msgid "Clear automation for this song"
+msgstr "这首歌的清晰自动化"
+
+msgid "UNDO"
+msgstr "撤消"
+
+msgid "CLR"
+msgstr "CLR"
+
+msgid "Add a VST2 or VST3 plugin"
+msgstr "添加 VST2 或 VST3 插件"
+
+msgid "UI scale"
+msgstr "用户界面比例"
+
+msgid "Missing"
+msgstr "失踪"
+
+msgid "Locate file…"
+msgstr "找到文件..."
+
+msgid "Locate the missing file"
+msgstr "找到丢失的文件"
+
+msgid "Point this entry at the file's new location"
+msgstr "将此条目指向文件的新位置"
+
+msgid "File relinked"
+msgstr "文件重新链接"
+
+msgid "MP3 lyric delay"
+msgstr "MP3歌词延迟"
+
+msgid "Plugin Browser"
+msgstr "插件浏览器"
+
+msgid "Name or vendor"
+msgstr "名称或供应商"
+
+msgid "All formats"
+msgstr "所有格式"
+
+msgid "Scan"
+msgstr "扫描"
+
+msgid "Add folder..."
+msgstr "添加文件夹..."
+
+msgid "Load from file..."
+msgstr "从文件加载..."
+
+msgid "Scanning..."
+msgstr "正在扫描..."
+
+msgid "No plug-ins yet. Press Scan."
+msgstr "还没有插件。按扫描。"
+
+msgid "{} plug-ins"
+msgstr "{} 插件"
+
+msgid "Add a plug-in folder"
+msgstr "添加插件文件夹"
+
+msgid "Folders"
+msgstr "文件夹"
+
+msgid "VSTi instruments are not supported (effects only)."
+msgstr "不支持 VSTi 乐器（仅效果）。"
+
+msgid "Open editor"
+msgstr "打开编辑器"
+
+msgid "Save preset..."
+msgstr "保存预设..."
+
+msgid "Load preset..."
+msgstr "加载预设..."
+
+msgid "Save preset"
+msgstr "保存预设"
+
+msgid "Load preset"
+msgstr "加载预设"
+
+msgid "Right-click for presets"
+msgstr "右键单击预设"
+
+msgid "Undo"
+msgstr "撤消"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Apply"
+msgstr "申请"
+
+msgid "Chord editor"
+msgstr "和弦编辑器"
+
+msgid "Open the chord editor for this song"
+msgstr "打开这首歌的和弦编辑器"
+
+msgid "Open a song before starting the chord editor"
+msgstr "在启动和弦编辑器之前打开一首歌曲"
+
+msgid "Could not start the chord editor"
+msgstr "无法启动和弦编辑器"
+
+msgid "chord-editor.exe was not found (build it or set DONTREECRAB_CHORD_EDITOR)"
+msgstr "未找到和弦编辑器.exe（构建它或设置 DONTREECRAB_CHORD_EDITOR）"
+
+msgid "Transpose chords and notes"
+msgstr "移调和弦和音符"
+
+msgid "Transpose chords and notes…"
+msgstr "移调和弦和音符..."
+
+msgid "Semitones"
+msgstr "半音"
+
+msgid "Transposed by {} semitone(s)"
+msgstr "移调 {} 个半音"
+
+msgid "Selected range only"
+msgstr "仅选定范围"
+
+msgid "Selection (shift-click)"
+msgstr "选择（按住 Shift 键并单击）"
+
+msgid "Select whole song"
+msgstr "选择整首歌曲"
+
+msgid "Copy selection"
+msgstr "复制选择"
+
+msgid "Paste at selection"
+msgstr "在选择处粘贴"
+
+msgid "Fill selection…"
+msgstr "填写选择..."
+
+msgid "Fill selection"
+msgstr "填充选区"
+
+msgid "Clear selection"
+msgstr "清除选择"
+
+msgid "Chord"
+msgstr "和弦"
+
+msgid "Filled the selection"
+msgstr "已填写选择"
+
+msgid "Pasted chords"
+msgstr "粘贴和弦"
+
+msgid "Copied {} chord(s)"
+msgstr "已复制 {} 个和弦"
+
+msgid "Cleared {} cell(s)"
+msgstr "清除了 {} 个单元格"
+
+msgid "Recently played"
+msgstr "最近玩过"
+
+msgid "Song settings…"
+msgstr "歌曲设置..."
+
+msgid "Song settings"
+msgstr "歌曲设置"
+
+msgid "Audio layout"
+msgstr "音频布局"
+
+msgid "From file"
+msgstr "来自文件"
+
+msgid "Stereo"
+msgstr "立体声"
+
+msgid "Dual mono"
+msgstr "双单声道"
+
+msgid "Vocal side"
+msgstr "人声方面"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Lyric delay"
+msgstr "歌词延迟"
+
+msgid "Offset"
+msgstr "偏移量"
+
+msgid "Estimate from audio"
+msgstr "根据音频估计"
+
+msgid "Estimated delay"
+msgstr "预计延误"
+
+msgid "Clear override"
+msgstr "清除覆盖"
+
+msgid "No dual-mono vocal onset found; set the delay by hand."
+msgstr "未发现双单声道开始；手动设置延迟。"
+
+msgid "This file has no lyric timing."
+msgstr "该文件没有歌词定时。"
+
+msgid "First-time setup"
+msgstr "首次设置"
+
+msgid "Welcome to DontreeCrab"
+msgstr "欢迎来到DontreeCrab"
+
+msgid "Choose a SoundFont and the folders that hold your karaoke songs. You can change this later in Settings."
+msgstr "选择 SoundFont 和保存卡拉 OK 歌曲的文件夹。您可以稍后在“设置”中更改此设置。"
+
+msgid "Choose a SoundFont"
+msgstr "选择 SoundFont"
+
+msgid "Song folders"
+msgstr "歌曲文件夹"
+
+msgid "Leave a row alone to use the default folder next to the program."
+msgstr "单独留一行以使用程序旁边的默认文件夹。"
+
+msgid "Not set"
+msgstr "未设置"
+
+msgid "Choose…"
+msgstr "选择..."
+
+msgid "Interface"
+msgstr "接口"
+
+msgid "Skip for now"
+msgstr "暂时跳过"
+
+msgid "Start using DontreeCrab"
+msgstr "开始使用 DontreeCrab"
+
+msgid "Retry"
+msgstr "重试"
+
+msgid "Continue with MP3"
+msgstr "继续播放 MP3"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Checking the song library…"
+msgstr "检查歌曲库..."
+
+msgid "Restoring mixer plug-ins…"
+msgstr "正在恢复混音器插件..."
+
+msgid "SoundFont loading is taking too long"
+msgstr "SoundFont 加载时间太长"
+
+msgid "Choose a SoundFont or continue without one"
+msgstr "选择 SoundFont 或不选择继续"
+
+msgid "SoundFont loading timed out"
+msgstr "SoundFont加载超时"
+
+msgid "Startup"
+msgstr "启动"
+
+msgid "Show splash on startup"
+msgstr "启动时显示启动画面"
+
+msgid "Song editing"
+msgstr "歌曲编辑"
+
+msgid "Selection"
+msgstr "选择"
+
+msgid "Mixer settings"
+msgstr "混音器设置"
+
+msgid "Import mixer settings…"
+msgstr "导入混音器设置..."
+
+msgid "Save mixer settings…"
+msgstr "保存混音器设置..."
+
+msgid "Clear all mixer settings"
+msgstr "清除所有混音器设置"
+
+msgid "Clear all mixer settings?"
+msgstr "清除所有混音器设置吗？"
+
+msgid "Clear everything"
+msgstr "清除一切"
+
+msgid "Import mixer settings"
+msgstr "导入混音器设置"
+
+msgid "Save mixer settings"
+msgstr "保存混音器设置"
+
+msgid "Mixer settings file"
+msgstr "混音器设置文件"
+
+msgid "Mixer settings imported"
+msgstr "已导入混音器设置"
+
+msgid "Mixer settings saved"
+msgstr "已保存混音器设置"
+
+msgid "All mixer settings were cleared"
+msgstr "所有混音器设置均已清除"
+
+msgid "Could not import mixer settings"
+msgstr "无法导入混音器设置"
+
+msgid "Could not save mixer settings"
+msgstr "无法保存混音器设置"
+
+msgid "Instrument & drum strips"
+msgstr "乐器和鼓带"
+
+msgid "Show all strips"
+msgstr "显示所有条带"
+
+msgid "Only strips used in this song"
+msgstr "这首歌只使用了片段"
+
+msgid "AUTO: OFF"
+msgstr "自动：关闭"
+
+msgid "AUTO: READ"
+msgstr "自动：读取"
+
+msgid "AUTO: WRITE"
+msgstr "自动：写入"
+
+msgid "CBK"
+msgstr "CBK"
+
+msgid "CBK Bundle"
+msgstr "CBK 捆绑包"
+
+msgid "CBK  ·  {} BPM  ·  {} lines"
+msgstr "CBK · {} BPM · {} 行"
+
+msgid "CBK MIDI"
+msgstr "CBK MIDI"
+
+msgid "Live mode"
+msgstr "直播模式"
+
+msgid "MIDI mode"
+msgstr "MIDI模式"
+
+msgid "MKG"
+msgstr "MKG"
+
+msgid "MKG MIDI"
+msgstr "MKG MIDI"
+
+msgid "MKG  ·  {} BPM  ·  {} lines"
+msgstr "MKG · {} BPM · {} 行"
+
+msgid "GTMID  ·  {} BPM  ·  {} lines"
+msgstr "GTMID · {} BPM · {} 行"
+
+msgid "The selected NCN, KMID, KAR, MKC, CBK and MKG folders will be cleared."
+msgstr "选定的 NCN、KMID、KAR、MKC、CBK 和 MKG 文件夹将被清除。"
+
+msgid "MKG Pack"
+msgstr "MKG包"
+
+msgid "Midi Karaoke OGG"
+msgstr "迷笛卡拉OK OGG"
+
+msgid "Midi Karaoke OGG: one MIDI file plus one full-mix Ogg Vorbis track. Channel 10 (drums) always stays on the MIDI side."
+msgstr "Midi Karaoke OGG：一个 MIDI 文件加一个完整混合的 Ogg Vorbis 轨道。通道 10（鼓）始终位于 MIDI 侧。"
+
+msgid "Choose source…"
+msgstr "选择来源..."
+
+msgid "No source"
+msgstr "无来源"
+
+msgid "Choose Ogg audio…"
+msgstr "选择奥格音频..."
+
+msgid "Ogg Vorbis"
+msgstr "奥格·沃尔比斯"
+
+msgid "No audio"
+msgstr "无音频"
+
+msgid "Choose output…"
+msgstr "选择输出..."
+
+msgid "No output"
+msgstr "无输出"
+
+msgid "Replaced MIDI channels"
+msgstr "替换了 MIDI 通道"
+
+msgid "Checked channels are muted in Live mode and played from the Ogg mix. Channel 10 is always MIDI."
+msgstr "选中的通道在现场模式下静音并从 Ogg 混音中播放。通道 10 始终是 MIDI。"
+
+msgid "Channel 10"
+msgstr "10频道"
+
+msgid "Drums (always MIDI)"
+msgstr "鼓（始终为 MIDI）"
+
+msgid "Channel {}"
+msgstr "频道{}"
+
+msgid "Pack .mkg"
+msgstr "包装.mkg"
+
+msgid "Validate output"
+msgstr "验证输出"
+
+msgid "Output is valid"
+msgstr "输出有效"
+
+msgid "Choose a MIDI/MKC/CBK source"
+msgstr "选择 MIDI/MKC/CBK 源"
+
+msgid "Choose an Ogg Vorbis file"
+msgstr "选择 Ogg Vorbis 文件"
+
+msgid "Choose an output file"
+msgstr "选择输出文件"
+
+msgid "Wrote {} ({} bytes, {} lyric lines)"
+msgstr "写了 {}（{} 字节，{} 歌词行）"
+
+msgid "Song files"
+msgstr "歌曲文件"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Audio"
+msgstr "音频"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Channels 1–8"
+msgstr "通道 1–8"
+
+msgid "Channels 9–16"
+msgstr "频道 9–16"
+
+msgid "No channels are selected by default. Tick the channels the audio should replace."
+msgstr "默认情况下不选择任何通道。勾选音频应替换的通道。"
+
+msgid "Clear all"
+msgstr "全部清除"
+
+msgid "{} channels selected"
+msgstr "已选择 {} 个频道"
+
+msgid "MIDI FX"
+msgstr "MIDI 效果"
+
+msgid "SFX"
+msgstr "特效"
+
+msgid "No sound effect loaded"
+msgstr "未加载音效"
+
+msgid "No sound effect loaded in this slot"
+msgstr "此插槽中未加载音效"
+
+msgid "No audio output available for sound effects"
+msgstr "没有可用于音效的音频输出"
+
+msgid "Stop sound effect"
+msgstr "停止音效"
+
+msgid "Working…"
+msgstr "工作…"
+
+msgid "Rebuilding audio"
+msgstr "重建音频"
+
+msgid "The database check stopped unexpectedly"
+msgstr "数据库检查意外停止"
+
+msgid "Scanning plug-ins"
+msgstr "扫描插件"
+
+msgid "Scan cancelled"
+msgstr "扫描已取消"
+
+msgid "The plug-in scan stopped unexpectedly"
+msgstr "插件扫描意外停止"
+
+msgid "Loading plug-in: {}"
+msgstr "正在加载插件：{}"
+
+msgid "Starting the plug-in, please wait..."
+msgstr "正在启动插件，请稍候..."
+
+msgid "Reading plug-in: {}"
+msgstr "读取插件：{}"
+
+msgid "Reading the plug-in classes, please wait..."
+msgstr "正在读取插件类，请稍候..."
+
+msgid "Reading cancelled"
+msgstr "阅读取消"
+
+msgid "Reading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "读取插件超时。它可能不兼容或正在等待许可证对话框。"
+
+msgid "The plug-in stopped while its classes were being read."
+msgstr "插件在读取其类时停止。"
+
+msgid "Loading cancelled"
+msgstr "加载已取消"
+
+msgid "Loading the plug-in timed out. It may be incompatible or waiting for a license dialog."
+msgstr "加载插件超时。它可能不兼容或正在等待许可证对话框。"
+
+msgid "Please wait, the application is still working."
+msgstr "请稍候，该应用程序仍在运行。"
+
+msgid "Cancelling…"
+msgstr "取消…"
+
+msgid "Auto Balance"
+msgstr "自动平衡"
+
+msgid "32-bit Floating-Point"
+msgstr "32 位浮点"
+
+msgid "Keeps every instrument and drum near the same peak so nothing clips."
+msgstr "使每个乐器和鼓保持在同一峰值附近，这样就不会出现任何剪辑。"
+
+msgid "The mixer runs in 32-bit float. Turning this off quantises the output to 16-bit."
+msgstr "混音器以 32 位浮点数运行。关闭此功能会将输出量化为 16 位。"
+
+msgid "{} · {} Hz · {} ch · {} kbps · {} s"
+msgstr "{} · {} Hz · {} ch · {} kbps · {} s"
+
+msgid "Recommended: Ogg Vorbis 44100 Hz stereo, 64 kbps"
+msgstr "推荐：Ogg Vorbis 44100 Hz 立体声，64 kbps"
+
+msgid "Audio Device"
+msgstr "音频设备"
+
+msgid "Control Panel"
+msgstr "控制面板"
+
+msgid "The Control Panel is only available for ASIO devices; this build uses WASAPI shared mode."
+msgstr "控制面板仅适用于 ASIO 设备；此构建使用 WASAPI 共享模式。"
+
+msgid "Sample rate (Hz)"
+msgstr "采样率（赫兹）"
+
+msgid "Driver"
+msgstr "司机"
+
+msgid "Driver = use the device default"
+msgstr "驱动程序 = 使用设备默认值"
+
+msgid "Buffer length"
+msgstr "缓冲区长度"
+
+msgid "35 ms - Performance"
+msgstr "35 毫秒 - 性能"
+
+msgid "80 ms - Balanced"
+msgstr "80 毫秒 - 平衡"
+
+msgid "150 ms - Stable"
+msgstr "150 毫秒 - 稳定"
+
+msgid "SoundFont error"
+msgstr "SoundFont错误"
+
+msgid "driver default"
+msgstr "驱动程序默认值"
+
+msgid "default"
+msgstr "默认"
+
+msgid "No audio stream is open yet."
+msgstr "尚未打开任何音频流。"
+
+msgid "Release audio device in background"
+msgstr "在后台释放音频设备"
+
+msgid "When no song is playing and the window is in the background, the device is released after 30 seconds."
+msgstr "当没有播放歌曲且窗口处于后台时，30 秒后释放设备。"
+
+msgid "saved device was not found, using the default"
+msgstr "未找到保存的设备，使用默认"
+
+msgid "Audio device released while idle in the background."
+msgstr "音频设备在后台空闲时释放。"
+
+msgid "Audio buffer of {} frames is not supported; using the driver default"
+msgstr "不支持 {} 帧的音频缓冲区；使用驱动程序默认值"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "open at"
+msgstr "开放于"
+
+msgid "blocks of"
+msgstr "块的"
+
+msgid "the driver default buffer"
+msgstr "驱动程序默认缓冲区"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Choose a plug-in"
+msgstr "选择一个插件"
+
+msgid "Search this module"
+msgstr "搜索该模块"
+
+msgid "No matching plug-ins"
+msgstr "没有匹配的插件"
+
+msgid "This module has no effect plug-ins."
+msgstr "该模块没有效果插件。"
+
+msgid "not found"
+msgstr "未找到"
+
+msgid "The plug-in was not found."
+msgstr "未找到该插件。"
+
+msgid "Right-click to locate it"
+msgstr "右键单击即可找到它"
+
+msgid "Locate plug-in..."
+msgstr "找到插件..."
+
+msgid "Locate plug-in"
+msgstr "找到插件"
+
+msgid "Remove"
+msgstr "删除"
+
+msgid "Finding plug-in: {}"
+msgstr "查找插件：{}"
+
+msgid "{} plug-ins could not be found"
+msgstr "找不到 {} 个插件"
+
+msgid "{} plug-ins moved to a new path"
+msgstr "{} 个插件移至新路径"
+
+msgid "Plug-in relocated: {}"
+msgstr "插件已重新定位：{}"
+
+msgid "Plug-in not found: {}"
+msgstr "未找到插件：{}"
+
+msgid "Checking the located plug-in..."
+msgstr "正在检查找到的插件..."
+
+msgid "Hide Virtual Piano"
+msgstr "隐藏虚拟钢琴"
+
+msgid "Show Virtual Piano"
+msgstr "显示虚拟钢琴"
+
+msgid "Dual screen"
+msgstr "双屏"
+
+msgid "Single screen"
+msgstr "单屏"
+
+msgid "Window"
+msgstr "窗户"
+
+msgid "Swap screens"
+msgstr "交换屏幕"
+
+msgid "Lyrics display"
+msgstr "歌词显示"
+
+msgid "Chords display"
+msgstr "和弦显示"
+
+msgid "Main screen"
+msgstr "主屏幕"
+
+msgid "Secondary screen"
+msgstr "副屏"
+
+msgid "Both screens"
+msgstr "两个屏幕"
+
+msgid "Playlist on screen 2"
+msgstr "屏幕 2 上的播放列表"
+
+msgid "Search popup on screen 2"
+msgstr "屏幕 2 上的搜索弹出窗口"
+
+msgid "Karaoke Display"
+msgstr "卡拉OK显示屏"
+
+msgid "No second monitor found."
+msgstr "未找到第二台显示器。"
+
+msgid "Playlist is empty"
+msgstr "播放列表为空"
+
+msgid "No results"
+msgstr "没有结果"
+
+msgid "Search on the main window"
+msgstr "在主窗口中搜索"
+
+msgid "Click again to hide"
+msgstr "再次点击即可隐藏"
+
+msgid "TOP BAR [{}]"
+msgstr "顶部栏 [{}]"
+
+msgid "METRONOME [{}]"
+msgstr "节拍器 [{}]"
+
+msgid "MKC / CBK"
+msgstr "MKC / CBK"
+
+msgid "MKG (one file)"
+msgstr "MKG（一个文件）"
+
+msgid "DontreeCrab Tools"
+msgstr "DontreeCrab Tools"
+
+msgid "MKC / CBK Converter"
+msgstr "MKC / CBK 转换器"
+
+msgid "Karaoke to MKC or CBK"
+msgstr "卡拉 OK 至 MKC 或 CBK"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK accepts NCN and CBK sources."
+msgstr "批量转换：MKC使用ZIP/Deflate； CBK 接受 NCN 和 CBK 来源。"
+
+msgid "Output format"
+msgstr "输出格式"
+
+msgid "Files will be created under the CBK prefix folder"
+msgstr "文件将在CBK前缀文件夹下创建"
+
+msgid "Overwrite existing .cbk files"
+msgstr "覆盖现有的 .cbk 文件"
+
+msgid "Convert to CBK"
+msgstr "转换为CBK"
+
+msgid "{}: CBK output currently supports NCN and CBK sources only"
+msgstr "{}：CBK 输出当前仅支持 NCN 和 CBK 源"
+
+msgid "Converted {} song(s), {} failed, {} skipped"
+msgstr "已转换 {} 首歌曲，{} 失败，{} 已跳过"
+
+msgid "CBK v1  ·  MIDI + LYR + CUR in one file"
+msgstr "CBK v1 · MIDI + LYR + CUR 在一个文件中"
+
+msgid "NCN trio in one file"
+msgstr "NCN 三重奏在一个文件中"
+
+msgid "Batch conversion: MKC uses ZIP/Deflate; CBK packs the MIDI, lyrics and cursor into one file."
+msgstr "批量转换：MKC使用ZIP/Deflate； CBK 将 MIDI、歌词和光标打包到一个文件中。"
+
+msgid "{}: MP3 sources cannot become CBK (no MIDI)"
+msgstr "{}：MP3 源无法变为 CBK（无 MIDI）"
+
+msgid "Pack messages"
+msgstr "打包消息"
+
+msgid "Source: {}"
+msgstr "来源：{}"
+
+msgid "Audio: {}"
+msgstr "音频：{}"
+
+msgid "GTMID (one file)"
+msgstr "GTMID（一个文件）"
+
+msgid "Guitar live OGG"
+msgstr "吉他现场OGG"
+
+msgid "Guitar MIDI"
+msgstr "吉他MIDI"
+
+msgid "Audio {}"
+msgstr "音频{}"
+
+msgid "One MIDI source plus 1–3 guitar Ogg tracks; programs 25–32 are replaced automatically."
+msgstr "一个 MIDI 源加上 1-3 个吉他 Ogg 音轨；程序 25-32 会自动替换。"
+
+msgid "Choose Ogg…"
+msgstr "选择奥格..."
+
+msgid "No guitar audio"
+msgstr "没有吉他音频"
+
+msgid "Replaced GM guitar programs (fixed)"
+msgstr "更换了 GM 吉他程序（已修复）"
+
+msgid "No MIDI channel selection is needed; notes are filtered by program change."
+msgstr "无需选择MIDI通道；注释通过程序更改进行过滤。"
+
+msgid "Choose at least one guitar Ogg file"
+msgstr "选择至少一个吉他 Ogg 文件"
+
+msgid "Add OGG file…"
+msgstr "添加 OGG 文件..."
+
+msgid "Change OGG file…"
+msgstr "更改 OGG 文件..."
+
+msgid "Defaults"
+msgstr "默认值"
+
+msgid "Wrote {} ({} bytes, {} audio track(s), {} lyric lines)"
+msgstr "编写了 {}（{} 个字节、{} 个音轨、{} 句歌词）"
+
+msgid "OK: {} ({} bytes, {} audio track(s), guitar programs 25–32)"
+msgstr "OK：{}（{} 字节，{} 个音轨，吉他程序 25–32）"
+
+msgid "Pack .gtmid"
+msgstr "包.gtmid"
+
+msgid "GTMID (Guitar live OGG)"
+msgstr "GTMID（吉他现场 OGG）"
+
+msgid "GTMID"
+msgstr "GTTMID"
+
+msgid "GTMID 1"
+msgstr "GTMID 1"
+
+msgid "GTMID 2"
+msgstr "GTMID 2"
+
+msgid "GTMID 3"
+msgstr "GTID 3"
+
+msgid "Audio {}: {}"
+msgstr "音频{}：{}"
+
+msgid "DontreeCrab Tools: MKG (Midi Karaoke OGG) and GTMID (Guitar MIDI) may only be used with works you created yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this program's audio files or recordings for improper purposes, including copying or importing audio or recordings from other programs without permission, such as XMK (eXtreme Karaoke), SIBKL (SIBSIB Karaoke) and SOG (Sonic Karaoke), or any program used to distribute or produce content without the copyright owner's permission.\n\nAnyone who uses it in such a way, or modifies it for those purposes, is solely responsible for their own actions; the developers and contributors accept no liability."
+msgstr "DontreeCrab 工具：MKG（Midi Karaoke OGG）和GTMID（吉他MIDI）只能与您自己创作的或以其他方式有权使用的作品一起使用。\n\n我们不支持或接受出于不正当目的使用本程序的音频文件或录音，包括未经许可从其他程序复制或导入音频或录音，例如XMK（eXtreme Karaoke）、SIBKL（SIBSIB Karaoke）和SOG（Sonic Karaoke），或未经版权所有者许可用于分发或制作内容的任何程序。\n\n任何以这种方式使用它或出于这些目的对其进行修改的人都应对自己的行为承担全部责任；开发者和贡献者不承担任何责任。"
+
+msgid "Don't show this again"
+msgstr "不要再显示这个"
+
+msgid "I understand"
+msgstr "我明白了"
+
+msgid "Audio decoding"
+msgstr "音频解码"
+
+msgid "Time stretching"
+msgstr "时间拉伸"
+
+msgid "SF3 Ogg decoding"
+msgstr "SF3 Ogg解码"
+
+msgid "Audio ring buffers"
+msgstr "音频环形缓冲区"
+
+msgid "CBK compression"
+msgstr "CBK压缩"
+
+msgid "Search text normalization"
+msgstr "搜索文本规范化"
+
+msgid "Text segmentation"
+msgstr "文本分割"
+
+msgid "Plug-in state"
+msgstr "插入状态"
+
+msgid "VST3 hosting"
+msgstr "VST3 托管"
+
+msgid "VST3 bindings"
+msgstr "VST3 绑定"
+
+msgid "Dynamic library loading"
+msgstr "动态库加载"
+
+msgid "Lyrics / UI fallback fonts"
+msgstr "歌词/UI 后备字体"
+
+msgid "Update check stopped unexpectedly"
+msgstr "更新检查意外停止"
+
+msgid "Could not locate DontreeCrab.exe"
+msgstr "无法找到 DontreeCrab.exe"
+
+msgid "Could not locate the program folder"
+msgstr "无法找到程序文件夹"
+
+msgid "The update package is missing"
+msgstr "更新包丢失"
+
+msgid "Version {} is available"
+msgstr "版本 {} 可用"
+
+msgid "View"
+msgstr "查看"
+
+msgid "View update"
+msgstr "查看更新"
+
+msgid "Later"
+msgstr "后来"
+
+msgid "Program update"
+msgstr "节目更新"
+
+msgid "Current version:"
+msgstr "当前版本："
+
+msgid "Checking for updates…"
+msgstr "正在检查更新..."
+
+msgid "You have the latest version"
+msgstr "你有最新版本"
+
+msgid "Downloading update…"
+msgstr "正在下载更新..."
+
+msgid "Version {} is ready to install"
+msgstr "版本 {} 已准备好安装"
+
+msgid "Check GitHub for a newer build"
+msgstr "检查 GitHub 是否有更新的版本"
+
+msgid "Download and install"
+msgstr "下载并安装"
+
+msgid "Restart and install"
+msgstr "重新启动并安装"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "Update download"
+msgstr "更新下载"
+
+msgid "Update extraction"
+msgstr "更新提取"
+
+msgid "Update checksum"
+msgstr "更新校验和"
+
+msgid "Version comparison"
+msgstr "版本对比"
+
+msgid "Send message"
+msgstr "发送消息"
+
+msgid "Message"
+msgstr "留言"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Type one message per line"
+msgstr "每行键入一条消息"
+
+msgid "Display mode"
+msgstr "显示方式"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Blink"
+msgstr "眨眼"
+
+msgid "Scroll"
+msgstr "滚动"
+
+msgid "Seconds before end"
+msgstr "结束前几秒"
+
+msgid "Message colors"
+msgstr "消息颜色"
+
+msgid "Normal time"
+msgstr "正常时间"
+
+msgid "Blink time"
+msgstr "眨眼时间"
+
+msgid "Blink count"
+msgstr "眨眼次数"
+
+msgid "Scroll time"
+msgstr "滚动时间"
+
+msgid "Scroll count"
+msgstr "滚动计数"
+
+msgid "No next song in playlist"
+msgstr "播放列表中没有下一首歌曲"
+
+msgid "Next song : {} -> {} ({})"
+msgstr "下一首歌：{} -> {} ({})"
+
+msgid "Unknown artist"
+msgstr "未知艺术家"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Play (Space)"
+msgstr "播放（空格）"
+
+msgid "Pause (Space)"
+msgstr "暂停（空格）"
+
+msgid "Record (F5)"
+msgstr "记录 (F5)"
+
+msgid "Show next song"
+msgstr "显示下一首歌曲"
+
+msgid "Choose an external font"
+msgstr "选择外部字体"
+
+msgid "KMID Info"
+msgstr "KMID信息"
+
+msgid "Inspect KMID lyric metadata and general MIDI file information."
+msgstr "检查 KMID 歌词元数据和一般 MIDI 文件信息。"
+
+msgid "Open MIDI / KMID…"
+msgstr "打开 MIDI/KMID..."
+
+msgid "No MIDI file selected"
+msgstr "未选择 MIDI 文件"
+
+msgid "Could not read file: {}"
+msgstr "无法读取文件：{}"
+
+msgid "Open a .mid, .midi or .kmid file to inspect its metadata."
+msgstr "打开 .mid、.midi 或 .kmid 文件以检查其元数据。"
+
+msgid "File size"
+msgstr "文件大小"
+
+msgid "SMF format"
+msgstr "单模格式"
+
+msgid "PPQN / division"
+msgstr "PPQN/部门"
+
+msgid "Tracks"
+msgstr "曲目"
+
+msgid "Duration"
+msgstr "持续时间"
+
+msgid "KMID metadata"
+msgstr "KMID 元数据"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Creator"
+msgstr "创作者"
+
+msgid "Year"
+msgstr "年份"
+
+msgid "Vocal channel"
+msgstr "语音通道"
+
+msgid "Time format"
+msgstr "时间格式"
+
+msgid "KMID version"
+msgstr "KMID版本"
+
+msgid "Lyrics summary"
+msgstr "歌词摘要"
+
+msgid "{} line(s), {} word(s)"
+msgstr "{} 行，{} 个单词"
+
+msgid "First lyric"
+msgstr "第一首歌词"
+
+msgid "Last lyric"
+msgstr "最后一句歌词"
+
+msgid "XML INFO fields (raw)"
+msgstr "XML INFO 字段（原始）"
+
+msgid "No INFO fields"
+msgstr "无信息字段"
+
+msgid "No KMID LyrHdr payload found in this MIDI file. General MIDI metadata is shown below."
+msgstr "在此 MIDI 文件中找不到 KMID LyrHdr 有效负载。一般 MIDI 元数据如下所示。"
+
+msgid "Copy / save metadata"
+msgstr "复制/保存元数据"
+
+msgid "Copy JSON"
+msgstr "复制 JSON"
+
+msgid "Save JSON…"
+msgstr "保存 JSON..."
+
+msgid "Copy XML"
+msgstr "复制 XML"
+
+msgid "Save XML…"
+msgstr "保存 XML..."
+
+msgid "Copy lyrics"
+msgstr "复制歌词"
+
+msgid "Save lyrics…"
+msgstr "保存歌词..."
+
+msgid "MIDI metadata"
+msgstr "MIDI 元数据"
+
+msgid "Initial tempo"
+msgstr "初始速度"
+
+msgid "{} BPM ({} changes)"
+msgstr "{} BPM（{} 更改）"
+
+msgid "Time signature"
+msgstr "拍号"
+
+msgid "Note-ons"
+msgstr "备注"
+
+msgid "Control changes"
+msgstr "控制变化"
+
+msgid "Events"
+msgstr "活动"
+
+msgid "Text events"
+msgstr "文本事件"
+
+msgid "Chord symbols"
+msgstr "和弦符号"
+
+msgid "Channels"
+msgstr "渠道"
+
+msgid "Programs"
+msgstr "节目"
+
+msgid "Max tick"
+msgstr "最大刻度"
+
+msgid "Text meta events ({})"
+msgstr "文本元事件 ({})"
+
+msgid "No text meta events"
+msgstr "没有文本元事件"
+
+msgid "Raw KMID XML"
+msgstr "原始 KMID XML"
+
+msgid "Copied JSON to clipboard"
+msgstr "将 JSON 复制到剪贴板"
+
+msgid "Copied XML to clipboard"
+msgstr "已将 XML 复制到剪贴板"
+
+msgid "Copied lyrics to clipboard"
+msgstr "已将歌词复制到剪贴板"
+
+msgid "Save JSON"
+msgstr "保存 JSON"
+
+msgid "Save XML"
+msgstr "保存 XML"
+
+msgid "Save lyrics"
+msgstr "保存歌词"
+
+msgid "Saved {}"
+msgstr "已保存{}"
+
+msgid "Could not save {}: {}"
+msgstr "无法保存 {}：{}"
+
+msgid "Nothing to undo"
+msgstr "没有什么可撤消的"
+
+msgid "Undid the last edit"
+msgstr "撤消上次编辑"
+
+msgid "Nothing to redo"
+msgstr "无需重做"
+
+msgid "Redid the edit"
+msgstr "重新编辑"
+
+msgid "Recording stopped"
+msgstr "录音停止"
+
+msgid "Open a KMID file first"
+msgstr "首先打开一个KMID文件"
+
+msgid "Playback started"
+msgstr "播放开始"
+
+msgid "Playback paused"
+msgstr "播放暂停"
+
+msgid "Playback resumed"
+msgstr "恢复播放"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "No lyrics lines"
+msgstr "没有歌词行"
+
+msgid "No words to record on the selected line"
+msgstr "所选行上没有可记录的单词"
+
+msgid "Recording started from line {} — press > or Right Arrow to stamp each word"
+msgstr "录音从第 {} 行开始 — 按 > 或向右箭头标记每个单词"
+
+msgid "Stamped line {} word {}: {}"
+msgstr "标记行 {} 字 {}：{}"
+
+msgid "All words stamped"
+msgstr "所有文字均已盖章"
+
+msgid "Opened {}"
+msgstr "已打开{}"
+
+msgid "Not a KMID file (no LyrHdr payload found)"
+msgstr "不是 KMID 文件（未找到 LyrHdr 有效负载）"
+
+msgid "Line deleted"
+msgstr "线路已删除"
+
+msgid "Line added"
+msgstr "已添加线路"
+
+msgid "Line updated"
+msgstr "线路已更新"
+
+msgid "Unsaved lyrics changes"
+msgstr "未保存的歌词更改"
+
+msgid "The lyrics have unsaved changes. If you open another file, they will be lost."
+msgstr "歌词有未保存的更改。如果您打开另一个文件，它们将会丢失。"
+
+msgid "The lyrics have unsaved changes. Close the program anyway?"
+msgstr "歌词有未保存的更改。还是关闭程序吗？"
+
+msgid "Lyrics Editor"
+msgstr "歌词编辑"
+
+msgid "File"
+msgstr "文件"
+
+msgid "No lyrics lines yet"
+msgstr "还没有歌词行"
+
+msgid "Before selected"
+msgstr "选定前"
+
+msgid "After selected"
+msgstr "选定后"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Mute the melody channel (channel 9)"
+msgstr "将旋律通道静音（通道 9）"
+
+msgid "Record"
+msgstr "记录"
+
+msgid "Song data"
+msgstr "歌曲数据"
+
+msgid "Lyric preview"
+msgstr "歌词预览"
+
+msgid "Melody muted"
+msgstr "旋律静音"
+
+msgid "Melody unmuted"
+msgstr "旋律未静音"
+
+msgid "REC"
+msgstr "记录"
+
+msgid "Add lyrics"
+msgstr "添加歌词"
+
+msgid "Read file"
+msgstr "读取文件"
+
+msgid "Import text"
+msgstr "导入文本"
+
+msgid "Open lyrics text"
+msgstr "打开歌词文本"
+
+msgid "No lyrics text to import"
+msgstr "没有要导入的歌词文本"
+
+msgid "Imported {} lines"
+msgstr "导入的 {} 行"
+
+msgid "Album"
+msgstr "专辑"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Genre"
+msgstr "流派"
+
+msgid "Rhythm"
+msgstr "节奏"
+
+msgid "Company"
+msgstr "公司简介"
+
+msgid "Year (AD)"
+msgstr "年份（公元）"
+
+msgid "Melody channel"
+msgstr "旋律频道"
+
+msgid "Save file"
+msgstr "保存文件"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Encoding"
+msgstr "编码"
+
+msgid "Creates a new folder with .mid, .lyr and .cur files"
+msgstr "创建一个包含 .mid、.lyr 和 .cur 文件的新文件夹"
+
+msgid "Packages the edited song as one .mkc file"
+msgstr "将编辑后的歌曲打包为一个 .mkc 文件"
+
+msgid "Save NCN"
+msgstr "保存NCN"
+
+msgid "Save MKC"
+msgstr "保存MKC"
+
+msgid "Saved NCN folder {}"
+msgstr "已保存的 NCN 文件夹 {}"
+
+msgid "Save as KMID…"
+msgstr "另存为 KMID..."
+
+msgid "Save as NCN…"
+msgstr "另存为 NCN..."
+
+msgid "Save as MKC…"
+msgstr "另存为 MKC..."
+
+msgid "Edit chords"
+msgstr "编辑和弦"
+
+msgid "Chord events"
+msgstr "和弦事件"
+
+msgid "No chords"
+msgstr "没有和弦"
+
+msgid "Bar {}"
+msgstr "小节{}"
+
+msgid "Clear all chords"
+msgstr "清除所有和弦"
+
+msgid "Clear every chord in the grid? Only chord symbols are removed; lyrics and other text stay."
+msgstr "清除网格中的每个和弦？仅删除和弦符号；歌词和其他文字保留。"
+
+msgid "Save as MP3…"
+msgstr "另存为 MP3..."
+
+msgid "Save MP3"
+msgstr "保存MP3"
+
+msgid "Open a KMID or MP3 file first"
+msgstr "首先打开 KMID 或 MP3 文件"
+
+msgid "Mono left"
+msgstr "单声道左"
+
+msgid "Mono right"
+msgstr "单声道右"
+
+msgid "Add audio"
+msgstr "添加音频"
+
+msgid "Add audio file first"
+msgstr "首先添加音频文件"
+
+msgid "Audio file"
+msgstr "音频文件"
+
+msgid "Choose OGG file…"
+msgstr "选择 OGG 文件..."
+
+msgid "Replaced channels"
+msgstr "更换频道"
+
+msgid "Channel 10 (drums) always stays on the MIDI side."
+msgstr "通道 10（鼓）始终位于 MIDI 侧。"
+
+msgid "Ogg Vorbis 44.1 kHz stereo required."
+msgstr "需要 Ogg Vorbis 44.1 kHz 立体声。"
+
+msgid "Use {} format?"
+msgstr "使用 {} 格式？"
+
+msgid "After choosing {}, you can only save as {}. KMID, NCN and MKC will be locked."
+msgstr "选择 {} 后，您只能另存为 {}。 KMID、NCN 和 MKC 将被锁定。"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Save as MKG…"
+msgstr "另存为 MKG..."
+
+msgid "Save as GTMID…"
+msgstr "另存为 GTMID..."
+
+msgid "Save MKG"
+msgstr "保存MKG"
+
+msgid "Save GTMID"
+msgstr "保存 GTMID"
+
+msgid "Playback mode"
+msgstr "播放模式"
+
+msgid "Attached {} audio"
+msgstr "附加 {} 音频"
+
+msgid "Warnings before saving"
+msgstr "保存前警告"
+
+msgid "Line {} is empty"
+msgstr "第 {} 行为空"
+
+msgid "Line {} has an empty word"
+msgstr "第 {} 行有一个空字"
+
+msgid "Line {}: time goes backwards at word {}"
+msgstr "第 {} 行：时间在单词 {} 处倒退"
+
+msgid "Line {}: duplicate time at word {}"
+msgstr "第 {} 行：字 {} 处的重复时间"
+
+msgid "Line {} starts before the previous line"
+msgstr "第 {} 行在上一行之前开始"
+
+msgid "Some characters cannot be saved as TIS-620; choose UTF-8 for full compatibility."
+msgstr "部分字符无法保存为TIS-620；选择 UTF-8 以获得完全兼容性。"
+
+msgid "Language & UI scale"
+msgstr "语言和 UI 规模"
+
+msgid "How long each on-screen notice stays visible."
+msgstr "每个屏幕通知保持可见的时间长度。"
+
+msgid "Shift the lyrics against the decoded MP3 audio."
+msgstr "根据解码的 MP3 音频移动歌词。"
+
+msgid "Show or hide parts of the player window."
+msgstr "显示或隐藏播放器窗口的部分内容。"
+
+msgid "Display options"
+msgstr "显示选项"
+
+msgid "Active SoundFont and polyphony."
+msgstr "当前 SoundFont 与复音数。"
+
+msgid "SoundFont effects"
+msgstr "SoundFont效果"
+
+msgid "Reverb and chorus sends for instruments and drums."
+msgstr "乐器和鼓的混响和合唱发送。"
+
+msgid "Output device used for the main stream."
+msgstr "用于主流的输出设备。"
+
+msgid "Sample rate and buffer length."
+msgstr "采样率和缓冲区长度。"
+
+msgid "Background playback"
+msgstr "后台播放"
+
+msgid "Font size and lyric layout."
+msgstr "字体大小和歌词布局。"
+
+msgid "Separate font for the karaoke lyrics."
+msgstr "卡拉 OK 歌词的单独字体。"
+
+msgid "Colours"
+msgstr "颜色"
+
+msgid "Lyrics"
+msgstr "歌词"
+
+msgid "MIDI output, voice locks and the metronome."
+msgstr "MIDI 输出、语音锁和节拍器。"
+
+msgid "Keep a chosen program or drum note fixed."
+msgstr "保持选定的程序或鼓音符固定。"
+
+msgid "Click on every beat."
+msgstr "单击每个节拍。"
+
+msgid "Playlist behaviour between songs."
+msgstr "歌曲之间的播放列表行为。"
+
+msgid "Key & MIDI Reset"
+msgstr "调号与 MIDI 重置"
+
+msgid "Colour or image behind the lyrics."
+msgstr "歌词背后的颜色或图像。"
+
+msgid "Folders searched for each song format."
+msgstr "搜索每种歌曲格式的文件夹。"
+
+msgid "Adjust lyric smoothness…"
+msgstr "调整歌词平滑度..."
+
+msgid "Adjust lyric smoothness"
+msgstr "调整歌词平滑度"
+
+msgid "Split scored lyric words into smaller pieces so the highlight moves more smoothly. 100% splits every word into single letters."
+msgstr "将歌词歌词分割成更小的部分，以便亮点移动得更流畅。 100% 将每个单词拆分为单个字母。"
+
+msgid "Smoothness"
+msgstr "光滑度"
+
+msgid "Adjust lyric smoothness?"
+msgstr "调整歌词流畅度？"
+
+msgid "The scored words will be split and their start times redistributed. This can be undone with Ctrl+Z."
+msgstr "计分的单词将被分割，并且它们的开始时间将被重新分配。可以使用 Ctrl+Z 撤消此操作。"
+
+msgid "Score the lyrics first"
+msgstr "先给歌词打分"
+
+msgid "Lyrics must be scored (timed words) before adjusting smoothness."
+msgstr "在调整平滑度之前必须对歌词进行评分（计时词）。"
+
+msgid "Lyrics are already smooth"
+msgstr "歌词已经很流畅了"
+
+msgid "Lyric smoothness adjusted ({} → {} words)"
+msgstr "调整歌词流畅度（{} → {} 个单词）"
+
+msgid "Meter colours…"
+msgstr "仪表颜色..."
+
+msgid "Meter colours"
+msgstr "仪表颜色"
+
+msgid "Choose the LED colour for the Mixer and MIDI Controller meters."
+msgstr "选择混音器和 MIDI 控制器仪表的 LED 颜色。"
+
+msgid "Live preview"
+msgstr "实时预览"
+
+msgid "The animated demo uses the same segments as the Mixer and MIDI Controller meters; the top peak segments stay red."
+msgstr "动画演示使用与混音器和 MIDI 控制器仪表相同的片段；顶部的峰段保持红色。"
+
+msgid "Changes apply immediately to the Mixer and MIDI Controller meters."
+msgstr "更改会立即应用到混音器和 MIDI 控制器仪表。"
+
+msgid "Lime"
+msgstr "石灰"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Cyan"
+msgstr "青色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Amber"
+msgstr "琥珀色"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "White"
+msgstr "白色"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Vendor"
+msgstr "供应商"
+
+msgid "Choose icon"
+msgstr "选择图标"
+
+msgid "Add icon..."
+msgstr "添加图标..."
+
+msgid "Add an icon image from your computer"
+msgstr "添加计算机中的图标图像"
+
+msgid "Could not add the icon"
+msgstr "无法添加图标"
+
+msgid "No icons"
+msgstr "无图标"
+
+msgid "Drum kit"
+msgstr "架子鼓"
+
+msgid "SEARCH : ALL"
+msgstr "搜索：全部"
+
+msgid "SEARCH : FILE"
+msgstr "搜索：文件"
+
+msgid "SEARCH : TITLE"
+msgstr "搜索： 标题"
+
+msgid "SEARCH : ARTIST"
+msgstr "搜索：艺术家"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Installed fonts"
+msgstr "安装的字体"
+
+msgid "Choose a font installed on this computer for the lyrics."
+msgstr "选择该计算机上安装的歌词字体。"
+
+msgid "Choose a font installed on this computer for the Send message."
+msgstr "选择此计算机上安装的用于发送消息的字体。"
+
+msgid "Search fonts"
+msgstr "搜索字体"
+
+msgid "No fonts found"
+msgstr "没有找到字体"
+
+msgid "Select a font"
+msgstr "选择字体"
+
+msgid "Use font"
+msgstr "使用字体"
+
+msgid "No installed font"
+msgstr "没有安装字体"
+
+msgid "Choose an installed font"
+msgstr "选择已安装的字体"
+
+msgid "UI font"
+msgstr "用户界面字体"
+
+msgid "Choose a font installed on this computer for the interface."
+msgstr "选择该计算机上安装的界面字体。"
+
+msgid "Remote control…"
+msgstr "远程控制…"
+
+msgid "Remote control"
+msgstr "远程控制"
+
+msgid "Control the player from a phone or computer on the same Wi-Fi/LAN by scanning the QR code or opening the address."
+msgstr "通过扫描二维码或打开地址，从同一 Wi-Fi/LAN 上的手机或电脑控制播放器。"
+
+msgid "Enable remote control"
+msgstr "启用远程控制"
+
+msgid "Port"
+msgstr "港口"
+
+msgid "Remote control error"
+msgstr "远程控制错误"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copy URL"
+msgstr "复制网址"
+
+msgid "Connected devices: {}"
+msgstr "连接的设备：{}"
+
+msgid "Regenerate token"
+msgstr "重新生成令牌"
+
+msgid "Old links stop working after changing the token"
+msgstr "更改令牌后旧链接将停止工作"
+
+msgid "Controller settings"
+msgstr "控制器设置"
+
+msgid "Set the controller PIN and manage logged-in devices"
+msgstr "设置控制器 PIN 并管理登录设备"
+
+msgid "Only devices logged in as a controller can use Tools and Mixer. Other devices can use Playback and Search/Playlist only."
+msgstr "只有作为控制器登录的设备才能使用工具和混音器。其他设备只能使用播放和搜索/播放列表。"
+
+msgid "PIN is set. Remote devices must log in with it to use Tools and Mixer."
+msgstr "PIN 码已设置。远程设备必须使用它登录才能使用 Tools 和 Mixer。"
+
+msgid "No controller PIN is set yet. All remote devices can use Playback and Search/Playlist only."
+msgstr "尚未设置控制器 PIN。所有远程设备只能使用播放和搜索/播放列表。"
+
+msgid "New controller PIN (6 digits)"
+msgstr "新控制器 PIN（6 位数字）"
+
+msgid "Confirm new PIN"
+msgstr "确认新的 PIN 码"
+
+msgid "Save PIN"
+msgstr "保存密码"
+
+msgid "Clear PIN"
+msgstr "清除 PIN 码"
+
+msgid "Confirm clear PIN"
+msgstr "确认清除 PIN"
+
+msgid "PIN must be exactly 6 digits."
+msgstr "PIN 码必须正好是 6 位数字。"
+
+msgid "PIN confirmation does not match."
+msgstr "PIN 确认不匹配。"
+
+msgid "PIN saved."
+msgstr "PIN 码已保存。"
+
+msgid "PIN cleared."
+msgstr "PIN 已清除。"
+
+msgid "Logged-in controller devices"
+msgstr "登录的控制器设备"
+
+msgid "No controller devices are logged in."
+msgstr "没有登录控制器设备。"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Last active"
+msgstr "最后活跃"
+
+msgid "Revoke"
+msgstr "撤销"
+
+msgid "Log out all"
+msgstr "全部注销"
+
+msgid "Stock"
+msgstr "库存"
+
+msgid "Stock FX Editor"
+msgstr "股票外汇编辑器"
+
+msgid "Unknown stock plug-in"
+msgstr "未知库存插件"
+
+msgid "Gain reduction"
+msgstr "增益减少"
+
+msgid "Preset name"
+msgstr "预设名称"
+
+msgid "Preset saved."
+msgstr "预设已保存。"
+
+msgid "Enter a preset name."
+msgstr "输入预设名称。"
+
+msgid "Could not save preset."
+msgstr "无法保存预设。"
+
+msgid "Frequency response"
+msgstr "频率响应"
+
+msgid "Slot"
+msgstr "插槽"
+
+msgid "Drag points to adjust"
+msgstr "拖动点进行调整"
+
+msgid "Compare A/B"
+msgstr "比较 A/B"
+
+msgid "Transfer curve"
+msgstr "传递曲线"
+
+msgid "Decay"
+msgstr "腐烂"
+
+msgid "Echoes"
+msgstr "回声"
+
+msgid "LFO waveform"
+msgstr "低频振荡器波形"
+
+msgid "Waveshaper"
+msgstr "波形整形器"
+
+msgid "Stereo image"
+msgstr "立体图像"
+
+msgid "Signal chain"
+msgstr "信号链"
+
+msgid "Could not build QR code"
+msgstr "无法构建二维码"
+
+msgid "If Windows asks, allow DontreeCrab through the firewall for private networks."
+msgstr "如果 Windows 询问，请允许 DontreeCrab 通过专用网络的防火墙。"
+
+msgid "Remote control is off."
+msgstr "远程控制已关闭。"
+
+msgid "Turn it on above to show the address and QR code."
+msgstr "打开上方即可显示地址和二维码。"
+
+msgid "1/16"
+msgstr "1/16"
+
+msgid "1/4"
+msgstr "1/4"
+
+msgid "1/4 Dotted"
+msgstr "1/4 点线"
+
+msgid "1/8"
+msgstr "1/8"
+
+msgid "1/8 Dotted"
+msgstr "1/8 点线"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "8-bit Retro"
+msgstr "8 位复古"
+
+msgid "Air Exciter"
+msgstr "空气激振器"
+
+msgid "Amount"
+msgstr "金额"
+
+msgid "Band-pass"
+msgstr "带通"
+
+msgid "Bits"
+msgstr "位"
+
+msgid "Bright"
+msgstr "明亮"
+
+msgid "Bright Pop"
+msgstr "明亮的流行音乐"
+
+msgid "Ceiling"
+msgstr "天花板"
+
+msgid "Chopper"
+msgstr "斩波器"
+
+msgid "Classic Flanger"
+msgstr "经典镶边"
+
+msgid "Clean"
+msgstr "干净"
+
+msgid "Crunchy"
+msgstr "脆脆的"
+
+msgid "Cutoff"
+msgstr "截止"
+
+msgid "Damping"
+msgstr "阻尼"
+
+msgid "Dark"
+msgstr "黑暗"
+
+msgid "Deep Pulse"
+msgstr "深脉搏"
+
+msgid "Deep Sweep"
+msgstr "深扫"
+
+msgid "Depth"
+msgstr "深度"
+
+msgid "Downsample"
+msgstr "下采样"
+
+msgid "Drive"
+msgstr "驱动器"
+
+msgid "Drum Bus"
+msgstr "鼓巴士"
+
+msgid "Dub"
+msgstr "配音"
+
+msgid "Dynamics"
+msgstr "动力学"
+
+msgid "EQ"
+msgstr "情商"
+
+msgid "Exciter"
+msgstr "励磁机"
+
+msgid "Fast Pan"
+msgstr "快速平移"
+
+msgid "Female Vocal"
+msgstr "女声"
+
+msgid "Foldback"
+msgstr "折返"
+
+msgid "Foldback Lead"
+msgstr "折返引线"
+
+msgid "Frequency"
+msgstr "频率"
+
+msgid "Full Mono"
+msgstr "全单声道"
+
+msgid "Gentle"
+msgstr "温柔"
+
+msgid "Gentle 80 Hz"
+msgstr "温和的 80 赫兹"
+
+msgid "Gentle Glue"
+msgstr "温和的胶水"
+
+msgid "Gentle Tremolo"
+msgstr "轻柔的颤音"
+
+msgid "HPF"
+msgstr "高通滤波器"
+
+msgid "Hall"
+msgstr "大厅"
+
+msgid "Hard Clip"
+msgstr "硬夹"
+
+msgid "Hard Crunch"
+msgstr "硬紧缩"
+
+msgid "Harsh Cymbals"
+msgstr "刺耳的铙钹"
+
+msgid "High Freq"
+msgstr "高频"
+
+msgid "High Gain"
+msgstr "高增益"
+
+msgid "High-pass"
+msgstr "高通"
+
+msgid "High-pass Clean"
+msgstr "高通清洁"
+
+msgid "Hold"
+msgstr "保持"
+
+msgid "IN"
+msgstr "在"
+
+msgid "Input Gain"
+msgstr "输入增益"
+
+msgid "Invert"
+msgstr "反转"
+
+msgid "Invert Phase"
+msgstr "反转相位"
+
+msgid "Jet"
+msgstr "喷射机"
+
+msgid "L"
+msgstr "L"
+
+msgid "Lead Vocal"
+msgstr "主唱"
+
+msgid "Left Focus"
+msgstr "左焦点"
+
+msgid "Left Only"
+msgstr "仅左侧"
+
+msgid "Lo-fi"
+msgstr "低保真"
+
+msgid "Loud"
+msgstr "大声"
+
+msgid "Loud Master"
+msgstr "大声大师"
+
+msgid "Low Freq"
+msgstr "低频"
+
+msgid "Low Gain"
+msgstr "低增益"
+
+msgid "Low-pass"
+msgstr "低通"
+
+msgid "Low-pass Warmth"
+msgstr "低通温暖"
+
+msgid "Makeup"
+msgstr "化妆"
+
+msgid "Male Vocal"
+msgstr "男声"
+
+msgid "Master Safe"
+msgstr "大师保险箱"
+
+msgid "Mid Freq"
+msgstr "中频"
+
+msgid "Mid Gain"
+msgstr "中等增益"
+
+msgid "Mid Only"
+msgstr "仅中档"
+
+msgid "Mid Q"
+msgstr "中Q"
+
+msgid "Mid only"
+msgstr "仅中档"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Modulation"
+msgstr "调制"
+
+msgid "Mono"
+msgstr "单声道"
+
+msgid "Mono Bass"
+msgstr "单声道低音"
+
+msgid "Mono Bass 120 Hz"
+msgstr "单声道低音 120 Hz"
+
+msgid "Mono Sum"
+msgstr "单和"
+
+msgid "Narrow"
+msgstr "窄"
+
+msgid "Negative"
+msgstr "阴性"
+
+msgid "Noise Reducer"
+msgstr "降噪器"
+
+msgid "OUT"
+msgstr "输出"
+
+msgid "On"
+msgstr "开"
+
+msgid "Overdrive"
+msgstr "超速档"
+
+msgid "Oversampling"
+msgstr "过采样"
+
+msgid "Parallel"
+msgstr "并行"
+
+msgid "Phase"
+msgstr "阶段"
+
+msgid "Ping-Pong"
+msgstr "乒乓球"
+
+msgid "Ping-Pong 1/8"
+msgstr "乒乓球1/8"
+
+msgid "Pivot"
+msgstr "枢轴"
+
+msgid "Plate"
+msgstr "板材"
+
+msgid "Podcast"
+msgstr "播客"
+
+msgid "Presence"
+msgstr "存在感"
+
+msgid "Presence Freq"
+msgstr "存在频率"
+
+msgid "Presence Gain"
+msgstr "存在增益"
+
+msgid "Punchy"
+msgstr "有力的"
+
+msgid "Punchy Drums"
+msgstr "有力的鼓"
+
+msgid "R"
+msgstr "右"
+
+msgid "Range"
+msgstr "范围"
+
+msgid "Rate"
+msgstr "率"
+
+msgid "Resonance"
+msgstr "共鸣"
+
+msgid "Resonant Sweep"
+msgstr "共振扫频"
+
+msgid "Room"
+msgstr "房间"
+
+msgid "Safe Master"
+msgstr "安全大师"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Side Gain"
+msgstr "侧增益"
+
+msgid "Side Only"
+msgstr "仅侧面"
+
+msgid "Side only"
+msgstr "仅侧面"
+
+msgid "Sidechain"
+msgstr "侧链"
+
+msgid "Sidechain Duck"
+msgstr "侧链鸭"
+
+msgid "Sidechain Mix"
+msgstr "侧链混合"
+
+msgid "Sine"
+msgstr "正弦"
+
+msgid "Slapback"
+msgstr "拍背式"
+
+msgid "Slow Pan"
+msgstr "慢摇镜头"
+
+msgid "Smile"
+msgstr "微笑"
+
+msgid "Soft Attack"
+msgstr "软攻击"
+
+msgid "Soft Ballad"
+msgstr "轻柔民谣"
+
+msgid "Soft Clip"
+msgstr "软夹"
+
+msgid "Soft Noise Floor"
+msgstr "软本底噪声"
+
+msgid "Special"
+msgstr "特别"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Square"
+msgstr "广场"
+
+msgid "Stereo 1/4"
+msgstr "立体声1/4"
+
+msgid "Stereo Phase"
+msgstr "立体声相位"
+
+msgid "Stereo Wobble"
+msgstr "立体声摆动"
+
+msgid "Sub Boost"
+msgstr "子升压"
+
+msgid "Subtle"
+msgstr "微妙"
+
+msgid "Subtle Drive"
+msgstr "微妙的驾驶"
+
+msgid "Subtle Grit"
+msgstr "微妙的砂砾"
+
+msgid "Sustain"
+msgstr "维持"
+
+msgid "Sustain Boost"
+msgstr "持续提升"
+
+msgid "Swap L/R"
+msgstr "交换左/右"
+
+msgid "Sync"
+msgstr "同步"
+
+msgid "Tape"
+msgstr "胶带"
+
+msgid "Tape Glue"
+msgstr "胶带胶"
+
+msgid "Telephone"
+msgstr "电话"
+
+msgid "Telephone Band"
+msgstr "电话频段"
+
+msgid "Tight"
+msgstr "紧"
+
+msgid "Tight Drums"
+msgstr "紧鼓"
+
+msgid "Tight Kick"
+msgstr "紧踢"
+
+msgid "Tight Low End"
+msgstr "紧低端"
+
+msgid "Tight Pluck"
+msgstr "紧拨"
+
+msgid "Tilt"
+msgstr "倾斜"
+
+msgid "Time L"
+msgstr "时间L"
+
+msgid "Time R"
+msgstr "时间R"
+
+msgid "Tone"
+msgstr "语气"
+
+msgid "Triangle"
+msgstr "三角形"
+
+msgid "Triangle Sweep"
+msgstr "三角扫描"
+
+msgid "Tube"
+msgstr "管"
+
+msgid "Tube Drive"
+msgstr "管驱动"
+
+msgid "Unity"
+msgstr "团结"
+
+msgid "Utility"
+msgstr "实用性"
+
+msgid "Vintage Phaser"
+msgstr "复古移相器"
+
+msgid "Vocal Chorus"
+msgstr "声乐合唱团"
+
+msgid "Vocal Clarity"
+msgstr "声音清晰度"
+
+msgid "Vocal Gate"
+msgstr "声门"
+
+msgid "Vocal Presence"
+msgstr "声音存在"
+
+msgid "Vocal Punch"
+msgstr "声音冲击力"
+
+msgid "Vocal Sibilance"
+msgstr "声音嘶嘶声"
+
+msgid "Vocal Space"
+msgstr "声音空间"
+
+msgid "Warm"
+msgstr "温暖"
+
+msgid "Warm Bass"
+msgstr "温暖的低音"
+
+msgid "Warm Low End"
+msgstr "温暖的低端"
+
+msgid "Warm Vocal"
+msgstr "温暖的声音"
+
+msgid "Wide"
+msgstr "宽"
+
+msgid "Wide + Tight Bass"
+msgstr "宽广+紧低音"
+
+msgid "Width"
+msgstr "宽度"
+
+msgid "Transparent peak limiter with input drive and gain-reduction metering."
+msgstr "具有输入驱动和增益降低计量功能的透明峰值限制器。"
+
+msgid "Stereo algorithmic reverb with Hall, Room and Plate modes."
+msgstr "具有 Hall、Room 和 Plate 模式的立体声算法混响。"
+
+msgid "Stereo and ping-pong delay with feedback tone and song-tempo sync."
+msgstr "立体声和乒乓延迟，带有反馈音和歌曲节奏同步。"
+
+msgid "Stereo chorus and ensemble for vocals, guitars and pads."
+msgstr "立体声合唱团以及人声、吉他和打击垫的合奏。"
+
+msgid "Warm, tape, tube and exciter saturation modes."
+msgstr "暖音、磁带、电子管和激励器饱和模式。"
+
+msgid "Mid/side stereo width, mono bass control and balance."
+msgstr "中/侧立体声宽度、单低音控制和平衡。"
+
+msgid "Feed-forward compressor with makeup gain and mix control."
+msgstr "具有补偿增益和混合控制的前馈压缩器。"
+
+msgid "Noise gate with hold, attack and range control."
+msgstr "具有保持、攻击和范围控制的噪声门。"
+
+msgid "Downward expander for tightening quiet passages."
+msgstr "向下扩展器用于收紧安静通道。"
+
+msgid "Frequency-selective sibilance reducer for vocals."
+msgstr "用于人声的频率选择性齿音降低器。"
+
+msgid "Shapes the attack and sustain of drums and plucks."
+msgstr "塑造鼓和拨弦的起音和延音。"
+
+msgid "Three-band parametric EQ with low shelf, mid peak and high shelf."
+msgstr "三频段参数均衡器，具有低架、中峰和高架。"
+
+msgid "Resonant low-pass, high-pass and band-pass filter."
+msgstr "谐振低通、高通和带通滤波器。"
+
+msgid "Tilt tone control around a pivot frequency."
+msgstr "围绕枢轴频率的倾斜音调控制。"
+
+msgid "Modulated-delay flanger with stereo LFO and feedback."
+msgstr "带立体声 LFO 和反馈的调制延迟镶边。"
+
+msgid "Multi-stage all-pass phaser with feedback."
+msgstr "带反馈的多级全通移相器。"
+
+msgid "Amplitude tremolo with sine, triangle and square shapes."
+msgstr "具有正弦、三角形和方形形状的振幅颤音。"
+
+msgid "Automatic stereo panning with sine and triangle LFOs."
+msgstr "具有正弦和三角 LFO 的自动立体声声像。"
+
+msgid "Overdrive, hard clip and foldback distortion with tone control."
+msgstr "带音调控制的过载、硬剪辑和折返失真。"
+
+msgid "Bit-depth and sample-rate reduction for lo-fi textures."
+msgstr "低保真纹理的位深度和采样率降低。"
+
+msgid "Adds low-end harmonics with a saturating low band."
+msgstr "添加具有饱和低频段的低端谐波。"
+
+msgid "Gain, phase invert, channel swap and mono/stereo routing."
+msgstr "增益、相位反转、通道交换和单声道/立体声路由。"
+
+msgid "Collapses low frequencies to mono below a cutoff."
+msgstr "将低频压缩为截止以下的单声道。"
+
+msgid "Mid/side gain and solo controls."
+msgstr "中/侧增益和独奏控制。"
+
+msgid "Vocal chain: high-pass filter, presence EQ and compressor."
+msgstr "声乐链：高通滤波器、现场均衡器和压缩器。"
+
+msgid "Loudness maximizer with soft clipping and a brickwall ceiling."
+msgstr "具有软削波和砖墙天花板的响度最大化器。"
+
+msgid "Channel"
+msgstr "频道"
+
+msgid "Color"
+msgstr "颜色"
+
+msgid "Ensemble"
+msgstr "合奏团"
+
+msgid "Preset"
+msgstr "预设"
+
+msgid "Mid"
+msgstr "中"
+
+msgid "0.1 ms"
+msgstr "0.1毫秒"
+
+msgid "0.1 s"
+msgstr "0.1秒"
+
+msgid "0.3 ms"
+msgstr "0.3毫秒"
+
+msgid "0.3 s"
+msgstr "0.3秒"
+
+msgid "0.6 s"
+msgstr "0.6秒"
+
+msgid "1 ms"
+msgstr "1毫秒"
+
+msgid "1.2 s"
+msgstr "1.2秒"
+
+msgid "10 ms"
+msgstr "10毫秒"
+
+msgid "10:1"
+msgstr "10:1"
+
+msgid "12:1"
+msgstr "12:1"
+
+msgid "2.4 s"
+msgstr "2.4秒"
+
+msgid "20:1"
+msgstr "20:1"
+
+msgid "2:1"
+msgstr "2:1"
+
+msgid "3 ms"
+msgstr "3毫秒"
+
+msgid "30 ms"
+msgstr "30毫秒"
+
+msgid "4:1"
+msgstr "4:1"
+
+msgid "8:1"
+msgstr "8:1"
+
+msgid "Bass Opto"
+msgstr "巴斯光电"
+
+msgid "Bass Punch"
+msgstr "低音冲孔器"
+
+msgid "Bias"
+msgstr "偏差"
+
+msgid "Bright Spring"
+msgstr "明媚的春天"
+
+msgid "Bus Glue"
+msgstr "巴士胶"
+
+msgid "Classic Spring"
+msgstr "经典春季"
+
+msgid "Clean Valve"
+msgstr "清洁阀门"
+
+msgid "Dispersive spring reverb tank with dwell, decay and tone."
+msgstr "具有驻留、衰减和音调的分散弹簧混响槽。"
+
+msgid "Driven Tube"
+msgstr "驱动管"
+
+msgid "Drum Smash"
+msgstr "击鼓"
+
+msgid "Dub Spring"
+msgstr "配音春天"
+
+msgid "Dwell"
+msgstr "停留"
+
+msgid "Fast FET compressor with selectable ratios and parallel mix."
+msgstr "具有可选比率和并行混合的快速 FET 压缩器。"
+
+msgid "Head Bump"
+msgstr "撞头"
+
+msgid "Heavy Squash"
+msgstr "重壁球"
+
+msgid "Hiss"
+msgstr "嘶嘶声"
+
+msgid "Hot Tape"
+msgstr "热胶带"
+
+msgid "Input"
+msgstr "输入"
+
+msgid "Lo-fi Wobble"
+msgstr "低保真摆动"
+
+msgid "Long Tank"
+msgstr "长坦克"
+
+msgid "Master Punch"
+msgstr "拳王"
+
+msgid "Mix Bus"
+msgstr "混合巴士"
+
+msgid "Optical compressor with program-dependent release and sidechain high-pass."
+msgstr "具有程序相关释放和侧链高通的光学压缩器。"
+
+msgid "Parallel Bus"
+msgstr "并行总线"
+
+msgid "Parallel Crush"
+msgstr "并行粉碎"
+
+msgid "Peak Reduction"
+msgstr "峰值降低"
+
+msgid "Sidechain HPF"
+msgstr "侧链 HPF"
+
+msgid "Smooth Bass"
+msgstr "流畅的低音"
+
+msgid "Studio Tape"
+msgstr "录音室磁带"
+
+msgid "Tube preamp with bias, warmth and presence controls."
+msgstr "电子管前置放大器具有偏置、温暖和存在控制。"
+
+msgid "VCA bus compressor with selectable attack, release and auto release."
+msgstr "VCA 总线压缩器具有可选择的启动、释放和自动释放。"
+
+msgid "Vintage"
+msgstr "复古"
+
+msgid "Vintage tape saturation with bias, head bump, wow and flutter."
+msgstr "复古磁带饱和度，带有偏差、头部碰撞、哇音和颤动。"
+
+msgid "Vocal Control"
+msgstr "声音控制"
+
+msgid "Vocal Leveler"
+msgstr "声音均衡器"
+
+msgid "Warm Cassette"
+msgstr "温暖的卡带"
+
+msgid "Warm Console"
+msgstr "温馨控制台"
+
+msgid "Warmth"
+msgstr "温暖"
+
+msgid "Wow & Flutter"
+msgstr "哇和颤抖"
+
+msgid "Compress"
+msgstr "压缩"
+
+msgid "Emphasis"
+msgstr "强调"
+
+msgid "Flat"
+msgstr "平"
+
+msgid "Limit"
+msgstr "限制"
+
+msgid "Power"
+msgstr "电源"
+
+msgid "GR"
+msgstr "GR"
+
+msgid "Meter"
+msgstr "米"
+
+msgid "Fast FET peak limiter with selectable ratios and GR/+8/+4/OFF meter switch."
+msgstr "快速 FET 峰值限制器，具有可选比率和 GR/+8/+4/OFF 仪表开关。"
+
+msgid "Auto Fade"
+msgstr "自动淡入淡出"
+
+msgid "Headroom"
+msgstr "净空高度"
+
+msgid "Vintage tape echo with multi-head delay, spring reverb, wow, flutter and tone shaping."
+msgstr "复古磁带回声，具有多头延迟、弹簧混响、哇音、颤动和音调塑造。"
+
+msgid "Rotary speaker cabinet with slow, fast and brake speeds, horn and drum rotors."
+msgstr "具有慢速、快速和制动速度、喇叭和鼓转子的旋转扬声器箱体。"
+
+msgid "Vintage steel plate reverb with damping, pre-delay, tone controls and stereo width."
+msgstr "复古钢板混响，具有阻尼、预延迟、音调控制和立体声宽度。"
+
+msgid "Vari-mu tube compressor with selectable time constants, stereo link and tube drive."
+msgstr "Vari-mu 电子管压缩器，具有可选时间常数、立体声链接和电子管驱动。"
+
+msgid "Passive tube program EQ with low/high boost and cut, bandwidth and attenuator select."
+msgstr "无源电子管程序均衡器具有低/高升压和截止、带宽和衰减器选择。"
+
+msgid "Dimension D style stereo chorus and spatial widener with four modes."
+msgstr "Dimension D 风格的立体声合唱和空间加宽器，具有四种模式。"
+
+msgid "Echo Volume"
+msgstr "回声音量"
+
+msgid "Reverb Volume"
+msgstr "混响音量"
+
+msgid "Repeat Rate"
+msgstr "重复率"
+
+msgid "Intensity"
+msgstr "强度"
+
+msgid "Bass"
+msgstr "贝斯"
+
+msgid "Treble"
+msgstr "高音"
+
+msgid "Tape Age"
+msgstr "磁带时代"
+
+msgid "Head 1"
+msgstr "头 1"
+
+msgid "Head 2"
+msgstr "头2"
+
+msgid "Head 3"
+msgstr "头3"
+
+msgid "Reverb Only"
+msgstr "仅混响"
+
+msgid "Classic Echo"
+msgstr "经典回声"
+
+msgid "Dub Tape"
+msgstr "配音磁带"
+
+msgid "Cosmic Space"
+msgstr "宇宙空间"
+
+msgid "Ramp"
+msgstr "坡道"
+
+msgid "Horn / Drum"
+msgstr "喇叭/鼓"
+
+msgid "Mic Distance"
+msgstr "麦克风距离"
+
+msgid "Slow"
+msgstr "慢"
+
+msgid "Fast"
+msgstr "快"
+
+msgid "Brake"
+msgstr "刹车"
+
+msgid "Slow Gospel"
+msgstr "慢福音"
+
+msgid "Fast Rock"
+msgstr "快摇滚"
+
+msgid "Brake Ballad"
+msgstr "刹车歌谣"
+
+msgid "Overdriven Cab"
+msgstr "超速驾驶室"
+
+msgid "Pre-Delay"
+msgstr "预延迟"
+
+msgid "Classic Plate"
+msgstr "经典盘"
+
+msgid "Vocal Plate"
+msgstr "声板"
+
+msgid "Drum Plate"
+msgstr "鼓板"
+
+msgid "Dark Steel"
+msgstr "黑钢"
+
+msgid "Time Constant"
+msgstr "时间常数"
+
+msgid "Stereo Link"
+msgstr "立体声链接"
+
+msgid "Balance"
+msgstr "平衡"
+
+msgid "TC 1"
+msgstr "TC 1"
+
+msgid "TC 2"
+msgstr "TC 2"
+
+msgid "TC 3"
+msgstr "TC 3"
+
+msgid "TC 4"
+msgstr "TC 4"
+
+msgid "TC 5"
+msgstr "TC 5"
+
+msgid "TC 6"
+msgstr "TC 6"
+
+msgid "Independent"
+msgstr "独立"
+
+msgid "Linked"
+msgstr "链接"
+
+msgid "Glow Glue"
+msgstr "发光胶"
+
+msgid "Vocal Level"
+msgstr "声乐水平"
+
+msgid "Drum Room"
+msgstr "鼓室"
+
+msgid "Dual Mono"
+msgstr "双单声道"
+
+msgid "Low Boost"
+msgstr "低升压"
+
+msgid "Low Atten"
+msgstr "低关注度"
+
+msgid "Low Frequency"
+msgstr "低频"
+
+msgid "High Boost"
+msgstr "高升压"
+
+msgid "High Atten"
+msgstr "高关注度"
+
+msgid "High Frequency"
+msgstr "高频"
+
+msgid "Bandwidth"
+msgstr "带宽"
+
+msgid "Atten Select"
+msgstr "关注精选"
+
+msgid "20 Hz"
+msgstr "20赫兹"
+
+msgid "30 Hz"
+msgstr "30赫兹"
+
+msgid "60 Hz"
+msgstr "60赫兹"
+
+msgid "100 Hz"
+msgstr "100赫兹"
+
+msgid "3 kHz"
+msgstr "3kHz"
+
+msgid "4 kHz"
+msgstr "4kHz"
+
+msgid "5 kHz"
+msgstr "5kHz"
+
+msgid "8 kHz"
+msgstr "8kHz"
+
+msgid "10 kHz"
+msgstr "10kHz"
+
+msgid "12 kHz"
+msgstr "12kHz"
+
+msgid "16 kHz"
+msgstr "16kHz"
+
+msgid "5 dB"
+msgstr "5分贝"
+
+msgid "10 dB"
+msgstr "10分贝"
+
+msgid "20 dB"
+msgstr "20分贝"
+
+msgid "Vocal Air"
+msgstr "声乐空气"
+
+msgid "Bass Warmth"
+msgstr "低音温暖"
+
+msgid "Kick Punch"
+msgstr "踢拳"
+
+msgid "Flat Tube"
+msgstr "扁管"
+
+msgid "Boost"
+msgstr "升压"
+
+msgid "Atten"
+msgstr "阿滕"
+
+msgid "Atten Sel"
+msgstr "安腾塞尔"
+
+msgid "Dimension Mode"
+msgstr "尺寸模式"
+
+msgid "Bypass"
+msgstr "旁路"
+
+msgid "Mode 1 Subtle"
+msgstr "模式 1 微妙"
+
+msgid "Mode 2 Wide"
+msgstr "模式 2 宽屏"
+
+msgid "Mode 3 Chorus"
+msgstr "模式 3 合唱"
+
+msgid "Mode 4 Lush"
+msgstr "模式 4 郁郁葱葱"
+
+msgid "Mastering EQ with low, mid and high bands, mid Q and output trim."
+msgstr "掌握低、中、高频段均衡器、中 Q 值和输出微调。"
+
+msgid "1980s digital reverb with eight programs, decay, pre-delay and tone shaping."
+msgstr "20 世纪 80 年代的数字混响，具有八个程序、衰减、预延迟和音调塑造。"
+
+msgid "Vintage pitch shifter and harmonizer with delay, feedback and anti-feedback."
+msgstr "具有延迟、反馈和抗反馈功能的老式变调器和和声器。"
+
+msgid "Dynamic digital delay with modulation, stereo modes and tone controls."
+msgstr "具有调制、立体声模式和音调控制的动态数字延迟。"
+
+msgid "Console preamp with high-pass filter, three-band EQ and output fader."
+msgstr "带有高通滤波器、三频段均衡器和输出推子的控制台前置放大器。"
+
+msgid "VCA compressor with threshold, compression, output gain and selectable meter."
+msgstr "VCA 压缩器具有阈值、压缩、输出增益和可选电平表。"
+
+msgid "BBD flanger and doubler with manual sweep, speed, mix and regeneration."
+msgstr "BBD 镶边器和倍频器具有手动扫描、速度、混合和再生功能。"
+
+msgid "Gate and ducker with key filter, attack, hold, decay and range controls."
+msgstr "带有关键滤波器、起音、保持、衰减和范围控制的门限和闪避器。"
+
+msgid "Low Boost / Cut"
+msgstr "低升/降"
+
+msgid "Mid Boost / Cut"
+msgstr "中频增强/减弱"
+
+msgid "Mid Frequency"
+msgstr "中频"
+
+msgid "High Boost / Cut"
+msgstr "高升压/削减"
+
+msgid "40 Hz"
+msgstr "40赫兹"
+
+msgid "70 Hz"
+msgstr "70赫兹"
+
+msgid "150 Hz"
+msgstr "150赫兹"
+
+msgid "250 Hz"
+msgstr "250赫兹"
+
+msgid "500 Hz"
+msgstr "500赫兹"
+
+msgid "1 kHz"
+msgstr "1kHz"
+
+msgid "2 kHz"
+msgstr "2kHz"
+
+msgid "Master Flat"
+msgstr "主人公寓"
+
+msgid "Low Warmth"
+msgstr "低温暖度"
+
+msgid "Master Polish"
+msgstr "波兰大师"
+
+msgid "Low Hz"
+msgstr "低赫兹"
+
+msgid "Mid Hz"
+msgstr "中赫兹"
+
+msgid "High Hz"
+msgstr "高赫兹"
+
+msgid "Program"
+msgstr "节目"
+
+msgid "Cross Over"
+msgstr "交叉"
+
+msgid "Treble Decay"
+msgstr "高音衰减"
+
+msgid "Reverb Diffusion"
+msgstr "混响扩散"
+
+msgid "Mode Enhancement"
+msgstr "模式增强"
+
+msgid "Decay Optimization"
+msgstr "衰减优化"
+
+msgid "Small Hall"
+msgstr "小礼堂"
+
+msgid "Large Hall"
+msgstr "大厅"
+
+msgid "Chamber"
+msgstr "室"
+
+msgid "Perc Plate"
+msgstr "全氯乙烯板"
+
+msgid "Rich Hall"
+msgstr "里奇霍尔"
+
+msgid "Bright Plate"
+msgstr "亮板"
+
+msgid "Hall A"
+msgstr "A馆"
+
+msgid "Chorus Space"
+msgstr "合唱空间"
+
+msgid "X-Over"
+msgstr "交叉"
+
+msgid "Pre-Dly"
+msgstr "预延迟"
+
+msgid "Pitch"
+msgstr "音高"
+
+msgid "Anti-Feedback"
+msgstr "抗反馈"
+
+msgid "Input Level"
+msgstr "输入电平"
+
+msgid "Delay Only"
+msgstr "仅延迟"
+
+msgid "Additional Delay"
+msgstr "额外延误"
+
+msgid "7.5 ms"
+msgstr "7.5毫秒"
+
+msgid "15 ms"
+msgstr "15毫秒"
+
+msgid "60 ms"
+msgstr "60毫秒"
+
+msgid "Octave Up"
+msgstr "八度向上"
+
+msgid "Fifth Up"
+msgstr "第五上"
+
+msgid "Octave Down"
+msgstr "降八度"
+
+msgid "Anti-Fb"
+msgstr "抗FB"
+
+msgid "Delay Time"
+msgstr "延迟时间"
+
+msgid "Clean Digital"
+msgstr "清洁数字"
+
+msgid "Ping Pong"
+msgstr "乒乓球"
+
+msgid "Short Slap"
+msgstr "短巴掌"
+
+msgid "Long Mod"
+msgstr "长模"
+
+msgid "High Pass"
+msgstr "高通"
+
+msgid "360 Hz"
+msgstr "360赫兹"
+
+msgid "700 Hz"
+msgstr "700赫兹"
+
+msgid "1.6 kHz"
+msgstr "1.6kHz"
+
+msgid "3.2 kHz"
+msgstr "3.2kHz"
+
+msgid "4.8 kHz"
+msgstr "4.8kHz"
+
+msgid "7.2 kHz"
+msgstr "7.2kHz"
+
+msgid "35 Hz"
+msgstr "35赫兹"
+
+msgid "110 Hz"
+msgstr "110赫兹"
+
+msgid "220 Hz"
+msgstr "220赫兹"
+
+msgid "80 Hz"
+msgstr "80赫兹"
+
+msgid "160 Hz"
+msgstr "160赫兹"
+
+msgid "300 Hz"
+msgstr "300赫兹"
+
+msgid "Console Flat"
+msgstr "控制台平面"
+
+msgid "Bass DI"
+msgstr "低音DI"
+
+msgid "Driven Pre"
+msgstr "驱动预"
+
+msgid "Compression"
+msgstr "压缩"
+
+msgid "Output Gain"
+msgstr "输出增益"
+
+msgid "Gain Change"
+msgstr "增益变化"
+
+msgid "Bass Level"
+msgstr "低音电平"
+
+msgid "BELOW"
+msgstr "下面"
+
+msgid "ABOVE"
+msgstr "以上"
+
+msgid "GAIN CHG"
+msgstr "增益改变"
+
+msgid "Manual"
+msgstr "手册"
+
+msgid "Sweep"
+msgstr "扫一扫"
+
+msgid "Regen"
+msgstr "雷根"
+
+msgid "Flanger"
+msgstr "镶边"
+
+msgid "Doubler"
+msgstr "倍增器"
+
+msgid "Classic Flange"
+msgstr "经典法兰"
+
+msgid "Jet Sweep"
+msgstr "喷射扫掠"
+
+msgid "Subtle Doubler"
+msgstr "微妙的加倍器"
+
+msgid "Metallic"
+msgstr "金属色"
+
+msgid "Key Low"
+msgstr "调低"
+
+msgid "Key High"
+msgstr "基高"
+
+msgid "Key Listen"
+msgstr "重点聆听"
+
+msgid "Gate"
+msgstr "门"
+
+msgid "Duck"
+msgstr "鸭子"
+
+msgid "Drum Gate"
+msgstr "鼓门"
+
+msgid "Vocal Clean"
+msgstr "声音干净"
+
+msgid "Duck Music"
+msgstr "鸭子音乐"
+
+msgid "Tight Snare"
+msgstr "紧圈套"
+
+msgid "KEY LISTEN"
+msgstr "重点聆听"
+
+msgid "Magnetic drum echo with four heads, swell, tone and reverb controls."
+msgstr "具有四个磁头的磁鼓回声、膨胀、音调和混响控制。"
+
+msgid "Vintage cassette deck with tape types, noise reduction, bias and dual VU meters."
+msgstr "带有磁带类型、降噪、偏置和双 VU 表的老式盒式录音机。"
+
+msgid "Ten-band graphic equalizer with output trim and IN/Power switches."
+msgstr "十频段图形均衡器，带有输出微调和 IN/电源开关。"
+
+msgid "Diode-bridge compressor and limiter with threshold, ratio and recovery controls."
+msgstr "二极管桥压缩器和限制器，具有阈值、比率和恢复控制。"
+
+msgid "Vintage aural exciter with mode, drive, tune and mix controls."
+msgstr "带有模式、驱动、调音和混音控制的老式听觉激励器。"
+
+msgid "Subharmonic synthesizer with two bands, drive and low-pass controls."
+msgstr "具有两个频段、驱动和低通控制的分谐波合成器。"
+
+msgid "Transient designer with attack, sustain, output and link controls."
+msgstr "具有起音、延音、输出和链接控制的瞬态设计器。"
+
+msgid "Dynamic effects processor with compression, expansion and limiting."
+msgstr "具有压缩、扩展和限制功能的动态效果处理器。"
+
+msgid "Length of Swell"
+msgstr "膨胀长度"
+
+msgid "Drum Speed"
+msgstr "滚筒速度"
+
+msgid "Head Selector"
+msgstr "头部选择器"
+
+msgid "Head 4"
+msgstr "头 4"
+
+msgid "1+2"
+msgstr "1+2"
+
+msgid "2+3"
+msgstr "2+3"
+
+msgid "3+4"
+msgstr "3+4"
+
+msgid "All Heads"
+msgstr "所有头"
+
+msgid "Classic Drum Echo"
+msgstr "经典鼓回声"
+
+msgid "Long Swell"
+msgstr "长膨胀"
+
+msgid "Short Heads"
+msgstr "短头"
+
+msgid "Space Reverb"
+msgstr "空间混响"
+
+msgid "Tape Type"
+msgstr "胶带类型"
+
+msgid "Type I"
+msgstr "Ⅰ型"
+
+msgid "Type II"
+msgstr "II型"
+
+msgid "Type IV"
+msgstr "IV型"
+
+msgid "Noise Reduction"
+msgstr "降噪"
+
+msgid "Type II Clean"
+msgstr "II 型清洁"
+
+msgid "Metal Studio"
+msgstr "金属工作室"
+
+msgid "DCVA Graphic 560"
+msgstr "DCVA 图形 560"
+
+msgid "31 Hz"
+msgstr "31赫兹"
+
+msgid "63 Hz"
+msgstr "63赫兹"
+
+msgid "125 Hz"
+msgstr "125赫兹"
+
+msgid "Bass Boost"
+msgstr "低音增强"
+
+msgid "Smile Curve"
+msgstr "微笑曲线"
+
+msgid "Compress Ratio"
+msgstr "压缩比"
+
+msgid "Limit Level"
+msgstr "限制等级"
+
+msgid "Limit Recovery"
+msgstr "限制恢复"
+
+msgid "Compress Recovery"
+msgstr "压缩恢复"
+
+msgid "Gain Make Up"
+msgstr "增益化妆"
+
+msgid "Bus Compress"
+msgstr "总线压缩"
+
+msgid "Limit Peaks"
+msgstr "限制峰值"
+
+msgid "Both Gentle"
+msgstr "既温柔"
+
+msgid "Makeup Push"
+msgstr "彩妆推送"
+
+msgid "BP"
+msgstr "血压"
+
+msgid "MIX1"
+msgstr "混合1"
+
+msgid "MIX2"
+msgstr "混合2"
+
+msgid "AX"
+msgstr "斧头"
+
+msgid "AX Mix"
+msgstr "斧头混合"
+
+msgid "Tune"
+msgstr "调音"
+
+msgid "Bright Master"
+msgstr "光明大师"
+
+msgid "Subtle Exciter"
+msgstr "微妙的兴奋剂"
+
+msgid "Aggressive"
+msgstr "好斗的"
+
+msgid "Subwoofer"
+msgstr "低音炮"
+
+msgid "LF Boost"
+msgstr "低频增强"
+
+msgid "Subharmonics"
+msgstr "分谐波"
+
+msgid "Crossover"
+msgstr "交叉"
+
+msgid "Deep Sub"
+msgstr "深潜"
+
+msgid "Tight Bass"
+msgstr "紧低音"
+
+msgid "Heavy Woofer"
+msgstr "重型低音扬声器"
+
+msgid "Punch Drums"
+msgstr "打击鼓"
+
+msgid "Soft Keys"
+msgstr "软键"
+
+msgid "Room Control"
+msgstr "房间控制"
+
+msgid "Attack Time"
+msgstr "起音时间"
+
+msgid "Release Time"
+msgstr "发布时间"
+
+msgid "Function"
+msgstr "功能"
+
+msgid "Atten Limit"
+msgstr "关注极限"
+
+msgid "Gain Limit"
+msgstr "增益限制"
+
+msgid "Bass Cut"
+msgstr "低音切"
+
+msgid "Glue Comp"
+msgstr "胶水补偿"
+
+msgid "Expand Drums"
+msgstr "展开鼓"
+
+msgid "Gate Chop"
+msgstr "门印"
+
+msgid "Swell"
+msgstr "膨胀"
+
+msgid "Output Level"
+msgstr "输出电平"
+
+msgid "Pitch Control"
+msgstr "变桨控制"
+
+msgid "Link"
+msgstr "链接"
+
+msgid "Line"
+msgstr "线"
+
+msgid "Input Trim"
+msgstr "输入调整"
+
+msgid "Output Trim"
+msgstr "输出调整"
+
+msgid "DCS MultiBand Comp"
+msgstr "DCS 多频段补偿"
+
+msgid "DCS Dynamic EQ"
+msgstr "DCS动态均衡器"
+
+msgid "DCS TruePeak Limiter"
+msgstr "DCS TruePeak 限制器"
+
+msgid "DCS DeEsser Pro"
+msgstr "DCS 嘶声消除器 Pro"
+
+msgid "DCS Channel Strip"
+msgstr "DCS 通道条"
+
+msgid "DCS MultiBand Drive"
+msgstr "DCS 多频带驱动器"
+
+msgid "Four-band compressor with adjustable crossovers, per-band solo and bypass."
+msgstr "四频段压缩器，具有可调节分频、每频段独奏和旁路。"
+
+msgid "Four-band dynamic equalizer whose gain follows the signal level above threshold."
+msgstr "四频段动态均衡器，其增益跟随高于阈值的信号电平。"
+
+msgid "Lookahead true-peak limiter with inter-sample peak detection and release control."
+msgstr "具有样本间峰值检测和释放控制功能的前瞻真实峰值限制器。"
+
+msgid "Split-band de-esser with selectable frequency, Q, range and timing."
+msgstr "具有可选频率、Q、范围和定时的分带嘶嘶声消除器。"
+
+msgid "Preamp, three-band EQ, compressor and gate in one channel strip."
+msgstr "前置放大器、三频段均衡器、压缩器和门限位于一个通道条中。"
+
+msgid "Three-band tape, tube and exciter saturation with per-band drive and mix."
+msgstr "三频段磁带、电子管和激励器饱和度以及每频段驱动和混音。"
+
+msgid "X-Over 1"
+msgstr "交叉1"
+
+msgid "X-Over 2"
+msgstr "交叉2"
+
+msgid "X-Over 3"
+msgstr "跨界3"
+
+msgid "Low Threshold"
+msgstr "低门槛"
+
+msgid "Low Ratio"
+msgstr "低比率"
+
+msgid "Low Makeup"
+msgstr "淡妆"
+
+msgid "Low Solo"
+msgstr "低音独奏"
+
+msgid "Low Bypass"
+msgstr "低旁路"
+
+msgid "Low-Mid Threshold"
+msgstr "中低阈值"
+
+msgid "Low-Mid Ratio"
+msgstr "中低比例"
+
+msgid "Low-Mid Makeup"
+msgstr "中低端彩妆"
+
+msgid "Low-Mid Solo"
+msgstr "中低音独奏"
+
+msgid "Low-Mid Bypass"
+msgstr "中低频旁路"
+
+msgid "High-Mid Threshold"
+msgstr "高中阈值"
+
+msgid "High-Mid Ratio"
+msgstr "高中比例"
+
+msgid "High-Mid Makeup"
+msgstr "高中彩妆"
+
+msgid "High-Mid Solo"
+msgstr "高中独奏"
+
+msgid "High-Mid Bypass"
+msgstr "高中旁路"
+
+msgid "High Threshold"
+msgstr "高门槛"
+
+msgid "High Ratio"
+msgstr "高比率"
+
+msgid "High Makeup"
+msgstr "高妆"
+
+msgid "High Solo"
+msgstr "高音独奏"
+
+msgid "High Bypass"
+msgstr "高旁路"
+
+msgid "Low Q"
+msgstr "低Q值"
+
+msgid "Low-Mid Freq"
+msgstr "中低频率"
+
+msgid "Low-Mid Gain"
+msgstr "中低增益"
+
+msgid "Low-Mid Q"
+msgstr "中低Q值"
+
+msgid "High-Mid Freq"
+msgstr "高中频"
+
+msgid "High-Mid Gain"
+msgstr "高中增益"
+
+msgid "High-Mid Q"
+msgstr "高中Q值"
+
+msgid "High Q"
+msgstr "高品质值"
+
+msgid "Lookahead"
+msgstr "前瞻"
+
+msgid "Preamp"
+msgstr "前置放大器"
+
+msgid "Comp Threshold"
+msgstr "补偿阈值"
+
+msgid "Comp Ratio"
+msgstr "补偿比率"
+
+msgid "Comp Attack"
+msgstr "比较攻击"
+
+msgid "Comp Release"
+msgstr "比较版本"
+
+msgid "Comp Makeup"
+msgstr "比较化妆"
+
+msgid "Gate Threshold"
+msgstr "门限"
+
+msgid "Gate Range"
+msgstr "门范围"
+
+msgid "Gate Attack"
+msgstr "门攻击"
+
+msgid "Gate Release"
+msgstr "闸门释放"
+
+msgid "X-Over Low"
+msgstr "X-过低"
+
+msgid "X-Over High"
+msgstr "X-过高"
+
+msgid "Low Drive"
+msgstr "低驱动"
+
+msgid "Low Mix"
+msgstr "低混合"
+
+msgid "Mid Drive"
+msgstr "中驱"
+
+msgid "Mid Mix"
+msgstr "中混"
+
+msgid "High Drive"
+msgstr "高驱动"
+
+msgid "High Mix"
+msgstr "高混合"
+
+msgid "Solo Low"
+msgstr "独奏低"
+
+msgid "Vocal De-Mud"
+msgstr "人声去泥"
+
+msgid "Bass Control"
+msgstr "低音控制"
+
+msgid "Air Lift"
+msgstr "空气升力"
+
+msgid "Gentle Tame"
+msgstr "温柔驯服"
+
+msgid "Streaming Safe"
+msgstr "流媒体安全"
+
+msgid "Gentle Peak"
+msgstr "平缓峰"
+
+msgid "Hot Push"
+msgstr "热推"
+
+msgid "Harsh 5k"
+msgstr "严酷的 5k"
+
+msgid "Cymbal Tame"
+msgstr "铙钹驯服"
+
+msgid "Heavy De-Ess"
+msgstr "重型去嘶声"
+
+msgid "Vocal Channel"
+msgstr "语音频道"
+
+msgid "Kick Channel"
+msgstr "踢通道"
+
+msgid "Snare Channel"
+msgstr "军鼓通道"
+
+msgid "Gentle Bus"
+msgstr "温柔巴士"
+
+msgid "Tape Warmth"
+msgstr "胶带保暖"
+
+msgid "Exciter Air"
+msgstr "励磁空气"
+
+msgid "Full Spectrum"
+msgstr "全谱"
+
+msgid "Studio"
+msgstr "工作室"
+
+msgid "DCS DeNoise"
+msgstr "DCS降噪"
+
+msgid "DCS DeHum"
+msgstr "DCS 消除嗡嗡声"
+
+msgid "DCS DeClick"
+msgstr "DCS 消除点击"
+
+msgid "DCS DeReverb"
+msgstr "DCS 去混响"
+
+msgid "DCS PhaseScope"
+msgstr "DCS 相位镜"
+
+msgid "DCS Spectrum"
+msgstr "DCS频谱"
+
+msgid "Spectral noise reduction with a learnable noise profile and adjustable smoothing."
+msgstr "通过可学习的噪声曲线和可调节的平滑来降低频谱噪声。"
+
+msgid "Removes 50 Hz or 60 Hz mains hum and selectable harmonics with a depth control."
+msgstr "通过深度控制消除 50 Hz 或 60 Hz 电源嗡嗡声和可选谐波。"
+
+msgid "Click and crackle removal using median filtering with Clicks and Crackle modes."
+msgstr "使用“咔嗒声”和“裂纹”模式的中值滤波来消除咔嗒声和裂纹。"
+
+msgid "Reduces reverb tails and room ambience in recorded and karaoke audio."
+msgstr "减少录制和卡拉 OK 音频中的混响尾音和室内氛围。"
+
+msgid "Pass-through stereo goniometer with phase correlation and scope zoom."
+msgstr "具有相位相关和示波器变焦功能的直通立体测角仪。"
+
+msgid "Pass-through 48-band logarithmic spectrum analyser with decay and gain."
+msgstr "具有衰减和增益功能的直通 48 频段对数频谱分析仪。"
+
+msgid "Learn Noise"
+msgstr "学习噪音"
+
+msgid "Reduction"
+msgstr "减少"
+
+msgid "Sensitivity"
+msgstr "灵敏度"
+
+msgid "Smoothing"
+msgstr "平滑"
+
+msgid "Hum Frequency"
+msgstr "嗡嗡声频率"
+
+msgid "Harmonics"
+msgstr "谐波"
+
+msgid "Clicks"
+msgstr "点击次数"
+
+msgid "Crackle"
+msgstr "爆裂声"
+
+msgid "Zoom"
+msgstr "变焦"
+
+msgid "50 Hz"
+msgstr "50赫兹"
+
+msgid "Light Cleanup"
+msgstr "轻度清理"
+
+msgid "Medium Denoise"
+msgstr "中等降噪"
+
+msgid "Heavy Denoise"
+msgstr "重度降噪"
+
+msgid "50 Hz Hum"
+msgstr "50 赫兹嗡嗡声"
+
+msgid "60 Hz Hum"
+msgstr "60 赫兹嗡嗡声"
+
+msgid "Light Hum"
+msgstr "轻微的嗡嗡声"
+
+msgid "Deep Hum"
+msgstr "深沉的嗡嗡声"
+
+msgid "Light Clicks"
+msgstr "轻轻点击"
+
+msgid "Vinyl Crackle"
+msgstr "乙烯基裂纹"
+
+msgid "Heavy Restoration"
+msgstr "重度修复"
+
+msgid "Tape Drops"
+msgstr "胶带滴"
+
+msgid "Gentle De-Reverb"
+msgstr "温和的去混响"
+
+msgid "Vocal Dry"
+msgstr "干声"
+
+msgid "Karaoke Room"
+msgstr "卡拉OK室"
+
+msgid "Heavy Dry"
+msgstr "重干"
+
+msgid "Normal Stereo"
+msgstr "普通立体声"
+
+msgid "Mono Check"
+msgstr "单声道检查"
+
+msgid "Full Range"
+msgstr "全系列"
+
+msgid "Low Focus"
+msgstr "低焦点"
+
+msgid "High Focus"
+msgstr "高焦点"
+
+msgid "Slow Decay"
+msgstr "缓慢衰变"
+
+msgid "DCS Convolution"
+msgstr "DCS卷积"
+
+msgid "DCS PitchFix"
+msgstr "DCS 音调修正"
+
+msgid "DCS Shimmer"
+msgstr "DCS 微光"
+
+msgid "DCS Vocoder"
+msgstr "DCS声码器"
+
+msgid "DCS RingMod"
+msgstr "DCS环模"
+
+msgid "DCS Loudness"
+msgstr "DCS响度"
+
+msgid "Convolution reverb with built-in room, plate, hall, cathedral, chamber and spring responses."
+msgstr "具有内置房间、板、大厅、大教堂、室内和弹簧响应的卷积混响。"
+
+msgid "Monophonic vocal pitch correction with selectable key, scale, retune speed and formant."
+msgstr "单声道人声音调校正，具有可选择的调、音阶、重调速度和共振峰。"
+
+msgid "Shimmer and freeze reverb with octave, fifth and stacked pitch feedback."
+msgstr "带有八度、五度和堆叠音高反馈的闪烁和冻结混响。"
+
+msgid "Multi-band vocoder with internal saw, noise, stereo-right and sidechain carriers."
+msgstr "具有内部锯齿、噪声、立体声右和侧链载波的多频段声码器。"
+
+msgid "Ring modulator with sine, square and triangle carriers plus dry/wet mix."
+msgstr "环形调制器，带有正弦波、方波和三角波载波以及干/湿混合。"
+
+msgid "Pass-through loudness and true-peak meter with short-term and integrated LUFS."
+msgstr "具有短期和集成 LUFS 的直通响度和真实峰值计。"
+
+msgid "Space"
+msgstr "空间"
+
+msgid "Scale"
+msgstr "规模"
+
+msgid "Retune Speed"
+msgstr "重调速度"
+
+msgid "Formant"
+msgstr "共振峰"
+
+msgid "Interval"
+msgstr "间隔"
+
+msgid "Shimmer"
+msgstr "微光"
+
+msgid "Freeze"
+msgstr "冻结"
+
+msgid "Carrier"
+msgstr "承运人"
+
+msgid "Bands"
+msgstr "乐队"
+
+msgid "Waveform"
+msgstr "波形"
+
+msgid "Target"
+msgstr "目标"
+
+msgid "Cathedral"
+msgstr "大教堂"
+
+msgid "Spring"
+msgstr "春天"
+
+msgid "Major"
+msgstr "专业"
+
+msgid "Minor"
+msgstr "未成年人"
+
+msgid "Chromatic"
+msgstr "半音阶"
+
+msgid "Octave"
+msgstr "八度"
+
+msgid "Fifth"
+msgstr "第五"
+
+msgid "Octave+5th"
+msgstr "八度+5度"
+
+msgid "Two Octaves"
+msgstr "两个八度"
+
+msgid "Internal Saw"
+msgstr "内锯"
+
+msgid "Internal Noise"
+msgstr "内部噪音"
+
+msgid "Stereo R"
+msgstr "立体声R"
+
+msgid "Concert Hall"
+msgstr "音乐厅"
+
+msgid "Small Room"
+msgstr "小房间"
+
+msgid "Natural Vocal"
+msgstr "自然人声"
+
+msgid "Pop Tune"
+msgstr "流行音乐"
+
+msgid "Hard Tune"
+msgstr "硬调"
+
+msgid "Minor Ballad"
+msgstr "小调歌谣"
+
+msgid "Shimmer Hall"
+msgstr "微光大厅"
+
+msgid "Freeze Pad"
+msgstr "冷冻垫"
+
+msgid "Angel Choir"
+msgstr "天使合唱团"
+
+msgid "Subtle Shimmer"
+msgstr "微妙的微光"
+
+msgid "Classic Vocoder"
+msgstr "经典声码器"
+
+msgid "Robot Voice"
+msgstr "机器人语音"
+
+msgid "Whisper Noise"
+msgstr "耳语噪音"
+
+msgid "Stereo Carrier"
+msgstr "立体声载体"
+
+msgid "Vintage Ring"
+msgstr "复古戒指"
+
+msgid "Robot"
+msgstr "机器人"
+
+msgid "Bell Tone"
+msgstr "铃声"
+
+msgid "Subtle Mod"
+msgstr "微妙模式"
+
+msgid "Streaming -14"
+msgstr "流媒体-14"
+
+msgid "Broadcast -23"
+msgstr "广播-23"
+
+msgid "Club -9"
+msgstr "俱乐部-9"
+
+msgid "Cinema -27"
+msgstr "电影院-27"
+
+msgid "DCS Harmonizer"
+msgstr "DCS 协调器"
+
+msgid "DCS Vocal Rider"
+msgstr "DCS 声乐骑士"
+
+msgid "DCS DePlosive"
+msgstr "DCS 爆炸装置"
+
+msgid "DCS Ensemble"
+msgstr "DCS乐团"
+
+msgid "DCS Stereo Delay"
+msgstr "DCS 立体声延迟"
+
+msgid "DCS Stereo Imager"
+msgstr "DCS 立体成像仪"
+
+msgid "Key and scale aware diatonic vocal harmonizer with two harmony voices, formant and stereo spread."
+msgstr "具有调性和音阶感知的全音阶声乐和声器，具有两种和声、共振峰和立体声传播。"
+
+msgid "Automatic vocal level rider with target level, speed, maximum gain and gate threshold."
+msgstr "自动声音电平骑手，具有目标电平、速度、最大增益和门限。"
+
+msgid "Dynamic low-frequency plosive and breath remover for vocals."
+msgstr "动态低频爆破音和人声去除呼吸音。"
+
+msgid "Multi-voice stereo chorus ensemble with 2 to 8 voices, width, tone and mix."
+msgstr "多声部立体声合唱团，具有 2 至 8 个声部、宽度、音调和混合。"
+
+msgid "Dual-channel stereo delay with cross feedback, filtering and modulation."
+msgstr "带交叉反馈、滤波和调制的双通道立体声延迟。"
+
+msgid "Three-band stereo width and mono bass imager with output gain."
+msgstr "具有输出增益的三频段立体声宽度和单低音成像器。"
+
+msgid "Voice 1"
+msgstr "语音1"
+
+msgid "Voice 2"
+msgstr "语音2"
+
+msgid "3rd Below"
+msgstr "下面第三个"
+
+msgid "3rd Above"
+msgstr "以上第 3 名"
+
+msgid "5th Below"
+msgstr "以下第 5 名"
+
+msgid "5th Above"
+msgstr "第五以上"
+
+msgid "Octave Above"
+msgstr "八度以上"
+
+msgid "Max Gain"
+msgstr "最大增益"
+
+msgid "Voices"
+msgstr "复音"
+
+msgid "2 Voices"
+msgstr "2 声音"
+
+msgid "4 Voices"
+msgstr "4种声音"
+
+msgid "6 Voices"
+msgstr "6 种声音"
+
+msgid "8 Voices"
+msgstr "8 复音"
+
+msgid "Cross"
+msgstr "克罗斯"
+
+msgid "Mod"
+msgstr "模组"
+
+msgid "Low Width"
+msgstr "低宽度"
+
+msgid "Mid Width"
+msgstr "中宽"
+
+msgid "High Width"
+msgstr "高宽度"
+
+msgid "Vocal Thirds"
+msgstr "声乐三度"
+
+msgid "Country Fifth"
+msgstr "第五国"
+
+msgid "Choir Stack"
+msgstr "合唱团堆栈"
+
+msgid "Minor Harmony"
+msgstr "小调和声"
+
+msgid "Vocal Smooth"
+msgstr "声音流畅"
+
+msgid "Podcast Level"
+msgstr "播客级别"
+
+msgid "Loud Lead"
+msgstr "响亮的主音"
+
+msgid "Gentle Ride"
+msgstr "温和骑行"
+
+msgid "Vocal Plosive"
+msgstr "声音爆破音"
+
+msgid "Heavy Pop"
+msgstr "重度流行乐"
+
+msgid "Breath Control"
+msgstr "呼吸控制"
+
+msgid "Subtle Clean"
+msgstr "微妙的清洁"
+
+msgid "Lush Ensemble"
+msgstr "郁郁葱葱的合奏"
+
+msgid "Subtle Chorus"
+msgstr "微妙的合唱"
+
+msgid "Wide Strings"
+msgstr "宽弦"
+
+msgid "Vintage 4-Voice"
+msgstr "复古 4 声部"
+
+msgid "Stereo Echo"
+msgstr "立体声回声"
+
+msgid "Wide Dream"
+msgstr "远大的梦想"
+
+msgid "Master Wide"
+msgstr "宽大师"
+
+msgid "Natural Stereo"
+msgstr "自然立体声"
+
+msgid "Extra Wide"
+msgstr "超宽"
+
+msgid "Pedal"
+msgstr "踏板"
+
+msgid "DCGP Overdrive"
+msgstr "DCGP 过载"
+
+msgid "DCGP Distortion"
+msgstr "DCGP 失真"
+
+msgid "DCGP Fuzz"
+msgstr "DCGP 模糊"
+
+msgid "DCGP Boost"
+msgstr "DCGP 升压"
+
+msgid "DCGP Compressor"
+msgstr "DCGP压缩机"
+
+msgid "DCGP Noise Gate"
+msgstr "DCGP 噪声门"
+
+msgid "Tube-screamer style overdrive pedal with mid-focused clipping, tone and level."
+msgstr "Tube-screamer 风格的过载踏板具有中频削波、音调和电平。"
+
+msgid "Rat-style distortion pedal with hard clipping, filter tone and level."
+msgstr "具有硬削波、滤波器音调和电平的大鼠式失真踏板。"
+
+msgid "Two-stage fuzz pedal with sustain, scooped tone stack and level."
+msgstr "两级法兹踏板，具有延音、铲音堆栈和电平。"
+
+msgid "Clean and treble boost pedal with boost amount, tone and output level."
+msgstr "干净的高音增强踏板，具有增强量、音调和输出电平。"
+
+msgid "Guitar compressor pedal with sustain, attack, tone and level."
+msgstr "吉他压缩踏板，具有延音、起音、音调和电平。"
+
+msgid "Guitar noise gate pedal with threshold, decay and range controls."
+msgstr "带有阈值、衰减和范围控制的吉他噪声门踏板。"
+
+msgid "Filter"
+msgstr "过滤器"
+
+msgid "Level"
+msgstr "级别"
+
+msgid "Distortion"
+msgstr "失真度"
+
+msgid "Blues Drive"
+msgstr "布鲁斯大道"
+
+msgid "Classic Rock"
+msgstr "经典摇滚"
+
+msgid "Warm Boost"
+msgstr "温暖提升"
+
+msgid "Lead Scream"
+msgstr "铅尖叫"
+
+msgid "Classic Dist"
+msgstr "经典区"
+
+msgid "Punk Crunch"
+msgstr "朋克紧缩"
+
+msgid "Fuzz-ish"
+msgstr "模糊的"
+
+msgid "Boost Dist"
+msgstr "升压距离"
+
+msgid "Muff Wall"
+msgstr "套筒墙"
+
+msgid "Fuzz Face"
+msgstr "绒毛脸"
+
+msgid "Velcro"
+msgstr "魔术贴"
+
+msgid "Doom"
+msgstr "厄运"
+
+msgid "Clean Lift"
+msgstr "清洁电梯"
+
+msgid "Treble Booster"
+msgstr "高音助推器"
+
+msgid "Solo Boost"
+msgstr "独奏提升"
+
+msgid "Warm Push"
+msgstr "暖推"
+
+msgid "Squash Country"
+msgstr "壁球之乡"
+
+msgid "Chicken Pickin"
+msgstr "鸡采摘"
+
+msgid "Sustain Lead"
+msgstr "维持领先"
+
+msgid "Pedal Glue"
+msgstr "踏板胶"
+
+msgid "Tight Gate"
+msgstr "严密的门"
+
+msgid "Ambient Cut"
+msgstr "环境剪切"
+
+msgid "Subtle Hiss"
+msgstr "微妙的嘶嘶声"
+
+msgid "Hard Mute"
+msgstr "硬静音"
+
+msgid "DCGP Chorus"
+msgstr "DCGP合唱团"
+
+msgid "DCGP Flanger"
+msgstr "DCGP 镶边"
+
+msgid "DCGP Phaser"
+msgstr "DCGP移相器"
+
+msgid "DCGP Tremolo"
+msgstr "DCGP 震音"
+
+msgid "DCGP Uni-Vibe"
+msgstr "DCGP Uni-Vibe"
+
+msgid "DCGP Auto-Wah"
+msgstr "DCGP 自动哇音"
+
+msgid "Analog-style stereo chorus pedal with rate, depth, mix and level."
+msgstr "模拟式立体声合唱踏板，具有速率、深度、混音和电平。"
+
+msgid "Classic flanger pedal with rate, depth, signed feedback, mix and level."
+msgstr "经典的镶边踏板，具有速率、深度、签名反馈、混音和电平。"
+
+msgid "Four-stage analog-style phaser pedal with rate, depth, feedback, mix and level."
+msgstr "四级模拟式移相器踏板，具有速率、深度、反馈、混音和电平。"
+
+msgid "Bias-style tremolo pedal with rate, depth, waveform and level."
+msgstr "带有速率、深度、波形和电平的偏置式颤音踏板。"
+
+msgid "Uni-vibe style chorus/vibrato pedal with rate, depth, tone, mode and level."
+msgstr "Uni-vibe 风格的合唱/颤音踏板，具有速率、深度、音调、模式和电平。"
+
+msgid "Envelope-controlled auto-wah filter pedal with sensitivity, resonance, mode, mix and level."
+msgstr "包络控制的自动哇音滤波器踏板，具有灵敏度、共鸣、模式、混音和电平。"
+
+msgid "Vibrato"
+msgstr "颤音"
+
+msgid "Low Pass"
+msgstr "低通"
+
+msgid "Band Pass"
+msgstr "带通"
+
+msgid "Vintage Chorus"
+msgstr "复古合唱团"
+
+msgid "Lush Wide"
+msgstr "郁郁葱葱的宽阔"
+
+msgid "Fast Shimmer"
+msgstr "快速闪光"
+
+msgid "Jet Plane"
+msgstr "喷气式飞机"
+
+msgid "Negative Sweep"
+msgstr "负扫"
+
+msgid "Phase 90"
+msgstr "第90期"
+
+msgid "Slow Sweep"
+msgstr "慢扫"
+
+msgid "Deep"
+msgstr "深"
+
+msgid "Vintage Trem"
+msgstr "复古颤音"
+
+msgid "Hard Chop"
+msgstr "硬砍"
+
+msgid "Slow Surf"
+msgstr "慢速冲浪"
+
+msgid "Classic Vibe"
+msgstr "经典氛围"
+
+msgid "Chorus Vibe"
+msgstr "合唱氛围"
+
+msgid "Slow Swirl"
+msgstr "缓慢漩涡"
+
+msgid "Funk Wah"
+msgstr "芬克华"
+
+msgid "Deep Low"
+msgstr "深低"
+
+msgid "Touch Wah"
+msgstr "触华"
+
+msgid "Synth Sweep"
+msgstr "合成器扫频"
+
+msgid "DCGP Analog Delay"
+msgstr "DCGP 模拟延迟"
+
+msgid "DCGP Digital Delay"
+msgstr "DCGP 数字延迟"
+
+msgid "DCGP Spring Reverb"
+msgstr "DCGP 弹簧混响"
+
+msgid "DCGP Plate Reverb"
+msgstr "DCGP 板式混响"
+
+msgid "DCGP Octave"
+msgstr "DCGP倍频"
+
+msgid "DCGP Graphic EQ"
+msgstr "DCGP 图形均衡器"
+
+msgid "Warm analog-style delay pedal with time, feedback, modulation, mix and level."
+msgstr "温暖的模拟式延迟踏板，带有时间、反馈、调制、混音和电平。"
+
+msgid "Clean digital delay pedal with time, feedback, tone, mix, level and host tempo sync."
+msgstr "干净的数字延迟踏板，具有时间、反馈、音调、混音、电平和主机速度同步。"
+
+msgid "Spring tank reverb pedal with dwell, decay, tone, mix and level."
+msgstr "弹簧罐混响踏板具有驻留、衰减、音调、混合和电平。"
+
+msgid "Plate reverb pedal with decay, tone, pre-delay, mix and level."
+msgstr "板式混响踏板，具有衰减、音调、预延迟、混合和电平。"
+
+msgid "Polyphonic-style octave pedal with dry, sub octave, octave up, two octaves up and tone."
+msgstr "复调式八度踏板，具有干音、亚八度、高八度、高两个八度和音调。"
+
+msgid "Seven-band guitar graphic EQ pedal with output level."
+msgstr "带输出电平的七段吉他图形均衡器踏板。"
+
+msgid "Dry"
+msgstr "干燥"
+
+msgid "Sub"
+msgstr "子"
+
+msgid "Up"
+msgstr "向上"
+
+msgid "Up 2"
+msgstr "向上 2"
+
+msgid "Warm Slap"
+msgstr "温暖的一巴掌"
+
+msgid "Analog Echo"
+msgstr "模拟回声"
+
+msgid "Long Trail"
+msgstr "长路"
+
+msgid "Dub Delay"
+msgstr "配音延迟"
+
+msgid "Clean Delay"
+msgstr "清洁延迟"
+
+msgid "Tempo 1/8"
+msgstr "速度 1/8"
+
+msgid "Long Digital"
+msgstr "长数码"
+
+msgid "Bright Echo"
+msgstr "明亮的回声"
+
+msgid "Surf Tank"
+msgstr "冲浪坦克"
+
+msgid "Short Spring"
+msgstr "短弹簧"
+
+msgid "Drip"
+msgstr "滴水"
+
+msgid "Studio Plate"
+msgstr "工作室板"
+
+msgid "Long Plate"
+msgstr "长板"
+
+msgid "Classic POG"
+msgstr "经典POG"
+
+msgid "Sub Bass"
+msgstr "低音提琴"
+
+msgid "12 String"
+msgstr "12 弦"
+
+msgid "Synth Octave"
+msgstr "合成八度"
+
+msgid "V Shape"
+msgstr "V型"
+
+msgid "Mid Boost"
+msgstr "中提升"
+
+msgid "Loudness"
+msgstr "响度"
+
+msgid "DCGP Synth"
+msgstr "DCGP 合成器"
+
+msgid "DCGP Harmonizer"
+msgstr "DCGP 协调器"
+
+msgid "DCGP RingMod"
+msgstr "DCGP环模"
+
+msgid "DCGP Bitcrusher"
+msgstr "DCGP 比特破碎机"
+
+msgid "DCGP Formant"
+msgstr "DCGP共振峰"
+
+msgid "DCGP Freeze"
+msgstr "DCGP 冻结"
+
+msgid "DCGP Tuner"
+msgstr "DCGP调谐器"
+
+msgid "DCGP Buffer"
+msgstr "DCGP缓冲液"
+
+msgid "DCGP Volume"
+msgstr "DCGP 卷"
+
+msgid "DCGP Acoustic Sim"
+msgstr "DCGP 声学模拟"
+
+msgid "DCGP Bass Driver"
+msgstr "DCGP 低音驱动器"
+
+msgid "DCGP Bass Preamp"
+msgstr "DCGP 低音前置放大器"
+
+msgid "DCGP Tweed Box"
+msgstr "DCGP 粗花呢盒"
+
+msgid "DCGP British Box"
+msgstr "DCGP 英国盒装"
+
+msgid "DCGP Clean Box"
+msgstr "DCGP洁净箱"
+
+msgid "DCGP Lead Box"
+msgstr "DCGP 引线盒"
+
+msgid "DCGP Modern Box"
+msgstr "DCGP 现代盒子"
+
+msgid "DCGP Cab Sim"
+msgstr "DCGP 出租车模拟"
+
+msgid "Monophonic guitar synth pedal with saw/square oscillator tracking, filter, resonance, mix and level."
+msgstr "单音吉他合成器踏板，具有锯齿/方形振荡器跟踪、滤波器、共振、混合和电平。"
+
+msgid "Key and scale aware harmony pedal with one diatonic voice, mix and level."
+msgstr "音调和音阶感知和声踏板具有全音阶声音、混音和电平。"
+
+msgid "Ring modulator pedal with frequency, sine/square/triangle carrier, mix and level."
+msgstr "环形调制器踏板，具有频率、正弦/方波/三角波载波、混合和电平。"
+
+msgid "Lo-fi bitcrusher pedal with bits, downsampling, tone, mix and level."
+msgstr "低保真 Bitcrusher 踏板，具有位、下采样、音调、混合和电平。"
+
+msgid "Talkbox-style vowel formant filter pedal with A/E/I/O/U vowels, sweep, rate, resonance, mix and level."
+msgstr "Talkbox 风格元音共振峰滤波器踏板，具有 A/E/I/O/U 元音、扫描、速率、共振、混合和电平。"
+
+msgid "Freeze and drone reverb pedal with freeze switch, size, tone, mix and level."
+msgstr "冻结和无人机混响踏板，带有冻结开关、大小、音调、混合和电平。"
+
+msgid "Chromatic tuner pedal with mute and adjustable A4 reference."
+msgstr "带静音和可调节 A4 参考的半音阶调音器踏板。"
+
+msgid "Clean buffer and line driver pedal with level, tone, low cut and presence."
+msgstr "干净的缓冲器和线路驱动器踏板，具有水平、音调、低切和存在感。"
+
+msgid "Volume pedal with volume, minimum, tone and linear/log curve."
+msgstr "音量踏板具有音量、最小、音调和线性/对数曲线。"
+
+msgid "Acoustic guitar simulator pedal with body resonance, air, tone and level."
+msgstr "原声吉他模拟器踏板具有身体共鸣、空气、音调和电平。"
+
+msgid "Bass overdrive pedal with clean blend, low boost, tone and level."
+msgstr "低音过载踏板具有干净的混合、低升压、音调和电平。"
+
+msgid "Bass preamp and DI pedal with drive, three-band EQ and level."
+msgstr "低音前置放大器和 DI 踏板，带驱动器、三频段均衡器和电平。"
+
+msgid "Tweed-style amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "Tweed 风格盒装放大器踏板，具有驱动器、低音、中音、高音和电平。"
+
+msgid "British crunch amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "英国 crunch 盒装放大器踏板，具有驱动器、低音、中音、高音和电平。"
+
+msgid "Clean and edge-of-breakup amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "干净且具有突破性的盒装放大器踏板，具有驱动器、低音、中音、高音和电平。"
+
+msgid "High-gain lead amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "高增益盒装主音放大器踏板，具有驱动器、低音、中音、高音和电平。"
+
+msgid "Modern high-gain amp-in-a-box pedal with drive, bass, mid, treble and level."
+msgstr "现代高增益盒装放大器踏板，具有驱动器、低音、中音、高音和电平。"
+
+msgid "Built-in cabinet simulator pedal with five cab voicings, three mic voicings, tone, mix and level."
+msgstr "内置箱体模拟器踏板，具有五个驾驶室发声、三个麦克风发声、音调、混合和电平。"
+
+msgid "Wave"
+msgstr "波"
+
+msgid "Saw"
+msgstr "锯"
+
+msgid "Saw+Square"
+msgstr "锯+方尺"
+
+msgid "Voice"
+msgstr "语音"
+
+msgid "Vowel"
+msgstr "元音"
+
+msgid "Mute"
+msgstr "静音"
+
+msgid "Reference"
+msgstr "参考"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Minimum"
+msgstr "最低"
+
+msgid "Curve"
+msgstr "曲线"
+
+msgid "Linear"
+msgstr "线性"
+
+msgid "Body"
+msgstr "身体"
+
+msgid "Air"
+msgstr "空气"
+
+msgid "Blend"
+msgstr "混合"
+
+msgid "Cab"
+msgstr "驾驶室"
+
+msgid "Mic"
+msgstr "麦克风"
+
+msgid "1x12 Open"
+msgstr "1x12 开放"
+
+msgid "1x12 Closed"
+msgstr "1x12 闭合"
+
+msgid "2x12"
+msgstr "2x12"
+
+msgid "4x12 British"
+msgstr "4x12 英国"
+
+msgid "4x10 Bass"
+msgstr "4x10 贝司"
+
+msgid "Dynamic"
+msgstr "动态"
+
+msgid "Ribbon"
+msgstr "丝带"
+
+msgid "Condenser"
+msgstr "冷凝器"
+
+msgid "Synth Lead"
+msgstr "合成主音"
+
+msgid "Square Bass"
+msgstr "方贝斯"
+
+msgid "Saw Stack"
+msgstr "锯堆栈"
+
+msgid "Acid Sweep"
+msgstr "酸扫"
+
+msgid "Thirds"
+msgstr "三分之二"
+
+msgid "Fifths"
+msgstr "五度"
+
+msgid "Minor Thirds"
+msgstr "小三度"
+
+msgid "Lo-Fi Crush"
+msgstr "低保真粉碎"
+
+msgid "Radio Static"
+msgstr "无线电静电"
+
+msgid "Synth Fizz"
+msgstr "合成菲兹"
+
+msgid "Bit Solo"
+msgstr "位独奏"
+
+msgid "Talkbox A"
+msgstr "对话盒A"
+
+msgid "Vowel Wah"
+msgstr "元音哇"
+
+msgid "Robot E"
+msgstr "机器人E"
+
+msgid "Deep O"
+msgstr "深奥"
+
+msgid "Drone Cloud"
+msgstr "无人机云"
+
+msgid "Glass Halo"
+msgstr "玻璃光环"
+
+msgid "Short Freeze"
+msgstr "短暂冻结"
+
+msgid "Standard 440"
+msgstr "标准440"
+
+msgid "Mute Off"
+msgstr "静音关闭"
+
+msgid "Flat 432"
+msgstr "432室"
+
+msgid "Stage Tuner"
+msgstr "舞台调音器"
+
+msgid "Clean Buffer"
+msgstr "清洁缓冲区"
+
+msgid "Line Driver"
+msgstr "线路驱动器"
+
+msgid "Bright Boost"
+msgstr "明亮增强"
+
+msgid "Warm Cable"
+msgstr "温暖电缆"
+
+msgid "Full On"
+msgstr "全开"
+
+msgid "Stage Level"
+msgstr "舞台级别"
+
+msgid "Cut Off"
+msgstr "切断"
+
+msgid "Steel String"
+msgstr "钢弦"
+
+msgid "Nylon"
+msgstr "尼龙"
+
+msgid "Bright Acoustic"
+msgstr "明亮的原声"
+
+msgid "Warm Acoustic"
+msgstr "温暖的原声"
+
+msgid "Warm Bass Drive"
+msgstr "温暖的低音驱动"
+
+msgid "Growl"
+msgstr "咆哮"
+
+msgid "Fuzz Bass"
+msgstr "法兹贝司"
+
+msgid "Clean Low Boost"
+msgstr "清洁低升压"
+
+msgid "Clean DI"
+msgstr "清洁DI"
+
+msgid "Warm Tube"
+msgstr "暖管"
+
+msgid "Rock Bass"
+msgstr "摇滚贝斯"
+
+msgid "Scoop"
+msgstr "勺子"
+
+msgid "Tweed Clean"
+msgstr "花呢清洁"
+
+msgid "Tweed Blues"
+msgstr "花呢蓝调"
+
+msgid "Tweed Breakup"
+msgstr "粗花呢分手"
+
+msgid "Tweed Lead"
+msgstr "粗花呢铅"
+
+msgid "Plexi Crunch"
+msgstr "树脂紧缩"
+
+msgid "Heavy Crunch"
+msgstr "重度紧缩"
+
+msgid "Scooped Rock"
+msgstr "挖出的岩石"
+
+msgid "Clean Headroom"
+msgstr "洁净净空"
+
+msgid "Chime"
+msgstr "编钟"
+
+msgid "Edge Of Breakup"
+msgstr "分手边缘"
+
+msgid "Jangly Clean"
+msgstr "简格利清洁"
+
+msgid "Lead Crunch"
+msgstr "铅紧缩"
+
+msgid "Lead Sustain"
+msgstr "铅维持"
+
+msgid "Lead Scoop"
+msgstr "铅勺"
+
+msgid "Lead Metal"
+msgstr "铅金属"
+
+msgid "Modern High Gain"
+msgstr "现代高增益"
+
+msgid "Djent Tight"
+msgstr "DJ 紧身衣"
+
+msgid "Metal Rhythm"
+msgstr "金属节奏"
+
+msgid "Modern Lead"
+msgstr "现代铅"
+
+msgid "4x12 Rock"
+msgstr "4x12 摇滚"
+
+msgid "1x12 Clean"
+msgstr "1x12 干净"
+
+msgid "Bass 4x10"
+msgstr "低音 4x10"
+
+msgid "Ribbon Warm"
+msgstr "丝带温暖"
+
+msgid "Amp"
+msgstr "放大器"
+
+msgid "DCAMP Tweed"
+msgstr "DCAMP 花呢"
+
+msgid "DCAMP Blackface"
+msgstr "DCAMP黑脸"
+
+msgid "DCAMP Chime"
+msgstr "DCAMP 铃声"
+
+msgid "DCAMP Plexi"
+msgstr "DCAMP 丛"
+
+msgid "DCAMP JCM Lead"
+msgstr "DCAMP JCM 负责人"
+
+msgid "DCAMP Modern"
+msgstr "DCAMP现代"
+
+msgid "DCAMP Bass"
+msgstr "DCAMP 低音"
+
+msgid "DCAMP 1x12 Tweed Open"
+msgstr "DCAMP 1x12 花呢公开赛"
+
+msgid "DCAMP 1x12 Blackface Open"
+msgstr "DCAMP 1x12 黑面开放式"
+
+msgid "DCAMP 2x12 British Closed"
+msgstr "DCAMP 2x12 英式封闭"
+
+msgid "DCAMP 4x12 Greenback"
+msgstr "DCAMP 4x12 美元"
+
+msgid "DCAMP 4x12 V30"
+msgstr "DCAMP 4x12 V30"
+
+msgid "DCAMP 4x10 Bass"
+msgstr "DCAMP 4x10 贝斯"
+
+msgid "Tweed-style guitar amp head with early breakup, warm cleans and blues drive."
+msgstr "粗花呢风格的吉他放大器头具有早期分解、温暖的清洁和布鲁斯驱动。"
+
+msgid "Blackface-style clean guitar amp head with high headroom and bright sparkle."
+msgstr "黑面风格干净的吉他放大器头具有高动态余量和明亮的光芒。"
+
+msgid "British chime guitar amp head with glassy cleans and light crunch."
+msgstr "英国 Chime 吉他放大器头具有玻璃般的清音和轻微的嘎吱声。"
+
+msgid "British Plexi-style guitar amp head with classic rock crunch."
+msgstr "英国 Plexi 风格的吉他放大器头具有经典的摇滚嘎吱声。"
+
+msgid "British JCM-style guitar amp head with rock and lead tones."
+msgstr "英国 JCM 风格的吉他放大器头具有摇滚和主音。"
+
+msgid "Modern high-gain guitar amp head with tight lows and aggressive lead voicing."
+msgstr "现代高增益吉他放大器头具有紧密的低音和激进的主音。"
+
+msgid "Bass guitar amp head with clean, warm and growl voicings."
+msgstr "低音吉他放大器头具有干净、温暖和咆哮的声音。"
+
+msgid "Open-back 1x12 tweed-style guitar cabinet with speaker resonance and room."
+msgstr "开放式 1x12 花呢风格吉他箱体，具有扬声器共鸣和空间。"
+
+msgid "Open-back 1x12 blackface-style guitar cabinet with bright clean response."
+msgstr "开放式 1x12 黑面风格吉他箱体，响应明亮干净。"
+
+msgid "Closed-back 2x12 British guitar cabinet with tight low end and crunch."
+msgstr "封闭式 2x12 英国吉他箱体，具有紧实的低音和嘎吱声。"
+
+msgid "4x12 guitar cabinet with vintage British Greenback-style speakers."
+msgstr "4x12 吉他柜，配有复古英国 Greenback 风格扬声器。"
+
+msgid "4x12 modern guitar cabinet with V30-style speakers and strong presence."
+msgstr "4x12 现代吉他箱体，配有 V30 风格扬声器，存在感很强。"
+
+msgid "4x10 bass cabinet with deep low end and controlled highs."
+msgstr "4x10 低音音箱具有深沉的低音和可控的高音。"
+
+msgid "Bright Clean"
+msgstr "明亮洁净"
+
+msgid "Pedal Platform"
+msgstr "踏板平台"
+
+msgid "Chime Clean"
+msgstr "清风铃"
+
+msgid "British Invasion"
+msgstr "英国入侵"
+
+msgid "Top Boost"
+msgstr "顶级提升"
+
+msgid "Jangly Lead"
+msgstr "江利铅"
+
+msgid "Plexi Clean"
+msgstr "有机清洁"
+
+msgid "Plexi Lead"
+msgstr "树脂铅"
+
+msgid "JCM Crunch"
+msgstr "JCM紧缩"
+
+msgid "Hard Rock"
+msgstr "硬摇滚"
+
+msgid "JCM Lead"
+msgstr "JCM 负责人"
+
+msgid "Thrash Rhythm"
+msgstr "鞭打节奏"
+
+msgid "Modern Clean"
+msgstr "现代清洁"
+
+msgid "Modern Rhythm"
+msgstr "现代节奏"
+
+msgid "Bass Clean"
+msgstr "低音干净"
+
+msgid "Bass Warm"
+msgstr "低音温暖"
+
+msgid "Bass Rock"
+msgstr "低音摇滚"
+
+msgid "Bass Growl"
+msgstr "低音咆哮"
+
+msgid "Dynamic Center"
+msgstr "动态中心"
+
+msgid "Room Blend"
+msgstr "房间混合"
+
+msgid "Close Edge"
+msgstr "关闭边缘"
+
+msgid "DCAMP Dumble"
+msgstr "邓布尔"
+
+msgid "DCAMP Orange"
+msgstr "DCAMP橙"
+
+msgid "DCAMP Mark"
+msgstr "DCAMP标记"
+
+msgid "DCAMP HiWatt"
+msgstr "DCAMP 高瓦"
+
+msgid "DCAMP Supro"
+msgstr "DCAMP苏普罗"
+
+msgid "DCAMP Bassman"
+msgstr "DCAMP巴斯曼"
+
+msgid "DCAMP 1x8 Small"
+msgstr "DCAMP 1x8 小号"
+
+msgid "DCAMP 1x10 Open"
+msgstr "DCAMP 1x10 开放"
+
+msgid "DCAMP 1x15 Bass"
+msgstr "DCAMP 1x15 低音"
+
+msgid "DCAMP 2x10 Bass"
+msgstr "DCAMP 2x10 低音"
+
+msgid "DCAMP 2x12 Open British"
+msgstr "DCAMP 2x12 英国公开赛"
+
+msgid "DCAMP 4x12 Alnico"
+msgstr "DCAMP 4x12 铝镍钴"
+
+msgid "DCGP Looper"
+msgstr "DCGP 循环器"
+
+msgid "DCS Spectrogram"
+msgstr "DCS频谱图"
+
+msgid "DCS Oscilloscope"
+msgstr "DCS示波器"
+
+msgid "Boutique smooth guitar amp head with singing sustain."
+msgstr "精品流畅的吉他放大器头，具有歌唱延音功能。"
+
+msgid "British fuzzy crunch guitar amp head."
+msgstr "英国模糊紧缩吉他放大器头。"
+
+msgid "Mesa Mark style lead guitar amp head."
+msgstr "Mesa Mark 风格主音吉他放大器头。"
+
+msgid "Big clean and punchy British guitar amp head."
+msgstr "干净而有力的英国吉他放大器头。"
+
+msgid "Small vintage American guitar amp head."
+msgstr "小型老式美式吉他放大器头。"
+
+msgid "Tweed Bassman style guitar and bass amp head."
+msgstr "Tweed Bassman 风格的吉他和贝斯放大器头。"
+
+msgid "Small 1x8 open guitar cabinet."
+msgstr "小型 1x8 开放式吉他柜。"
+
+msgid "Open 1x10 guitar cabinet."
+msgstr "打开 1x10 吉他柜。"
+
+msgid "Deep 1x15 bass cabinet."
+msgstr "深 1x15 低音柜。"
+
+msgid "Punchy 2x10 bass cabinet."
+msgstr "强劲的 2x10 低音柜。"
+
+msgid "Open-back 2x12 British guitar cabinet."
+msgstr "开放式 2x12 英国吉他柜。"
+
+msgid "4x12 alnico speaker guitar cabinet."
+msgstr "4x12 铝镍钴扬声器吉他柜。"
+
+msgid "25 second stereo looper pedal with record, play, overdub and clear."
+msgstr "25 秒立体声循环踏板，具有录音、播放、叠录和清晰功能。"
+
+msgid "Pass-through 48-band scrolling spectrogram analyser."
+msgstr "直通 48 波段滚动频谱分析仪。"
+
+msgid "Pass-through oscilloscope waveform analyser."
+msgstr "直通示波器波形分析仪。"
+
+msgid "Dynamic 421"
+msgstr "动态421"
+
+msgid "Ribbon 121"
+msgstr "丝带121"
+
+msgid "Built-in"
+msgstr "内置"
+
+msgid "External IR"
+msgstr "外部红外"
+
+msgid "IR Mode"
+msgstr "红外模式"
+
+msgid "Load IR..."
+msgstr "加载红外..."
+
+msgid "Load impulse response"
+msgstr "负载脉冲响应"
+
+msgid "WAV audio"
+msgstr "WAV 音频"
+
+msgid "IR loaded"
+msgstr "红外加载"
+
+msgid "Could not load IR"
+msgstr "无法加载红外"
+
+msgid "Load an external WAV impulse response"
+msgstr "加载外部 WAV 脉冲响应"
+
+msgid "No external IR loaded"
+msgstr "未加载外部 IR"
+
+msgid "Loop Level"
+msgstr "循环级别"
+
+msgid "Dry Level"
+msgstr "干燥程度"
+
+msgid "CLEAR"
+msgstr "清丽"
+
+msgid "Loop Ready"
+msgstr "循环就绪"
+
+msgid "Loop Play"
+msgstr "循环播放"
+
+msgid "Overdub"
+msgstr "配音"
+
+msgid "Loop Only"
+msgstr "仅循环"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Vocal"
+msgstr "声乐"
+
+msgid "Dumble Clean"
+msgstr "邓布尔清洁"
+
+msgid "Dumble Lead"
+msgstr "邓布尔铅"
+
+msgid "Orange Crunch"
+msgstr "橙脆"
+
+msgid "Orange Fuzz"
+msgstr "橙色绒毛"
+
+msgid "Mark Clean"
+msgstr "马克清洁"
+
+msgid "Mark Lead"
+msgstr "马克·铅"
+
+msgid "HiWatt Clean"
+msgstr "高瓦清洁"
+
+msgid "HiWatt Punch"
+msgstr "高瓦冲床"
+
+msgid "Supro Clean"
+msgstr "苏普清洁"
+
+msgid "Supro Drive"
+msgstr "苏普罗驱动器"
+
+msgid "Bassman Clean"
+msgstr "巴斯曼清洁"
+
+msgid "Bassman Drive"
+msgstr "巴斯曼大道"
+
+msgid "Balanced"
+msgstr "平衡"
+
+msgid "Karaoke / Vocal"
+msgstr "卡拉OK/声乐"
+
+msgid "Acoustic / Warm"
+msgstr "原声/温暖"
+
+msgid "Loudness / Master"
+msgstr "响度/主控"
+
+msgid "Even balance across all instrument and drum strips."
+msgstr "甚至平衡所有乐器和鼓带。"
+
+msgid "Lifts the melody and vocal groups, controls bass and drums."
+msgstr "提升旋律和声乐组，控制贝斯和鼓。"
+
+msgid "Softens harsh highs and adds a warm, roomy tone."
+msgstr "软化刺耳的高音并增添温暖、宽敞的音色。"
+
+msgid "Denser mix with master compression and a loud limiter."
+msgstr "具有主压缩和大声限制器的更密集混音。"
+
+msgid "Auto Mix…"
+msgstr "自动混音..."
+
+msgid "Auto Mix"
+msgstr "自动混音"
+
+msgid "Analyze the active SoundFont and balance the mixer automatically."
+msgstr "分析活动的 SoundFont 并自动平衡混音器。"
+
+msgid "Analyze SoundFont"
+msgstr "分析SoundFont"
+
+msgid "Analyzing SoundFont…"
+msgstr "正在分析 SoundFont..."
+
+msgid "Analyzed"
+msgstr "已分析"
+
+msgid "Vol"
+msgstr "音量"
+
+msgid "Comp"
+msgstr "比较"
+
+msgid "Inserts"
+msgstr "刀片"
+
+msgid "Apply Auto Mix?"
+msgstr "应用自动混音？"
+
+msgid "Auto Mix will change the current mixer settings. Existing insert effects on the SoundFont strips and master can be cleared and replaced by the recommended stock effects, or skipped and left untouched."
+msgstr "自动混音将更改当前的混音器设置。 SoundFont 片段和母带上的现有插入效果可以被清除并替换为推荐的库存效果，或者跳过并保持不变。"
+
+msgid "Clear insert slots & auto-insert"
+msgstr "清除插入槽和自动插入"
+
+msgid "Skip insert slots"
+msgstr "跳过插入槽"
+
+msgid "Auto Mix applied."
+msgstr "应用自动混合。"
+
+msgid "No SoundFont is loaded."
+msgstr "未加载 SoundFont。"
+
+msgid "Analysis stopped unexpectedly."
+msgstr "分析意外停止。"
+
+msgid "SoundFont changed. Analyze again."
+msgstr "SoundFont改变了。再分析一下。"
+
+msgid "Choose a mode, then analyze the active SoundFont."
+msgstr "选择一种模式，然后分析活动的 SoundFont。"
+
+msgid "{} strips"
+msgstr "{} 条带"
+
+msgid "Strip"
+msgstr "地带"
+
+msgid "Replace existing inserts with the recommended stock effects."
+msgstr "用推荐的库存效果替换现有刀片。"
+
+msgid "Keep existing inserts and only apply volume, EQ and compression."
+msgstr "保留现有插入并仅应用音量、均衡器和压缩。"
+
+msgid "Slideshow"
+msgstr "幻灯片"
+
+msgid "Colour, image or slideshow behind the lyrics."
+msgstr "歌词后面的颜色、图像或幻灯片。"
+
+msgid "Slideshow images"
+msgstr "幻灯片图像"
+
+msgid "Add images…"
+msgstr "添加图像..."
+
+msgid "No images added yet."
+msgstr "尚未添加图像。"
+
+msgid "missing"
+msgstr "失踪"
+
+msgid "Move up"
+msgstr "向上移动"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Shuffle"
+msgstr "随机播放"
+
+msgid "Crossfade"
+msgstr "交叉淡入淡出"
+
+msgid "Crossfade time"
+msgstr "交叉淡入淡出时间"
+
+msgid "Current"
+msgstr "当前"
+
+msgid "Add slideshow images"
+msgstr "添加幻灯片图像"
+
+msgid "Add slideshow folder"
+msgstr "添加幻灯片文件夹"
+
+msgid "Images"
+msgstr "图片"
+
+msgid "No supported images were found in that folder."
+msgstr "在该文件夹中找不到受支持的图像。"
+
+msgid "Could not load the slideshow image: {}"
+msgstr "无法加载幻灯片图像：{}"
+
+msgid "The slideshow image loader stopped."
+msgstr "幻灯片图像加载器停止。"
+
+msgid "No slideshow images were found."
+msgstr "未找到幻灯片图像。"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Colour, image, slideshow or video behind the lyrics."
+msgstr "歌词背后的颜色、图像、幻灯片或视频。"
+
+msgid "Background video"
+msgstr "背景视频"
+
+msgid "Choose video…"
+msgstr "选择视频..."
+
+msgid "No video selected"
+msgstr "未选择视频"
+
+msgid "Loop"
+msgstr "循环"
+
+msgid "Choose background video"
+msgstr "选择背景视频"
+
+msgid "Could not start FFmpeg: {}"
+msgstr "无法启动 FFmpeg：{}"
+
+msgid "FFmpeg did not provide an output stream."
+msgstr "FFmpeg 没有提供输出流。"
+
+msgid "Could not decode the video file."
+msgstr "无法解码视频文件。"
+
+msgid "Video playback stopped: {}"
+msgstr "视频播放停止：{}"
+
+msgid "The selected file has no video stream."
+msgstr "所选文件没有视频流。"
+
+msgid "Could not read the video resolution."
+msgstr "无法读取视频分辨率。"
+
+msgid "Video aspect ratio"
+msgstr "视频宽高比"
+
+msgid "Auto (Cover)"
+msgstr "自动（封面）"
+
+msgid "Fit / Original"
+msgstr "适合/原装"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "4:3"
+msgstr "4:3"
+
+msgid "1:1"
+msgstr "1:1"
+
+msgid "21:9"
+msgstr "21:9"
+
+msgid "9:16"
+msgstr "9:16"
+
+msgid "Stretch"
+msgstr "拉伸"
+
+msgid "MP4 Metadata Editor"
+msgstr "MP4 元数据编辑器"
+
+msgid "BPM must be a number"
+msgstr "BPM 必须是数字"
+
+msgid "Year must be a number"
+msgstr "年份必须是数字"
+
+msgid "MP4 video/audio"
+msgstr "MP4视频/音频"
+
+msgid "Open an MP4 file first"
+msgstr "首先打开 MP4 文件"
+
+msgid "Metadata saved"
+msgstr "元数据已保存"
+
+msgid "Preview channel mode"
+msgstr "预览通道模式"
+
+msgid "Video preview"
+msgstr "视频预览"
+
+msgid "Audio-only file"
+msgstr "纯音频文件"
+
+msgid "Video metadata"
+msgstr "视频元数据"
+
+msgid "(same as KMID and MP3)"
+msgstr "（与 KMID 和 MP3 相同）"
+
+msgid "Open an MP4 file to edit its metadata."
+msgstr "打开 MP4 文件以编辑其元数据。"
+
+msgid "Audio mode"
+msgstr "音频模式"
+
+msgid "{} audio track(s), {} video track(s) · no lyrics"
+msgstr "{} 个音轨、{} 个视频轨 · 无歌词"
+
+msgid "{} audio track(s) · audio only · no lyrics"
+msgstr "{} 音轨 · 仅音频 · 无歌词"
+
+msgid "MP4  ·  {} BPM  ·  {} lines"
+msgstr "MP4 · {} BPM · {} 行"
+
+msgid "MP4 Video"
+msgstr "MP4视频"
+
+msgid "MP4"
+msgstr "MP4"
+
+msgid "Stereo (LR)"
+msgstr "立体声（左右）"
+
+msgid "Dual mono - vocal left"
+msgstr "双单声道左"
+
+msgid "Dual mono - vocal right"
+msgstr "双单声道右"
+
+msgid "Video on both screens"
+msgstr "两个屏幕上都有视频"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Humanize"
+msgstr "人性化"
+
+msgid "Drum note humanize"
+msgstr "鼓音符人性化"
+
+msgid "Drum Humanize"
+msgstr "鼓人性化"
+
+msgid "Enable Humanize"
+msgstr "启用人性化"
+
+msgid "Adjust drum note weight and timing."
+msgstr "调整鼓音符的重量和时间。"
+
+msgid "Drums"
+msgstr "鼓"
+
+msgid "Percussion"
+msgstr "打击乐"
+
+msgid "Weight"
+msgstr "重量"
+
+msgid "Timing"
+msgstr "时机"
+
+msgid "Locks"
+msgstr "锁具"
+
+msgid "Lock Cowbell (note 56)"
+msgstr "锁牛铃（注释 56）"
+
+msgid "Lock first-bar kick"
+msgstr "锁定第一小节踢腿"
+
+msgid "Applies to drum notes during playback only. Song files are not modified."
+msgstr "仅适用于播放期间的鼓音符。歌曲文件未修改。"
+
+msgid "All faders, pans, routing, effects and plug-ins will be reset to their defaults. This cannot be undone."
+msgstr "所有推子、声相、路由、效果和插件都将重置为其默认值。此操作无法撤消。"
+
+msgid "Bus Group"
+msgstr "巴士集团"
+
+msgid "Stereo Rear"
+msgstr "立体声后置"
+
+msgid "Mono Rear Left"
+msgstr "单声道左后"
+
+msgid "Mono Rear Right"
+msgstr "单声道右后"
+
+msgid "Stereo Center/Sub"
+msgstr "立体声中置/低音炮"
+
+msgid "Mono Center"
+msgstr "莫诺中心"
+
+msgid "Mono Subwoofer"
+msgstr "单声道低音炮"
+
+msgid "Stereo Side"
+msgstr "立体声侧"
+
+msgid "Mono Side Left"
+msgstr "单面左"
+
+msgid "Mono Side Right"
+msgstr "单面右"
+
+msgid "Channel presets"
+msgstr "频道预设"
+
+msgid "Built-in presets"
+msgstr "内置预设"
+
+msgid "My presets"
+msgstr "我的预设"
+
+msgid "No saved presets"
+msgstr "没有保存的预设"
+
+msgid "Import preset…"
+msgstr "导入预设..."
+
+msgid "Export current preset…"
+msgstr "导出当前预设..."
+
+msgid "Delete preset"
+msgstr "删除预设"
+
+msgid "Preset: Neutral"
+msgstr "预设：中性"
+
+msgid "Preset: Warm"
+msgstr "预设：暖色"
+
+msgid "Preset: Bright"
+msgstr "预设：明亮"
+
+msgid "Preset: Soft"
+msgstr "预设：柔和"
+
+msgid "Preset: Punchy"
+msgstr "预设：有力"
+
+msgid "Preset: Wide"
+msgstr "预设：宽"
+
+msgid "Preset: Live"
+msgstr "预设：实时"
+
+msgid "Preset: Clear"
+msgstr "预设：清除"
+
+msgid "Channel preset applied"
+msgstr "应用频道预设"
+
+msgid "Preset not found"
+msgstr "未找到预设"
+
+msgid "Import channel preset"
+msgstr "导入频道预设"
+
+msgid "Channel preset file"
+msgstr "频道预设文件"
+
+msgid "Channel preset imported"
+msgstr "导入通道预设"
+
+msgid "Could not import preset"
+msgstr "无法导入预设"
+
+msgid "Export channel preset"
+msgstr "导出频道预设"
+
+msgid "Channel preset exported"
+msgstr "导出通道预设"
+
+msgid "Could not export preset"
+msgstr "无法导出预设"
+
+msgid "Preset deleted"
+msgstr "预设已删除"
+
+msgid "Inspect KMID lyric metadata and general MIDI, MP3 and MP4 file information."
+msgstr "检查 KMID 歌词元数据和一般 MIDI、MP3 和 MP4 文件信息。"
+
+msgid "No file selected"
+msgstr "未选择文件"
+
+msgid "Open a .mid, .midi, .kmid, .mp3 or .mp4 file to inspect its metadata."
+msgstr "打开 .mid、.midi、.kmid、.mp3 或 .mp4 文件以检查其元数据。"
+
+msgid "MIDI / KMID / MP3 / MP4"
+msgstr "MIDI / KMID / MP3 / MP4"
+
+msgid "MP3 metadata"
+msgstr "MP3元数据"
+
+msgid "MP4 metadata"
+msgstr "MP4 元数据"
+
+msgid "Audio tracks"
+msgstr "音轨"
+
+msgid "Video tracks"
+msgstr "视频轨道"
+
+msgid "No KMID LyrHdr payload found in this MP3 file. General MP3 metadata is shown below."
+msgstr "在此 MP3 文件中找不到 KMID LyrHdr 有效负载。一般 MP3 元数据如下所示。"
+
+msgid "MP4 files carry metadata only; no KMID LyrHdr lyric payload is embedded. General MP4 metadata is shown below."
+msgstr "MP4 文件仅携带元数据；未嵌入 KMID LyrHdr 歌词有效负载。一般 MP4 元数据如下所示。"
+
+msgid "MKP"
+msgstr "MKP"
+
+msgid "Midi Karaoke Pack"
+msgstr "迷笛卡拉 OK 包"
+
+msgid "Pack MIDI-based karaoke songs into one .mkp archive."
+msgstr "将基于 MIDI 的卡拉 OK 歌曲打包到一个 .mkp 存档中。"
+
+msgid "Songs to pack"
+msgstr "要打包的歌曲"
+
+msgid "Choose folder…"
+msgstr "选择文件夹..."
+
+msgid "{} selected / {} song(s)"
+msgstr "已选择 {}/{} 首歌曲"
+
+msgid "Choose a song folder or add files. Supported: NCN, KMID, MIDI, KAR, MKC, CBK, MKG and GTMID."
+msgstr "选择歌曲文件夹或添加文件。支持：NCN、KMID、MIDI、KAR、MKC、CBK、MKG 和 GTMID。"
+
+msgid "Karaoke songs"
+msgstr "卡拉OK歌曲"
+
+msgid "Pack .mkp"
+msgstr "包.mkp"
+
+msgid "Packing…"
+msgstr "包装…"
+
+msgid "Scanning…"
+msgstr "正在扫描…"
+
+msgid "Scanned {} song(s) ({} added)"
+msgstr "已扫描 {} 首歌曲（已添加 {} 首）"
+
+msgid "Wrote {} ({} song(s), {} bytes)"
+msgstr "写入了 {}（{} 首歌曲，{} 字节）"
+
+msgid "Open MKP pack"
+msgstr "打开 MKP 包"
+
+msgid "Open a .mkp pack to see its songs."
+msgstr "打开 .mkp 包即可查看其歌曲。"
+
+msgid "Loading MKP pack…"
+msgstr "正在加载 MKP 包..."
+
+msgid "The MKP load stopped unexpectedly"
+msgstr "MKP 加载意外停止"
+
+msgid "DMX"
+msgstr "DMX"
+
+msgid "DMX lights"
+msgstr "DMX灯"
+
+msgid "Fixture"
+msgstr "夹具"
+
+msgid "Moving head"
+msgstr "摇头灯"
+
+msgid "Par can"
+msgstr "帕坎"
+
+msgid "Color mode"
+msgstr "色彩模式"
+
+msgid "Single color"
+msgstr "单色"
+
+msgid "Per bar"
+msgstr "每条"
+
+msgid "Gradient"
+msgstr "渐变"
+
+msgid "Primary color"
+msgstr "原色"
+
+msgid "Secondary color"
+msgstr "次要颜色"
+
+msgid "Brightness step"
+msgstr "亮度步长"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Base glow"
+msgstr "基础发光"
+
+msgid "Song response"
+msgstr "歌曲回应"
+
+msgid "Fade"
+msgstr "淡出"
+
+msgid "Colour, image, slideshow, video, DMX lights or a drum kit behind the lyrics."
+msgstr "歌词背后的颜色、图像、幻灯片、视频、DMX 灯或鼓组。"
+
+msgid "Drum Kit"
+msgstr "鼓组"
+
+msgid "The drum kit follows the song's drum notes. No settings for this mode yet."
+msgstr "鼓组遵循歌曲的鼓音。尚无此模式的设置。"
+
+msgid "Bass visualizer"
+msgstr "低音可视化器"
+
+msgid "BASS [{}]"
+msgstr "低音 [{}]"
+
+msgid "Rhythms"
+msgstr "节奏"
+
+msgid "Choose a drum rhythm for the song or standalone loop."
+msgstr "为歌曲或独立循环选择鼓节奏。"
+
+msgid "Active rhythm"
+msgstr "活跃节奏"
+
+msgid "Own drums"
+msgstr "自己的鼓"
+
+msgid "Locked to song BPM"
+msgstr "锁定歌曲 BPM"
+
+msgid "Follows the loaded song's tempo."
+msgstr "遵循加载歌曲的节奏。"
+
+msgid "Follows the song tempo: {}"
+msgstr "遵循歌曲节奏：{}"
+
+msgid "Standalone drum tempo (when no song is playing)."
+msgstr "独立鼓节奏（没有歌曲播放时）。"
+
+msgid "Rhythm list"
+msgstr "节奏列表"
+
+msgid "No rhythms found"
+msgstr "没有找到节奏"
+
+msgid "Rhythms folder: {}"
+msgstr "节奏文件夹：{}"
+
+msgid "F1: own drums / off   F2: Fill In   F3: close"
+msgstr "F1：自己的鼓/关闭 F2：填充 F3：关闭"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Could not load rhythm: {}"
+msgstr "无法加载节奏：{}"
+
+msgid "RHYTHM [{}]"
+msgstr "节奏 [{}]"
+
+msgid "FILL IN"
+msgstr "填写"
+
+msgid "Rhythms cannot be used with MP3/MP4 songs"
+msgstr "节奏不能与 MP3/MP4 歌曲一起使用"
+
+msgid "Rhythms need a 4/4 song"
+msgstr "节奏需要一首 4/4 歌曲"
+
+msgid "Lock BPM"
+msgstr "锁定节拍数"
+
+msgid "BPM is locked to this value."
+msgstr "BPM 被锁定到该值。"
+
+msgid "↑/↓: select   Enter: use   F1: own drums / off   F2: Fill In   F3: close"
+msgstr "↑/↓：选择 Enter：使用 F1：自带鼓/关闭 F2：Fill In F3：关闭"
+
+msgid "Shortcuts…"
+msgstr "快捷方式..."
+
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+msgid "What each key does in the player."
+msgstr "每个键在播放器中的作用。"
+
+msgid "Text fields keep Ctrl/Alt shortcuts; F1–F9 still work while typing."
+msgstr "文本字段保留 Ctrl/Alt 快捷键；打字时 F1–F9 仍然有效。"
+
+msgid "Playback"
+msgstr "回放"
+
+msgid "Play / pause (starts the playlist entry when nothing is loaded)"
+msgstr "播放/暂停（未加载任何内容时启动播放列表条目）"
+
+msgid "Stop and clear the current song"
+msgstr "停止并清除当前歌曲"
+
+msgid "Previous bar / next bar"
+msgstr "上一个小节/下一个小节"
+
+msgid "Reset the MIDI device"
+msgstr "重置 MIDI 设备"
+
+msgid "Mouse wheel"
+msgstr "鼠标滚轮"
+
+msgid "Master volume (except over the playlist or popups)"
+msgstr "主音量（播放列表或弹出窗口除外）"
+
+msgid "Return to the song's own drums and turn Rhythm mode off"
+msgstr "返回歌曲自己的鼓并关闭节奏模式"
+
+msgid "Play the rhythm Fill In using the current beat's timing"
+msgstr "按当前节拍的时值演奏节奏加花"
+
+msgid "Open or close the Rhythms window"
+msgstr "打开或关闭节奏窗口"
+
+msgid "Search and playlist"
+msgstr "搜索和播放列表"
+
+msgid "Open song search"
+msgstr "打开歌曲搜索"
+
+msgid "Reveal the playlist, then move the selection"
+msgstr "显示播放列表，然后移动选择"
+
+msgid "Play the highlighted playlist entry"
+msgstr "播放突出显示的播放列表条目"
+
+msgid "Remove the highlighted or playing playlist entry"
+msgstr "删除突出显示或正在播放的播放列表条目"
+
+msgid "Browse song search results"
+msgstr "浏览歌曲搜索结果"
+
+msgid "Play the highlighted search result (adds to playlist while playing)"
+msgstr "播放突出显示的搜索结果（播放时添加到播放列表）"
+
+msgid "Change the search field: All / File / Title / Artist"
+msgstr "更改搜索字段：全部/文件/标题/艺术家"
+
+msgid "Close search or the open menu, dismiss the song card, close the playlist"
+msgstr "关闭搜索或打开的菜单，关闭歌曲卡，关闭播放列表"
+
+msgid "Key and tempo"
+msgstr "调和节奏"
+
+msgid "Transpose down / up one semitone"
+msgstr "向下/向上移调一个半音"
+
+msgid "Decrease / increase BPM by 1 (20–200)"
+msgstr "将 BPM 减少/增加 1 (20–200)"
+
+msgid "Mute / unmute the melody track (MIDI channel 9)"
+msgstr "将旋律轨道静音/取消静音（MIDI 通道 9）"
+
+msgid "View and panels"
+msgstr "视图和面板"
+
+msgid "Show / hide the MIDI Controller"
+msgstr "显示/隐藏 MIDI 控制器"
+
+msgid "Show / hide the chord display"
+msgstr "显示/隐藏和弦显示"
+
+msgid "Show / hide the transport bar"
+msgstr "显示/隐藏传输栏"
+
+msgid "Show / hide the top bar (songs use the info card while hidden)"
+msgstr "显示/隐藏顶部栏（歌曲在隐藏时使用信息卡）"
+
+msgid "Turn the metronome on / off"
+msgstr "打开/关闭节拍器"
+
+msgid "Toggle playlist repeat"
+msgstr "切换播放列表重复"
+
+msgid "Show / hide the bass visualizer"
+msgstr "显示/隐藏低音可视化器"
+
+msgid "Smaller / larger lyric text"
+msgstr "较小/较大的歌词文本"
+
+msgid "Zoom the interface out / in"
+msgstr "缩小/缩小界面"
+
+msgid "Reset interface zoom to 100%"
+msgstr "将界面缩放重置为 100%"
+
+msgid "Show the song card when the top bar is hidden or song info is off"
+msgstr "当顶部栏隐藏或歌曲信息关闭时显示歌曲卡"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Open a song file or import a playlist JSON"
+msgstr "打开歌曲文件或导入播放列表 JSON"
+
+msgid "Low-poly cube"
+msgstr "低聚立方体"
+
+msgid "Flat-shaded icosahedron"
+msgstr "平阴影二十面体"
+
+msgid "Low-poly terrain flyover"
+msgstr "低多边形地形天桥"
+
+msgid "Textured low-poly village"
+msgstr "纹理低聚村庄"
+
+msgid "Triangle stress test"
+msgstr "三角压力测试"
+
+msgid "Tiny textured cube, floor grid and perspective camera."
+msgstr "微小的纹理立方体、地板网格和透视相机。"
+
+msgid "20 flat-shaded faces with directional lighting."
+msgstr "20 个带有定向照明的平面阴影面。"
+
+msgid "Height-field terrain with an orbiting low-poly camera."
+msgstr "使用轨道低多边形相机的高度场地形。"
+
+msgid "Ground, three small textured houses and a wooden crate."
+msgstr "地面上，三座有纹理的小房子和一个木箱。"
+
+msgid "128 spinning low-poly cubes (1,536 triangles) for FPS testing."
+msgstr "128 个旋转低多边形立方体（1,536 个三角形）用于 FPS 测试。"
+
+msgid "3D test mode"
+msgstr "3D测试模式"
+
+msgid "No 3D tests match"
+msgstr "没有 3D 测试匹配"
+
+msgid "3D TEST MODE"
+msgstr "3D测试模式"
+
+msgid "TRI {} · TEX {} · {} FPS ({} ms) · Esc to exit"
+msgstr "TRI {} · TEX {} · {} FPS ({} 毫秒) · Esc 退出"
+
+msgid "Windmill valley"
+msgstr "风车谷"
+
+msgid "Low-poly night city"
+msgstr "低聚夜城"
+
+msgid "Floating island campfire"
+msgstr "浮岛篝火"
+
+msgid "Alpha-cutout forest"
+msgstr "Alpha 剪裁森林"
+
+msgid "2,000-triangle asteroid field"
+msgstr "2,000 个三角形小行星带"
+
+msgid "Rotating windmill, animated water and cutout trees with light fog."
+msgstr "旋转的风车、动画的水和带有轻雾的树木。"
+
+msgid "Dark skyline with emissive windows, signs and distance fog."
+msgstr "黑暗的天际线，有发射窗户、标志和远处的雾。"
+
+msgid "Bobbing island, cutout trees and additive fire sparks."
+msgstr "浮动的岛屿、砍伐的树木和附加的火花。"
+
+msgid "Dense cutout-tree billboards to test alpha and overdraw."
+msgstr "密集的剪纸树广告牌，用于测试阿尔法和透支。"
+
+msgid "99 spinning low-poly rocks near the 2,000 triangle budget."
+msgstr "99 个旋转低多边形岩石接近 2,000 个三角形预算。"
+
+msgid "Song pre-set"
+msgstr "歌曲预设"
+
+msgid "Start bar"
+msgstr "开始栏"
+
+msgid "End bar"
+msgstr "端栏"
+
+msgid "End"
+msgstr "结束"
+
+msgid "Applied when the song starts"
+msgstr "歌曲开始时应用"
+
+msgid "Open / close the song pre-set box (key, BPM, start and end bar)"
+msgstr "打开/关闭歌曲预设框（调、BPM、开始和结束小节）"
+
+msgid "↑↓ select · ←→ adjust"
+msgstr "↑↓选择·←→调整"
+
+msgid "Material & shading lab"
+msgstr "材料与着色实验室"
+
+msgid "Blend, cutout & fog order"
+msgstr "混合、剪切和雾序"
+
+msgid "Transform hierarchy arm"
+msgstr "变换层级臂"
+
+msgid "Near-plane clip corridor"
+msgstr "近平面剪辑走廊"
+
+msgid "Geometry edge-case torture"
+msgstr "几何边缘情况折磨"
+
+msgid "UV & precision stress"
+msgstr "紫外线和精密应力"
+
+msgid "Lit, unlit, textured, tinted and two-sided materials with fog."
+msgstr "发光、未发光、纹理、着色和带雾的双面材质。"
+
+msgid "Layered transparent panes, cutout trees, additive glow and fog."
+msgstr "分层的透明玻璃、镂空的树木、附加的辉光和雾气。"
+
+msgid "Articulated arms, non-uniform scale and orbiting satellites."
+msgstr "铰接臂、不均匀比例和轨道卫星。"
+
+msgid "Fly through a tunnel whose large triangles cross the near plane."
+msgstr "飞过一条隧道，隧道的大三角形穿过近平面。"
+
+msgid "Degenerate, tiny, huge, off-screen and coplanar triangles."
+msgstr "退化的、微小的、巨大的、屏幕外的和共面的三角形。"
+
+msgid "Negative/large UV tiling, 16–64 px textures, alpha ramp and fog limits."
+msgstr "负/大 UV 平铺、16–64 像素纹理、Alpha 渐变和雾限制。"
+
+msgid "Theme colours…"
+msgstr "主题颜色..."
+
+msgid "Theme colours"
+msgstr "主题颜色"
+
+msgid "Choose a preset or adjust the interface palette. Background, lyrics and karaoke colours stay in Settings → Colours."
+msgstr "选择预设或调整界面调色板。背景、歌词和卡拉 OK 颜色保留在“设置”→“颜色”中。"
+
+msgid "Reset to default"
+msgstr "重置为默认值"
+
+msgid "No saved presets yet. Adjust the theme below and save it here."
+msgstr "尚未保存预设。调整下面的主题并保存在这里。"
+
+msgid "Theme values"
+msgstr "主题价值观"
+
+msgid "Corner radius"
+msgstr "圆角半径"
+
+msgid "Panel opacity"
+msgstr "面板不透明度"
+
+msgid "Active theme: {}"
+msgstr "活动主题：{}"
+
+msgid "Interface colours"
+msgstr "界面颜色"
+
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgid "Card"
+msgstr "卡"
+
+msgid "Control"
+msgstr "控制"
+
+msgid "Control hover"
+msgstr "控制悬停"
+
+msgid "Border"
+msgstr "边框"
+
+msgid "Strong border"
+msgstr "强边框"
+
+msgid "Muted text"
+msgstr "静音文本"
+
+msgid "Accent"
+msgstr "口音"
+
+msgid "Accent soft"
+msgstr "口音柔和"
+
+msgid "Accent ink"
+msgstr "强调墨水"
+
+msgid "Info blue"
+msgstr "信息蓝色"
+
+msgid "Table header"
+msgstr "表头"
+
+msgid "Alternate row"
+msgstr "交替行"
+
+msgid "Selected"
+msgstr "已选择"
+
+msgid "Changes apply immediately and are saved automatically."
+msgstr "更改会立即应用并自动保存。"
+
+msgid "Default theme restored"
+msgstr "恢复默认主题"
+
+msgid "Enter a preset name"
+msgstr "输入预设名称"
+
+msgid "Preset limit reached (30)."
+msgstr "达到预设限制 (30)。"
+
+msgid "Saved preset {}"
+msgstr "已保存的预设 {}"
+
+msgid "Light"
+msgstr "光"
+
+msgid "DontreeCrab Tech Demo"
+msgstr "DontreeCrab 技术演示"
+
+msgid "3D demo mode"
+msgstr "3D演示模式"
+
+msgid "Third-person countryside loop: mountain forest, village, river and waterfall."
+msgstr "第三人称乡村环线：山林、村庄、河流、瀑布。"
+
+msgid "No 3D demo matches"
+msgstr "没有 3D 演示比赛"
+
+msgid "3D DEMO MODE"
+msgstr "3D 演示模式"
+
+msgid "Mountain forest"
+msgstr "山林"
+
+msgid "Village"
+msgstr "村庄"
+
+msgid "River & waterfall"
+msgstr "河流和瀑布"
+
+msgid "Show congas, bongos, timbales, bar chimes and tambourine to the right of the drum kit."
+msgstr "在鼓组的右侧显示康加鼓、邦戈鼓、廷巴鼓、排钟和铃鼓。"
+
+msgid "Thai Cymbals (Chab / Ching)"
+msgstr "泰国铙钹（Chab / Ching）"
+
+msgid "Show Thai chab and ching cymbals on a low table to the left of the drum kit."
+msgstr "在架子鼓左侧的矮桌上展示泰式镲片和清钹。"
+
+msgid "VSTi instrument page"
+msgstr "VSTi 仪器页面"
+
+msgid "VSTi instruments…"
+msgstr "VSTi 仪器..."
+
+msgid "VSTi slots"
+msgstr "VSTi 插槽"
+
+msgid "Open instrument / load VSTi"
+msgstr "打开仪器/加载VSTi"
+
+msgid "Click for Insert / Send"
+msgstr "单击插入/发送"
+
+msgid "This module has no instrument plug-ins."
+msgstr "该模块没有乐器插件。"
+
+msgid "Load"
+msgstr "负载"
+
+msgid "Replace"
+msgstr "更换"
+
+msgid "Route a MIDI channel, group or drum group to a VSTi in Split MIDI to hear it."
+msgstr "将 MIDI 通道、组或鼓组路由到分割 MIDI 中的 VSTi 来聆听。"
+
+msgid "Show VST2 files (they may be effects)"
+msgstr "显示VST2文件（它们可能是效果）"
+
+msgid "VST2 cannot report whether a DLL is an instrument without loading it"
+msgstr "VST2 无法在不加载 DLL 的情况下报告该 DLL 是否为仪器"
+
+msgid "VSTi Instruments"
+msgstr "VSTi 仪器"
+
+msgid "Load, replace, edit or remove the 16 VSTi instrument slots."
+msgstr "加载、替换、编辑或删除 16 个 VSTi 仪器插槽。"
+
+msgid "Luk Thung"
+msgstr "陆童"
+
+msgid "Luk Krung"
+msgstr "陆恭"
+
+msgid "Puea Cheewit"
+msgstr "普埃·奇维特"
+
+msgid "60's"
+msgstr "60年代"
+
+msgid "International"
+msgstr "国际"
+
+msgid "Rock"
+msgstr "摇滚"
+
+msgid "Remix"
+msgstr "混音"
+
+msgid "Lam Sing"
+msgstr "林星"
+
+msgid "Jazz"
+msgstr "爵士乐"
+
+msgid "Thai Music"
+msgstr "泰国音乐"
+
+msgid "SoundFonts"
+msgstr "SoundFonts"
+
+msgid "Multi SoundFont settings…"
+msgstr "多重 SoundFont 设置..."
+
+msgid "Change main SoundFont"
+msgstr "更改主SoundFont"
+
+msgid "Add SoundFonts"
+msgstr "添加SoundFonts"
+
+msgid "Main"
+msgstr "主要"
+
+msgid "Missing file"
+msgstr "丢失文件"
+
+msgid "Group"
+msgstr "集团"
+
+msgid "Instrument groups"
+msgstr "仪器组"
+
+msgid "Drum groups"
+msgstr "鼓组"
+
+msgid "Instrument Group"
+msgstr "仪器组"
+
+msgid "Drum Channel"
+msgstr "鼓通道"
+
+msgid "Edit preset"
+msgstr "编辑预设"
+
+msgid "Playing"
+msgstr "播放中"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Audio Output"
+msgstr "音频输出"
+
+msgid "Stereo Front"
+msgstr "立体声前置"
+
+msgid "Mono Front Left"
+msgstr "单声道左前"
+
+msgid "Mono Front Right"
+msgstr "单声道右前"
+
+msgid "{} output channels"
+msgstr "{} 个输出通道"
+
+msgid "No free LINE outputs on this device"
+msgstr "此设备上没有可用的 LINE 输出"
+
+msgid "Output routing needs {} channels but the device only provides {}"
+msgstr "输出路由需要 {} 个通道，但设备仅提供 {}"
+
+msgid "Master uses Line 1+2"
+msgstr "Master使用1+2线"
+
+msgid "Some output devices could not be opened: {}"
+msgstr "无法打开某些输出设备：{}"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Shipped with the player"
+msgstr "随播放器一起发货"
+
+msgid "Image"
+msgstr "图片"
+
+msgid "Background image"
+msgstr "背景图片"
+
+msgid "Choose image…"
+msgstr "选择图像..."
+
+msgid "No image selected"
+msgstr "未选择图像"
+
+msgid "Could not load the background image: {}"
+msgstr "无法加载背景图像：{}"
+
+msgid "Hide transport bar"
+msgstr "隐藏运输栏"
+
+msgid "Show transport bar"
+msgstr "显示交通栏"
+
+msgid "DontreeCrab is only a MIDI player, intended for MIDI content that you create yourself or are otherwise entitled to use.\n\nWe do not support or accept any use of this codebase for reading, converting, playing, copying, or supporting commercial karaoke formats that are copy-protected or restricted by law, such as EMK & XMK (eXtreme Karaoke), SIB & SIBKL (SIBSIB Karaoke) and SMK & SMKL & SMD (Sonic Karaoke), or any program that decrypts or bypasses file protection to play, convert, copy or distribute song libraries without permission from the copyright owners.\n\nIssues and pull requests requesting such support will be rejected immediately. Anyone who uses or modifies this software for those purposes is solely responsible for their own actions; the developers and contributors accept no liability.\n\nThis software is provided \"as is\", without warranty, as stated in the MIT License. This notice is not legal advice; please check the laws in your country."
+msgstr "DontreeCrab 只是一个 MIDI 播放器，适用于您自己创建或有权使用的 MIDI 内容。\n\n我们不支持或接受任何使用此代码库来读取、转换、播放、复制或支持受版权保护或受法律限制的商业卡拉 OK 格式，例如 EMK & XMK (eXtreme Karaoke)、SIB & SIBKL (SIBSIB Karaoke) 和 SMK & SMKL & SMD (Sonic Karaoke)，或任何解密或绕过文件保护以在未经版权所有者许可的情况下播放、转换、复制或分发歌曲库的程序。\n\n请求此类支持的问题和拉取请求将立即被拒绝。任何出于这些目的使用或修改本软件的人应对自己的行为承担全部责任；开发者和贡献者不承担任何责任。\n\n如 MIT 许可证中所述，本软件“按原样”提供，不提供任何保证。本通知并非法律建议；请检查您所在国家/地区的法律。"
+
+msgid "Checking files…"
+msgstr "正在检查文件..."
+
+msgid "Compacting…"
+msgstr "压实…"
+
+msgid "Split MIDI"
+msgstr "分割 MIDI"
+
+msgid "Use a closed hi-hat (42) for every beat"
+msgstr "每个节拍都使用闭合踩镲 (42)"
+
+msgid "Change Key"
+msgstr "更改密钥"
+
+msgid "MIDI Reset System"
+msgstr "MIDI 重置系统"
+
+msgid "MIDI RESET"
+msgstr "MIDI重置"
+
+msgid "MIDI Channel"
+msgstr "MIDI 通道"
+
+msgid "MIDI Output"
+msgstr "MIDI输出"
+
+msgid "Default Port"
+msgstr "默认端口"
+
+msgid "Reset to defaults"
+msgstr "重置为默认值"
+
+msgid "Default Port: {}"
+msgstr "默认端口：{}"
+
+msgid "Click or drag to select channels"
+msgstr "单击或拖动以选择通道"
+
+msgid "Right-click to set MIDI Output"
+msgstr "右键单击设置 MIDI 输出"
+
+msgid "No MIDI outputs"
+msgstr "无 MIDI 输出"
+
+msgid "Refresh MIDI outputs"
+msgstr "刷新 MIDI 输出"
+
+msgid "Could not open MIDI output: {}"
+msgstr "无法打开 MIDI 输出：{}"
+
+msgid "Drum"
+msgstr "鼓"
+
+msgid "Kick"
+msgstr "踢"
+
+msgid "Snare"
+msgstr "军鼓"
+
+msgid "Tom"
+msgstr "汤姆"
+
+msgid "Hi-hat"
+msgstr "踩镲"
+
+msgid "Cowbell"
+msgstr "考贝尔"
+
+msgid "Cymbal"
+msgstr "铙钹"
+
+msgid "Hand Percussion"
+msgstr "手打击乐"
+
+msgid "Misc Percussion"
+msgstr "杂项打击乐"
+
+msgid "Velocity"
+msgstr "速度"
+
+msgid "Piano"
+msgstr "钢琴"
+
+msgid "Chromatic Percussion"
+msgstr "半音阶打击乐"
+
+msgid "Organ"
+msgstr "风琴"
+
+msgid "Acoustic Guitar"
+msgstr "原声吉他"
+
+msgid "Clean Guitar"
+msgstr "干净的吉他"
+
+msgid "Jazz Guitar"
+msgstr "爵士吉他"
+
+msgid "Overdrive Guitar"
+msgstr "超速吉他"
+
+msgid "Distortion Guitar"
+msgstr "失真吉他"
+
+msgid "Strings"
+msgstr "弦乐"
+
+msgid "Synth Pad"
+msgstr "合成器垫"
+
+msgid "Synth Effects"
+msgstr "合成器效果"
+
+msgid "Percussive"
+msgstr "打击乐"
+
+msgid "Sound Effects"
+msgstr "音效"
+
+msgid "MIDI Controller"
+msgstr "MIDI控制器"
+
+msgid "Chord display"
+msgstr "和弦显示"
+
+msgid "Unmute"
+msgstr "取消静音"
+
+msgid "Solo"
+msgstr "独奏"
+
+msgid "Unsolo"
+msgstr "温索罗"
+
+msgid "Mixer"
+msgstr "搅拌机"
+
+msgid "Coming soon"
+msgstr "即将推出"
+
+msgid "Effects will be enabled in the next phase"
+msgstr "效果将在下一阶段启用"
+
+msgid "Error handling"
+msgstr "错误处理"
+
+msgid "WAV rendering"
+msgstr "WAV 渲染"
+
+msgid "Image decoding"
+msgstr "图像解码"
+
+msgid "MIDI ports"
+msgstr "MIDI 端口"
+
+msgid "Song database"
+msgstr "歌曲库"
+
+msgid "Embedded database"
+msgstr "嵌入式数据库"
+
+msgid "Windows API"
+msgstr "视窗应用程序接口"
+
+msgid "Windows registry"
+msgstr "Windows注册表"
+
+msgid "Windows resources"
+msgstr "Windows 资源"

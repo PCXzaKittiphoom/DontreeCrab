@@ -2,7 +2,10 @@ DontreeCrab translations
 =======================
 
 English (en.po) and Thai (th.po) are built into the program. Additional
-languages can be added without rebuilding it.
+languages can be added without rebuilding it. Additional catalogs shipped in
+this locales folder: Japanese (ja.po), Simplified Chinese (zh.po), Korean
+(ko.po), Lao (lo.po), Vietnamese (vi.po), Indonesian (id.po) and Malay (ms.po).
+These are AI-drafted translations intended for community review.
 
 Adding a language
 -----------------

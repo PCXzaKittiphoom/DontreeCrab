@@ -434,20 +434,30 @@ impl KmidWindow {
         let mut open_requested = false;
         theme::card(ui, p, |ui| {
             ui.horizontal(|ui| {
-                if theme::primary_button(ui, p, &tr("Open file…"), egui::vec2(168.0, 32.0))
-                    .clicked()
-                {
-                    open_requested = true;
-                }
+                ui.spacing_mut().item_spacing.x = 8.0;
+                ui.add_sized(
+                    [72.0, theme::PATH_HEIGHT],
+                    egui::Label::new(RichText::new(tr("Source")).size(11.5).color(p.muted)),
+                );
                 let text = self
                     .path
                     .as_ref()
                     .map(|path| path.display().to_string())
                     .unwrap_or_else(|| tr("No file selected"));
-                let width = (ui.available_width() - 2.0).max(80.0);
+                let width = (ui.available_width() - 140.0 - 8.0).max(80.0);
                 let response = theme::path_box(ui, p, width, &text, self.path.is_none());
                 if self.path.is_some() {
                     response.on_hover_text(&text);
+                }
+                if theme::dark_button(
+                    ui,
+                    p,
+                    &tr("Open file…"),
+                    egui::vec2(140.0, theme::PATH_HEIGHT),
+                )
+                .clicked()
+                {
+                    open_requested = true;
                 }
             });
         });
@@ -494,6 +504,8 @@ impl KmidWindow {
         };
 
         theme::card(ui, p, |ui| {
+            theme::section_title(ui, p, &tr("Details"));
+            ui.add_space(4.0);
             ui.horizontal(|ui| {
                 let badge = report.detected_format();
                 badge_chip(ui, p, badge, report.is_kmid());
@@ -662,47 +674,45 @@ impl KmidWindow {
             ui.add_space(8.0);
         }
 
-        theme::card(ui, p, |ui| {
-            theme::section_title(ui, p, &tr("Copy / save metadata"));
-            ui.add_space(6.0);
-            ui.horizontal_wrapped(|ui| {
-                if theme::accent_button_auto(ui, p, &tr("Copy JSON"), 28.0).clicked() {
-                    *action = Some(Action::CopyJson);
-                }
-                if theme::accent_button_auto(ui, p, &tr("Save JSON…"), 28.0).clicked() {
-                    *action = Some(Action::SaveJson);
-                }
-                let has_xml = report.kmid.is_some();
-                ui.add_enabled_ui(has_xml, |ui| {
-                    if theme::accent_button_auto(ui, p, &tr("Copy XML"), 28.0).clicked() {
-                        *action = Some(Action::CopyXml);
-                    }
-                    if theme::accent_button_auto(ui, p, &tr("Save XML…"), 28.0).clicked() {
-                        *action = Some(Action::SaveXml);
-                    }
-                });
-                let has_lyrics = report
-                    .kmid
-                    .as_ref()
-                    .is_some_and(|info| !info.lyric_lines.is_empty());
-                ui.add_enabled_ui(has_lyrics, |ui| {
-                    if theme::accent_button_auto(ui, p, &tr("Copy lyrics"), 28.0).clicked() {
-                        *action = Some(Action::CopyLyrics);
-                    }
-                    if theme::accent_button_auto(ui, p, &tr("Save lyrics…"), 28.0).clicked() {
-                        *action = Some(Action::SaveLyrics);
-                    }
-                });
-            });
-            if let Some((message, error)) = &self.status {
-                ui.add_space(6.0);
-                ui.label(RichText::new(message).size(11.0).color(if *error {
-                    p.error
-                } else {
-                    p.success
-                }));
+        theme::section_title(ui, p, &tr("Copy / save metadata"));
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            if theme::accent_button_auto(ui, p, &tr("Copy JSON"), 28.0).clicked() {
+                *action = Some(Action::CopyJson);
             }
+            if theme::accent_button_auto(ui, p, &tr("Save JSON…"), 28.0).clicked() {
+                *action = Some(Action::SaveJson);
+            }
+            let has_xml = report.kmid.is_some();
+            ui.add_enabled_ui(has_xml, |ui| {
+                if theme::accent_button_auto(ui, p, &tr("Copy XML"), 28.0).clicked() {
+                    *action = Some(Action::CopyXml);
+                }
+                if theme::accent_button_auto(ui, p, &tr("Save XML…"), 28.0).clicked() {
+                    *action = Some(Action::SaveXml);
+                }
+            });
+            let has_lyrics = report
+                .kmid
+                .as_ref()
+                .is_some_and(|info| !info.lyric_lines.is_empty());
+            ui.add_enabled_ui(has_lyrics, |ui| {
+                if theme::accent_button_auto(ui, p, &tr("Copy lyrics"), 28.0).clicked() {
+                    *action = Some(Action::CopyLyrics);
+                }
+                if theme::accent_button_auto(ui, p, &tr("Save lyrics…"), 28.0).clicked() {
+                    *action = Some(Action::SaveLyrics);
+                }
+            });
         });
+        if let Some((message, error)) = &self.status {
+            ui.add_space(6.0);
+            ui.label(RichText::new(message).size(11.0).color(if *error {
+                p.error
+            } else {
+                p.success
+            }));
+        }
         ui.add_space(8.0);
 
         if let Some(mp3) = &report.mp3 {

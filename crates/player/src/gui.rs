@@ -4165,6 +4165,7 @@ enum MenuAction {
     Minimize,
     ToggleCursor,
     ToggleRepeat,
+    PlayPause,
     ClearPlaylist,
     PlaylistPrev,
     PlaylistNext,
@@ -29856,6 +29857,7 @@ impl KaraokeApp {
                 self.settings.repeat = !self.settings.repeat;
                 self.save_settings();
             }
+            MenuAction::PlayPause => self.toggle_play(),
             MenuAction::ClearPlaylist => self.clear_playlist(),
             MenuAction::PlaylistPrev => self.advance(-1),
             MenuAction::PlaylistNext => self.advance(1),
@@ -29902,9 +29904,9 @@ impl KaraokeApp {
         let screen = ctx.content_rect();
         let monitor_count = crate::displays::monitors(ctx.pixels_per_point()).len();
         let (width, height) = match kind {
-            MenuKind::Row(_) => (188.0, 386.0),
-            MenuKind::Background => (188.0, 414.0),
-            MenuKind::Central => (188.0, 414.0),
+            MenuKind::Row(_) => (188.0, 408.0),
+            MenuKind::Background => (188.0, 436.0),
+            MenuKind::Central => (188.0, 436.0),
         };
         let pos = Pos2::new(
             pos.x.min(screen.right() - width).max(screen.left()),
@@ -29961,6 +29963,14 @@ impl KaraokeApp {
                         ui.separator();
 
                         // Playback
+                        let (play_icon, play_label) = if self.playback.is_some() && !self.paused {
+                            (Icon::Pause, tr("Pause"))
+                        } else {
+                            (Icon::Play, tr("Play"))
+                        };
+                        if menu_item_with_shortcut(ui, play_icon, &play_label, "F5") {
+                            action = Some(MenuAction::PlayPause);
+                        }
                         if menu_item(ui, Icon::SkipBack, &tr("Prev")) {
                             action = Some(MenuAction::PlaylistPrev);
                         }
@@ -29972,7 +29982,7 @@ impl KaraokeApp {
                         } else {
                             tr("Repeat: Off")
                         };
-                        if menu_item(ui, Icon::Repeat2, &repeat_label) {
+                        if menu_item_with_shortcut(ui, Icon::Repeat2, &repeat_label, "Ctrl+R") {
                             action = Some(MenuAction::ToggleRepeat);
                         }
                         ui.separator();
@@ -52152,13 +52162,17 @@ fn view_submenu(
                     ui.spacing_mut().item_spacing = egui::vec2(0.0, 2.0);
                     ui.set_opacity(alpha);
                     ui.set_width(WIDTH - 12.0);
+                    let row_width = WIDTH - 12.0;
+                    let item = |ui: &mut egui::Ui, icon: Icon, label: &str| {
+                        menu_item_width(ui, icon, label, row_width)
+                    };
 
                     let label = if playlist_visible {
                         tr("Hide playlist")
                     } else {
                         tr("Show playlist")
                     };
-                    if menu_item(ui, Icon::ListMusic, &label) {
+                    if item(ui, Icon::ListMusic, &label) {
                         action = Some(MenuAction::TogglePlaylist);
                     }
                     let label = if chord_display {
@@ -52166,7 +52180,7 @@ fn view_submenu(
                     } else {
                         tr("Chord display")
                     };
-                    if menu_item(ui, Icon::Music, &label) {
+                    if menu_item_with_shortcut_width(ui, Icon::Music, &label, "Ctrl+S", row_width) {
                         action = Some(MenuAction::ToggleChords);
                     }
                     let label = if bass_visualizer {
@@ -52174,7 +52188,8 @@ fn view_submenu(
                     } else {
                         tr("Bass visualizer")
                     };
-                    if menu_item(ui, Icon::AudioLines, &label) {
+                    if menu_item_with_shortcut_width(ui, Icon::AudioLines, &label, "F9", row_width)
+                    {
                         action = Some(MenuAction::ToggleBassVisualizer);
                     }
                     let label = if metronome {
@@ -52182,7 +52197,7 @@ fn view_submenu(
                     } else {
                         tr("Metronome")
                     };
-                    if menu_item(ui, Icon::Timer, &label) {
+                    if menu_item_with_shortcut_width(ui, Icon::Timer, &label, "Ctrl+M", row_width) {
                         action = Some(MenuAction::ToggleMetronome);
                     }
                     let label = if controller_open {
@@ -52190,7 +52205,13 @@ fn view_submenu(
                     } else {
                         tr("MIDI Controller")
                     };
-                    if menu_item(ui, Icon::AudioLines, &label) {
+                    if menu_item_with_shortcut_width(
+                        ui,
+                        Icon::AudioLines,
+                        &label,
+                        "Ctrl+A",
+                        row_width,
+                    ) {
                         action = Some(MenuAction::MidiController);
                     }
                     let label = if message_open {
@@ -52198,10 +52219,10 @@ fn view_submenu(
                     } else {
                         tr("Send message")
                     };
-                    if menu_item(ui, Icon::Type, &label) {
+                    if item(ui, Icon::Type, &label) {
                         action = Some(MenuAction::SendMessage);
                     }
-                    if menu_item(ui, Icon::Palette, &tr("Theme colours…")) {
+                    if item(ui, Icon::Palette, &tr("Theme colours…")) {
                         action = Some(MenuAction::ThemeColours);
                     }
                     ui.separator();
@@ -52212,7 +52233,7 @@ fn view_submenu(
                         } else {
                             tr("Image")
                         };
-                    if menu_item(ui, Icon::Image, &image) {
+                    if item(ui, Icon::Image, &image) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::Image));
                     }
                     let color = if style == BackgroundStyle::Color {
@@ -52220,7 +52241,7 @@ fn view_submenu(
                     } else {
                         tr("Color")
                     };
-                    if menu_item(ui, Icon::Palette, &color) {
+                    if item(ui, Icon::Palette, &color) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::Color));
                     }
                     let slideshow = if style == BackgroundStyle::Slideshow {
@@ -52228,7 +52249,7 @@ fn view_submenu(
                     } else {
                         tr("Slideshow")
                     };
-                    if menu_item(ui, Icon::Monitor, &slideshow) {
+                    if item(ui, Icon::Monitor, &slideshow) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::Slideshow));
                     }
                     let video = if style == BackgroundStyle::Video {
@@ -52236,7 +52257,7 @@ fn view_submenu(
                     } else {
                         tr("Video")
                     };
-                    if menu_item(ui, Icon::Play, &video) {
+                    if item(ui, Icon::Play, &video) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::Video));
                     }
                     let dmx = if style == BackgroundStyle::Dmx {
@@ -52244,7 +52265,7 @@ fn view_submenu(
                     } else {
                         tr("DMX")
                     };
-                    if menu_item(ui, Icon::Palette, &dmx) {
+                    if item(ui, Icon::Palette, &dmx) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::Dmx));
                     }
                     let drum = if style == BackgroundStyle::DrumKit {
@@ -52252,7 +52273,7 @@ fn view_submenu(
                     } else {
                         tr("Drum Kit")
                     };
-                    if menu_item(ui, Icon::Music, &drum) {
+                    if item(ui, Icon::Music, &drum) {
                         action = Some(MenuAction::SetBackground(BackgroundStyle::DrumKit));
                     }
                     ui.separator();
@@ -52262,7 +52283,7 @@ fn view_submenu(
                     } else {
                         (Icon::MousePointerBan, tr("Hide cursor"))
                     };
-                    if menu_item(ui, icon, &label) {
+                    if item(ui, icon, &label) {
                         action = Some(MenuAction::ToggleCursor);
                     }
                     let (icon, label) = if hide_transport {
@@ -52270,7 +52291,7 @@ fn view_submenu(
                     } else {
                         (Icon::Minus, tr("Hide transport bar"))
                     };
-                    if menu_item(ui, icon, &label) {
+                    if menu_item_with_shortcut_width(ui, icon, &label, "Ctrl+Z", row_width) {
                         action = Some(MenuAction::ToggleTransport);
                     }
                 });
@@ -52546,7 +52567,7 @@ fn song_player_submenu(
                 .show(ui, |ui| {
                     ui.spacing_mut().item_spacing = egui::vec2(0.0, 2.0);
                     ui.set_opacity(alpha);
-                    if menu_item(ui, Icon::File, &tr("Open file…")) {
+                    if menu_item_with_shortcut(ui, Icon::File, &tr("Open file…"), "Ctrl+O") {
                         action = Some(MenuAction::Open);
                     }
                     if menu_item(ui, Icon::FilePlus, &tr("Add files…")) {
@@ -52568,7 +52589,7 @@ fn song_player_submenu(
                     } else {
                         tr("Repeat: Off")
                     };
-                    if menu_item(ui, Icon::Repeat2, &repeat_label) {
+                    if menu_item_with_shortcut(ui, Icon::Repeat2, &repeat_label, "Ctrl+R") {
                         action = Some(MenuAction::ToggleRepeat);
                     }
                     if menu_item(ui, Icon::Trash2, &tr("Clear playlist")) {
@@ -52589,6 +52610,21 @@ fn menu_item_width(ui: &mut egui::Ui, icon: Icon, label: &str, width: f32) -> bo
     menu_item_response_width(ui, icon, label, width).clicked()
 }
 
+/// A context-menu row with a right-aligned keyboard shortcut hint.
+fn menu_item_with_shortcut(ui: &mut egui::Ui, icon: Icon, label: &str, shortcut: &str) -> bool {
+    menu_item_with_shortcut_width(ui, icon, label, shortcut, 176.0)
+}
+
+fn menu_item_with_shortcut_width(
+    ui: &mut egui::Ui,
+    icon: Icon,
+    label: &str,
+    shortcut: &str,
+    width: f32,
+) -> bool {
+    menu_item_row(ui, icon, label, Some(shortcut), width).clicked()
+}
+
 /// A fixed-width context menu row with a monochrome icon column.
 fn menu_item_response(ui: &mut egui::Ui, icon: Icon, label: &str) -> egui::Response {
     menu_item_response_width(ui, icon, label, 176.0)
@@ -52598,6 +52634,16 @@ fn menu_item_response_width(
     ui: &mut egui::Ui,
     icon: Icon,
     label: &str,
+    width: f32,
+) -> egui::Response {
+    menu_item_row(ui, icon, label, None, width)
+}
+
+fn menu_item_row(
+    ui: &mut egui::Ui,
+    icon: Icon,
+    label: &str,
+    shortcut: Option<&str>,
     width: f32,
 ) -> egui::Response {
     const HEIGHT: f32 = 20.0;
@@ -52614,19 +52660,44 @@ fn menu_item_response_width(
     };
 
     let painter = ui.painter();
-    let galley = painter.layout_no_wrap(label.to_owned(), FontId::proportional(13.0), text_color);
+    let hint_galley = shortcut.map(|text| {
+        painter.layout_no_wrap(text.to_owned(), FontId::proportional(11.0), theme_muted())
+    });
+    let hint_width = hint_galley
+        .as_ref()
+        .map_or(0.0, |galley| galley.size().x + 12.0);
+    let text_left = rect.left() + 28.0;
+    let galley = if shortcut.is_some() {
+        let mut job = egui::text::LayoutJob::simple_singleline(
+            label.to_owned(),
+            FontId::proportional(13.0),
+            text_color,
+        );
+        job.wrap = egui::text::TextWrapping {
+            max_width: (rect.right() - 8.0 - hint_width - text_left).max(24.0),
+            max_rows: 1,
+            break_anywhere: true,
+            overflow_character: Some('…'),
+        };
+        painter.layout_job(job)
+    } else {
+        painter.layout_no_wrap(label.to_owned(), FontId::proportional(13.0), text_color)
+    };
     let text_rect = Rect::from_min_size(
-        Pos2::new(rect.left() + 28.0, rect.center().y - galley.size().y * 0.5),
+        Pos2::new(text_left, rect.center().y - galley.size().y * 0.5),
         galley.size(),
     );
     if response.hovered() || response.has_focus() {
-        // The highlight follows the label instead of filling the whole row.
+        // Without a hint the highlight follows the label; with one it spans
+        // the label and shortcut so both stay inside the hover pill.
+        let highlight_right = if hint_galley.is_some() {
+            rect.right() - 2.0
+        } else {
+            (text_rect.right() + 8.0).min(rect.right() - 2.0)
+        };
         let highlight = Rect::from_min_max(
             Pos2::new(rect.left() + 2.0, rect.top()),
-            Pos2::new(
-                (text_rect.right() + 8.0).min(rect.right() - 2.0),
-                rect.bottom(),
-            ),
+            Pos2::new(highlight_right, rect.bottom()),
         );
         painter.rect_filled(highlight, 4.0, visuals.widgets.hovered.weak_bg_fill);
     }
@@ -52639,6 +52710,13 @@ fn menu_item_response_width(
         text_color,
     );
     painter.galley(text_rect.min, galley, text_color);
+    if let Some(hint_galley) = hint_galley {
+        let hint_pos = Pos2::new(
+            rect.right() - 8.0 - hint_galley.size().x,
+            rect.center().y - hint_galley.size().y * 0.5,
+        );
+        painter.galley(hint_pos, hint_galley, theme_muted());
+    }
 
     response
 }

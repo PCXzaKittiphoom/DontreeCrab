@@ -1512,7 +1512,8 @@ impl Synthesizer {
             }
         }
 
-        // Fader, insert effects, bus routing and effect sends per strip.
+        // Insert effects run pre-fader; the strip fader then scales the post-insert
+        // signal before metering, bus routing and post-fader effect sends.
         let spectrum_target = self.spectrum_target;
         let mut spectrum_ready = false;
         for strip in 0..MIXER_STRIP_COUNT {
@@ -1548,6 +1549,17 @@ impl Synthesizer {
             let levels = self.mixer_strip_sends[strip];
             let left = &mut self.strip_left[offset..end];
             let right = &mut self.strip_right[offset..end];
+            let sidechain_source = self.strip_fx[strip].sidechain_source();
+            let sidechain = sidechain_source.and_then(|source| {
+                (source < MIXER_STRIP_COUNT).then(|| {
+                    let start = source * self.block_size;
+                    &self.sidechain_detectors[start..start + self.block_size]
+                })
+            });
+            self.strip_fx[strip].process_with_sidechain(left, right, sidechain);
+            // The channel fader sits after the insert chain (as on the master
+            // strip), so it always controls the post-effect level without
+            // altering plug-in drive, and also fades reverb/delay tails.
             if (gain_end - gain_start).abs() < 1e-6 {
                 for index in 0..self.block_size {
                     left[index] *= gain_end;
@@ -1560,14 +1572,6 @@ impl Synthesizer {
                     right[index] *= gain;
                 }
             }
-            let sidechain_source = self.strip_fx[strip].sidechain_source();
-            let sidechain = sidechain_source.and_then(|source| {
-                (source < MIXER_STRIP_COUNT).then(|| {
-                    let start = source * self.block_size;
-                    &self.sidechain_detectors[start..start + self.block_size]
-                })
-            });
-            self.strip_fx[strip].process_with_sidechain(left, right, sidechain);
             let mut peak = 0.0_f32;
             let mut peak_left = 0.0_f32;
             let mut peak_right = 0.0_f32;

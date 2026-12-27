@@ -6,7 +6,7 @@ Rust with `eframe`/`egui` and `rustysynth`.
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.3.1
+> **Status:** 0.3.2
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -63,6 +63,8 @@ only uses the network when you ask it to check for updates.
 - Voice locks (bass, drum kit, kick, snare) and a metronome with configurable
   notes.
 - Volume, BPM, font and UI-zoom readouts.
+- Built-in **Shortcuts…** reference window from the right-click menu, plus
+  shortcut hints on matching menu commands.
 - Runtime translations from GNU gettext `.po` files: English and Thai built in, plus Japanese, Simplified Chinese, Korean, Lao, Vietnamese, Indonesian and Malay catalogs in `locales/`.
 - Window/file associations on Windows.
 - Large, multi-layer SoundFont support with configurable polyphony.
@@ -150,9 +152,13 @@ created for the test suite. They are not real songs.
 
 | Key | Action |
 |---|---|
+| `F1` | Rhythms: return to the song's own drums and turn the mode off |
+| `F2` | Rhythms fill-in by beat (shows `FILL IN`) |
+| `F3` | open/close the Rhythms window |
 | `F5` | play / pause |
 | `F6` | stop and unload the current song |
 | `F7` / `F8` | previous / next bar |
+| `F9` | show/hide the bass-guitar visualizer |
 | `Ctrl+O` | open a file or import a playlist JSON |
 | `Ctrl+R` | toggle playlist repeat |
 | `Ctrl+M` | metronome on/off |
@@ -160,25 +166,40 @@ created for the test suite. They are not real songs.
 | `Ctrl+S` | show/hide the chord display |
 | `Ctrl+Z` | show/hide the transport bar |
 | `Ctrl+X` | show/hide the whole top bar |
+| `Ctrl+Backspace` | reset the MIDI device immediately |
 | `Ctrl+\\` | mute / unmute the melody channel |
 | `Ctrl+,` / `Ctrl+.` | transpose −1 / +1 |
 | `Ctrl+;` / `Ctrl+'` | BPM −1 / +1 |
 | `Alt+-` / `Alt++` | smaller / larger lyric text |
 | `Ctrl+-` / `Ctrl++` / `Ctrl+0` | UI zoom out / in / reset |
 | `Space` | show the song card when Song info is off and the playlist is closed |
+| `A-Z` / `0-9` | open the song search popup |
+| `←` / `→` (search popup) | browse search results |
+| `Tab` (search popup) | cycle the search field: All → File → Title → Artist |
+| `Enter` (search popup) | play the highlighted result (queues while playing) |
+| `↑` / `↓`, `←` / `→`, `Tab` / `Shift+Tab` (pre-set box) | select the field, adjust its value, cycle the fields |
 | `Esc` | close the search popup or open menu, then dismiss the song card and close the playlist |
 | `Delete` | remove the highlighted or current playlist entry |
+| mouse wheel | master volume 0–100 |
 
 Right-click anywhere for the shared context menu: **Song Player** (open/add
-files, add folder, import/export playlist), playback (Prev, Next, Repeat),
-**Song Data**, **Song editing** (MIDI editor, song settings), **Split MIDI**,
-**Mixer**, **Multi SoundFont**, **MIDI Out**, **View** (playlist, chord
-display, bass visualizer, metronome, MIDI Controller, Send message,
-**Theme colours…**, background image/colour/slideshow/video/DMX/Drum Kit,
-cursor, transport bar), **Window** (fullscreen, minimize, dual/single screen,
-swap screens, video on both screens, lyrics/chords display, secondary panel),
-**Remote control…**, Setting, **Shortcuts…**, About and Exit. Right-clicking a
-playlist row adds **Remove from playlist** on top.
+files, add folder, import/export playlist), playback (Play/Pause, Prev, Next,
+Repeat), **Song Data**, **Song editing** (MIDI editor, song settings),
+**Split MIDI**, **Mixer**, **Multi SoundFont**, **MIDI Out**, **View**
+(playlist, chord display, bass visualizer, metronome, MIDI Controller, Send
+message, **Theme colours…**, background
+image/colour/slideshow/video/DMX/Drum Kit, cursor, transport bar), **Window**
+(fullscreen, minimize, dual/single screen, swap screens, video on both
+screens, lyrics/chords display, secondary panel), **Remote control…**,
+Setting, **Shortcuts…**, About and Exit. Right-clicking a playlist row adds
+**Remove from playlist** on top.
+
+Matching menu rows show their keyboard shortcut at the right edge
+(**Play/Pause** `F5`, **Repeat** `Ctrl+R`, **Open file…** `Ctrl+O`,
+**Chord display** `Ctrl+S`, **Bass visualizer** `F9`, **Metronome**
+`Ctrl+M`, **MIDI Controller** `Ctrl+A`, **Hide/Show transport bar**
+`Ctrl+Z`). **Shortcuts…** opens the built-in always-on-top reference window
+with all shortcuts grouped into cards; press `Esc` or close it to dismiss.
 
 The playlist is also a drop target for `.kar`, `.mid` and `.midi` files.
 
@@ -435,9 +456,13 @@ and releases the caches when it closes.
 - **MKC / CBK** — build `.mkc` or `.cbk` from NCN, KMID, KAR, MIDI, MKC or MKG.
 - **MKG** — pack a MIDI/MKC/CBK source with an Ogg full mix.
 - **GTMID** — pack a source with one to three guitar Ogg layers.
-- **MKP** — pack many songs into one MKP archive.
+- **MKP** — pack many songs into one MKP archive (large packs over 1 GB with
+  tens of thousands of songs are supported).
 - **KMID Info** — inspect KMID metadata, lyrics and embedded audio, including
   MP3 and MP4 files.
+
+The MKP and KMID Info pages use the same card, file-row, action-button and log
+layout as the MKC/CBK, MKG and GTMID pages.
 
 Standalone applications in the package: `lyrics-editor` (lyrics, timing and
 chords), `chord-editor`, `mp4-metadata` (MP4 tags and preview), the `mkc`

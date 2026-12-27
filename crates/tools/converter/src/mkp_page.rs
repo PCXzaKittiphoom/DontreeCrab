@@ -250,29 +250,44 @@ impl MkpWindow {
         ui.add_space(8.0);
         self.output_card(ui, p);
         ui.add_space(8.0);
+        self.actions_ui(ui, p);
+        ui.add_space(8.0);
         self.log_ui(ui, p);
     }
 
     fn sources_card(&mut self, ui: &mut egui::Ui, p: &Palette) {
         theme::card(ui, p, |ui| {
-            theme::section_title(ui, p, &tr("Songs to pack"));
-            ui.add_space(6.0);
             let busy = self.job.is_some();
             let mut choose_folder = false;
             let mut add_files = false;
             ui.horizontal(|ui| {
-                ui.add_enabled_ui(!busy, |ui| {
-                    if theme::primary_button(ui, p, &tr("Choose folder…"), egui::vec2(150.0, 32.0))
-                        .clicked()
-                    {
-                        choose_folder = true;
-                    }
-                    if theme::dark_button(ui, p, &tr("Add files…"), egui::vec2(120.0, 32.0))
-                        .clicked()
-                    {
-                        add_files = true;
-                    }
+                theme::section_title(ui, p, &tr("Songs to pack"));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.add_enabled_ui(!busy, |ui| {
+                        if theme::dark_button(ui, p, &tr("Add files…"), egui::vec2(110.0, 26.0))
+                            .clicked()
+                        {
+                            add_files = true;
+                        }
+                        if theme::dark_button(ui, p, &tr("Choose folder…"), egui::vec2(132.0, 26.0))
+                            .clicked()
+                        {
+                            choose_folder = true;
+                        }
+                    });
                 });
+            });
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if !self.items.is_empty() {
+                    let mut select_all = self.selected_count == self.items.len();
+                    if theme::checkbox(ui, p, &mut select_all, &tr("Select all")).changed() {
+                        for item in &mut self.items {
+                            item.selected = select_all;
+                        }
+                        self.selected_count = if select_all { self.items.len() } else { 0 };
+                    }
+                }
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(
                         RichText::new(tr_args(
@@ -295,15 +310,6 @@ impl MkpWindow {
                 );
             } else {
                 ui.add_space(6.0);
-                let mut select_all =
-                    !self.items.is_empty() && self.selected_count == self.items.len();
-                if theme::checkbox(ui, p, &mut select_all, &tr("Select all")).changed() {
-                    for item in &mut self.items {
-                        item.selected = select_all;
-                    }
-                    self.selected_count = if select_all { self.items.len() } else { 0 };
-                }
-                ui.add_space(4.0);
                 let items = &mut self.items;
                 let count = items.len();
                 const LIST_HEIGHT: f32 = 240.0;
@@ -422,53 +428,59 @@ impl MkpWindow {
 
     fn output_card(&mut self, ui: &mut egui::Ui, p: &Palette) {
         theme::card(ui, p, |ui| {
-            theme::section_title(ui, p, &tr("Output"));
-            ui.add_space(6.0);
             let busy = self.job.is_some();
-            let selected = self.selected_count;
             ui.horizontal(|ui| {
-                let text = self
-                    .output
-                    .as_ref()
-                    .map(|path| path.display().to_string())
-                    .unwrap_or_else(|| tr("No output"));
-                let width = (ui.available_width() - 280.0).max(140.0);
-                let response = theme::path_box(ui, p, width, &text, self.output.is_none());
-                if self.output.is_some() {
-                    response.on_hover_text(&text);
-                }
-                ui.add_enabled_ui(!busy, |ui| {
-                    if theme::dark_button(ui, p, &tr("Choose output…"), egui::vec2(132.0, 30.0))
-                        .clicked()
-                    {
-                        if let Some(path) = rfd::FileDialog::new()
-                            .add_filter("MKP", &[mkp::MKP_EXTENSION])
-                            .set_file_name("songs.mkp")
-                            .save_file()
+                theme::section_title(ui, p, &tr("Output"));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.add_enabled_ui(!busy, |ui| {
+                        if theme::dark_button(ui, p, &tr("Choose output…"), egui::vec2(132.0, 26.0))
+                            .clicked()
                         {
-                            self.output = Some(path);
+                            if let Some(path) = rfd::FileDialog::new()
+                                .add_filter("MKP", &[mkp::MKP_EXTENSION])
+                                .set_file_name("songs.mkp")
+                                .save_file()
+                            {
+                                self.output = Some(path);
+                            }
                         }
-                    }
-                });
-                ui.add_enabled_ui(!busy && selected > 0 && self.output.is_some(), |ui| {
-                    if theme::primary_button(ui, p, &tr("Pack .mkp"), egui::vec2(120.0, 32.0))
-                        .clicked()
-                    {
-                        self.start_pack();
-                    }
+                    });
                 });
             });
-            if self.job.is_some() {
-                ui.add_space(6.0);
-                ui.label(
-                    RichText::new(if matches!(self.job, Some(Job::Pack { .. })) {
-                        tr("Packing…")
-                    } else {
-                        tr("Scanning…")
-                    })
-                    .size(11.5)
-                    .color(p.accent),
-                );
+            ui.add_space(8.0);
+            let text = self
+                .output
+                .as_ref()
+                .map(|path| path.display().to_string())
+                .unwrap_or_else(|| tr("No output"));
+            let width = ui.available_width();
+            let response = theme::path_box(ui, p, width, &text, self.output.is_none());
+            if self.output.is_some() {
+                response.on_hover_text(&text);
+            }
+        });
+    }
+
+    fn actions_ui(&mut self, ui: &mut egui::Ui, p: &Palette) {
+        let busy = self.job.is_some();
+        let ready = !busy && self.selected_count > 0 && self.output.is_some();
+        ui.horizontal(|ui| {
+            let pack = ui
+                .add_enabled_ui(ready, |ui| {
+                    theme::primary_button(ui, p, &tr("Pack .mkp"), egui::vec2(160.0, 34.0))
+                })
+                .inner;
+            if pack.clicked() {
+                self.start_pack();
+            }
+            if let Some(job) = &self.job {
+                ui.add_space(2.0);
+                let label = if matches!(job, Job::Pack { .. }) {
+                    tr("Packing…")
+                } else {
+                    tr("Scanning…")
+                };
+                ui.label(RichText::new(label).size(11.5).color(p.accent));
             }
         });
     }
@@ -483,7 +495,7 @@ impl MkpWindow {
             &tr("Ready when you are."),
             self.log.len(),
             !self.log.is_empty(),
-            120.0,
+            80.0,
             |index| {
                 let (text, error) = &self.log[index];
                 (text.as_str(), *error)

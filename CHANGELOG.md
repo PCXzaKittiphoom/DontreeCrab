@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.2
+
+Maintenance and polish release: mixer channel faders now apply after the strip
+insert chain (stock FX, VST2/VST3, VSTi), Humanize no longer loses MIDI after a
+Time Bar drag or bar skip (NCN/GTMID), MKP archives over 1 GB open (manifest
+limit raised to 256 MB), and the MKP and KMID Info pages in DontreeCrab Tools
+share the redesigned card/file-row/action layout. The right-click menu now
+shows shortcut hints at the right edge of matching commands and includes a
+Play/Pause entry (`F5`).
+
+See [docs/release-notes-0.3.2.md](docs/release-notes-0.3.2.md) for the full
+notes.
+
+
 ## 0.3.1
 
 Adds AI-drafted interface translation catalogs for Japanese (`ja.po`),

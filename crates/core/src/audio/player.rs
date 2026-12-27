@@ -797,6 +797,9 @@ pub struct Player {
     sample_rate: u32,
     events: Vec<PlayEvent>,
     next_event: usize,
+    /// `events` was cut at the playhead by a live Humanize change, so past
+    /// state/notes are only in `base_events` until the next rebuild.
+    events_partial: bool,
     position: f64,
     end_us: f64,
     /// Nominal song length used to settle the position at the audio end.
@@ -1084,6 +1087,7 @@ impl Player {
             humanize: HumanizeOptions::default(),
             humanize_seed: 0,
             humanize_session: false,
+            events_partial: false,
             click_events: Vec::new(),
             source_program: [-1; 16],
             sent_program: [-1; 16],
@@ -1202,6 +1206,7 @@ impl Player {
             humanize: HumanizeOptions::default(),
             humanize_seed: 0,
             humanize_session: false,
+            events_partial: false,
             click_events: Vec::new(),
             source_program: [-1; 16],
             sent_program: [-1; 16],
@@ -2437,6 +2442,7 @@ impl Player {
         }
         events.sort_by_key(|event| event.at_us);
         self.events = events;
+        self.events_partial = drop_through_us.is_some();
     }
 
     /// Apply new drum-note humanize options; changes take effect immediately.
@@ -3362,6 +3368,14 @@ impl Player {
         let saved_chorus = self.cc_chorus;
         self.cc_reverb = [40; 16];
         self.cc_chorus = [0; 16];
+        // Changing Humanize mid-play removes already-played events from the
+        // live schedule so a shifted note cannot trigger twice. Put the whole
+        // humanized schedule back for the seek, or jumping back/forward would
+        // lose every note and program before the point where Humanize was
+        // toggled.
+        if self.events_partial && !self.base_events.is_empty() {
+            self.rebuild_events(None);
+        }
         self.next_event = self
             .events
             .partition_point(|event| (event.at_us as f64) < target);
@@ -6256,5 +6270,121 @@ mod tests {
             "Play after Stop stayed at the old position instead of rewinding"
         );
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn enabling_humanize_during_playback_keeps_future_events() {
+        let song = humanize_test_song();
+        let font = crate::soundfont::silent().unwrap();
+        let mut player = Player::new(&song, font, 44_100, 0).unwrap();
+        player.play();
+        let mut left = vec![0.0f32; 512];
+        let mut right = vec![0.0f32; 512];
+        while player.position_us() < 60_000 {
+            player.fill(&mut left, &mut right);
+        }
+        let position = player.position;
+        player.set_humanize(HumanizeOptions {
+            enabled: true,
+            drums_velocity: 100.0,
+            drums_timing_ms: 50.0,
+            percussion_velocity: 100.0,
+            percussion_timing_ms: 50.0,
+            lock_cowbell: true,
+            lock_first_bar_kick: false,
+        });
+        // Both the drum and lead notes that are still ahead stay scheduled.
+        assert!(
+            player
+                .events
+                .iter()
+                .any(|event| event.at_us as f64 > position
+                    && matches!(event.kind, PlayKind::NoteOn { channel: 9, .. }))
+        );
+        assert!(
+            player
+                .events
+                .iter()
+                .any(|event| event.at_us as f64 > position
+                    && matches!(event.kind, PlayKind::NoteOn { channel: 0, .. }))
+        );
+        let next = player.events.get(player.next_event).expect("future event");
+        assert!(next.at_us as f64 >= position);
+        while player.position_us() < 600_000 {
+            player.fill(&mut left, &mut right);
+        }
+        assert!(
+            player.next_event > 0,
+            "scheduled events never dispatched after enabling humanize"
+        );
+    }
+
+    #[test]
+    fn seek_after_live_humanize_restores_events_before_the_toggle() {
+        let song = humanize_test_song();
+        let font = crate::soundfont::silent().unwrap();
+        let mut player = Player::new(&song, font, 44_100, 0).unwrap();
+        let full_len = player.events.len();
+        player.play();
+        let mut left = vec![0.0f32; 512];
+        let mut right = vec![0.0f32; 512];
+        while player.position_us() < 350_000 {
+            player.fill(&mut left, &mut right);
+        }
+        player.set_humanize(HumanizeOptions {
+            enabled: true,
+            drums_velocity: 50.0,
+            drums_timing_ms: 25.0,
+            percussion_velocity: 50.0,
+            percussion_timing_ms: 25.0,
+            lock_cowbell: false,
+            lock_first_bar_kick: false,
+        });
+        // The live schedule keeps only future events until the next seek.
+        assert!(player.events_partial);
+        assert!(player.events.len() < full_len);
+
+        // Jumping back before the toggle point (Time Bar drag / previous bar)
+        // must rebuild the full schedule so the lead and drum notes before
+        // the toggle point still play, and a forward skip keeps its state.
+        player.apply(Command::Seek(80_000));
+        assert!(!player.events_partial);
+        assert_eq!(player.events.len(), full_len);
+        let next = player.next_event;
+        assert!(player.events[next..].iter().any(|event| {
+            event.at_us == 100_000
+                && matches!(
+                    event.kind,
+                    PlayKind::NoteOn {
+                        channel: 0,
+                        key: 60,
+                        ..
+                    }
+                )
+        }));
+        while player.position_us() < 600_000 {
+            player.fill(&mut left, &mut right);
+        }
+        assert!(
+            player.next_event > next,
+            "events after seeking never dispatched"
+        );
+
+        // A later forward skip after another live Humanize change also needs
+        // the state events before the playhead.
+        player.set_humanize(HumanizeOptions {
+            enabled: true,
+            drums_velocity: 75.0,
+            drums_timing_ms: 30.0,
+            percussion_velocity: 75.0,
+            percussion_timing_ms: 30.0,
+            lock_cowbell: false,
+            lock_first_bar_kick: false,
+        });
+        assert!(player.events_partial);
+        player.apply(Command::Seek(2_400_000));
+        assert!(!player.events_partial);
+        assert_eq!(player.events.len(), full_len);
+        assert!(player.next_event < player.events.len());
     }
 }

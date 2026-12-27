@@ -46,7 +46,10 @@ const ZIP_METHOD_STORE: u16 = 0;
 const ZIP_METHOD_DEFLATE: u16 = 8;
 const ZIP64_LIMIT: u64 = u32::MAX as u64;
 const SMALL_ENTRY_LIMIT: u64 = 64 * 1024 * 1024;
-const MAX_MANIFEST_BYTES: u64 = 32 * 1024 * 1024;
+// Large packs hold tens of thousands of songs; 76k songs produce a ~52 MB
+// pretty-printed manifest. Keep a cap for corrupt/malicious archives, but
+// leave room for multi-gigabyte libraries.
+const MAX_MANIFEST_BYTES: u64 = 256 * 1024 * 1024;
 
 /// Metadata recorded for one song inside an MKP archive.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
@@ -1145,6 +1148,36 @@ mod tests {
         std::fs::write(&file, b"data").unwrap();
         sources.insert("songs/a/a.mid".to_owned(), file);
         assert!(write_package(&dir.join("wrong.mkp"), &manifest, &sources).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn manifest_larger_than_32_mb_opens() {
+        let dir = temp_dir("large-manifest");
+        let source = dir.join("song.mid");
+        std::fs::write(&source, b"dummy").unwrap();
+        let mut manifest = MkpManifest::default();
+        manifest.songs.push(MkpSong {
+            code: "0001".to_owned(),
+            format: "midi".to_owned(),
+            title: "Large".to_owned(),
+            lyr_preview: Some("a".repeat(33 * 1024 * 1024)),
+            files: vec!["songs/0001/song.mid".to_owned()],
+            ..MkpSong::default()
+        });
+        let mut sources = BTreeMap::new();
+        sources.insert("songs/0001/song.mid".to_owned(), source);
+        let output = dir.join("large.mkp");
+        write_package(&output, &manifest, &sources).unwrap();
+        let archive = MkpArchive::open(&output).unwrap();
+        assert_eq!(archive.manifest().songs.len(), 1);
+        assert_eq!(
+            archive.manifest().songs[0]
+                .lyr_preview
+                .as_deref()
+                .map(str::len),
+            Some(33 * 1024 * 1024)
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -1,8 +1,9 @@
 //! DontreeCrab Lyrics Editor: edit KMID lyrics, word timings and metadata.
 //!
-//! Opens KMID `.mid` files, shows the lyric lines as `word|syllable` entries,
-//! plays the MIDI through the same SoundFont engine as the player and records
-//! word start times while the preview plays.
+//! Opens KMID and plain `.mid` files (creating an empty editable lyric
+//! document when no `LyrHdr` payload exists), shows the lyric lines as
+//! `word|syllable` entries, plays the MIDI through the same SoundFont engine as
+//! the player and records word start times while the preview plays.
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
@@ -719,11 +720,11 @@ fn parse_import_lines(text: &str) -> Vec<Vec<String>> {
         .filter(|line| !line.is_empty())
         .map(|line| {
             if line.contains('|') {
-                line.split('|')
-                    .map(str::trim)
-                    .filter(|segment| !segment.is_empty())
-                    .map(str::to_owned)
-                    .collect()
+                // Keep spaces around the separators: a space before "|" marks
+                // a word boundary (for example "โปร|แกรม |คา|รา|โอ|เกะ"
+                // displays as "โปรแกรม คาราโอเกะ"). Trimming each segment
+                // would glue those words together.
+                split_segments(line)
             } else {
                 vec![line.to_owned()]
             }
@@ -1041,10 +1042,12 @@ struct LyricsEditor {
     path: Option<PathBuf>,
     mp3_mode: bool,
     mp3_channel_mode: Mp3ChannelMode,
-    /// Embedded MIDI bytes when the opened source is an MKG/GTMID/MKC package.
+    /// Original MIDI bytes when the opened source is a plain MIDI file or an
+    /// MKG/GTMID/MKC package.
     source_midi_bytes: Option<Vec<u8>>,
-    /// True when the source MIDI has no KMID payload yet (MKC from NCN/KAR):
-    /// saving inserts a new LyrHdr text event instead of replacing one.
+    /// True when the source MIDI has no KMID payload yet (plain MIDI or MKC
+    /// from NCN/KAR): saving inserts a new LyrHdr text event instead of
+    /// replacing one.
     source_needs_payload_insert: bool,
     midi_doc: Option<MidiDoc>,
     kmid_doc: Option<KmidDocument>,
@@ -1859,6 +1862,10 @@ impl LyricsEditor {
             Self::load_package_file(&path)
         } else {
             Self::load_kmid_file(&path).map(|(doc, document, song, chord_sheet, meter)| {
+                // Keep the original MIDI bytes so saving inserts a new
+                // LyrHdr payload for plain MIDI files (or replaces the one in
+                // an existing KMID file).
+                let source_bytes = std::fs::read(&path).ok();
                 (
                     Some(doc),
                     document,
@@ -1866,7 +1873,7 @@ impl LyricsEditor {
                     Some(chord_sheet),
                     meter,
                     None,
-                    None,
+                    source_bytes,
                 )
             })
         };
@@ -2204,10 +2211,26 @@ impl LyricsEditor {
             std::fs::read(path).map_err(|error| format!("reading {}: {error}", path.display()))?;
         let doc =
             midi::parse(&bytes, EncodingChoice::Auto).map_err(|error| format!("{error:#}"))?;
-        let document = kmid::open_document(&doc)
-            .map_err(|error| format!("{error:#}"))?
-            .ok_or_else(|| tr("Not a KMID file (no LyrHdr payload found)").to_owned())?;
-        let mut song = karaoke_player::kar::from_doc(doc.clone(), EncodingChoice::Auto);
+        let parsed_song = karaoke_player::kar::from_doc(doc.clone(), EncodingChoice::Auto);
+        let document = match kmid::open_document(&doc).map_err(|error| format!("{error:#}"))? {
+            Some(document) => document,
+            None => {
+                // Plain MIDI files (and other MIDI without KMID metadata) open
+                // with an empty editable lyric document. Saving inserts a new
+                // LyrHdr payload into the untouched source MIDI.
+                let metadata = PackageMetadata {
+                    title: parsed_song.title.clone().unwrap_or_default(),
+                    artist: parsed_song.artist.clone().unwrap_or_default(),
+                    key: parsed_song.key.clone(),
+                    language: parsed_song.language.clone(),
+                    tempo: doc.bpm(),
+                    vocal_channel: parsed_song.vocal_channel,
+                };
+                let xml = build_package_kmid_xml(&metadata, None, &doc);
+                kmid::open_xml_bytes(xml.as_bytes(), None).map_err(|error| format!("{error:#}"))?
+            }
+        };
+        let mut song = parsed_song;
         song.format = SourceFormat::Kmid;
         song.title = document.title.clone();
         song.artist = document.artist.clone();
@@ -2308,6 +2331,12 @@ impl LyricsEditor {
         match std::fs::write(&target, &bytes) {
             Ok(()) => {
                 self.path = Some(target.clone());
+                // Continue from the just-saved MIDI so a later save does not
+                // start from the stale pre-save snapshot and drop the chord
+                // timeline written by this save (and inserted LyrHdr payloads
+                // are now already present).
+                self.source_midi_bytes = Some(bytes);
+                self.source_needs_payload_insert = false;
                 if let Some(document) = self.kmid_doc.as_mut() {
                     document.encoding = encoding;
                 }
@@ -2409,6 +2438,8 @@ impl LyricsEditor {
         let result = pack_audio_package(&target_stem, &midi_bytes, &attached, &target);
         match result {
             Ok(()) => {
+                self.source_midi_bytes = Some(midi_bytes);
+                self.source_needs_payload_insert = false;
                 if let Some(document) = self.kmid_doc.as_mut() {
                     document.encoding = encoding;
                 }
@@ -3075,11 +3106,12 @@ impl LyricsEditor {
         }
         let p = &theme::ORANGE;
         let mut open = true;
+        const DIALOG_SIZE: egui::Vec2 = egui::vec2(600.0, 420.0);
         egui::Window::new(tr("Add lyrics"))
             .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
             .collapsible(false)
-            .resizable(true)
-            .default_size(egui::vec2(600.0, 420.0))
+            .resizable(false)
+            .fixed_size(DIALOG_SIZE)
             .frame(
                 egui::Frame::NONE
                     .fill(p.card)
@@ -3111,13 +3143,23 @@ impl LyricsEditor {
                     }
                 });
                 ui.add_space(8.0);
-                let height = (ui.available_height() - 2.0).max(160.0);
-                ui.add_sized(
-                    [ui.available_width(), height],
-                    egui::TextEdit::multiline(&mut self.add_dialog_text)
-                        .font(FontId::proportional(14.0))
-                        .desired_width(f32::INFINITY),
-                );
+                let height = (ui.available_height() - 2.0).max(120.0);
+                let width = ui.available_width();
+                egui::ScrollArea::vertical()
+                    .id_salt("add_lyrics_text_scroll")
+                    .max_height(height)
+                    .min_scrolled_height(height)
+                    .max_width(width)
+                    .auto_shrink([false, false])
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
+                    .show(ui, |ui| {
+                        ui.add_sized(
+                            [ui.available_width(), height],
+                            egui::TextEdit::multiline(&mut self.add_dialog_text)
+                                .font(FontId::proportional(14.0))
+                                .desired_width(f32::INFINITY),
+                        );
+                    });
             });
         if !open {
             self.add_dialog_open = false;
@@ -6817,6 +6859,22 @@ mod tests {
     }
 
     #[test]
+    fn add_lyrics_popup_stays_fixed_with_long_text() {
+        let mut editor = sample_editor();
+        editor.add_dialog_open = true;
+        editor.add_dialog_text = (0..200)
+            .map(|index| format!("line {index} | with bars | and words"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut output = render_ui(&mut editor);
+        assert!(!output.shapes.is_empty());
+        // The popup is locked at 600x420 inside the 920x680 window even with
+        // hundreds of lines in the text box; the content scrolls inside it.
+        assert_inside(&output, "Add lyrics long text");
+        output.textures_delta.clear();
+    }
+
+    #[test]
     fn smooth_word_pieces_split_by_graphemes() {
         assert_eq!(
             smooth_word_pieces("โปรแกรม", 100),
@@ -6985,10 +7043,38 @@ mod tests {
                     "เกะ".to_owned()
                 ],
                 vec!["Hello world".to_owned()],
-                vec!["A".to_owned(), "B".to_owned()],
+                vec!["A ".to_owned(), " B ".to_owned()],
             ]
         );
         assert!(parse_import_lines(" \n\t\n").is_empty());
+
+        // A space before "|" is an intentional word boundary and must survive
+        // the import into both the plain display text and inline edit text.
+        let parsed = parse_import_lines("โปร|แกรม |คา|รา|โอ|เกะ");
+        assert_eq!(
+            parsed,
+            vec![vec![
+                "โปร".to_owned(),
+                "แกรม ".to_owned(),
+                "คา".to_owned(),
+                "รา".to_owned(),
+                "โอ".to_owned(),
+                "เกะ".to_owned(),
+            ]]
+        );
+        let line = KmidLine {
+            time: None,
+            words: parsed[0]
+                .iter()
+                .map(|text| KmidWord {
+                    text: text.clone(),
+                    time: 0,
+                    vocal: String::new(),
+                })
+                .collect(),
+        };
+        assert_eq!(line_plain_text(&line), "โปรแกรม คาราโอเกะ");
+        assert_eq!(line_edit_text(&line), "โปร|แกรม |คา|รา|โอ|เกะ");
     }
 
     #[test]
@@ -7070,6 +7156,182 @@ mod tests {
         assert_eq!(meter.division, 96);
         assert!(!chord_sheet.is_empty() || chord_sheet.is_empty());
         let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn chords_survive_repeated_kmid_saves_and_reopen() {
+        let dir = std::env::temp_dir().join(format!(
+            "dontreecrab-lyrics-editor-chords-save-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut track = vec![0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20];
+        for index in 0..8u8 {
+            track.extend_from_slice(&[0x00, 0x90, 60 + index, 0x64]);
+            track.extend_from_slice(&[0x83, 0x60, 0x80, 60 + index, 0x00]);
+        }
+        track.extend_from_slice(&[0x00, 0xFF, 0x2F, 0x00]);
+        let mut midi = b"MThd\x00\x00\x00\x06\x00\x00\x00\x01\x00\x60".to_vec();
+        midi.extend_from_slice(b"MTrk");
+        midi.extend_from_slice(&(track.len() as u32).to_be_bytes());
+        midi.extend_from_slice(&track);
+        let path = dir.join("plain.mid");
+        std::fs::write(&path, &midi).unwrap();
+
+        let edit_chord = |editor: &mut LyricsEditor, bar: usize, beat: usize, text: &str| {
+            editor.chord_selected = (bar, beat);
+            editor.begin_chord_edit();
+            editor.chord_edit.as_mut().unwrap().text = text.to_owned();
+            assert!(editor.commit_chord_edit());
+        };
+        let grid_chords = |editor: &LyricsEditor| {
+            editor
+                .chord_grid
+                .iter()
+                .flatten()
+                .filter_map(|cell| cell.clone())
+                .collect::<Vec<_>>()
+        };
+
+        let mut editor = LyricsEditor::default();
+        editor.open_path(path.clone());
+        assert!(editor.chord_bars.len() > 1);
+        edit_chord(&mut editor, 0, 0, "Am");
+        edit_chord(&mut editor, 1, 2, "G");
+        assert!(editor.perform_save_kmid(path.clone(), EncodingChoice::Utf8));
+
+        let mut reopened = LyricsEditor::default();
+        reopened.open_path(path.clone());
+        assert_eq!(reopened.chord_grid[0][0].as_deref(), Some("Am"));
+        assert_eq!(reopened.chord_grid[1][2].as_deref(), Some("G"));
+
+        // Save again without changes: the first save's chords must stay.
+        assert!(reopened.perform_save_kmid(path.clone(), EncodingChoice::Utf8));
+        let mut reopened_again = LyricsEditor::default();
+        reopened_again.open_path(path.clone());
+        assert_eq!(
+            grid_chords(&reopened_again),
+            vec!["Am".to_owned(), "G".to_owned()]
+        );
+
+        // Change one chord, save, and save again: both the edit and the other
+        // chord survive even after the repeated save.
+        edit_chord(&mut reopened_again, 0, 0, "C");
+        assert!(reopened_again.perform_save_kmid(path.clone(), EncodingChoice::Utf8));
+        assert!(reopened_again.perform_save_kmid(path.clone(), EncodingChoice::Utf8));
+        let mut final_editor = LyricsEditor::default();
+        final_editor.open_path(path.clone());
+        assert_eq!(final_editor.chord_grid[0][0].as_deref(), Some("C"));
+        assert_eq!(final_editor.chord_grid[1][2].as_deref(), Some("G"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn plain_midi_opens_with_editable_lyrics_and_saves_lyrhdr_payload() {
+        let dir = std::env::temp_dir().join(format!(
+            "dontreecrab-lyrics-editor-plain-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut track = vec![0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20];
+        track.extend_from_slice(&[0x00, 0xFF, 0x01, 0x0B]);
+        track.extend_from_slice(b"@TTest MIDI");
+        track.extend_from_slice(&[0x00, 0xFF, 0x01, 0x08]);
+        track.extend_from_slice(b"@IArtist");
+        track.extend_from_slice(&[0x00, 0x90, 0x3C, 0x64]);
+        track.extend_from_slice(&[0x83, 0x60, 0x80, 0x3C, 0x00]);
+        track.extend_from_slice(&[0x00, 0xFF, 0x2F, 0x00]);
+        let mut midi = b"MThd\x00\x00\x00\x06\x00\x00\x00\x01\x00\x60".to_vec();
+        midi.extend_from_slice(b"MTrk");
+        midi.extend_from_slice(&(track.len() as u32).to_be_bytes());
+        midi.extend_from_slice(&track);
+        assert!(!midi.windows(6).any(|window| window == b"LyrHdr"));
+        let path = dir.join("plain.mid");
+        std::fs::write(&path, &midi).unwrap();
+
+        let (midi_doc, document, song, _chords, meter) =
+            LyricsEditor::load_kmid_file(&path).unwrap();
+        assert_eq!(midi_doc.ticks_per_quarter, 96);
+        assert_eq!(song.format, SourceFormat::Kmid);
+        assert!(document.lines.is_empty());
+        assert_eq!(document.title.as_deref(), Some("Test MIDI"));
+        assert_eq!(document.artist.as_deref(), Some("Artist"));
+        assert_eq!(document.time_format, "MIDI_TIME_24");
+        assert_eq!(meter.division, 96);
+
+        let mut editor = LyricsEditor::default();
+        editor.open_path(path.clone());
+        assert!(
+            editor.status.as_ref().is_some_and(|(_, error)| !error),
+            "plain MIDI should open: {:?}",
+            editor.status
+        );
+        assert!(editor.kmid_doc.is_some());
+        assert!(editor.source_needs_payload_insert);
+        assert!(editor.lines.is_empty());
+        assert_eq!(editor.title, "Test MIDI");
+        assert_eq!(editor.artist, "Artist");
+
+        editor.lines = vec![KmidLine {
+            time: None,
+            words: vec![
+                KmidWord {
+                    text: "Hello".to_owned(),
+                    time: 0,
+                    vocal: String::new(),
+                },
+                KmidWord {
+                    text: " world".to_owned(),
+                    time: 24,
+                    vocal: String::new(),
+                },
+            ],
+        }];
+        editor.title = "New Title".to_owned();
+        let target = dir.join("plain-lyrics.mid");
+        assert!(editor.perform_save_kmid(target.clone(), EncodingChoice::Utf8));
+        let saved = std::fs::read(&target).unwrap();
+        assert!(saved.windows(6).any(|window| window == b"LyrHdr"));
+        let parsed = midi::parse(&saved, EncodingChoice::Auto).unwrap();
+        let reopened = kmid::open_document(&parsed)
+            .unwrap()
+            .expect("LyrHdr payload");
+        assert_eq!(reopened.title.as_deref(), Some("New Title"));
+        assert_eq!(reopened.artist.as_deref(), Some("Artist"));
+        assert_eq!(reopened.lines.len(), 1);
+        assert_eq!(reopened.lines[0].words.len(), 2);
+        assert_eq!(reopened.lines[0].words[0].text, "Hello");
+        assert_eq!(reopened.lines[0].words[1].text, " world");
+        // The source file itself is never modified.
+        assert!(
+            !std::fs::read(&path)
+                .unwrap()
+                .windows(6)
+                .any(|window| window == b"LyrHdr")
+        );
+
+        // A second save from the same open editor still inserts one payload.
+        editor.title = "Second Title".to_owned();
+        let target2 = dir.join("plain-lyrics-2.mid");
+        assert!(editor.perform_save_kmid(target2.clone(), EncodingChoice::Utf8));
+        let saved2 = std::fs::read(&target2).unwrap();
+        let parsed2 = midi::parse(&saved2, EncodingChoice::Auto).unwrap();
+        assert_eq!(
+            parsed2
+                .text_events
+                .iter()
+                .filter(|event| event.raw.windows(6).any(|window| window == b"LyrHdr"))
+                .count(),
+            1
+        );
+        let reopened2 = kmid::open_document(&parsed2)
+            .unwrap()
+            .expect("LyrHdr payload");
+        assert_eq!(reopened2.title.as_deref(), Some("Second Title"));
+        assert_eq!(reopened2.lines.len(), 1);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

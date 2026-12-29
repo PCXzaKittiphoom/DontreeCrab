@@ -3679,6 +3679,10 @@ pub(crate) struct StockEditorWindow {
     pub(crate) vu_l: f32,
     pub(crate) vu_r: f32,
     pub(crate) vu_time: f64,
+    /// Accumulated tape-reel rotation, smoothed angular speed and last update time.
+    pub(crate) reel_phase: f32,
+    pub(crate) reel_speed: f32,
+    pub(crate) reel_time: f64,
     /// Parameter values changed since the last settings snapshot.
     pub(crate) dirty: bool,
     pub(crate) last_error: Option<String>,
@@ -3710,6 +3714,9 @@ impl Default for StockEditorWindow {
             vu_l: 0.0,
             vu_r: 0.0,
             vu_time: 0.0,
+            reel_phase: 0.0,
+            reel_speed: 0.0,
+            reel_time: -1.0,
             dirty: false,
             last_error: None,
             panel_open: false,
@@ -9128,6 +9135,8 @@ pub struct KaraokeApp {
     import_progress: f32,
     import_note: Option<String>,
     import_error: Option<String>,
+    /// Windows recovery/diagnostics for stuck input.
+    input_watchdog: crate::input_watchdog::InputWatchdog,
 }
 
 /// Browse list plus the caches built from it off the UI thread.
@@ -9457,6 +9466,7 @@ impl Default for KaraokeApp {
             import_progress: 0.0,
             import_note: None,
             import_error: None,
+            input_watchdog: crate::input_watchdog::InputWatchdog::default(),
         }
     }
 }
@@ -9877,7 +9887,7 @@ impl KaraokeApp {
         match action {
             MixerSettingsAction::Import => {
                 let picked = dialog_on_top(|| {
-                    rfd::FileDialog::new()
+                    crate::window_policy::file_dialog()
                         .set_title(tr("Import mixer settings"))
                         .add_filter(tr("Mixer settings file"), &["json"])
                         .pick_file()
@@ -9901,7 +9911,7 @@ impl KaraokeApp {
             MixerSettingsAction::Save => {
                 let preset = self.current_mixer_preset();
                 let picked = dialog_on_top(|| {
-                    rfd::FileDialog::new()
+                    crate::window_policy::file_dialog()
                         .set_title(tr("Save mixer settings"))
                         .add_filter(tr("Mixer settings file"), &["json"])
                         .set_file_name("mixer-settings.json")
@@ -10083,7 +10093,7 @@ impl KaraokeApp {
             }
             ChannelPresetRequest::Import { strip } => {
                 let picked = dialog_on_top(|| {
-                    rfd::FileDialog::new()
+                    crate::window_policy::file_dialog()
                         .set_title(tr("Import channel preset"))
                         .add_filter(tr("Channel preset file"), &["json"])
                         .pick_file()
@@ -10145,7 +10155,7 @@ impl KaraokeApp {
                 };
                 let default_file = format!("{}-preset.json", default_name);
                 let picked = dialog_on_top(|| {
-                    rfd::FileDialog::new()
+                    crate::window_policy::file_dialog()
                         .set_title(tr("Export channel preset"))
                         .add_filter(tr("Channel preset file"), &["json"])
                         .set_file_name(&default_file)
@@ -11436,7 +11446,7 @@ impl KaraokeApp {
 
     fn choose_startup_soundfont(&mut self) {
         if let Some(path) = dialog_on_top(|| {
-            rfd::FileDialog::new()
+            crate::window_policy::file_dialog()
                 .set_title(tr("Choose a SoundFont"))
                 .add_filter(&tr("SoundFont"), &["sf2", "sf3"])
                 .pick_file()
@@ -11476,8 +11486,7 @@ impl KaraokeApp {
             .with_min_inner_size(size)
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if !self.startup_error_shown
             && let Some(position) = centered_viewport_position(ctx, size)
         {
@@ -16799,8 +16808,7 @@ impl KaraokeApp {
             .with_min_inner_size(size)
             .with_max_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -16865,8 +16873,7 @@ impl KaraokeApp {
             .with_title(tr("Theme colours"))
             .with_inner_size(size)
             .with_min_inner_size(min_size)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -17032,8 +17039,7 @@ impl KaraokeApp {
             .with_min_inner_size(size)
             .with_max_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -18118,8 +18124,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(660.0, 346.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let mut w = state.lock().unwrap();
                 if w.open != w.shown {
@@ -18310,8 +18315,7 @@ impl KaraokeApp {
             .with_max_inner_size(size)
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position([position.x, position.y]);
         }
@@ -18948,6 +18952,9 @@ impl KaraokeApp {
             w.vu_l = 0.0;
             w.vu_r = 0.0;
             w.vu_time = 0.0;
+            w.reel_phase = 0.0;
+            w.reel_speed = 0.0;
+            w.reel_time = -1.0;
             w.dirty = false;
             w.last_error = None;
         }
@@ -19156,8 +19163,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(min_size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -19262,6 +19268,9 @@ impl KaraokeApp {
                         w.vu_l = 0.0;
                         w.vu_r = 0.0;
                         w.vu_time = 0.0;
+                        w.reel_phase = 0.0;
+                        w.reel_speed = 0.0;
+                        w.reel_time = -1.0;
                         w.dirty = false;
                     }
                 }
@@ -19305,7 +19314,8 @@ impl KaraokeApp {
         }
         ctx.request_repaint_of(stock_editor_viewport());
         if crate::stock_ui::stock_editor_animates(&plugin_id) {
-            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+            let millis = if plugin_id == "dc-tape" { 16 } else { 50 };
+            ctx.request_repaint_after(std::time::Duration::from_millis(millis));
         }
     }
 
@@ -19805,8 +19815,7 @@ impl KaraokeApp {
                 .with_inner_size(size)
                 .with_min_inner_size(size)
                 .with_resizable(true)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let Ok(mut b) = state.lock() else {
                     return;
@@ -20523,7 +20532,7 @@ impl KaraokeApp {
                 }
                 PluginBrowserIntent::AddFile => {
                     if let Some(path) = dialog_on_top(|| {
-                        rfd::FileDialog::new()
+                        crate::window_policy::file_dialog()
                             .set_title(tr("Add a VST2 or VST3 plugin"))
                             .add_filter("VST2 DLL", &["dll"])
                             .add_filter("VST3 plugin", &["vst3"])
@@ -20536,7 +20545,7 @@ impl KaraokeApp {
                 PluginBrowserIntent::Scan => self.start_plugin_scan(ctx),
                 PluginBrowserIntent::AddFolder => {
                     if let Some(folder) = dialog_on_top(|| {
-                        rfd::FileDialog::new()
+                        crate::window_policy::file_dialog()
                             .set_title(tr("Add a plug-in folder"))
                             .pick_folder()
                     }) {
@@ -20677,8 +20686,7 @@ impl KaraokeApp {
             .with_minimize_button(false)
             .with_maximize_button(false)
             .with_close_button(false)
-            .with_active(false)
-            .with_always_on_top();
+            .with_active(false);
         if !shown && let Some(position) = centered_viewport_position(ctx, size) {
             builder = builder.with_position(position);
         }
@@ -20815,8 +20823,7 @@ impl KaraokeApp {
             .with_min_inner_size([size.x, size.y])
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         // Only place the window when it (re)opens; after that the user may
         // move it without the builder snapping it back to the centre.
         if !state.lock().unwrap().shown
@@ -20903,8 +20910,7 @@ impl KaraokeApp {
                 .with_min_inner_size(size)
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let mut pages = state.lock().unwrap();
                 if pages.about_popup != Some(popup) {
@@ -21217,8 +21223,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(700.0, 660.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let mut w = state.lock().unwrap();
                 if w.open != w.shown {
@@ -21662,8 +21667,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -21767,8 +21771,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -21848,8 +21851,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -22115,8 +22117,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -22252,8 +22253,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -22454,8 +22454,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(min_size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -22667,8 +22666,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(min_size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -22770,7 +22768,12 @@ impl KaraokeApp {
         let now = ctx.input(|i| i.time);
         if had_commands || now >= self.remote_sync_at {
             self.remote_sync_at = now + 0.25;
-            self.publish_remote_state();
+            // With the remote server off nobody reads the snapshot. Building
+            // it anyway cloned the playlist and could parse every playlist
+            // file on the UI thread while the operator was only playing songs.
+            if self.settings.remote_enabled || had_commands {
+                self.publish_remote_state();
+            }
         }
         if self.remote_message.is_some() {
             ctx.request_repaint_after(std::time::Duration::from_millis(16));
@@ -23415,7 +23418,10 @@ impl KaraokeApp {
                 });
             }
             self.remote_playlist_source = self.playlist.clone();
-            self.remote_playlist_meta = meta_key;
+            // playlist_info() above may have added fresh entries to titles;
+            // record the count after the loop so the next tick does not rebuild
+            // the entire cache a second time.
+            self.remote_playlist_meta = self.titles.len().saturating_add(self.library_meta.len());
             self.remote_playlist_cache = cache;
         }
         let selected_channel = self.controller_channel.min(15);
@@ -24003,8 +24009,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(800.0, 344.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let mut w = state.lock().unwrap();
                 if w.open != w.shown {
@@ -24051,8 +24056,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(440.0, 360.0, ctx, self.input_zoom))
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
             builder = builder.with_position([rect.center().x - 220.0, rect.center().y - 180.0]);
         }
@@ -24114,8 +24118,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(360.0, 130.0, ctx, self.input_zoom))
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
             builder = builder.with_position([rect.center().x - 180.0, rect.center().y - 65.0]);
         }
@@ -24178,8 +24181,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(460.0, 390.0, ctx, self.input_zoom))
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(rect) = ctx.input(|i| i.viewport().outer_rect) {
             builder = builder.with_position([rect.center().x - 230.0, rect.center().y - 195.0]);
         }
@@ -26530,8 +26532,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(760.0, 480.0, ctx, input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 let mut w = state.lock().unwrap();
                 if w.open != w.shown {
@@ -26569,8 +26570,7 @@ impl KaraokeApp {
                             .with_resizable(false)
                             .with_minimize_button(false)
                             .with_maximize_button(false)
-                            .with_active(true)
-                            .with_always_on_top(),
+                            .with_active(true),
                         move |ctx, _class| {
                             let mut w = child_state.lock().unwrap();
                             let wanted = w.open && w.delete_confirm.is_some();
@@ -26772,7 +26772,7 @@ impl KaraokeApp {
                 } => self.delete_library_songs(&songs, delete_files),
                 LibraryIntent::Relink { old } => {
                     if let Some(new) = dialog_on_top(|| {
-                        rfd::FileDialog::new()
+                        crate::window_policy::file_dialog()
                             .set_title(tr("Locate the missing file"))
                             .pick_file()
                     }) {
@@ -27214,8 +27214,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(408.0, 220.0, ctx, self.input_zoom))
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         ctx.show_viewport_immediate(id, builder, |ui, _class| {
             if let Some(rect) = ui.ctx().input(|i| i.viewport().inner_rect) {
                 inner_size = rect.size();
@@ -27360,8 +27359,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(520.0, 340.0, ctx, self.input_zoom))
             .with_resizable(true)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         ctx.show_viewport_immediate(id, builder, |ui, _class| {
             if ui.ctx().input(|i| i.viewport().close_requested())
                 || ui.ctx().input(|i| i.key_pressed(egui::Key::Escape))
@@ -27494,8 +27492,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(560.0, 510.0, ctx, self.input_zoom))
             .with_resizable(false)
             .with_minimize_button(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         ctx.show_viewport_immediate(id, builder, |ui, _class| {
             if ui.ctx().input(|i| i.viewport().close_requested())
                 || ui.ctx().input(|i| i.key_pressed(egui::Key::Escape))
@@ -27830,7 +27827,7 @@ impl KaraokeApp {
 
         if pick_sound_font
             && let Some(path) = dialog_on_top(|| {
-                rfd::FileDialog::new()
+                crate::window_policy::file_dialog()
                     .set_title(tr("Choose a SoundFont"))
                     .add_filter(&tr("SoundFont"), &["sf2", "sf3"])
                     .pick_file()
@@ -27841,7 +27838,7 @@ impl KaraokeApp {
         }
         if let Some(index) = pick_folder
             && let Some(path) = dialog_on_top(|| {
-                rfd::FileDialog::new()
+                crate::window_policy::file_dialog()
                     .set_title(tr("Choose folder"))
                     .pick_folder()
             })
@@ -29323,7 +29320,6 @@ impl KaraokeApp {
             .with_active(false)
             .with_visible(true)
             .with_mouse_passthrough(true)
-            .with_always_on_top()
             .with_fullscreen(fullscreen);
         self.secondary_shown = true;
         let state = Arc::clone(&self.secondary_view);
@@ -30534,8 +30530,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(400.0, 150.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 if !open.load(Ordering::Relaxed) {
                     return;
@@ -30612,8 +30607,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(440.0, 190.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 if !open.load(Ordering::Relaxed) {
                     return;
@@ -30727,8 +30721,7 @@ impl KaraokeApp {
                 .with_min_inner_size(scaled_size(380.0, 130.0, ctx, self.input_zoom))
                 .with_resizable(false)
                 .with_minimize_button(false)
-                .with_maximize_button(false)
-                .with_always_on_top(),
+                .with_maximize_button(false),
             move |ctx, _class| {
                 if !open.load(Ordering::Relaxed) {
                     return;
@@ -34317,10 +34310,6 @@ impl KaraokeApp {
         if opening {
             self.open_mixer();
             ctx.send_viewport_cmd_to(mixer_viewport(), egui::ViewportCommand::Visible(true));
-            ctx.send_viewport_cmd_to(
-                mixer_viewport(),
-                egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop),
-            );
         } else {
             self.close_insert_panel(ctx);
             self.persist_mixer_state();
@@ -35067,8 +35056,7 @@ impl KaraokeApp {
             .with_max_inner_size([4096.0, mixer_size.y])
             .with_resizable(true)
             .with_maximize_button(false)
-            .with_maximized(false)
-            .with_always_on_top();
+            .with_maximized(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -37054,7 +37042,7 @@ impl KaraokeApp {
                     });
                 icon_rect = area.response.rect;
                 if add_clicked {
-                    let dialog = rfd::FileDialog::new()
+                    let dialog = crate::window_policy::file_dialog()
                         .set_title(tr("Add icon..."))
                         .add_filter("PNG", &["png"])
                         .add_filter("JPEG", &["jpg", "jpeg"]);
@@ -37213,10 +37201,6 @@ impl KaraokeApp {
             s.preview = None;
         }
         ctx.send_viewport_cmd_to(tuner_viewport(), egui::ViewportCommand::Visible(true));
-        ctx.send_viewport_cmd_to(
-            tuner_viewport(),
-            egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop),
-        );
         ctx.request_repaint();
     }
 
@@ -37383,10 +37367,6 @@ impl KaraokeApp {
             h.dirty = false;
         }
         ctx.send_viewport_cmd_to(humanize_viewport(), egui::ViewportCommand::Visible(true));
-        ctx.send_viewport_cmd_to(
-            humanize_viewport(),
-            egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop),
-        );
         ctx.request_repaint();
     }
 
@@ -37484,8 +37464,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(500.0, 420.0, ctx, self.input_zoom))
             .with_max_inner_size(scaled_size(500.0, 420.0, ctx, self.input_zoom))
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -37549,8 +37528,7 @@ impl KaraokeApp {
             .with_min_inner_size(scaled_size(300.0, 390.0, ctx, self.input_zoom))
             .with_max_inner_size(scaled_size(300.0, 390.0, ctx, self.input_zoom))
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -37629,8 +37607,7 @@ impl KaraokeApp {
             .with_inner_size(size)
             .with_min_inner_size(size)
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -37816,8 +37793,7 @@ impl KaraokeApp {
             .with_min_inner_size([panel.x, panel.y])
             .with_max_inner_size([panel.x, panel.y])
             .with_resizable(false)
-            .with_maximize_button(false)
-            .with_always_on_top();
+            .with_maximize_button(false);
         if let Some(position) = initial_position {
             builder = builder.with_position(position);
         }
@@ -41681,7 +41657,7 @@ fn insert_plugin_page(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: eg
         if let Some(action) = preset_action {
             match action {
                 PluginPresetAction::Locate => {
-                    let dialog = rfd::FileDialog::new()
+                    let dialog = crate::window_policy::file_dialog()
                         .set_title(tr("Locate plug-in"))
                         .add_filter("VST2 DLL", &["dll"])
                         .add_filter("VST3 plugin", &["vst3"]);
@@ -41717,7 +41693,7 @@ fn insert_plugin_page(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: eg
                             }
                             PluginPresetAction::Save(name, is_vst3) => {
                                 let extension = if is_vst3 { "vstpreset" } else { "fxp" };
-                                let dialog = rfd::FileDialog::new()
+                                let dialog = crate::window_policy::file_dialog()
                                     .set_title(tr("Save preset"))
                                     .set_file_name(format!("{name}.{extension}"));
                                 let dialog = if is_vst3 {
@@ -41730,7 +41706,8 @@ fn insert_plugin_page(ui: &mut egui::Ui, s: &mut MixerUi, strip: usize, rect: eg
                                 }
                             }
                             PluginPresetAction::Load(is_vst3) => {
-                                let dialog = rfd::FileDialog::new().set_title(tr("Load preset"));
+                                let dialog = crate::window_policy::file_dialog()
+                                    .set_title(tr("Load preset"));
                                 let dialog = if is_vst3 {
                                     dialog.add_filter("VST3 preset", &["vstpreset"])
                                 } else {
@@ -45056,7 +45033,7 @@ fn mixer_master(ui: &mut egui::Ui, s: &mut MixerUi, width: f32, height: f32) {
 }
 
 impl eframe::App for KaraokeApp {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         sync_global_theme(&ctx);
         ensure_viewport_title_theme(&ctx);
@@ -45064,6 +45041,7 @@ impl eframe::App for KaraokeApp {
             self.enter_main_window(&ctx);
             return;
         }
+        self.input_watchdog.check(&ctx, frame);
         self.update_retiring(&ctx);
         self.update_audio_release(&ctx);
         self.poll_mixer_plugin_restore(&ctx);
@@ -51691,7 +51669,7 @@ fn setup_folder_mut(settings: &mut Settings, index: usize) -> &mut Option<PathBu
 
 fn run_dialog(kind: DialogKind) -> Option<Vec<PathBuf>> {
     dialog_on_top(|| match kind {
-        DialogKind::Open => rfd::FileDialog::new()
+        DialogKind::Open => crate::window_policy::file_dialog()
             .add_filter(
                 &tr("Karaoke"),
                 &[
@@ -51702,7 +51680,7 @@ fn run_dialog(kind: DialogKind) -> Option<Vec<PathBuf>> {
             .add_filter(&tr("All files"), &["*"])
             .pick_file()
             .map(|path| vec![path]),
-        DialogKind::AddFiles => rfd::FileDialog::new()
+        DialogKind::AddFiles => crate::window_policy::file_dialog()
             .add_filter(
                 &tr("Karaoke"),
                 &[
@@ -51710,42 +51688,44 @@ fn run_dialog(kind: DialogKind) -> Option<Vec<PathBuf>> {
                 ],
             )
             .pick_files(),
-        DialogKind::AddFolder => rfd::FileDialog::new().pick_folder().map(|path| vec![path]),
-        DialogKind::ImportPlaylist => rfd::FileDialog::new()
+        DialogKind::AddFolder => crate::window_policy::file_dialog()
+            .pick_folder()
+            .map(|path| vec![path]),
+        DialogKind::ImportPlaylist => crate::window_policy::file_dialog()
             .add_filter(&tr("Playlist JSON"), &["json"])
             .pick_file()
             .map(|path| vec![path]),
-        DialogKind::ExportPlaylist => rfd::FileDialog::new()
+        DialogKind::ExportPlaylist => crate::window_policy::file_dialog()
             .add_filter(&tr("Playlist JSON"), &["json"])
             .set_file_name("playlist.json")
             .save_file()
             .map(|path| vec![path]),
-        DialogKind::BackgroundImage => rfd::FileDialog::new()
+        DialogKind::BackgroundImage => crate::window_policy::file_dialog()
             .add_filter("Image", &["png", "jpg", "jpeg"])
             .pick_file()
             .map(|path| vec![path]),
-        DialogKind::BackgroundSlideshowImages => rfd::FileDialog::new()
+        DialogKind::BackgroundSlideshowImages => crate::window_policy::file_dialog()
             .set_title(tr("Add slideshow images"))
             .add_filter(&tr("Images"), &["png", "jpg", "jpeg", "webp", "bmp"])
             .pick_files(),
-        DialogKind::BackgroundSlideshowFolder => rfd::FileDialog::new()
+        DialogKind::BackgroundSlideshowFolder => crate::window_policy::file_dialog()
             .set_title(tr("Add slideshow folder"))
             .pick_folder()
             .map(|path| vec![path]),
-        DialogKind::BackgroundVideo => rfd::FileDialog::new()
+        DialogKind::BackgroundVideo => crate::window_policy::file_dialog()
             .set_title(tr("Choose background video"))
             .add_filter(&tr("Video"), &["mp4", "webm"])
             .pick_file()
             .map(|path| vec![path]),
-        DialogKind::SoundFont => rfd::FileDialog::new()
+        DialogKind::SoundFont => crate::window_policy::file_dialog()
             .add_filter(&tr("SoundFont"), &["sf2", "sf3"])
             .pick_file()
             .map(|path| vec![path]),
-        DialogKind::SoundFonts => rfd::FileDialog::new()
+        DialogKind::SoundFonts => crate::window_policy::file_dialog()
             .add_filter(&tr("SoundFont"), &["sf2", "sf3"])
             .pick_files(),
         DialogKind::LyricFont | DialogKind::MessageFont | DialogKind::UiFont => {
-            rfd::FileDialog::new()
+            crate::window_policy::file_dialog()
                 .add_filter(&tr("Font"), &["ttf", "otf"])
                 .pick_file()
                 .map(|path| vec![path])
@@ -51759,11 +51739,11 @@ fn run_dialog(kind: DialogKind) -> Option<Vec<PathBuf>> {
         | DialogKind::GtmidFolder
         | DialogKind::Mp3Folder
         | DialogKind::Mp4Folder
-        | DialogKind::ImportFolder => rfd::FileDialog::new()
+        | DialogKind::ImportFolder => crate::window_policy::file_dialog()
             .set_title(tr("Choose folder"))
             .pick_folder()
             .map(|path| vec![path]),
-        DialogKind::ImportMkp => rfd::FileDialog::new()
+        DialogKind::ImportMkp => crate::window_policy::file_dialog()
             .set_title(tr("Open MKP pack"))
             .add_filter("MKP", &[mkp::MKP_EXTENSION])
             .pick_file()

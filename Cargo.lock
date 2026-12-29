@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "chord-editor"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "directories",
  "eframe",
@@ -1167,7 +1167,7 @@ dependencies = [
 
 [[package]]
 name = "dontreecrab"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -1180,6 +1180,7 @@ dependencies = [
  "karaoke_player",
  "midly",
  "qrcodegen",
+ "raw-window-handle",
  "rfd",
  "roxmltree",
  "rustysynth",
@@ -1207,7 +1208,7 @@ dependencies = [
 
 [[package]]
 name = "dontreecrab-tools"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "base64",
@@ -2278,7 +2279,7 @@ dependencies = [
 
 [[package]]
 name = "karaoke_player"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "base64",
@@ -2454,7 +2455,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lyrics-editor"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "base64",
  "directories",
@@ -2552,7 +2553,7 @@ dependencies = [
 
 [[package]]
 name = "mkc"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -2563,7 +2564,7 @@ dependencies = [
 
 [[package]]
 name = "mkc-gui"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "eframe",
  "image",
@@ -2574,7 +2575,7 @@ dependencies = [
 
 [[package]]
 name = "mkg-pack"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -2599,7 +2600,7 @@ dependencies = [
 
 [[package]]
 name = "mp4-metadata"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "eframe",
@@ -4756,7 +4757,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vst-host32"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "rustysynth",
  "windows-sys 0.61.2",
@@ -4764,7 +4765,7 @@ dependencies = [
 
 [[package]]
 name = "vst-test-plugin"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "windows-sys 0.61.2",
 ]

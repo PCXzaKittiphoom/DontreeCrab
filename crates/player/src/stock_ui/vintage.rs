@@ -1689,6 +1689,23 @@ fn hw_draw_reel(
     );
 }
 
+/// Advances the reel phase by a smoothed angular speed. Multiplying absolute
+/// time by the current meter level (the old formula) made the reels jump and
+/// appear to spin wildly whenever the level changed.
+fn advance_tape_reel(phase: &mut f32, speed: &mut f32, last_time: &mut f64, now: f64, level: f32) {
+    let dt = if *last_time < 0.0 || now < *last_time {
+        1.0 / 60.0
+    } else {
+        (now - *last_time).clamp(0.0, 0.1)
+    };
+    *last_time = now;
+    let dt = dt as f32;
+    let target = 0.35 + level.clamp(0.0, 1.0) * 0.75;
+    let blend = 1.0 - (-dt / 0.35).exp();
+    *speed += (target - *speed) * blend;
+    *phase = (*phase + *speed * dt).rem_euclid(std::f32::consts::TAU);
+}
+
 fn vintage_tape_ui(
     ui: &mut egui::Ui,
     w: &mut StockEditorWindow,
@@ -1784,7 +1801,17 @@ fn vintage_tape_ui(
         );
     }
 
-    let spin = ui.input(|input| input.time) as f32 * (0.35 + vu_l.max(vu_r).min(1.0) * 0.75);
+    let now = ui.input(|input| input.time);
+    advance_tape_reel(
+        &mut w.reel_phase,
+        &mut w.reel_speed,
+        &mut w.reel_time,
+        now,
+        vu_l.max(vu_r),
+    );
+    let spin = w.reel_phase;
+    // The smaller right-hand pack turns faster at the same tape speed.
+    let right_spin = (spin * (0.57 / 0.45) + 0.6).rem_euclid(std::f32::consts::TAU);
     let reel_clip = c.rect(16.0, 0.0, 488.0, 124.0);
     let reel_painter = painter.with_clip_rect(reel_clip);
     hw_draw_reel(&reel_painter, c, 142.0, 124.0, 108.0, spin, 0.57, false);
@@ -1794,10 +1821,12 @@ fn vintage_tape_ui(
         378.0,
         124.0,
         108.0,
-        spin * 0.74 + 0.6,
+        right_spin,
         0.45,
         true,
     );
+    ui.ctx()
+        .request_repaint_after(std::time::Duration::from_millis(16));
     hw_line(
         &painter,
         c,
@@ -12517,11 +12546,12 @@ pub(super) fn hw_ir_load_button(
         theme.text,
     );
     if response.clicked() {
-        if let Some(path) = rfd::FileDialog::new()
-            .set_title(tr("Load impulse response"))
-            .add_filter(tr("WAV audio"), &["wav", "WAV"])
-            .pick_file()
-        {
+        if let Some(path) = karaoke_player::native_dialog::dialog_on_top(|| {
+            crate::window_policy::file_dialog()
+                .set_title(tr("Load impulse response"))
+                .add_filter(tr("WAV audio"), &["wav", "WAV"])
+                .pick_file()
+        }) {
             let path_text = path.to_string_lossy().to_string();
             match w
                 .plugin
@@ -12540,5 +12570,34 @@ pub(super) fn hw_ir_load_button(
     }
     if response.hovered() {
         response.on_hover_text(tr("Load an external WAV impulse response"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tape_reel_spins_continuously_when_level_changes() {
+        let mut phase = 0.0f32;
+        let mut speed = 0.0f32;
+        let mut last_time = -1.0f64;
+        let dt = 1.0 / 60.0;
+        let mut now = 100.0f64;
+        let mut previous = phase;
+        for frame in 0..240 {
+            let level = if (frame / 12) % 2 == 0 { 0.0 } else { 1.0 };
+            advance_tape_reel(&mut phase, &mut speed, &mut last_time, now, level);
+            let step = (phase - previous).rem_euclid(std::f32::consts::TAU);
+            let maximum = 1.2 * dt as f32 + 1e-4;
+            assert!(
+                step > 0.0 && step <= maximum,
+                "reel jumped by {step} rad on frame {frame} (max {maximum})"
+            );
+            previous = phase;
+            now += dt;
+        }
+        assert!(phase.is_finite() && speed.is_finite());
+        assert!((0.35..=1.1).contains(&speed), "smoothed speed {speed}");
     }
 }

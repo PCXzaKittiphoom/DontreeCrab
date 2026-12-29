@@ -39,5 +39,6 @@ zip.workspace = true
 winresource = "0.1"
 
 [target."cfg(windows)".dependencies]
+raw-window-handle.workspace = true
 windows-sys.workspace = true
 winreg.workspace = true

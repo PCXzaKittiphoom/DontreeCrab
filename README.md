@@ -6,7 +6,7 @@ Rust with `eframe`/`egui` and `rustysynth`.
 
 [GitHub repository](https://github.com/PCXzaKittiphoom/DontreeCrab)
 
-> **Status:** 0.3.2
+> **Status:** 0.3.3
 
 DontreeCrab focuses on accurate lyric timing, Thai karaoke conventions, a clean
 monochrome interface, and offline playback. It does not collect telemetry and
@@ -35,7 +35,7 @@ only uses the network when you ask it to check for updates.
 - **Chord display** (five boxes per bar) and a standalone **chord editor** for
   the chord symbols stored in MIDI text events, including Live/MIDI mode and
   editing inside MKC/CBK/MKG/GTMID containers.
-- **Lyrics Editor** (`lyrics-editor`): open KMID, NCN, MKC, MKG, GTMID, MP3 and
+- **Lyrics Editor** (`lyrics-editor`): open KMID, plain MIDI, NCN, MKC, MKG, GTMID, MP3 and
   MP4 songs, edit timed lyrics and word timing in Record mode with karaoke
   preview, edit chords in a chord grid with automatic analysis, metadata,
   melody channel and language, and save back to KMID, NCN, MKC, MP3, MKG or

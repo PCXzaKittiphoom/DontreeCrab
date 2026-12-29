@@ -24,6 +24,7 @@ mod drums;
 mod fonts;
 mod gui;
 mod icons;
+mod input_watchdog;
 mod remote;
 mod scene3d_demo;
 mod scene3d_test;
@@ -33,6 +34,7 @@ mod update;
 mod video_background;
 #[cfg(windows)]
 mod vst_editor;
+mod window_policy;
 
 #[derive(Parser)]
 #[command(

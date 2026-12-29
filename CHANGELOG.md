@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.3
+
+Stability and usability release: the DCS Shimmer runaway peak and DCVA
+WobbleReel 707 reel animation are fixed; Lyrics Editor handles plain MIDI,
+preserves spaced `.txt` imports and keeps chords across repeated saves; popup
+and tool windows now stay above the player only instead of every other
+program; and long-session input safeguards recover from disabled or
+pointer-desynced windows.
+
+See [docs/release-notes-0.3.3.md](docs/release-notes-0.3.3.md) for the full
+notes.
+
 ## 0.3.2
 
 Maintenance and polish release: mixer channel faders now apply after the strip

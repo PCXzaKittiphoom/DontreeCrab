@@ -20,7 +20,7 @@ default-members = ["crates/player"]
 resolver = "3"
 
 [workspace.package]
-version = "0.3.2"
+version = "0.3.3"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/PCXzaKittiphoom/DontreeCrab"
@@ -42,6 +42,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 midir = "0.11"
 midly = "0.5"
 qrcodegen = "1.8"
+raw-window-handle = "0.6"
 rfd = "0.17.2"
 roxmltree = "0.21"
 rtrb = "0.3"
@@ -56,7 +57,7 @@ unicode-normalization = "0.1"
 unicode-segmentation = "1"
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 vst3-host = { version = "0.11.1", default-features = false, features = ["process-isolation"] }
-windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm"] }
+windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm"] }
 winreg = "0.56.0"
 wsola = "0.3"
 zip = { version = "2", default-features = false, features = ["deflate"] }

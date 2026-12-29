@@ -21730,12 +21730,21 @@ impl InsertPlugin for DcsShimmerPlugin {
             }
         });
         let damping = (1.0 - tone / 100.0).clamp(0.0, 1.0) * 0.8;
-        let input_gain = if freeze { 0.05 } else { 1.0 };
+        let input_gain = if freeze { 0.0 } else { 1.0 };
+        // Soft-limit the comb bank so its resonant peaks cannot grow without
+        // bound. The old fixed feedback path multiplied the already-resonant
+        // wet signal by 0.6 * shimmer and fed it back through the pitch
+        // shifter, so the loop gain exceeded unity and peaked loudly after a
+        // few seconds (especially with Freeze). Saturation keeps the loop
+        // signal bounded while staying transparent at normal levels.
+        const WET_GAIN: f32 = 0.18;
+        let shimmer_feedback = shimmer * 0.6;
         let frames = left.len().min(right.len());
         for index in 0..frames {
             let dry_l = left[index];
             let dry_r = right[index];
-            let mono = (dry_l + dry_r) * 0.5 * input_gain + state.shifted_feedback * shimmer * 0.6;
+            let mono =
+                (dry_l + dry_r) * 0.5 * input_gain + state.shifted_feedback * shimmer_feedback;
             let mut wet_l = 0.0f32;
             let mut wet_r = 0.0f32;
             for (i, comb) in state.combs_l.iter_mut().enumerate() {
@@ -21750,10 +21759,10 @@ impl InsertPlugin for DcsShimmerPlugin {
             for (i, ap) in state.ap_r.iter_mut().enumerate() {
                 wet_r = ap.process(wet_r, ap_delays[i] + spread / 2);
             }
-            wet_l *= 0.18;
-            wet_r *= 0.18;
+            let wet_l = (wet_l * WET_GAIN).tanh();
+            let wet_r = (wet_r * WET_GAIN).tanh();
             let (shifted_l, shifted_r) = state.shifter.process(wet_l, wet_r, pitch_ratio);
-            state.shifted_feedback = ((shifted_l + shifted_r) * 0.5).clamp(-2.0, 2.0);
+            state.shifted_feedback = ((shifted_l + shifted_r) * 0.5).clamp(-1.0, 1.0);
             let out_l = (dry_l * (1.0 - mix) + wet_l * mix) * output;
             let out_r = (dry_r * (1.0 - mix) + wet_r * mix) * output;
             left[index] = out_l;
@@ -29594,6 +29603,95 @@ mod tests {
         );
     }
 
+    #[test]
+    fn dcs_shimmer_stays_bounded_on_sustained_input() {
+        let info = stock_plugin_info("dcs-shimmer").unwrap();
+        let mut settings: Vec<Vec<f32>> = info
+            .presets
+            .iter()
+            .map(|preset| preset.values.to_vec())
+            .collect();
+        let mut extreme = default_values(info);
+        extreme[1] = 100.0; // Shimmer
+        extreme[3] = 6.0; // Size
+        settings.push(extreme);
+
+        for values in settings {
+            let plugin = make("dcs-shimmer");
+            plugin.set_parameters(&values);
+            let block = 480usize;
+            let mut left = vec![0.0f32; block];
+            let mut right = vec![0.0f32; block];
+            let mut peak = 0.0f32;
+            for block_index in 0..500 {
+                for i in 0..block {
+                    let index = block_index * block + i;
+                    let sample =
+                        (std::f32::consts::TAU * 440.0 * index as f32 / 48_000.0).sin() * 0.3;
+                    left[i] = sample;
+                    right[i] = sample;
+                }
+                plugin.process(&mut left, &mut right);
+                for value in left.iter().chain(right.iter()) {
+                    assert!(
+                        value.is_finite(),
+                        "DCS Shimmer produced a non-finite sample"
+                    );
+                    peak = peak.max(value.abs());
+                }
+            }
+            assert!(
+                peak <= 1.05,
+                "DCS Shimmer peaked at {peak} with values {values:?}"
+            );
+        }
+
+        // Freezing must hold a bounded tail instead of letting the pitch
+        // feedback loop run away.
+        let plugin = make("dcs-shimmer");
+        let mut values = default_values(info);
+        values[1] = 60.0;
+        values[2] = 0.0; // Freeze off while feeding the reverb.
+        values[4] = 45.0;
+        values[5] = 100.0; // Wet only so the tail is easy to measure.
+        plugin.set_parameters(&values);
+        let block = 480usize;
+        let mut left = vec![0.0f32; block];
+        let mut right = vec![0.0f32; block];
+        let mut phase = 0.0f32;
+        for _ in 0..100 {
+            for i in 0..block {
+                phase = (phase + 440.0 / 48_000.0).fract();
+                let sample = (phase * std::f32::consts::TAU).sin() * 0.3;
+                left[i] = sample;
+                right[i] = sample;
+            }
+            plugin.process(&mut left, &mut right);
+        }
+        values[2] = 1.0; // Freeze on, input stops.
+        plugin.set_parameters(&values);
+        let mut tail_peak = 0.0f32;
+        for _ in 0..200 {
+            left.fill(0.0);
+            right.fill(0.0);
+            plugin.process(&mut left, &mut right);
+            for value in left.iter().chain(right.iter()) {
+                assert!(
+                    value.is_finite(),
+                    "DCS Shimmer produced a non-finite sample"
+                );
+                tail_peak = tail_peak.max(value.abs());
+            }
+        }
+        assert!(
+            tail_peak > 0.01,
+            "DCS Shimmer freeze produced no audible tail: {tail_peak}"
+        );
+        assert!(
+            tail_peak <= 1.05,
+            "DCS Shimmer freeze tail peaked at {tail_peak}"
+        );
+    }
     #[test]
     fn oversampling_and_response_graph_helpers_work() {
         for id in ["dc-saturation", "dc-distortion"] {

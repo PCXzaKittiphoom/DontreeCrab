@@ -14,12 +14,12 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     AdjustWindowRectEx, CW_USEDEFAULT, CreateIconFromResourceEx, CreateWindowExW, DefWindowProcW,
     DestroyWindow, DispatchMessageW, EnumChildWindows, FindWindowW, GW_CHILD, GWL_STYLE,
     GWLP_USERDATA, GetClientRect, GetMessageW, GetWindow, GetWindowLongPtrW,
-    GetWindowThreadProcessId, HICON, HWND_TOPMOST, ICON_BIG, ICON_SMALL, IsWindow, MSG, PM_REMOVE,
-    PeekMessageW, PostMessageW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SW_SHOW,
-    SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SWP_SHOWWINDOW,
-    SendMessageW, SetForegroundWindow, SetTimer, SetWindowLongPtrW, SetWindowPos, ShowWindow,
-    TranslateMessage, WM_CLOSE, WM_DESTROY, WM_QUIT, WM_SETICON, WM_SIZE, WM_TIMER, WNDCLASSW,
-    WS_CAPTION, WS_CHILD, WS_MINIMIZEBOX, WS_OVERLAPPED, WS_SYSMENU, WS_THICKFRAME, WS_VISIBLE,
+    GetWindowThreadProcessId, HICON, ICON_BIG, ICON_SMALL, IsWindow, MSG, PM_REMOVE, PeekMessageW,
+    PostMessageW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SW_SHOW, SWP_FRAMECHANGED,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOZORDER, SendMessageW, SetForegroundWindow, SetTimer,
+    SetWindowLongPtrW, SetWindowPos, ShowWindow, TranslateMessage, WM_CLOSE, WM_DESTROY, WM_QUIT,
+    WM_SETICON, WM_SIZE, WM_TIMER, WNDCLASSW, WS_CAPTION, WS_CHILD, WS_MINIMIZEBOX, WS_OVERLAPPED,
+    WS_SYSMENU, WS_THICKFRAME, WS_VISIBLE,
 };
 
 static REGISTER_CLASS: Once = Once::new();
@@ -350,6 +350,7 @@ pub fn open_on_main_thread(plugin: Arc<dyn InsertPlugin>, title: String) {
         AdjustWindowRectEx(&mut rect, style, 0, 0);
     }
     let title_wide: Vec<u16> = format!("{title}\0").encode_utf16().collect();
+    let owner = crate::window_policy::main_window_hwnd();
     let hwnd = unsafe {
         CreateWindowExW(
             0,
@@ -360,7 +361,7 @@ pub fn open_on_main_thread(plugin: Arc<dyn InsertPlugin>, title: String) {
             CW_USEDEFAULT,
             rect.right - rect.left,
             rect.bottom - rect.top,
-            std::ptr::null_mut(),
+            owner,
             std::ptr::null_mut(),
             GetModuleHandleW(std::ptr::null()),
             std::ptr::null_mut(),
@@ -393,15 +394,6 @@ pub fn open_on_main_thread(plugin: Arc<dyn InsertPlugin>, title: String) {
         SendMessageW(hwnd, WM_SETICON, ICON_BIG as usize, big_icon as isize);
         ShowWindow(hwnd, SW_SHOW);
         UpdateWindow(hwnd);
-        SetWindowPos(
-            hwnd,
-            HWND_TOPMOST,
-            0,
-            0,
-            0,
-            0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW,
-        );
     }
 
     if !plugin.open_editor(view as isize) {
@@ -748,7 +740,10 @@ fn run_host_window(
     let Some(control_arc) = control.upgrade() else {
         return;
     };
-    let owner = owner_window(owner_title.as_deref());
+    let mut owner = owner_window(owner_title.as_deref());
+    if owner.is_null() {
+        owner = crate::window_policy::main_window_hwnd();
+    }
     let class_name: Vec<u16> = "DontreeCrabVstEditorHostThread\0".encode_utf16().collect();
     let (small_icon, big_icon) = editor_icons();
     REGISTER_HOST_CLASS.call_once(|| unsafe {
@@ -786,7 +781,7 @@ fn run_host_window(
     let title_wide: Vec<u16> = format!("{title}\0").encode_utf16().collect();
     let hwnd = unsafe {
         CreateWindowExW(
-            windows_sys::Win32::UI::WindowsAndMessaging::WS_EX_TOPMOST,
+            0,
             class_name.as_ptr(),
             title_wide.as_ptr(),
             style,
@@ -957,6 +952,7 @@ unsafe fn run_editor(plugin: Arc<dyn InsertPlugin>, title: String) {
         AdjustWindowRectEx(&mut rect, style, 0, 0);
     }
     let title_wide: Vec<u16> = format!("{title}\0").encode_utf16().collect();
+    let owner = crate::window_policy::main_window_hwnd();
     let hwnd = unsafe {
         let instance = GetModuleHandleW(std::ptr::null());
         CreateWindowExW(
@@ -968,7 +964,7 @@ unsafe fn run_editor(plugin: Arc<dyn InsertPlugin>, title: String) {
             CW_USEDEFAULT,
             rect.right - rect.left,
             rect.bottom - rect.top,
-            std::ptr::null_mut(),
+            owner,
             std::ptr::null_mut(),
             instance,
             std::ptr::null_mut(),
@@ -999,16 +995,6 @@ unsafe fn run_editor(plugin: Arc<dyn InsertPlugin>, title: String) {
         SendMessageW(hwnd, WM_SETICON, ICON_BIG as usize, big_icon as isize);
         ShowWindow(hwnd, SW_SHOW);
         UpdateWindow(hwnd);
-        // The effect panel is always-on-top; keep the editor above it.
-        SetWindowPos(
-            hwnd,
-            HWND_TOPMOST,
-            0,
-            0,
-            0,
-            0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW,
-        );
     }
     plugin.open_editor(view as isize);
     // Some editors only report their real size after the view is attached.
